@@ -1,0 +1,10 @@
+{
+  "id": "licensing-rounds",
+  "name": "Oil and Gas Licensing Rounds",
+  "version": "0.1.0",
+  "description": "Load Oil and Gas Licensing Rounds layers from a bidrounds OGC API - Features service or a GeoJSON URL.",
+  "entry": "index.js",
+  "engines": [
+    "maplibre"
+  ]
+}
