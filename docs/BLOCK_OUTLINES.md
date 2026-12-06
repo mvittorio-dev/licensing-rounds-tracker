@@ -1,6 +1,6 @@
 # Block outlines by round
 
-Data checked up to 2026-12-05. For every round the tracker says whether block outlines are on the map and, if not, why not, together with the open sources that were found. When an official map, coordinate list or GIS file turns up, it is added as a feed in `src/bidrounds/data/block_feeds.json`; the update workflow opens a pull request, and once it is merged the round switches to *Shown* here and on the web map automatically.
+Data checked up to 2026-12-06. For every round the tracker says whether block outlines are on the map and, if not, why not, together with the open sources that were found. When an official map, coordinate list or GIS file turns up, it is added as a feed in `src/bidrounds/data/block_feeds.json`; the update workflow opens a pull request, and once it is merged the round switches to *Shown* here and on the web map automatically.
 
 | Block outlines | Rounds |
 |---|---|
