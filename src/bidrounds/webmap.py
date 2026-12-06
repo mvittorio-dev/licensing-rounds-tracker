@@ -204,9 +204,13 @@ function blockPopup(p) {
                   award_date: r.award_date, regime: r.regime, source_url: r.source_url})}</table></div>`;
 }
 function applyBox(p) {
-  if (!p.procedure_official_url && !p.procedure_secondary_url && !p.application_timing && !p.how_to_verify) return '';
+  if (!p.procedure_official_url && !p.procedure_secondary_url && !p.application_timing && !p.how_to_verify
+      && !p.current_situation) return '';
   const a = (u, t) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t || u)}</a>`;
   return `<h3 style="margin-top:6px">How to apply</h3><table>`
+    + (p.current_situation ? `<tr><td class="k">situation now</td><td>${esc(p.current_situation)}${p.situation_source_url ? ' (' + a(p.situation_source_url, 'source') + ')' : ''}</td></tr>` : '')
+    + (p.remaining_routes ? `<tr><td class="k">still possible</td><td>${esc(p.remaining_routes)}</td></tr>` : '')
+    + (p.procedure_steps ? `<tr><td class="k">steps</td><td>${esc(p.procedure_steps)}</td></tr>` : '')
     + (p.procedure_official_url ? `<tr><td class="k">official procedure</td><td>${a(p.procedure_official_url, p.procedure_official_title)}</td></tr>`
                                 : `<tr><td class="k">official procedure</td><td>no official page found</td></tr>`)
     + (p.procedure_secondary_url ? `<tr><td class="k">secondary guide</td><td>${a(p.procedure_secondary_url, p.procedure_secondary_title)} <i>(not official)</i></td></tr>` : '')

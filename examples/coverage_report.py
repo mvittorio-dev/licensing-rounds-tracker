@@ -122,6 +122,19 @@ for _, c in countries.sort_values("country").iterrows():
     arows.append(f"| {c.country} | {c.acreage_system} | {when} | {off} | {sec} | {c.procedure_checked} |")
 vrows = [f"- **{c.country}**: {_cell(c.how_to_verify)}" for _, c in countries.sort_values("country").iterrows()
          if c.how_to_verify]
+CLOSED = ["moratorium / no new licences", "no upstream licensing", "not yet verified"]
+crows = []
+for _, c in countries[countries.acreage_system.isin(CLOSED) | (countries.current_situation != "")].sort_values("country").iterrows():
+    if not (c.current_situation or c.remaining_routes or c.procedure_steps):
+        continue
+    src = c.situation_source_url or c.source_url
+    crows.append(f"### {c.country} ({c.acreage_system})\n\n"
+                 f"- **Situation now:** {_cell(c.current_situation) or 'not established'}"
+                 + (f" ([source]({src}))" if src else "") + "\n"
+                 f"- **Still possible:** {_cell(c.remaining_routes) or 'not established'}\n"
+                 f"- **Steps:** {_cell(c.procedure_steps) or 'not established'}\n"
+                 + (f"- **Official page:** [{_cell(c.procedure_official_title) or 'link'}]({c.procedure_official_url})\n"
+                    if c.procedure_official_url else "- **Official page:** none found\n"))
 (DOCS / "APPLYING.md").write_text(
     "# How to apply for a licence, country by country\n\n"
     "**Status of this table (6 Dec 2026): first pass.** The links were found by web search and chosen from the "
@@ -133,6 +146,10 @@ vrows = [f"- **{c.country}**: {_cell(c.how_to_verify)}" for _, c in countries.so
     "company, official gazette or legislation portal; *secondary guide* links (law firms, trade press) are pointers "
     f"only. {napply} of {len(countries)} countries have an official procedure link; blank or 'not found' means none "
     "was found on the check date.\n\n" + "\n".join(arows)
+    + "\n\n## Where new licences are not available, restricted or unclear\n\n"
+    "For countries with a ban or moratorium, no upstream licensing, or no verified information: what the situation "
+    "is now, what a company can still do, and the steps. Same first-pass caveat as above.\n\n"
+    + "\n".join(crows)
     + "\n\n## What to verify, by country\n\n" + "\n".join(vrows) + "\n", encoding="utf-8")
 
 # README summary block between markers

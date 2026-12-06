@@ -25,7 +25,10 @@ COLUMNS = ["country", "iso3", "acreage_system", "regulator", "terrain", "status_
 # the official information before applying. Blank means not found / not checked.
 PROCEDURE_COLUMNS = ["procedure_official_url", "procedure_official_title", "procedure_secondary_url",
                      "procedure_secondary_title", "application_timing", "timing_source_url",
-                     "how_to_verify", "procedure_notes", "procedure_checked"]
+                     "how_to_verify", "procedure_notes", "procedure_checked",
+                     # Plain answers for applicants: can a licence be obtained now, what else is possible,
+                     # and the steps; with the source for the situation.
+                     "current_situation", "remaining_routes", "procedure_steps", "situation_source_url"]
 
 
 def load_countries(path=None) -> pd.DataFrame:
@@ -49,7 +52,10 @@ def validate_countries(df: pd.DataFrame, rounds: pd.DataFrame | None = None) -> 
             continue
         if not r.source_url.startswith("https://"):
             issues.append(f"{r.iso3}: source_url must be https")
-        for col in ("procedure_official_url", "procedure_secondary_url", "timing_source_url"):
+        if r.get("current_situation") and not r.current_situation.startswith("Not established") \
+                and not (r.get("situation_source_url") or r.source_url):
+            issues.append(f"{r.iso3}: current_situation needs a source")
+        for col in ("procedure_official_url", "procedure_secondary_url", "timing_source_url", "situation_source_url"):
             v = r.get(col, "")
             if v and not v.startswith(("https://", "http://")):
                 issues.append(f"{r.iso3}: {col} must be a web address")
