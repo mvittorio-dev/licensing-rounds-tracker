@@ -184,3 +184,20 @@ def test_country_procedure_columns_and_checks():
     i = bad.index[bad.acreage_system != "not yet verified"][0]
     bad.loc[i, ["application_timing", "timing_source_url", "procedure_official_url"]] = ["any time", "", ""]
     assert any("application_timing needs a source" in x for x in validate_countries(bad))
+
+
+def test_urgency_order():
+    from bidrounds.status import urgency
+    u = urgency(load_rounds(), "2026-12-06")
+    assert list(u.urgency_rank) == list(range(1, len(u) + 1))
+    dated = u[(u.status == "open") & u.days_to_deadline.notna()]
+    assert list(dated.days_to_deadline) == sorted(dated.days_to_deadline)
+    assert dated.urgency_rank.max() < u[u.status == "announced"].urgency_rank.min()
+    assert u[u.status == "announced"].urgency_rank.max() < u[u.status == "closed"].urgency_rank.min()
+
+
+def test_dashboard_and_map_list_by_urgency():
+    from bidrounds.dashboard import build_html
+    from bidrounds.webmap import build_webmap
+    assert 'sortKey = "urgency_rank"' in build_html(load_rounds(), "2026-12-06")
+    assert 'id="nextlist"' in build_webmap(with_status(load_rounds(), "2026-12-06"))

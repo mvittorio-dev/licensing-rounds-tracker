@@ -153,11 +153,33 @@ block = (f"<!-- coverage:start -->\n"
          f"| Rounds without public outlines | {int((~shown & (av.outline_status != 'pending_review')).sum())}, each with the reason and the open "
          f"sources found: see [docs/BLOCK_OUTLINES.md](docs/BLOCK_OUTLINES.md) |\n"
          f"<!-- coverage:end -->")
+# Next deadlines, most urgent first
+from bidrounds.status import urgency
+u = urgency(load_rounds(), AS_OF)
+u = u[u["status"].isin(["open", "announced"])]
+drows = ["| # | Deadline | Days left | Country | Round | Status | Source |", "|---|---|---|---|---|---|---|"]
+for i, (_, r) in enumerate(u.iterrows(), 1):
+    dl = "" if pd.isna(r.bid_deadline) else (r.bid_deadline.strftime("%Y-%m") if r.bid_deadline_precision == "month"
+                                              else r.bid_deadline.strftime("%Y-%m-%d"))
+    days = "" if pd.isna(r.days_to_deadline) else str(int(r.days_to_deadline))
+    name = str(r.round_name).replace("|", "/")
+    drows.append(f"| {i} | {dl or 'not on file'} | {days} | {r.country} | {name} (`{r.round_id}`) | {r.status} | "
+                 f"[{r.source_type}]({r.source_url}) |")
+dblock = (f"<!-- deadlines:start -->\n**Next deadlines (most urgent first, as of {AS_OF})**: open rounds with a deadline, "
+          f"soonest first, then open rounds with no deadline on file, then announced rounds. Always confirm the date with "
+          f"the regulator; see [docs/BEFORE_YOU_APPLY.md](docs/BEFORE_YOU_APPLY.md).\n\n" + "\n".join(drows)
+          + "\n<!-- deadlines:end -->")
+
 if not quick:
     readme = ROOT / "README.md"
     text = readme.read_text(encoding="utf-8")
     if "<!-- coverage:start -->" in text:
         pre, rest = text.split("<!-- coverage:start -->", 1)
         text = pre + block + rest.split("<!-- coverage:end -->", 1)[1]
+        if "<!-- deadlines:start -->" in text:
+            pre, rest = text.split("<!-- deadlines:start -->", 1)
+            text = pre + dblock + rest.split("<!-- deadlines:end -->", 1)[1]
+        else:
+            text = text.replace("<!-- coverage:end -->", "<!-- coverage:end -->\n\n" + dblock, 1)
         readme.write_text(text, encoding="utf-8")
 print(block)

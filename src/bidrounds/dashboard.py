@@ -6,7 +6,7 @@ import json
 
 import pandas as pd
 
-from .status import with_status
+from .status import urgency
 
 TEMPLATE = """<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>Oil and gas licensing rounds</title>
@@ -26,6 +26,7 @@ th{cursor:pointer;background:#f5f7fa;position:sticky;top:0}
 </style></head><body>
 <h1>Oil and gas licensing rounds</h1>
 <div class="sub">Status as of __ASOF__ &middot; every row links to its source &middot;
+sorted by urgency (open rounds closing soonest first; click a column to re-sort) &middot;
 rows highlighted need re-verification (dates suggest a newer status than last reported)</div>
 <div class="kpis" id="kpis"></div>
 <input id="q" placeholder="Search country, round, authority">
@@ -37,7 +38,7 @@ rows highlighted need re-verification (dates suggest a newer status than last re
 <script>
 const DATA = __DATA__;
 const COLS = __COLS__;
-let sortKey = "bid_deadline", asc = true;
+let sortKey = "urgency_rank", asc = true;   // most urgent first
 function fmt(v){return v===null||v===undefined?"":String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function render(){
   const q=document.getElementById("q").value.toLowerCase(), st=document.getElementById("st").value,
@@ -63,22 +64,24 @@ render();
 </script></body></html>"""
 
 COLUMNS = {"country": "Country", "round_name": "Round", "terrain": "Terrain", "status": "Status",
-           "launch_date": "Launch", "bid_deadline": "Bid deadline", "award_date": "Results",
+           "launch_date": "Launch", "bid_deadline": "Bid deadline", "days_to_deadline": "Days left", "award_date": "Results",
            "blocks_offered": "Offered", "blocks_awarded": "Awarded", "source_url": "Source"}
 
 
 def build_html(df: pd.DataFrame, as_of=None) -> str:
-    s = with_status(df, as_of)
+    s = urgency(df, as_of)
     recs = []
     for _, r in s.iterrows():
         rec = {}
-        for c in list(COLUMNS) + ["authority", "source_type", "needs_review"]:
+        for c in list(COLUMNS) + ["authority", "source_type", "needs_review", "urgency_rank"]:
             v = r[c]
             if c in ("launch_date", "bid_deadline", "award_date"):
                 v = None if pd.isna(v) else (v.strftime("%Y-%m") if r[c + "_precision"] == "month"
                                              else v.strftime("%Y-%m-%d"))
-            elif c in ("blocks_offered", "blocks_awarded"):
+            elif c in ("blocks_offered", "blocks_awarded", "urgency_rank"):
                 v = None if pd.isna(v) else int(v)
+            elif c == "days_to_deadline":
+                v = None if pd.isna(v) or r["status"] not in ("open", "announced") else int(v)
             elif c == "needs_review":
                 v = bool(v)
             else:

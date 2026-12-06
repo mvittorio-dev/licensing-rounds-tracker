@@ -58,9 +58,17 @@ def build_webmap(rounds: pd.DataFrame, blocks=None, title="Oil and gas licensing
     av["outlines_checked"] = av["last_checked"]
     av_cols = ["block_outlines", "why_no_outlines", "open_sources_found", "outlines_checked"]
     pts = round_points(rounds).merge(av[["round_id"] + av_cols], on="round_id", how="left")
+    if "status" in rounds:
+        from .status import urgency
+        u = urgency(rounds.drop(columns=[c for c in ("status", "days_to_deadline", "needs_review", "review_reason")
+                                         if c in rounds]))
+        pts = pts.merge(u[["round_id", "urgency_rank"]], on="round_id", how="left")
+        if "days_to_deadline" not in pts:
+            pts = pts.merge(u[["round_id", "days_to_deadline"]], on="round_id", how="left")
     pts = pts[pts["lat"].notna()]
     outline_summary = av["outline_label"].value_counts().to_dict()
-    recs = _jsonable(pts[[c for c in ROUND_FIELDS + av_cols if c in pts] + ["lat", "lon", "point_type"]
+    recs = _jsonable(pts[[c for c in ROUND_FIELDS + av_cols + ["urgency_rank", "days_to_deadline"] if c in pts]
+                        + ["lat", "lon", "point_type"]
                         + [c + "_precision" for c in ("launch_date", "bid_deadline", "award_date")
                            if c + "_precision" in pts]])
     for r in recs:
@@ -121,6 +129,10 @@ TEMPLATE = r"""<!DOCTYPE html>
  #side h1{font-size:15px;margin:0 0 4px}
  #hint{color:#555;font-size:12px}
  #outl{font-size:12px;margin-top:4px} #outl summary{cursor:pointer;color:#1b4f8a} #outlbody{padding:4px 0 0 8px;color:#333}
+ #nextbox{padding:6px 12px;border-bottom:1px solid #ddd;font-size:12px;max-height:34vh;overflow:auto}
+ #nextbox summary{cursor:pointer;font-weight:600}
+ #nextlist{margin:4px 0 0;padding-left:20px} #nextlist li{margin:2px 0;cursor:pointer} #nextlist li:hover{background:#fff4cc}
+ #nextlist .d{font-weight:600} #nextlist .soon{color:#b00020}
  #controls{padding:8px 12px;border-bottom:1px solid #ddd;display:flex;gap:6px;flex-wrap:wrap}
  #controls select,#controls button{font:inherit;padding:2px 6px}
  #tablewrap{flex:1;overflow:auto}
@@ -142,6 +154,7 @@ TEMPLATE = r"""<!DOCTYPE html>
 <aside id="side">
  <header><h1>__TITLE__</h1><div id="hint"></div>
   <details id="outl"><summary>Block outlines: which rounds have them, and why some do not</summary><div id="outlbody"></div></details></header>
+ <details id="nextbox" open><summary>Next deadlines (most urgent first)</summary><ol id="nextlist"></ol></details>
  <div id="controls">
   <select id="roundSel"><option value="">All rounds</option></select>
   <button id="dl">Download blocks in view (GeoJSON)</button>
@@ -211,7 +224,8 @@ const systems = L.geoJSON(STATUS, {
 }).addTo(map);
 L.control.layers({'Natural Earth (offline)': outline, 'OpenStreetMap (online)': osm},
                  {'How acreage is awarded (countries)': systems}, {position: 'topleft'}).addTo(map);
-const points = L.layerGroup(ROUNDS.map(r => L.circleMarker([r.lat, r.lon], {radius: 7, color: '#fff', weight: 1,
+const markers = {};
+const points = L.layerGroup(ROUNDS.map(r => markers[r.round_id] = L.circleMarker([r.lat, r.lon], {radius: 7, color: '#fff', weight: 1,
   fillColor: COLORS[r.status] || '#888', fillOpacity: 0.9}).bindPopup(roundPopup(r), {maxWidth: 380})
   .bindTooltip(`${esc(r.round_name)} (${esc(r.status)})`))).addTo(map);
 let selected = '';
@@ -276,6 +290,16 @@ function refresh() {
     const l = vis[+tr.dataset.i]; map.fitBounds(l.getBounds(), {maxZoom: 10}); l.openPopup(); });
   window._vis = vis;
 }
+// Open and announced rounds, ordered by urgency (open with a deadline soonest first).
+const nextRounds = ROUNDS.filter(r => r.status === 'open' || r.status === 'announced')
+  .sort((a, b) => (a.urgency_rank ?? 1e9) - (b.urgency_rank ?? 1e9));
+document.getElementById('nextlist').innerHTML = nextRounds.map(r => {
+  const d = r.days_to_deadline, when = r.bid_deadline
+    ? `<span class="d ${d !== null && d <= 30 ? 'soon' : ''}">${esc(r.bid_deadline)}</span> (${d === null || d === undefined ? '' : d + ' days'})`
+    : `<span class="d">${r.status === 'announced' ? 'announced, no date' : 'open, no deadline on file'}</span>`;
+  return `<li data-id="${esc(r.round_id)}">${when}: ${esc(r.country)}, ${esc(r.round_name)}</li>`; }).join('');
+[...document.querySelectorAll('#nextlist li')].forEach(li => li.onclick = () => {
+  const m = markers[li.dataset.id]; if (m) { map.setView(m.getLatLng(), Math.max(map.getZoom(), 4)); m.openPopup(); } });
 document.getElementById('dl').onclick = () => {
   if (!(window._vis || []).length) { alert('No blocks in view: zoom in or choose a round first.'); return; }
   const fc = {type: 'FeatureCollection', features: (window._vis || []).map(l => l.feature)};

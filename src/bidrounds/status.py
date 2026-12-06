@@ -76,6 +76,24 @@ def with_status(df: pd.DataFrame, as_of=None) -> pd.DataFrame:
     return out
 
 
+def urgency(df: pd.DataFrame, as_of=None) -> pd.DataFrame:
+    """Rounds ordered from most to least urgent, with an ``urgency_rank`` (1 = most urgent).
+
+    Order: open rounds with a deadline ahead (soonest first), open rounds with no deadline on
+    file, announced rounds (by launch date), then closed, awarded and cancelled rounds (most
+    recent deadline first). Month-only deadlines count to the end of the month.
+    """
+    s = with_status(df, as_of)
+    group = s["status"].map({"open": 1, "announced": 2, "closed": 3, "awarded": 4, "cancelled": 5}).fillna(6)
+    open_dated = (s["status"] == "open") & s["days_to_deadline"].notna()
+    group = group.where(~open_dated, 0)
+    key2 = s["days_to_deadline"].where(group == 0, -s["days_to_deadline"].fillna(-10**6))
+    key2 = key2.where(group != 2, (s["launch_date"] - pd.Timestamp("2000-01-01")).dt.days.fillna(10**6))
+    out = s.assign(_g=group, _k=key2).sort_values(["_g", "_k", "round_id"]).drop(columns=["_g", "_k"])
+    out["urgency_rank"] = range(1, len(out) + 1)
+    return out
+
+
 def upcoming_deadlines(df: pd.DataFrame, as_of=None, within_days: int = 90) -> pd.DataFrame:
     s = with_status(df, as_of)
     m = s["days_to_deadline"].between(0, within_days)
