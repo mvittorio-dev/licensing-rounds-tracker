@@ -24,8 +24,7 @@ Every country and every round carries:
   should be re-checked.
 
 **Current status (6 Dec 2026):** the procedure, timing and verification fields are a first pass. The links
-were chosen from web search results (titles and addresses); the pages have not yet been read and checked, and
-some countries were not reached. Use them as pointers to verify, never as confirmed facts.
+were chosen from web search results (titles and addresses); the pages have not yet been read and checked. Use them as pointers to verify, never as confirmed facts.
 
 The same information is in the web map: click a country and look under **How to apply**. The full table is in
 [APPLYING.md](APPLYING.md).

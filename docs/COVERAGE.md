@@ -62,7 +62,7 @@ The status column is a short summary; see `src/bidrounds/data/countries.csv` for
 | Ethiopia | direct negotiation | - | [secondary](https://www.upstreamonline.com/weekly/ethiopia-eyes-launch-for-licensing-round/1-1-992102) | 2026-12-05 |
 | Falkland Islands | moratorium / no new licences | - | [official](https://www.gov.fk/mineralresources/offshore/applications/) | 2026-12-05 |
 | Faroe Islands | open door / permanent offer | - | [secondary](https://worldoil.com/news/2026/9/30/atlantic-petroleum-applies-for-new-faroe-islands-exploration-license/) | 2026-12-05 |
-| Fiji | open door / permanent offer | - | [official](https://pacliirms.paclii.org/fj/legis/consol_act/paea439) | 2026-12-05 |
+| Fiji | open door / permanent offer | - | [secondary](https://pacliirms.paclii.org/fj/legis/consol_act/paea439) | 2026-12-05 |
 | Finland | not yet verified | - | not yet verified | 2026-12-05 |
 | France | moratorium / no new licences | - | [secondary](https://cms.law/fr/fra/a-la-une/loi-hydrocarbures-et-actualite-miniere) | 2026-12-05 |
 | French Southern and Antarctic Lands | moratorium / no new licences | - | [secondary](https://faolex.fao.org/docs/pdf/Fra172273.pdf) | 2026-12-05 |
@@ -118,7 +118,7 @@ The status column is a short summary; see `src/bidrounds/data/countries.csv` for
 | Mozambique | licensing rounds | - | [secondary](https://clubofmozambique.com/news/mozambique-6th-licensing-round-five-of-six-contracts-signed-regulator/) | 2026-12-05 |
 | Myanmar | direct negotiation | - | [secondary](https://www.thestar.com.my/aseanplus/aseanplus-news/2025/06/01/myanmar-thai-firm-sign-exploration-deal-for-mottama-offshore-block-min-ye-thu-project) | 2026-12-05 |
 | Namibia | moratorium / no new licences | - | [official](https://www.mme.gov.na/petroleum-exploration-licences/) | 2026-12-05 |
-| Nepal | no upstream licensing | - | [secondary](https://kathmandupost.com/money/2026/11/26/nepal-s-hopes-of-tapping-dailekh-s-gas-recede-as-project-stalls) | 2026-12-05 |
+| Nepal | licensing rounds | - | [official](https://www.petroleumnepal.gov.np/pages/petroleum-exploration-blocks-3/) | 2026-12-06 |
 | Netherlands | mixed | - | [official](https://www.nlog.nl/sites/default/files/2026-09/vergunningenepkwst_mutaties20260901nl.pdf) | 2026-12-05 |
 | New Caledonia | moratorium / no new licences | - | [secondary](https://outremers360.com/bassin-pacifique-appli/nouvelle-caledonie-le-congres-confirme-linterdiction-de-lexploitation-miniere-des-fonds-marins-pour-50-ans-en-seconde-lecture) | 2026-12-05 |
 | New Zealand | mixed | - | [official](https://www.nzpam.govt.nz/permits/petroleum/block-offer) | 2026-12-05 |

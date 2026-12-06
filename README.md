@@ -18,7 +18,7 @@ Every country is drawn. Colours show how each country awards oil and gas acreage
 | Countries on the map | 177 (all of them are drawn) |
 | Countries verified | 166 (67 from an official source); 7 of them are too small to be drawn as outlines at the map scale |
 | Countries not yet verified | 18 (hatched on the maps) |
-| How to apply | official procedure link for 54 countries: see [docs/APPLYING.md](docs/APPLYING.md) and [docs/BEFORE_YOU_APPLY.md](docs/BEFORE_YOU_APPLY.md) |
+| How to apply | official procedure link for 98 countries: see [docs/APPLYING.md](docs/APPLYING.md) and [docs/BEFORE_YOU_APPLY.md](docs/BEFORE_YOU_APPLY.md) |
 | Rounds recorded (2025-2027) | 137 in 59 countries |
 | Rounds from official sources | 74 (others from trade press, marked `secondary`) |
 | Rounds open or announced | 26 open, 14 announced |
