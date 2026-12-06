@@ -1,7 +1,7 @@
 """Block outlines: load them from regulators, attach them to rounds, measure distances.
 
 Regulators publish the blocks on offer as shapefiles, geodatabases or ArcGIS REST layers
-(see ``sources.BLOCK_SOURCES``). This module reads any of those into one schema:
+(configured per round in ``data/block_feeds.json``). This module reads any of those into one schema:
 
     block_id, round_id, country, name, area_km2, lon, lat, geometry (EPSG:4326)
 
