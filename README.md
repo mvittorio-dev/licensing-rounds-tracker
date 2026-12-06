@@ -1,9 +1,11 @@
 # licensing-rounds-tracker
 
-A tracker of oil and gas licensing rounds and lease sales around the world, onshore and offshore: what is open, what closes soon, who won and how much competition there was. Every entry links to its source. It comes with a checked starter dataset, a deadline calendar, an offline dashboard and map layers for ArcGIS Pro, QGIS and GeoLibre.
+A tracker of oil and gas licensing rounds and lease sales around the world, onshore and offshore: what is open, what closes soon, who won and how much competition there was. Every entry links to its source. It comes with a checked starter dataset, a deadline calendar, an offline dashboard and map layers for ArcGIS Pro, QGIS and GeoLibre. For exploration teams it adds block screening, a bid plan with internal milestones, a change log, Excel reports and a hand-off to Kadme LUMIN.
 
 ![CI](https://github.com/mvittorio-dev/licensing-rounds-tracker/actions/workflows/ci.yml/badge.svg)
 ![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)
+
+![world map](docs/figures/world_map.png)
 
 ![timeline](docs/figures/timeline.png)
 
@@ -44,6 +46,42 @@ bidrounds dashboard rounds.html      # single-file offline dashboard with source
 | `to_ics` | RFC 5545 calendar of deadlines and results |
 | `dashboard.build_html` | Sortable, filterable offline HTML table |
 
+## For exploration companies
+
+The dataset tells you what is on offer. These tools help decide what to do about it. The worked example is `examples/exploration_company.py`.
+
+```bash
+pip install -e ".[gis,excel]"
+python examples/exploration_company.py
+bidrounds plan my_tracker.csv --ics bid_plan.ics --within 60   # your milestones, late ones first
+bidrounds diff last_month.csv rounds.csv                        # what moved since the last update
+bidrounds excel bid_pack.xlsx --tracker my_tracker.csv          # one workbook for the bid committee
+bidrounds map rounds_map.png
+```
+
+| Module | What it is for |
+|---|---|
+| `blocks` | Load block outlines from a regulator's shapefile, geodatabase or ArcGIS REST layer (e.g. Sodir FactMaps, BOEM) into one schema; area on an equal-area projection; distance to fields, pipelines or ports |
+| `sources` | Where each regulator publishes its block data (Norway, US Gulf, UK, Falklands so far) |
+| `screening` | Weighted multi-criteria ranking of blocks or rounds with your own criteria, plus a test of how much the shortlist depends on the exact weights |
+| `pipeline` | Your bid tracker (a CSV: stage, owner, partners, budget) and the internal milestones counted back from each deadline, exported to a calendar |
+| `changes` | Field-by-field change log between two versions of the dataset, as a table or Markdown |
+| `excel` | Rounds, country summary, upcoming deadlines, tracker and milestones in one workbook |
+| `maps` | World map of rounds and block maps (e.g. coloured by screening score) |
+
+![block screening](docs/figures/block_screening.png)
+
+The blocks in this figure are a made-up grid. Real outlines come from the regulators listed in `bidrounds.sources`. Nothing in the screening is pre-scored: prospectivity, fiscal take and country risk are your company's own judgement, and the tool only makes the weighting explicit and testable.
+
+## Kadme LUMIN
+
+[LUMIN](https://kadme.com/) is Kadme's commercial platform for collecting and searching E&P data. Its APIs are documented for customers only, so this repo does not guess at endpoints. `bidrounds lumin` offers two routes that work without them:
+
+- **Data package:** `bidrounds lumin --package lumin_drop/` writes CSV tables, GeoJSON/GeoPackage layers and a `metadata.json` describing them. Point it at a folder or bucket your LUMIN deployment already ingests.
+- **REST push:** `bidrounds lumin --config lumin.json` posts the records as JSON batches to the endpoint, auth header and field names you set from your LUMIN API documentation (template: `examples/config/lumin.example.json`; the token comes from the `LUMIN_TOKEN` environment variable). It is a dry run unless you add `--send`.
+
+Neither route has been tested against a live LUMIN instance, so check the field mapping with your LUMIN administrator first. The same two routes work for other data platforms.
+
 ## GIS: ArcGIS Pro, QGIS and GeoLibre
 
 ```bash
@@ -55,7 +93,7 @@ bidrounds serve                      # OGC API - Features at http://127.0.0.1:80
 - **QGIS:** add the URL as a *WFS / OGC API - Features* connection, or install the plugin in `integrations/qgis/`.
 - **GeoLibre:** install the plugin in `integrations/geolibre/`, or open the GeoJSON / GeoParquet / FlatGeobuf export (`bidrounds export layers/ --format parquet`).
 
-Each round is a point in its target area (e.g. the US Gulf, the Mannar basin) or at an approximate country centre. The `point_type` field tells which. Points are for navigation, not block boundaries; join official block polygons on `round_id`. See [`integrations/README.md`](integrations/README.md).
+Each round is a point in its target area (e.g. the US Gulf, the Mannar basin) or at an approximate country centre. The `point_type` field tells which. Points are for navigation, not block boundaries. For real outlines, load the regulator's blocks with `bidrounds.blocks` and save them as GeoPackage or GeoParquet, which ArcGIS Pro, QGIS, GeoLibre and geopandas all read. See [`integrations/README.md`](integrations/README.md).
 
 ## Contributing a round
 

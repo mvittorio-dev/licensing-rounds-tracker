@@ -11,6 +11,7 @@ from . import gis_layers
 from .dashboard import build_html
 from .data_io import load_rounds, validate
 from .gisio import export
+from .analytics import country_summary
 from .status import to_ics, upcoming_deadlines, with_status
 
 
@@ -29,6 +30,21 @@ def main(argv=None):
     ex = sub.add_parser("export", help="write map layers for ArcGIS Pro / QGIS / GeoLibre")
     ex.add_argument("folder")
     ex.add_argument("--format", default="geojson", choices=["geojson", "gpkg", "parquet", "fgb"])
+    mp = sub.add_parser("map", help="world map of rounds (PNG)")
+    mp.add_argument("out")
+    pl = sub.add_parser("plan", help="bid-pipeline milestones from your tracker CSV")
+    pl.add_argument("tracker", help="CSV with round_id, stage, owner, ... (see pipeline.COLUMNS)")
+    pl.add_argument("--ics", help="also write the milestones to this iCalendar file")
+    pl.add_argument("--within", type=int, default=30)
+    df_ = sub.add_parser("diff", help="what changed between two dataset versions")
+    df_.add_argument("old"); df_.add_argument("new")
+    xl = sub.add_parser("excel", help="Excel workbook: rounds, country summary, upcoming deadlines")
+    xl.add_argument("out")
+    xl.add_argument("--tracker", help="include your bid tracker and its milestones")
+    lu = sub.add_parser("lumin", help="hand the data to Kadme LUMIN: export a package or push via REST")
+    lu.add_argument("--package", help="folder to write a self-describing data package to")
+    lu.add_argument("--config", help="JSON config for RestPusher (see examples/config/lumin.example.json)")
+    lu.add_argument("--send", action="store_true", help="actually POST (default is a dry run)")
     sv = sub.add_parser("serve", help="run the OGC API - Features service")
     sv.add_argument("--host", default="127.0.0.1")
     sv.add_argument("--port", type=int, default=8080)
@@ -56,6 +72,44 @@ def main(argv=None):
             out = export(gis_layers.build_layer(layer["id"], a.data, a.as_of),
                          pathlib.Path(a.folder) / f"{layer['id']}.{a.format}")
             print(out)
+    elif a.cmd == "map":
+        from .maps import world_map
+        world_map(with_status(df, a.as_of), a.out); print(a.out)
+    elif a.cmd == "plan":
+        from . import pipeline
+        tr = pipeline.load(a.tracker)
+        ms = pipeline.milestones(with_status(df, a.as_of), tr)
+        today = a.as_of or pd.Timestamp.today().normalize()
+        with pd.option_context("display.width", 160):
+            print(pipeline.agenda(ms, today, a.within).to_string(index=False))
+        if a.ics:
+            pathlib.Path(a.ics).write_text(pipeline.milestones_ics(ms), newline=""); print(a.ics)
+    elif a.cmd == "diff":
+        from .changes import diff, to_markdown
+        print(to_markdown(diff(load_rounds(a.old), load_rounds(a.new))))
+    elif a.cmd == "excel":
+        from .excel import to_excel
+        s = with_status(df, a.as_of)
+        extra = {"countries": country_summary(s).reset_index(),
+                 "upcoming": upcoming_deadlines(df, a.as_of, 180)}
+        if a.tracker:
+            from . import pipeline
+            tr = pipeline.load(a.tracker)
+            extra |= {"bid_tracker": tr, "milestones": pipeline.milestones(s, tr)}
+        print(to_excel(a.out, s, **extra))
+    elif a.cmd == "lumin":
+        from .connectors.lumin import RestPusher, export_package
+        s = with_status(df, a.as_of)
+        if a.package:
+            print(export_package(a.package, {"licensing_rounds": s},
+                                 {"licensing_rounds": gis_layers.build_layer("licensing_rounds", a.data, a.as_of)},
+                                 description="Oil and gas licensing rounds and lease sales with source links"))
+        if a.config:
+            pusher = RestPusher.from_config(a.config)
+            pusher.dry_run = not a.send
+            print(pusher.push(s))
+        if not (a.package or a.config):
+            p.error("lumin needs --package and/or --config")
     elif a.cmd == "serve":  # pragma: no cover
         from .ogcapi import serve
         serve(create_service(a.data), a.host, a.port)

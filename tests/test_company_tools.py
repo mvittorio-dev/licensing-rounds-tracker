@@ -1,0 +1,91 @@
+import json
+
+import pandas as pd
+import pytest
+
+from bidrounds import load_rounds, with_status
+from bidrounds import pipeline
+from bidrounds.changes import diff, to_markdown
+from bidrounds.connectors.lumin import RestPusher, export_package
+from bidrounds.screening import score, weight_sensitivity
+
+AS_OF = "2026-12-05"
+
+
+@pytest.fixture
+def rounds():
+    return with_status(load_rounds(), AS_OF)
+
+
+def test_screening_ranks_and_flips_direction():
+    df = pd.DataFrame({"id": ["a", "b", "c"], "good": [1.0, 0.5, 0.0], "bad": [0.0, 0.5, 1.0]})
+    crit = {"good": ("max", 0.5), "bad": ("min", 0.5)}
+    r = score(df, crit)
+    assert list(r["id"]) == ["a", "b", "c"] and r["score"].iloc[0] == pytest.approx(1.0)
+    p = weight_sensitivity(df, crit, top_k=1, n=200)
+    assert p.loc[0] == pytest.approx(1.0)
+    with pytest.raises(KeyError):
+        score(df, {"missing": ("max", 1.0)})
+
+
+def test_milestones_count_back_from_deadline(rounds):
+    tr = pipeline.upsert(pipeline.load("does-not-exist.csv"), "BGD-OBR2026", stage="screening", owner="me")
+    ms = pipeline.milestones(rounds, tr)
+    submit = ms[ms.milestone == "Submit bid"].date.iloc[0]
+    assert submit == pd.Timestamp("2027-03-31")
+    assert ms.date.min() == pd.Timestamp("2027-03-31") - pd.Timedelta(days=90)
+    assert "BEGIN:VEVENT" in pipeline.milestones_ics(ms)
+    with pytest.raises(ValueError):
+        pipeline.upsert(tr, "BGD-OBR2026", stage="nonsense")
+
+
+def test_month_precision_deadlines_get_no_milestones(rounds):
+    tr = pipeline.upsert(pipeline.load("none.csv"), "MYS-MBR2026", stage="watching")
+    assert pipeline.milestones(rounds, tr).empty
+
+
+def test_diff_finds_moved_deadline_and_new_round():
+    new = load_rounds()
+    old = new.copy()
+    old.loc[old.round_id == "BGD-OBR2026", "bid_deadline"] = pd.Timestamp("2026-12-31")
+    old = old[old.round_id != "CMR-LR2026"]
+    d = diff(old, new)
+    assert set(d.change) == {"changed", "added"}
+    assert "2027-03-31" in to_markdown(d)
+
+
+def test_lumin_package_and_dry_run(tmp_path, rounds, capsys):
+    out = export_package(tmp_path / "pkg", {"rounds": rounds})
+    meta = json.loads((out / "metadata.json").read_text())
+    assert meta["files"][0]["rows"] == len(rounds) and (out / "rounds.csv").exists()
+    p = RestPusher(url="https://example.invalid/ingest", field_map={"round_id": "id", "country": "country"})
+    batches = p.payloads(rounds)
+    assert set(batches[0][0]) == {"id", "country"}
+    assert p.push(rounds) == [] and "dry run" in capsys.readouterr().out
+
+
+def test_lumin_send_uses_token(monkeypatch, rounds):
+    sent = []
+    p = RestPusher(url="https://example.invalid/ingest", field_map={"round_id": "id"}, dry_run=False, batch_size=10)
+    with pytest.raises(RuntimeError):
+        p.push(rounds, sender=sent.append)
+    monkeypatch.setenv("LUMIN_TOKEN", "t")
+    codes = p.push(rounds, sender=lambda req: sent.append(req) or 200)
+    assert codes == [200, 200, 200] and sent[-1].get_header("Authorization") == "Bearer t"
+
+
+def test_blocks_area_distance_and_rest_paging():
+    gpd = pytest.importorskip("geopandas")
+    from shapely.geometry import Point
+    from bidrounds import blocks as B
+    blk = B.demo_blocks(n_side=2)
+    assert len(blk) == 4 and blk.area_km2.between(800, 2000).all()   # 0.5 x 0.25 deg near 58N
+    infra = gpd.GeoDataFrame(geometry=[Point(3.1, 58.1)], crs="EPSG:4326")
+    d = B.distance_km(blk, infra, "d")
+    assert d.loc[d.block_id == "D00", "d"].iloc[0] == 0
+    pages = [{"features": [blk.iloc[[0]].__geo_interface__["features"][0]], "exceededTransferLimit": True},
+             {"features": [blk.iloc[[1]].__geo_interface__["features"][0]], "exceededTransferLimit": False}]
+    calls = []
+    got = B.arcgis_rest_query("https://x.invalid/MapServer/802", page_size=1,
+                              opener=lambda url: calls.append(url) or json.dumps(pages[len(calls) - 1]).encode())
+    assert len(got) == 2 and "resultOffset=1" in calls[1]

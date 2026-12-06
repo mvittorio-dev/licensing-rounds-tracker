@@ -18,7 +18,8 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-dev = ["pytest>=7", "fastapi>=0.110", "httpx>=0.27"]
+dev = ["pytest>=7", "fastapi>=0.110", "httpx>=0.27", "geopandas>=0.14", "pyarrow>=14", "openpyxl>=3.1"]
+excel = ["openpyxl>=3.1"]
 server = ["fastapi>=0.110", "uvicorn>=0.29"]
 gis = ["geopandas>=0.14", "pyarrow>=14"]
 
@@ -32,7 +33,7 @@ Homepage = "https://github.com/mvittorio-dev/licensing-rounds-tracker"
 where = ["src"]
 
 [tool.setuptools.package-data]
-bidrounds = ["data/*.csv"]
+bidrounds = ["data/*.csv", "data/*.geojson", "data/*.json"]
 
 [tool.pytest.ini_options]
 pythonpath = ["src"]

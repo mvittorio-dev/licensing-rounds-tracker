@@ -1,0 +1,21 @@
+{
+  "url": "https://YOUR-LUMIN-HOST/REPLACE/WITH/INGEST/ENDPOINT/FROM/YOUR/API/DOCS",
+  "token_env": "LUMIN_TOKEN",
+  "auth_scheme": "Bearer",
+  "batch_size": 200,
+  "only_mapped": true,
+  "dry_run": true,
+  "field_map": {
+    "round_id": "round_id",
+    "country": "country",
+    "round_name": "title",
+    "authority": "authority",
+    "terrain": "terrain",
+    "status": "status",
+    "bid_deadline": "bid_deadline",
+    "award_date": "award_date",
+    "blocks_offered": "blocks_offered",
+    "source_url": "source_url",
+    "last_verified": "last_verified"
+  }
+}
