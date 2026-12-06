@@ -108,6 +108,21 @@ def section(text: str, start: str | None = None, stop: str | None = None) -> str
     return text
 
 
+def block_name(raw: str) -> str:
+    """Normalise a block id as printed: Greek capital alpha, unicode dashes, spacing."""
+    raw = raw.replace("\u0391", "A").replace("\u0392", "B").replace("\u0395", "E")
+    raw = re.sub(r"\s*[\u2010-\u2015\u2212]\s*", "-", raw)
+    raw = re.sub(r"\s*/\s*", "/", raw)
+    return re.sub(r"\s+", " ", raw).strip()
+
+
+def vertex_lines(text: str, vertex_regex: str | None) -> str:
+    """When coordinates are written in sentences, keep one line per vertex sentence."""
+    if not vertex_regex:
+        return text
+    return "\n".join(m.group(0).replace("\n", " ") for m in re.finditer(vertex_regex, text, re.S))
+
+
 def parse_blocks(text: str, block_pattern: str | None, notation: str = "dms", order: str = "lat_lon",
                  thousands: str | None = None, single_block: str | None = None,
                  point_range: tuple | None = None):
@@ -137,11 +152,12 @@ def parse_blocks(text: str, block_pattern: str | None, notation: str = "dms", or
                 continue
         m = pat.search(line) if pat else None
         if m:
-            current = m.group(1).strip()
+            current = block_name(m.group(1))
             blocks.setdefault(current, [])
             rest = line[m.end():]
             xy = coordinate_pair(rest, notation, order) if rest.strip() else None
             if xy:
+                seen.setdefault(current, set()).add((round(xy[0], 7), round(xy[1], 7)))
                 blocks[current].append(xy)
             continue
         if current is None:
@@ -204,18 +220,52 @@ def pdf_text(path_or_bytes, pages=None) -> str:
     return "\n".join(out)
 
 
+def quality_gate(g, feed: dict):
+    """Drop outlines that cannot be right, and say why.
+
+    A block is rejected when it has fewer than ``min_vertices`` (default 3) corners, is not
+    a valid polygon, has a corner outside the feed's ``bbox`` (lon/lat), or differs from the
+    area published in the document (``expected_area_km2``) by more than ``area_tolerance``
+    (default 2 %). Returns the kept rows and a list of "block: reason" strings.
+    """
+    if g.empty:
+        return g, []
+    area = g.to_crs("EPSG:6933").area / 1e6
+    wgs = g.to_crs("EPSG:4326")
+    expected = feed.get("expected_area_km2") or {}
+    tol = feed.get("area_tolerance", 0.02)
+    bbox = feed.get("bbox")
+    keep, why, checks = [], [], []
+    for i, (bid, geom, a) in enumerate(zip(g.block_id, wgs.geometry, area)):
+        n = len(geom.exterior.coords) - 1 if geom is not None and not geom.is_empty else 0
+        reason = ""
+        if n < feed.get("min_vertices", 3):
+            reason = f"only {n} corners parsed"
+        elif not geom.is_valid:
+            reason = "self-intersecting outline (corner order not understood)"
+        elif bbox and not (bbox[0] <= geom.bounds[0] and geom.bounds[2] <= bbox[2]
+                           and bbox[1] <= geom.bounds[1] and geom.bounds[3] <= bbox[3]):
+            reason = "corner outside the expected area (misread number)"
+        elif bid in expected and abs(a - expected[bid]) > tol * expected[bid]:
+            reason = f"area {a:.1f} km2 vs {expected[bid]} km2 published"
+        checks.append(f"{a:.1f} km2 vs published {expected[bid]} km2" if bid in expected else "")
+        keep.append(not reason)
+        if reason:
+            why.append(f"{bid}: {reason}")
+    g = g.assign(area_check=checks)
+    return g[keep].reset_index(drop=True), why
+
+
 def from_pdf(feed: dict, content: bytes):
     """Build the block GeoDataFrame for one ``pdf_coordinates`` feed from the PDF bytes."""
     text = section(pdf_text(content, feed.get("pages")), feed.get("start"), feed.get("stop"))
+    text = vertex_lines(text, feed.get("vertex_regex"))
     blocks = parse_blocks(text, feed.get("block_pattern"), feed.get("notation", "dms"), feed.get("order", "lat_lon"),
                           feed.get("thousands"), feed.get("single_block"),
                           tuple(feed["point_range"]) if feed.get("point_range") else None)
     g = polygons(blocks, feed.get("crs", "EPSG:4326"))
-    expected = feed.get("expected_area_km2") or {}
-    if expected and len(g):
-        area = g.to_crs("EPSG:6933").area / 1e6
-        g["area_check"] = [f"{a:.1f} km2 vs published {expected[b]}" if b in expected else ""
-                           for b, a in zip(g.block_id, area)]
+    g, rejected = quality_gate(g, feed)
+    g.attrs["rejected"] = rejected
     g["geometry_source"] = "pdf_coordinates"
     g["source_pdf"] = feed["url"]
     g["source_pages"] = ",".join(str(p) for p in feed.get("pages") or [])

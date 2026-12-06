@@ -93,9 +93,16 @@
   "notation": "dms",
   "order": "lon_lat",
   "crs": "EPSG:4326",
-  "block_pattern": "^\\s*(South of Crete \\d|South of the Peloponnese|A2)\\b",
+  "block_pattern": "^\\s*(South of Crete \\d|South of the Peloponnese|[AΑ]2)\\b",
   "block_status": "offered",
-  "source": "EUR-Lex, Official Journal of the European Union C/2025/3335 (HEREMA notice; WGS 84 corner coordinates)"
+  "source": "EUR-Lex, Official Journal of the European Union C/2025/3335 (HEREMA notice; WGS 84 corner coordinates)",
+  "bbox": [
+   19,
+   32.5,
+   27.5,
+   38.5
+  ],
+  "min_vertices": 4
  },
  {
   "round_id": "POL-R7-2025",
@@ -113,7 +120,13 @@
   "start": "(?i)III\\.?\\s*.*?\\n",
   "stop": "(?i)\\n\\s*IV\\b",
   "block_status": "offered",
-  "source": "EUR-Lex, Official Journal of the European Union C/2025/3002 (Poland 7th round, PL-1992 coordinates; X = northing)"
+  "source": "EUR-Lex, Official Journal of the European Union C/2025/3002 (Poland 7th round, PL-1992 coordinates; X = northing)",
+  "bbox": [
+   14,
+   49,
+   24.2,
+   55
+  ]
  },
  {
   "round_id": "POL-DUNAJEC2025",
@@ -130,7 +143,13 @@
   ],
   "accuracy_extra": "Outer boundary only (points 1-18): the three exclusion areas listed as points 19-44 are not subtracted.",
   "block_status": "offered",
-  "source": "EUR-Lex, Official Journal of the European Union C/2025/5530 (Dunajec area, PL-1992 coordinates)"
+  "source": "EUR-Lex, Official Journal of the European Union C/2025/5530 (Dunajec area, PL-1992 coordinates)",
+  "bbox": [
+   14,
+   49,
+   24.2,
+   55
+  ]
  },
  {
   "round_id": "HRV-ONSHORE2025",
@@ -150,7 +169,7 @@
   "order": "x_y",
   "crs": "EPSG:3765",
   "thousands": ".",
-  "block_pattern": "Exploration Block\\s+([A-Z]{2,3}-\\d{2}(?:/\\d)?)",
+  "block_pattern": "Exploration\\s+Block\\s+([A-ZŠČĆŽĐ]{2,3}\\s*[-–‐‑]\\s*\\d{2}(?:\\s*/\\s*\\d)?)",
   "expected_area_km2": {
    "DR-02/2": 1732.91,
    "SZH-01": 1361.38,
@@ -158,7 +177,13 @@
   },
   "accuracy_extra": "Points marked * lie on the state border as published.",
   "block_status": "offered",
-  "source": "Croatian Hydrocarbon Agency (AZU) onshore tender documentation 2025, Annex 3 (HTRS96/TM)"
+  "source": "Croatian Hydrocarbon Agency (AZU) onshore tender documentation 2025, Annex 3 (HTRS96/TM)",
+  "bbox": [
+   13,
+   42,
+   19.5,
+   46.6
+  ]
  },
  {
   "round_id": "BGR-HANTERVEL2024",
@@ -173,7 +198,13 @@
    7
   ],
   "block_status": "offered",
-  "source": "EUR-Lex, Official Journal of the European Union C/2024/3850 (Block 1-26 Khan Tervel, WGS84)"
+  "source": "EUR-Lex, Official Journal of the European Union C/2024/3850 (Block 1-26 Khan Tervel, WGS84)",
+  "bbox": [
+   27.5,
+   41.5,
+   31.5,
+   44
+  ]
  },
  {
   "round_id": "UKR-PSA2025",
@@ -191,7 +222,13 @@
   "expected_area_km2": {},
   "accuracy_extra": "The document does not state the datum (Ukrainian practice is SK-42 or USK-2000); plotted as WGS84, which can shift outlines by up to about 100 m.",
   "block_status": "offered",
-  "source": "Ministry of Energy of Ukraine, PSA tender documentation (Mezhyhirska area), section 2.2"
+  "source": "Ministry of Energy of Ukraine, PSA tender documentation (Mezhyhirska area), section 2.2",
+  "bbox": [
+   22,
+   44,
+   40.3,
+   52.5
+  ]
  },
  {
   "round_id": "UKR-PSA2025",
@@ -206,7 +243,13 @@
   "single_block": "Svichanska",
   "accuracy_extra": "The document does not state the datum (Ukrainian practice is SK-42 or USK-2000); plotted as WGS84, which can shift outlines by up to about 100 m.",
   "block_status": "offered",
-  "source": "Ministry of Energy of Ukraine, PSA tender documentation (Svichanska area), section 6.2"
+  "source": "Ministry of Energy of Ukraine, PSA tender documentation (Svichanska area), section 6.2",
+  "bbox": [
+   22,
+   44,
+   40.3,
+   52.5
+  ]
  },
  {
   "round_id": "LBN-LR3",
@@ -215,10 +258,17 @@
   "notation": "decimal",
   "order": "lon_lat",
   "crs": "EPSG:4326",
-  "block_pattern": "BLOCK\\s*(\\d{1,2})\\s*-\\s*COORDINATES",
+  "block_pattern": "BLOCK\\s*(\\d{1,2})\\s*[-–]?\\s*COORDINATES",
   "accuracy_extra": "Source is a scanned decree; check vertices against the UTM 36N columns in the same table.",
   "block_status": "offered",
-  "source": "Lebanon Council of Ministers Decree 42/2017 (offshore block delineation), via FAOLEX"
+  "source": "Lebanon Council of Ministers Decree 42/2017 (offshore block delineation), via FAOLEX",
+  "bbox": [
+   32.5,
+   32.9,
+   36.0,
+   35.2
+  ],
+  "min_vertices": 4
  },
  {
   "round_id": "AGO-LPT2023KON13",
@@ -230,7 +280,15 @@
   "single_block": "KON 13",
   "accuracy_extra": "Decree gives coordinates on the Angolan RSAO13 datum (printed 'RSA013'); plotted as WGS84, difference is well under 10 m.",
   "block_status": "awarded",
-  "source": "Angola presidential decree awarding KON 13 (Anexo A), via lex.ao"
+  "source": "Angola presidential decree awarding KON 13 (Anexo A), via lex.ao",
+  "vertex_regex": "ponto\\s+\\d+\\s+com\\s+as\\s+coordenadas\\s+de\\s+Latitude.{5,40}?[NS].{0,4}?\\s+e\\s+Longitude.{5,40}?[EW]",
+  "bbox": [
+   8,
+   -18.5,
+   14.5,
+   -4.3
+  ],
+  "min_vertices": 4
  },
  {
   "round_id": "AGO-LPT2023REM",
@@ -242,7 +300,15 @@
   "single_block": "KON 14",
   "accuracy_extra": "Decree gives coordinates on the Angolan RSAO13 datum (printed 'RSA013'); plotted as WGS84, difference is well under 10 m.",
   "block_status": "awarded",
-  "source": "Angola presidential decree awarding KON 14 (Anexo A), via lex.ao"
+  "source": "Angola presidential decree awarding KON 14 (Anexo A), via lex.ao",
+  "vertex_regex": "ponto\\s+\\d+\\s+com\\s+as\\s+coordenadas\\s+de\\s+Latitude.{5,40}?[NS].{0,4}?\\s+e\\s+Longitude.{5,40}?[EW]",
+  "bbox": [
+   8,
+   -18.5,
+   14.5,
+   -4.3
+  ],
+  "min_vertices": 4
  },
  {
   "round_id": "AGO-LPT2023REM",
@@ -254,6 +320,14 @@
   "single_block": "KON 3",
   "accuracy_extra": "Decree gives coordinates on the Angolan RSAO13 datum (printed 'RSA013'); plotted as WGS84, difference is well under 10 m.",
   "block_status": "awarded",
-  "source": "Angola presidential decree awarding KON 3 (Anexo A), via lex.ao"
+  "source": "Angola presidential decree awarding KON 3 (Anexo A), via lex.ao",
+  "vertex_regex": "ponto\\s+\\d+\\s+com\\s+as\\s+coordenadas\\s+de\\s+Latitude.{5,40}?[NS].{0,4}?\\s+e\\s+Longitude.{5,40}?[EW]",
+  "bbox": [
+   8,
+   -18.5,
+   14.5,
+   -4.3
+  ],
+  "min_vertices": 4
  }
 ]

@@ -164,7 +164,8 @@ def fetch_feed(feed: dict, opener=None):
         from .pdfblocks import from_pdf
         g = from_pdf(feed, _download(feed["url"], opener))
         if g.empty:
-            raise RuntimeError(f"{feed['round_id']}: no blocks parsed from {feed['url']}")
+            why = "; ".join(g.attrs.get("rejected", [])) or "no blocks parsed"
+            raise RuntimeError(f"{feed['round_id']}: {why} ({feed['url']})")
         out = standardize(g, "block_id", feed["round_id"], None)
         for c in ("geometry_source", "source_pdf", "source_pages", "crs_published", "accuracy_note", "n_vertices",
                   "area_check"):
@@ -173,6 +174,7 @@ def fetch_feed(feed: dict, opener=None):
         out["block_status"] = feed.get("block_status", "")
         out["source"] = feed.get("source", "")
         out["source_layer"] = feed["url"]
+        out.attrs["rejected"] = g.attrs.get("rejected", [])
         out["retrieved"] = pd.Timestamp.now(tz="UTC").strftime("%Y-%m-%d")
         return out
     raw = _from_file(feed, opener) if kind == "file" else \
@@ -217,7 +219,8 @@ def fetch_blocks(out_dir, round_ids=None, opener=None, simplify_m: float = 50.0)
             if simplify_m and f.get("type", "arcgis_rest") != "pdf_coordinates":
                 g["geometry"] = g.to_crs(EQUAL_AREA).simplify(simplify_m).to_crs("EPSG:4326")
             per_round.setdefault(f["round_id"], []).append(g)
-            note = "; ".join(x for x in g.get("area_check", pd.Series(dtype=str)).fillna("") if x)
+            note = "; ".join([x for x in g.get("area_check", pd.Series(dtype=str)).fillna("") if x]
+                             + [f"rejected {x}" for x in g.attrs.get("rejected", [])])
             rows.append({"round_id": f["round_id"], "type": f.get("type", "arcgis_rest"), "blocks": len(g),
                          "error": "", "check": note[:300]})
         except Exception as e:  # keep going; report per feed

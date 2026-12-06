@@ -34,3 +34,33 @@ def test_lebanon_block_number_is_not_a_vertex_label():
     t = "BLOCK 2- COORDINATES\n2 A2 35.919039 34.614231 761652.55 3834139.11\n2 A3 35.950000 34.700000 764000.00 3843000.00"
     b = parse_blocks(t, r"BLOCK\s*(\d{1,2})\s*-\s*COORDINATES", "decimal", "lon_lat")
     assert b["2"] == [(35.919039, 34.614231), (35.95, 34.7)]
+
+
+def test_angolan_points_in_one_paragraph_ignore_parallel_mentions():
+    from bidrounds.pdfblocks import vertex_lines
+    import json, pathlib
+    feeds = json.loads(pathlib.Path("src/bidrounds/data/block_feeds.json").read_text())
+    rx = next(f["vertex_regex"] for f in feeds if f["round_id"] == "AGO-LPT2023KON13")
+    t = ("Começando com o ponto de intercepção entre o Paralelo 9º 33' 02.42\"S e o Meridiano 13º 52' 00.33\"E, "
+         "temos o ponto 1 com as coordenadas de Latitude 9º 33' 02.42\"S e Longitude 13º 52' 00.33\"E. Seguindo o "
+         "Paralelo 9º 33' 02.42\"S em direcção a Este até interceptar o Meridiano 14º 09' 17.36\"E, temos o ponto 2 com "
+         "as coordenadas de Latitude 9º 33' 02.43\"S e Longitude 14º 09' 17.36\"E. Seguindo o Meridiano 14º 09' 17.36\"E "
+         "em direcção a Sul, até interceptar o Paralelo 9º 50' 23.34\"S, temos o ponto 3 com as coordenadas de Latitude "
+         "9º 50' 23.34\"S e Longitude 14º 09' 17.35\"E. Seguindo o Paralelo 9º 50' 23.34\"S em direcção a Oeste até "
+         "interceptar o Meridiano 13º 52' 00.33\"E, temos o ponto 4 com as coordenadas de Latitude 9º 50' 23.33\"S e "
+         "Longitude 13º 52' 00.33\"E. Finalmente deste ponto segue-se em direcção a Norte, até atingir o ponto 1.")
+    pts = parse_blocks(vertex_lines(t, rx), None, "dms", "lat_lon", None, "KON 13")["KON 13"]
+    assert len(pts) == 4
+    assert abs(pts[2][1] + 9.83982) < 1e-4 and abs(pts[2][0] - 14.15482) < 1e-4
+
+
+def test_greek_alpha_block_id_and_quality_gate():
+    from bidrounds.pdfblocks import quality_gate
+    t = ("Α2 | 20° 59' 57.57\"E | 36° 49' 56.28\"N\n | 21° 09' 57.57\"E | 36° 49' 56.28\"N\n"
+         " | 21° 09' 57.57\"E | 36° 39' 56.28\"N\n | 20° 59' 57.57\"E | 36° 39' 56.28\"N")
+    b = parse_blocks(t, r"^\s*(South of Crete \d|South of the Peloponnese|[AΑ]2)\b", "dms", "lon_lat")
+    assert list(b) == ["A2"]
+    g, rejected = quality_gate(polygons(b), {"bbox": [19, 32.5, 27.5, 38.5], "min_vertices": 4})
+    assert len(g) == 1 and not rejected
+    g, rejected = quality_gate(polygons(b), {"expected_area_km2": {"A2": 10.0}})
+    assert g.empty and "published" in rejected[0]
