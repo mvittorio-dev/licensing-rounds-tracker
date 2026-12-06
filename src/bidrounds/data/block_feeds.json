@@ -329,5 +329,126 @@
    -4.3
   ],
   "min_vertices": 4
+ },
+ {
+  "round_id": "BRA-OPC5",
+  "type": "file",
+  "url": "https://gishub.anp.gov.br/geoserver/BD_ANP/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=BD_ANP%3ABLCS_ARRM_OPC5&maxFeatures=40000&outputFormat=SHAPE-ZIP",
+  "id_field": "NOME",
+  "keep": {
+   "NOME_BACIA": "basin",
+   "NOME_SETOR": "sector",
+   "AREA_ANP": "area_km2_published",
+   "SITUACAO_BLOCO": "block_situation"
+  },
+  "block_status": "awarded",
+  "source": "ANP (Brazil) GeoServer WFS, layer BD_ANP:BLCS_ARRM_OPC5"
+ },
+ {
+  "round_id": "BRA-OPP3",
+  "type": "file",
+  "url": "https://gishub.anp.gov.br/geoserver/BD_ANP/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=BD_ANP%3ABLC_ARREMAT_OPP3&maxFeatures=40000&outputFormat=SHAPE-ZIP",
+  "id_field": "NOM_CAMPO",
+  "keep": {
+   "NOM_BACIA": "basin",
+   "AREA": "area_km2_published"
+  },
+  "block_status": "awarded",
+  "source": "ANP (Brazil) GeoServer WFS, layer BD_ANP:BLC_ARREMAT_OPP3"
+ },
+ {
+  "round_id": "BRA-OPP4",
+  "type": "file",
+  "url": "https://gishub.anp.gov.br/geoserver/BD_ANP/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=BD_ANP%3ABLCS_ARR_OPP4&maxFeatures=40000&outputFormat=SHAPE-ZIP",
+  "id_field": "NOM_CAMPO",
+  "keep": {
+   "NOM_BACIA": "basin",
+   "AREA": "area_km2_published"
+  },
+  "block_status": "awarded",
+  "source": "ANP (Brazil) GeoServer WFS, layer BD_ANP:BLCS_ARR_OPP4"
+ },
+ {
+  "round_id": "AUS-WA2026",
+  "url": "https://public-services.slip.wa.gov.au/public/rest/services/SLIP_Public_Services/Industry_and_Mining/MapServer/7",
+  "where": "title_id IN ('L26-1','L26-2','L26-3','L26-5','L26-6','L26-7','L26-8')",
+  "id_field": "title_id",
+  "keep": {
+   "blocks": "graticular_blocks",
+   "closing": "closing_date",
+   "program": "work_program"
+  },
+  "block_status": "offered",
+  "source": "Government of Western Australia SLIP, WA Petroleum Releases (DMIRS-009)"
+ },
+ {
+  "round_id": "USA-BLM2025",
+  "url": "https://gis.blm.gov/nmarcgis/rest/services/Fluid_Minerals/BLM_NM_OilGas_Lease_Sale_Parcels/MapServer/1",
+  "where": "SALE_YEAR = '2025'",
+  "id_field": "PARCELNUMB",
+  "keep": {
+   "ADMIN_ST": "state",
+   "SALE_MONTH": "sale_month",
+   "PRCL_PHASE": "parcel_phase",
+   "ADJ_ACRES": "acres"
+  },
+  "block_status": "offered",
+  "source": "BLM New Mexico State Office lease sale parcels (NM, OK, KS, TX only; other BLM state offices not included)"
+ },
+ {
+  "round_id": "USA-BLM26Q1",
+  "url": "https://gis.blm.gov/nmarcgis/rest/services/Fluid_Minerals/BLM_NM_OilGas_Lease_Sale_Parcels/MapServer/1",
+  "where": "SALE_YEAR = '2026' AND SALE_MONTH IN ('01','02','03')",
+  "id_field": "PARCELNUMB",
+  "keep": {
+   "ADMIN_ST": "state",
+   "SALE_MONTH": "sale_month",
+   "PRCL_PHASE": "parcel_phase",
+   "ADJ_ACRES": "acres"
+  },
+  "block_status": "offered",
+  "source": "BLM New Mexico State Office lease sale parcels (NM, OK, KS, TX only; other BLM state offices not included)"
+ },
+ {
+  "round_id": "USA-BLM26Q2",
+  "url": "https://gis.blm.gov/nmarcgis/rest/services/Fluid_Minerals/BLM_NM_OilGas_Lease_Sale_Parcels/MapServer/1",
+  "where": "SALE_YEAR = '2026' AND SALE_MONTH IN ('04','05','06')",
+  "id_field": "PARCELNUMB",
+  "keep": {
+   "ADMIN_ST": "state",
+   "SALE_MONTH": "sale_month",
+   "PRCL_PHASE": "parcel_phase",
+   "ADJ_ACRES": "acres"
+  },
+  "block_status": "offered",
+  "source": "BLM New Mexico State Office lease sale parcels (NM, OK, KS, TX only; other BLM state offices not included)"
+ },
+ {
+  "round_id": "USA-BLM26Q3",
+  "url": "https://gis.blm.gov/nmarcgis/rest/services/Fluid_Minerals/BLM_NM_OilGas_Lease_Sale_Parcels/MapServer/1",
+  "where": "SALE_YEAR = '2026' AND SALE_MONTH IN ('07','08','09')",
+  "id_field": "PARCELNUMB",
+  "keep": {
+   "ADMIN_ST": "state",
+   "SALE_MONTH": "sale_month",
+   "PRCL_PHASE": "parcel_phase",
+   "ADJ_ACRES": "acres"
+  },
+  "block_status": "offered",
+  "source": "BLM New Mexico State Office lease sale parcels (NM, OK, KS, TX only; other BLM state offices not included)"
+ },
+ {
+  "round_id": "USA-BLM26Q4",
+  "url": "https://gis.blm.gov/nmarcgis/rest/services/Fluid_Minerals/BLM_NM_OilGas_Lease_Sale_Parcels/MapServer/1",
+  "where": "SALE_YEAR = '2026' AND SALE_MONTH IN ('10','11','12')",
+  "id_field": "PARCELNUMB",
+  "keep": {
+   "ADMIN_ST": "state",
+   "SALE_MONTH": "sale_month",
+   "PRCL_PHASE": "parcel_phase",
+   "ADJ_ACRES": "acres"
+  },
+  "block_status": "offered",
+  "source": "BLM New Mexico State Office lease sale parcels (NM, OK, KS, TX only; other BLM state offices not included)"
  }
 ]
