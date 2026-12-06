@@ -1,0 +1,186 @@
+"""Interactive web map in one HTML file: rounds worldwide, block polygons when you zoom in.
+
+* Zoomed out, each round is a point coloured by status; click it for the round's record.
+* From zoom level ``block_zoom`` (default 5), the official block outlines of the rounds
+  appear. Click a block for its own attributes (block id, area, bids, depth range, source
+  layer, retrieval date) together with the round's metadata and source link.
+* A side table lists the blocks in the current view; click a row to zoom to the block.
+
+Everything (Leaflet, the Natural Earth basemap and the data) is embedded, so the file works
+offline and can be emailed, hosted on GitHub Pages or opened from a shared drive. When the
+viewer is online, an OpenStreetMap background can be switched on.
+"""
+from __future__ import annotations
+
+import json
+from importlib import resources
+
+import pandas as pd
+
+from .gis_layers import round_points
+from .plots import COLORS
+
+ROUND_FIELDS = ["round_id", "country", "round_name", "authority", "terrain", "regime", "status",
+                "launch_date", "bid_deadline", "award_date", "blocks_offered", "blocks_awarded",
+                "companies_bidding", "bids_received", "high_bids_usd", "notes", "source_url",
+                "source_type", "last_verified"]
+
+
+def _read(name):
+    return resources.files("bidrounds").joinpath(name).read_text(encoding="utf-8")
+
+
+def _jsonable(df: pd.DataFrame) -> list[dict]:
+    out = df.copy()
+    for c in out.columns:
+        if pd.api.types.is_datetime64_any_dtype(out[c]):
+            prec = out.get(c + "_precision")
+            out[c] = [None if pd.isna(v) else (v.strftime("%Y-%m") if (prec is not None and p == "month")
+                                               else v.strftime("%Y-%m-%d"))
+                      for v, p in zip(out[c], prec if prec is not None else [None] * len(out))]
+    return json.loads(out.to_json(orient="records"))
+
+
+def build_webmap(rounds: pd.DataFrame, blocks=None, title="Oil and gas licensing rounds",
+                 block_zoom: int = 5) -> str:
+    pts = round_points(rounds)
+    pts = pts[pts["lat"].notna()]
+    recs = _jsonable(pts[[c for c in ROUND_FIELDS if c in pts] + ["lat", "lon", "point_type"]
+                        + [c + "_precision" for c in ("launch_date", "bid_deadline", "award_date")
+                           if c + "_precision" in pts]])
+    for r in recs:
+        for k in [k for k in r if k.endswith("_precision")]:
+            r.pop(k)
+    if blocks is not None and len(blocks):
+        bl = blocks.copy()
+        bl["area_km2"] = bl["area_km2"].round(1)
+        bl = bl.drop(columns=[c for c in ("lon", "lat") if c in bl])
+        block_fc = json.loads(bl.to_json(na="drop"))
+    else:
+        block_fc = {"type": "FeatureCollection", "features": []}
+    html = TEMPLATE
+    for k, v in {"__TITLE__": title, "__LEAFLET_CSS__": _read("data/vendor/leaflet.css"),
+                 "__LEAFLET_JS__": _read("data/vendor/leaflet.js"),
+                 "__COUNTRIES__": _read("data/countries_110m.geojson"),
+                 "__ROUNDS__": json.dumps(recs), "__BLOCKS__": json.dumps(block_fc),
+                 "__COLORS__": json.dumps(COLORS), "__BLOCK_ZOOM__": str(block_zoom)}.items():
+        html = html.replace(k, v)
+    return html
+
+
+TEMPLATE = r"""<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>__TITLE__</title>
+<style>__LEAFLET_CSS__</style>
+<style>
+ body{margin:0;font:13px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#222}
+ #wrap{display:flex;height:100vh}
+ #map{flex:1;background:#dfe9f2}
+ #side{width:380px;display:flex;flex-direction:column;border-left:1px solid #ccc;background:#fafafa}
+ #side header{padding:10px 12px;border-bottom:1px solid #ddd}
+ #side h1{font-size:15px;margin:0 0 4px}
+ #hint{color:#555;font-size:12px}
+ #controls{padding:8px 12px;border-bottom:1px solid #ddd;display:flex;gap:6px;flex-wrap:wrap}
+ #controls select,#controls button{font:inherit;padding:2px 6px}
+ #tablewrap{flex:1;overflow:auto}
+ table{border-collapse:collapse;width:100%}
+ th,td{padding:4px 6px;border-bottom:1px solid #e3e3e3;text-align:left;font-size:12px}
+ th{position:sticky;top:0;background:#eee}
+ tr:hover td{background:#fff4cc;cursor:pointer}
+ .pop table td{border:none;padding:1px 4px;vertical-align:top}
+ .pop h3{margin:0 0 4px;font-size:13px}
+ .pop .k{color:#666;white-space:nowrap}
+ .legend{background:#fff;padding:6px 8px;border-radius:4px;box-shadow:0 0 4px #0003;font-size:12px}
+ .sw{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px}
+ footer{padding:6px 12px;font-size:11px;color:#666;border-top:1px solid #ddd}
+ .leaflet-control-layers-toggle{background-image:none!important;width:auto!important;height:auto!important;padding:4px 8px;font-size:12px;color:#333;text-decoration:none}
+ .leaflet-control-layers-toggle:after{content:'Basemap'}
+</style></head><body>
+<div id="wrap"><div id="map"></div>
+<aside id="side">
+ <header><h1>__TITLE__</h1><div id="hint"></div></header>
+ <div id="controls">
+  <select id="roundSel"><option value="">All rounds</option></select>
+  <button id="dl">Download blocks in view (GeoJSON)</button>
+ </div>
+ <div id="tablewrap"><table><thead><tr><th>Block</th><th>Round</th><th>km²</th><th>Status</th><th>Bids</th></tr></thead>
+ <tbody id="rows"></tbody></table></div>
+ <footer>Round points are approximate round areas. Block outlines come from the regulators' own GIS layers
+ (source and retrieval date in each popup). Basemap: Natural Earth. Map library: Leaflet.</footer>
+</aside></div>
+<script>__LEAFLET_JS__</script>
+<script>
+const COUNTRIES = __COUNTRIES__, ROUNDS = __ROUNDS__, BLOCKS = __BLOCKS__, COLORS = __COLORS__, BLOCK_ZOOM = __BLOCK_ZOOM__;
+const byRound = Object.fromEntries(ROUNDS.map(r => [r.round_id, r]));
+const map = L.map('map', {worldCopyJump: true, preferCanvas: true}).setView([20, 10], 2);
+const outline = L.geoJSON(COUNTRIES, {style: {color: '#b9b5aa', weight: 0.6, fillColor: '#eceae4', fillOpacity: 1}, interactive: false}).addTo(map);
+const osm = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom: 18, attribution: '&copy; OpenStreetMap contributors'});
+L.control.layers({'Natural Earth (offline)': outline, 'OpenStreetMap (online)': osm}, {}, {position: 'topleft'}).addTo(map);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt = v => (typeof v === 'number' ? v.toLocaleString() : esc(v));
+function rows(obj, skip) {
+  return Object.entries(obj).filter(([k, v]) => v !== null && v !== '' && !(skip || []).includes(k))
+    .map(([k, v]) => `<tr><td class="k">${esc(k.replace(/_/g, ' '))}</td><td>${
+      /^https?:/.test(v) ? `<a href="${esc(v)}" target="_blank" rel="noopener">source</a>` : fmt(v)}</td></tr>`).join('');
+}
+function roundPopup(r) {
+  return `<div class="pop"><h3>${esc(r.round_name)}</h3><table>${rows(r, ['round_name','lat','lon','point_type'])}</table></div>`;
+}
+function blockPopup(p) {
+  const r = byRound[p.round_id] || {};
+  const ROUNDKEYS = ['round_id','name','country','round_name','authority','terrain','regime','status','bid_deadline','award_date','source_url'];
+  const own = Object.fromEntries(Object.entries(p).filter(([k]) => !ROUNDKEYS.includes(k)));
+  return `<div class="pop"><h3>Block ${esc(p.block_id)}</h3><table>${rows(own)}</table>
+   <h3 style="margin-top:6px">Round: ${esc(r.round_name || p.round_id)}</h3>
+   <table>${rows({country: r.country, authority: r.authority, status: r.status, bid_deadline: r.bid_deadline,
+                  award_date: r.award_date, regime: r.regime, source_url: r.source_url})}</table></div>`;
+}
+const points = L.layerGroup(ROUNDS.map(r => L.circleMarker([r.lat, r.lon], {radius: 7, color: '#fff', weight: 1,
+  fillColor: COLORS[r.status] || '#888', fillOpacity: 0.9}).bindPopup(roundPopup(r), {maxWidth: 380})
+  .bindTooltip(`${esc(r.round_name)} (${esc(r.status)})`))).addTo(map);
+let selected = '';
+const blocks = L.geoJSON(BLOCKS, {
+  filter: f => !selected || f.properties.round_id === selected,
+  style: f => ({color: '#333', weight: 0.7, fillColor: COLORS[(byRound[f.properties.round_id] || {}).status] || '#888', fillOpacity: 0.45}),
+  onEachFeature: (f, l) => { l.bindPopup(blockPopup(f.properties), {maxWidth: 420}); l.bindTooltip(String(f.properties.block_id)); }
+});
+const legend = L.control({position: 'bottomleft'});
+legend.onAdd = () => { const d = L.DomUtil.create('div', 'legend');
+  d.innerHTML = '<b>Round status</b><br>' + Object.entries(COLORS).map(([k, c]) => `<span class="sw" style="background:${c}"></span>${k}`).join('<br>'); return d; };
+legend.addTo(map);
+const sel = document.getElementById('roundSel');
+[...new Set(BLOCKS.features.map(f => f.properties.round_id))].sort().forEach(id =>
+  sel.insertAdjacentHTML('beforeend', `<option value="${esc(id)}">${esc((byRound[id] || {}).round_name || id)}</option>`));
+sel.onchange = () => { selected = sel.value; blocks.clearLayers(); blocks.addData(BLOCKS);
+  if (selected) { const b = blocks.getBounds(); if (b.isValid()) map.fitBounds(b, {maxZoom: 8}); } refresh(); };
+function inView() {
+  if (map.getZoom() < BLOCK_ZOOM) return [];
+  const view = map.getBounds(), out = [];
+  blocks.eachLayer(l => { if (view.intersects(l.getBounds())) out.push(l); });
+  return out;
+}
+function refresh() {
+  const z = map.getZoom(), show = z >= BLOCK_ZOOM;
+  if (show && !map.hasLayer(blocks)) map.addLayer(blocks);
+  if (!show && map.hasLayer(blocks)) map.removeLayer(blocks);
+  const vis = inView();
+  document.getElementById('hint').textContent = show
+    ? `${vis.length} block(s) in view. Click a block or a table row for details.`
+    : `${ROUNDS.length} rounds. Zoom in (level ${BLOCK_ZOOM}+) to see the ${BLOCKS.features.length} block outlines on file.`;
+  document.getElementById('rows').innerHTML = vis.slice(0, 500).map((l, i) => { const p = l.feature.properties;
+    return `<tr data-i="${i}"><td>${esc(p.block_id)}</td><td>${esc(p.round_id)}</td><td>${fmt(p.area_km2)}</td><td>${esc(p.block_status)}</td><td>${fmt(p.bids_received ?? '')}</td></tr>`; }).join('');
+  [...document.querySelectorAll('#rows tr')].forEach(tr => tr.onclick = () => {
+    const l = vis[+tr.dataset.i]; map.fitBounds(l.getBounds(), {maxZoom: 10}); l.openPopup(); });
+  window._vis = vis;
+}
+document.getElementById('dl').onclick = () => {
+  const fc = {type: 'FeatureCollection', features: (window._vis || []).map(l => l.feature)};
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(fc)], {type: 'application/geo+json'}));
+  a.download = 'blocks_in_view.geojson'; a.click();
+};
+map.on('zoomend moveend', refresh);
+refresh();
+</script></body></html>
+"""

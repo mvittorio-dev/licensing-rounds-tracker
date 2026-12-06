@@ -6,7 +6,7 @@ import pytest
 from bidrounds import load_rounds, with_status
 from bidrounds import pipeline
 from bidrounds.changes import diff, to_markdown
-from bidrounds.connectors.lumin import RestPusher, export_package
+from bidrounds.connectors.generic import RestPusher, export_package
 from bidrounds.screening import score, weight_sensitivity
 
 AS_OF = "2026-12-05"
@@ -54,7 +54,7 @@ def test_diff_finds_moved_deadline_and_new_round():
     assert "2027-03-31" in to_markdown(d)
 
 
-def test_lumin_package_and_dry_run(tmp_path, rounds, capsys):
+def test_connector_package_and_dry_run(tmp_path, rounds, capsys):
     out = export_package(tmp_path / "pkg", {"rounds": rounds})
     meta = json.loads((out / "metadata.json").read_text())
     assert meta["files"][0]["rows"] == len(rounds) and (out / "rounds.csv").exists()
@@ -64,12 +64,12 @@ def test_lumin_package_and_dry_run(tmp_path, rounds, capsys):
     assert p.push(rounds) == [] and "dry run" in capsys.readouterr().out
 
 
-def test_lumin_send_uses_token(monkeypatch, rounds):
+def test_connector_send_uses_token(monkeypatch, rounds):
     sent = []
     p = RestPusher(url="https://example.invalid/ingest", field_map={"round_id": "id"}, dry_run=False, batch_size=10)
     with pytest.raises(RuntimeError):
         p.push(rounds, sender=sent.append)
-    monkeypatch.setenv("LUMIN_TOKEN", "t")
+    monkeypatch.setenv("CONNECTOR_TOKEN", "t")
     codes = p.push(rounds, sender=lambda req: sent.append(req) or 200)
     assert codes == [200, 200, 200] and sent[-1].get_header("Authorization") == "Bearer t"
 
@@ -89,3 +89,24 @@ def test_blocks_area_distance_and_rest_paging():
     got = B.arcgis_rest_query("https://x.invalid/MapServer/802", page_size=1,
                               opener=lambda url: calls.append(url) or json.dumps(pages[len(calls) - 1]).encode())
     assert len(got) == 2 and "resultOffset=1" in calls[1]
+
+
+def test_shipped_blocks_match_round_records(rounds):
+    from bidrounds.gis_layers import block_features
+    fc = block_features(rounds)
+    per_round = pd.Series([f["properties"]["round_id"] for f in fc["features"]]).value_counts()
+    recorded = rounds.set_index("round_id")["blocks_awarded"]
+    for rid, n in per_round.items():          # BOEM "received bids" layers vs the sale results
+        assert n == recorded[rid], rid
+    f = fc["features"][0]
+    assert f["geometry"]["type"] in ("Polygon", "MultiPolygon")
+    assert {"block_id", "source_layer", "retrieved", "round_name", "source_url"} <= set(f["properties"])
+
+
+def test_webmap_embeds_rounds_and_blocks(rounds):
+    pytest.importorskip("geopandas")
+    from bidrounds.blocks import load_round_blocks
+    from bidrounds.webmap import build_webmap
+    html = build_webmap(rounds, load_round_blocks(rounds=rounds), block_zoom=6)
+    assert "BLOCK_ZOOM = 6" in html and "USA-BBG1" in html and "L.geoJSON" in html
+    assert "__" + "ROUNDS__" not in html

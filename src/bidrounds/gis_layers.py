@@ -32,7 +32,10 @@ COUNTRY_POINTS = {  # approximate country centres
     "AUS": (-25.3, 133.8),
 }
 
-LAYERS = [{"id": "licensing_rounds", "title": "Oil and gas licensing rounds", "geometry": "POINT"}]
+LAYERS = [{"id": "licensing_rounds", "title": "Oil and gas licensing rounds", "geometry": "POINT"},
+          {"id": "licensing_blocks", "title": "Blocks offered or bid in licensing rounds", "geometry": "POLYGON"}]
+BLOCK_ROUND_FIELDS = ["country", "round_name", "authority", "terrain", "regime", "status",
+                      "bid_deadline", "award_date", "source_url"]
 
 
 def round_points(df: pd.DataFrame) -> pd.DataFrame:
@@ -48,7 +51,36 @@ def round_points(df: pd.DataFrame) -> pd.DataFrame:
     return out
 
 
+def block_features(rounds: pd.DataFrame, folder=None) -> dict:
+    """Block polygons from the shipped (or fetched) GeoJSON files, with round metadata attached.
+
+    Pure JSON, so the feature service does not need geopandas.
+    """
+    import json
+    import pathlib
+    from importlib import resources
+    folder = pathlib.Path(folder) if folder else pathlib.Path(str(resources.files("bidrounds").joinpath("data/blocks")))
+    meta = {}
+    for r in rounds.to_dict("records"):
+        m = {k: r.get(k) for k in BLOCK_ROUND_FIELDS}
+        for k in ("bid_deadline", "award_date"):
+            v = m.get(k)
+            m[k] = None if v is None or pd.isna(v) else (v.strftime("%Y-%m") if r.get(k + "_precision") == "month"
+                                                          else v.strftime("%Y-%m-%d"))
+        meta[r["round_id"]] = m
+    feats = []
+    for f in sorted(folder.glob("*.geojson")):
+        for feat in json.loads(f.read_text()).get("features", []):
+            props = {k: v for k, v in feat["properties"].items() if k not in ("lon", "lat", "name", "country")}
+            props |= meta.get(props.get("round_id"), {})
+            feats.append({"type": "Feature", "id": f"{props.get('round_id')}:{props.get('block_id')}",
+                          "properties": props, "geometry": feat["geometry"]})
+    return {"type": "FeatureCollection", "features": feats}
+
+
 def build_layer(layer_id: str = "licensing_rounds", path=None, as_of=None) -> dict:
+    if layer_id == "licensing_blocks":
+        return block_features(with_status(load_rounds(path), as_of))
     if layer_id != "licensing_rounds":
         raise KeyError(layer_id)
     df = round_points(with_status(load_rounds(path), as_of))

@@ -1,7 +1,7 @@
-// GeoLibre plugin for Oil and Gas Licensing Rounds.
+// GeoLibre plugin for Licensing Rounds.
 // Load it from GeoLibre's plugin manager by pointing at this folder (plugin.json + index.js),
 // a .zip of it, or the raw HTTPS URL of plugin.json. Not exercised by CI.
-const LAYERS = [{"id": "licensing_rounds", "title": "Oil and gas licensing rounds"}];
+const LAYERS = [{"id": "licensing_rounds", "title": "Oil and gas licensing rounds"}, {"id": "licensing_blocks", "title": "Blocks offered or bid in licensing rounds"}];
 const DEFAULT_URL = "http://127.0.0.1:8080";
 
 async function fetchAll(root, id, auth) {
@@ -21,12 +21,12 @@ let unregister = null;
 
 const plugin = {
   id: "licensing-rounds",
-  name: "Oil and Gas Licensing Rounds",
+  name: "Licensing Rounds",
   version: "0.1.0",
   activate(app) {
     unregister = app.registerToolbarMenu?.({
       id: "licensing-rounds-menu",
-      label: "Oil and Gas Licensing Rounds",
+      label: "Licensing Rounds",
       items: [
         {
           id: "licensing-rounds-service",

@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+import json
 import pathlib
 import sys
 
@@ -41,9 +42,18 @@ def main(argv=None):
     xl = sub.add_parser("excel", help="Excel workbook: rounds, country summary, upcoming deadlines")
     xl.add_argument("out")
     xl.add_argument("--tracker", help="include your bid tracker and its milestones")
-    lu = sub.add_parser("lumin", help="hand the data to Kadme LUMIN: export a package or push via REST")
+    lu = sub.add_parser("connect", help="hand the data to external software: export a package or push via REST")
     lu.add_argument("--package", help="folder to write a self-describing data package to")
-    lu.add_argument("--config", help="JSON config for RestPusher (see examples/config/lumin.example.json)")
+    lu.add_argument("--config", help="JSON config for RestPusher (see examples/config/connector.example.json)")
+    lu.add_argument("--blocks", action="store_true", help="include the block polygons")
+    wm = sub.add_parser("webmap", help="interactive HTML map: rounds, and block polygons when zoomed in")
+    wm.add_argument("out")
+    wm.add_argument("--blocks-dir", help="folder of <round_id>.geojson block files (default: shipped)")
+    wm.add_argument("--block-zoom", type=int, default=5)
+    bk = sub.add_parser("blocks", help="official block outlines: fetch from regulators or export")
+    bk.add_argument("action", choices=["fetch", "export", "list"])
+    bk.add_argument("target", nargs="?", help="fetch: output folder; export: .gpkg/.parquet/.geojson/.fgb file")
+    bk.add_argument("--round", action="append", help="only these round ids (repeatable)")
     lu.add_argument("--send", action="store_true", help="actually POST (default is a dry run)")
     sv = sub.add_parser("serve", help="run the OGC API - Features service")
     sv.add_argument("--host", default="127.0.0.1")
@@ -97,19 +107,43 @@ def main(argv=None):
             tr = pipeline.load(a.tracker)
             extra |= {"bid_tracker": tr, "milestones": pipeline.milestones(s, tr)}
         print(to_excel(a.out, s, **extra))
-    elif a.cmd == "lumin":
-        from .connectors.lumin import RestPusher, export_package
+    elif a.cmd == "connect":
+        from .connectors.generic import RestPusher, export_package
         s = with_status(df, a.as_of)
         if a.package:
-            print(export_package(a.package, {"licensing_rounds": s},
-                                 {"licensing_rounds": gis_layers.build_layer("licensing_rounds", a.data, a.as_of)},
+            layers = {"licensing_rounds": gis_layers.build_layer("licensing_rounds", a.data, a.as_of)}
+            if a.blocks:
+                from .blocks import load_round_blocks
+                layers["licensing_blocks"] = load_round_blocks(rounds=s)
+            print(export_package(a.package, {"licensing_rounds": s}, layers,
                                  description="Oil and gas licensing rounds and lease sales with source links"))
         if a.config:
             pusher = RestPusher.from_config(a.config)
             pusher.dry_run = not a.send
             print(pusher.push(s))
         if not (a.package or a.config):
-            p.error("lumin needs --package and/or --config")
+            p.error("connect needs --package and/or --config")
+    elif a.cmd == "webmap":
+        from .blocks import load_round_blocks
+        from .webmap import build_webmap
+        s = with_status(df, a.as_of)
+        pathlib.Path(a.out).parent.mkdir(parents=True, exist_ok=True)
+        pathlib.Path(a.out).write_text(build_webmap(s, load_round_blocks(a.blocks_dir, s), block_zoom=a.block_zoom),
+                                       encoding="utf-8")
+        print(a.out)
+    elif a.cmd == "blocks":
+        from . import blocks as B
+        if a.action == "fetch":
+            man = B.fetch_blocks(a.target or "blocks", a.round)
+            print(man.to_string(index=False))
+            return 1 if (man["blocks"] == 0).all() else 0
+        g = B.load_round_blocks(rounds=with_status(df, a.as_of))
+        if a.action == "list":
+            print(B.block_summary(g).to_string())
+        else:
+            if not a.target:
+                p.error("blocks export needs an output file")
+            export(json.loads(g.to_json(na="drop")), a.target, "licensing_blocks"); print(a.target)
     elif a.cmd == "serve":  # pragma: no cover
         from .ogcapi import serve
         serve(create_service(a.data), a.host, a.port)

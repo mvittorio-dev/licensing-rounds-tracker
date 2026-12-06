@@ -1,12 +1,12 @@
 # -*- coding: utf-8 -*-
-"""ArcGIS Pro Python toolbox for Oil and Gas Licensing Rounds.
+"""ArcGIS Pro Python toolbox for Licensing Rounds.
 
 Add it in ArcGIS Pro: Catalog pane > Toolboxes > Add Toolbox > select this .pyt file.
 
 Tools
 -----
 * Add Layers From Service: downloads one or more collections from a running
-  Oil and Gas Licensing Rounds OGC API - Features service (``bidrounds serve``) into feature classes.
+  Licensing Rounds OGC API - Features service (``bidrounds serve``) into feature classes.
 * Build Layers Locally: runs the bidrounds package inside ArcGIS Pro's Python environment
   (clone the environment, then ``pip install`` this repository) and writes feature classes.
 
@@ -27,6 +27,12 @@ LAYERS = [
         "id": "licensing_rounds",
         "title": "Oil and gas licensing rounds",
         "geometry": "POINT"
+    },
+    {
+        "id": "licensing_blocks",
+        "title": "Blocks offered or bid in licensing rounds",
+        "geometry": "POLYGON",
+        "min_scale": 5000000
     }
 ]
 DEFAULT_URL = "http://127.0.0.1:8080"
@@ -56,18 +62,21 @@ def _to_feature_class(fc, out_fc, geometry):
     return out_fc
 
 
-def _add_to_map(path):
+def _add_to_map(path, min_scale=None):
+    """Add to the open map; ``min_scale`` hides the layer when zoomed out beyond 1:min_scale."""
     try:
         aprx = arcpy.mp.ArcGISProject("CURRENT")
         if aprx.activeMap:
-            aprx.activeMap.addDataFromPath(path)
+            lyr = aprx.activeMap.addDataFromPath(path)
+            if min_scale and lyr is not None:
+                lyr.minThreshold = min_scale
     except Exception:  # running outside an open project
         pass
 
 
 class Toolbox:
     def __init__(self):
-        self.label = "Licensing Rounds"
+        self.label = "LicensingRounds"
         self.alias = "bidrounds"
         self.tools = [AddLayersFromService, BuildLayersLocally]
 
@@ -109,7 +118,7 @@ class AddLayersFromService:
         for layer in [l for l in LAYERS if l["id"] in ids]:
             fc = _fetch_all(url, layer["id"], user, pwd)
             out = os.path.join(ws, arcpy.ValidateTableName(layer["id"], ws))
-            _add_to_map(_to_feature_class(fc, out, layer["geometry"]))
+            _add_to_map(_to_feature_class(fc, out, layer["geometry"]), layer.get("min_scale"))
             messages.addMessage(f"{layer['title']}: {len(fc['features'])} features -> {out}")
 
 
@@ -132,5 +141,5 @@ class BuildLayersLocally:
         for layer in [l for l in LAYERS if l["id"] in ids]:
             fc = build_layer(layer["id"])
             out = os.path.join(ws, arcpy.ValidateTableName(layer["id"], ws))
-            _add_to_map(_to_feature_class(fc, out, layer["geometry"]))
+            _add_to_map(_to_feature_class(fc, out, layer["geometry"]), layer.get("min_scale"))
             messages.addMessage(f"{layer['title']}: {len(fc['features'])} features -> {out}")

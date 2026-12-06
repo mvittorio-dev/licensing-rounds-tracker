@@ -1,17 +1,18 @@
-"""Hand data to Kadme LUMIN (or any E&P data platform).
+"""Generic connectors for external software (data platforms, document systems, GIS portals).
 
-LUMIN is a commercial platform and its APIs are documented only for customers, so this
-module does not guess endpoints. It offers two routes that do not depend on them:
+Commercial E&P data platforms (for example Kadme LUMIN) document their APIs for customers
+only, so this module does not target any product's endpoints. It offers two routes that
+work with most systems:
 
 1. ``export_package``: writes a self-describing folder (GeoPackage or GeoJSON layers,
-   CSV tables and a ``metadata.json``) for a location that your LUMIN deployment already
+   CSV tables and a ``metadata.json``) for a location that the target system already
    crawls or ingests, such as a file share or object-storage bucket.
 2. ``RestPusher``: posts records as JSON batches to an HTTP endpoint you configure from
-   your LUMIN (or other platform) API documentation: URL, auth header, field names.
+   the target system's API documentation: URL, auth header, field names.
    It defaults to a dry run that only shows what it would send.
 
-Neither route has been tested against a live LUMIN instance. Check the mapping with your
-LUMIN administrator or Kadme before using it in production.
+Neither route has been tested against a specific commercial product. Check the field
+mapping with the administrator of the target system before using it in production.
 """
 from __future__ import annotations
 
@@ -73,7 +74,7 @@ class RestPusher:
     """
     url: str
     field_map: dict = field(default_factory=dict)
-    token_env: str = "LUMIN_TOKEN"
+    token_env: str = "CONNECTOR_TOKEN"
     auth_scheme: str = "Bearer"
     batch_size: int = 200
     only_mapped: bool = True

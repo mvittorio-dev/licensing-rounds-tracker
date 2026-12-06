@@ -113,3 +113,88 @@ def demo_blocks(n_side: int = 4, lon0: float = 3.0, lat0: float = 58.0, size_deg
     out = out.merge(gdf[["block_id", "water_depth_m", "prospectivity"]], on="block_id")
     out["synthetic"] = True
     return out
+
+
+# --- Official block layers for the rounds in the dataset -----------------------------------
+
+def _feeds():
+    from importlib import resources
+    return json.loads(resources.files("bidrounds").joinpath("data/block_feeds.json").read_text())
+
+
+def _epoch_to_date(v):
+    if isinstance(v, (int, float)) and not pd.isna(v) and v > 1e11:
+        return pd.Timestamp(int(v), unit="ms").strftime("%Y-%m-%d")
+    return v
+
+
+def fetch_feed(feed: dict, opener=None):
+    """Download one round's blocks from its official ArcGIS REST layer (see data/block_feeds.json)."""
+    raw = arcgis_rest_query(feed["url"], where=feed.get("where", "1=1"), opener=opener)
+    if raw.empty:
+        raise RuntimeError(f"{feed['round_id']}: no features returned from {feed['url']}")
+    keep = feed.get("keep", {})
+    cols = [feed["id_field"]] + [k for k in keep if k in raw.columns]
+    g = raw[cols + ["geometry"]].copy()
+    g[feed["id_field"]] = g[feed["id_field"]].astype(str).str.strip()
+    # A block can come as several polygons (e.g. stratigraphic splits): one row per block.
+    g = g.dissolve(by=feed["id_field"], aggfunc="first", as_index=False)
+    out = standardize(g, feed["id_field"], feed["round_id"], None)
+    for k, v in keep.items():
+        if k in g.columns:
+            out[v] = g[k].map(_epoch_to_date).to_numpy()
+    out["block_status"] = feed.get("block_status", "")
+    out["source"] = feed.get("source", "")
+    out["source_layer"] = feed["url"]
+    out["retrieved"] = pd.Timestamp.now(tz="UTC").strftime("%Y-%m-%d")
+    return out
+
+
+def fetch_blocks(out_dir, round_ids=None, opener=None, simplify_m: float = 50.0) -> pd.DataFrame:
+    """Fetch every configured feed (or only ``round_ids``) to ``<out_dir>/<round_id>.geojson``.
+
+    Geometries are simplified by ``simplify_m`` metres (keeps files small enough for the web
+    map; use 0 to keep full detail). Returns a manifest of what was written or what failed.
+    """
+    import pathlib
+    out_dir = pathlib.Path(out_dir)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    rows = []
+    for f in _feeds():
+        if round_ids and f["round_id"] not in round_ids:
+            continue
+        try:
+            g = fetch_feed(f, opener)
+            if simplify_m:
+                g["geometry"] = g.to_crs(EQUAL_AREA).simplify(simplify_m).to_crs("EPSG:4326")
+            path = out_dir / f"{f['round_id']}.geojson"
+            g.to_file(path, driver="GeoJSON", COORDINATE_PRECISION=5)
+            rows.append({"round_id": f["round_id"], "blocks": len(g), "file": path.name, "error": ""})
+        except Exception as e:  # keep going; report per feed
+            rows.append({"round_id": f["round_id"], "blocks": 0, "file": "", "error": str(e)[:200]})
+    return pd.DataFrame(rows)
+
+
+def load_round_blocks(folder=None, rounds: pd.DataFrame | None = None):
+    """All shipped (or fetched) round blocks in one GeoDataFrame, joined to round metadata."""
+    import pathlib
+    from importlib import resources
+    gpd = _gpd()
+    folder = pathlib.Path(folder) if folder else pathlib.Path(str(resources.files("bidrounds").joinpath("data/blocks")))
+    files = sorted(folder.glob("*.geojson"))
+    if not files:
+        return gpd.GeoDataFrame({"block_id": [], "round_id": []}, geometry=[], crs="EPSG:4326")
+    g = pd.concat([gpd.read_file(p) for p in files], ignore_index=True)
+    g = gpd.GeoDataFrame(g, geometry="geometry", crs="EPSG:4326")
+    for c in g.columns:          # GeoJSON readers turn ISO dates into datetimes; keep them as text
+        if pd.api.types.is_datetime64_any_dtype(g[c]):
+            g[c] = g[c].dt.strftime("%Y-%m-%d")
+    if rounds is not None:
+        meta = ["round_id", "country", "round_name", "authority", "terrain", "regime", "status",
+                "bid_deadline", "award_date", "source_url"]
+        r = rounds[[c for c in meta if c in rounds]].copy()
+        for c in ("bid_deadline", "award_date"):
+            if c in r:
+                r[c] = r[c].dt.strftime("%Y-%m-%d")
+        g = g.drop(columns=[c for c in ("country",) if c in g]).merge(r, on="round_id", how="left")
+    return g

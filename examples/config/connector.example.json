@@ -1,6 +1,6 @@
 {
-  "url": "https://YOUR-LUMIN-HOST/REPLACE/WITH/INGEST/ENDPOINT/FROM/YOUR/API/DOCS",
-  "token_env": "LUMIN_TOKEN",
+  "url": "https://YOUR-SYSTEM/REPLACE/WITH/THE/INGEST/ENDPOINT/FROM/ITS/API/DOCS",
+  "token_env": "CONNECTOR_TOKEN",
   "auth_scheme": "Bearer",
   "batch_size": 200,
   "only_mapped": true,

@@ -48,7 +48,7 @@ except ImportError:
     sys.exit(0)
 
 from bidrounds import blocks as B
-from bidrounds.connectors.lumin import export_package
+from bidrounds.connectors.generic import export_package
 from bidrounds.excel import to_excel
 from bidrounds.screening import score, weight_sensitivity
 
@@ -73,6 +73,6 @@ if not quick:
 # 4. Outputs for GIS, Excel and LUMIN
 ranked.to_file(out / "blocks.gpkg", layer="blocks", driver="GPKG")
 to_excel(out / "bid_pack.xlsx", rounds, blocks=ranked, bid_tracker=tracker, milestones=ms)
-export_package(out / "lumin_package", {"licensing_rounds": rounds}, {"screened_blocks": ranked},
+export_package(out / "connector_package", {"licensing_rounds": rounds}, {"screened_blocks": ranked},
                description="Licensing rounds and screened blocks (blocks are synthetic)")
 print("\nwrote", sorted(p.name for p in out.iterdir()), "in", out)

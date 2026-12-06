@@ -1,0 +1,33 @@
+# Downloads the official block outlines listed in src/bidrounds/data/block_feeds.json and
+# rebuilds the web map. Read-only: the results are uploaded as a build artifact
+# ("blocks") for a maintainer to review and commit. Runs on demand and when the feed list
+# changes.
+name: Fetch block outlines
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["src/bidrounds/data/block_feeds.json"]
+
+permissions:
+  contents: read
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e ".[gis]"
+      - name: Fetch block outlines from the regulators
+        run: bidrounds blocks fetch fetched/blocks
+      - name: Rebuild web map with the fetched blocks
+        run: bidrounds webmap fetched/webmap/index.html --blocks-dir fetched/blocks
+      - uses: actions/upload-artifact@v4
+        with:
+          name: blocks
+          path: fetched/
+          retention-days: 14

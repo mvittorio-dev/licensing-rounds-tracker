@@ -5,6 +5,7 @@ Every layer this package produces can reach your GIS three ways.
 | Layer id | Title | Geometry |
 |---|---|---|
 | `licensing_rounds` | Oil and gas licensing rounds | Point |
+| `licensing_blocks` | Blocks offered or bid in licensing rounds | Polygon |
 
 ## 1. Live feature service (OGC API - Features)
 
