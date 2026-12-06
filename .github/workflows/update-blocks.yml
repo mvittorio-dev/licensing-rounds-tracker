@@ -38,8 +38,11 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add src/bidrounds/data/blocks docs/webmap/index.html docs/BLOCK_OUTLINES.md docs/COVERAGE.md docs/figures README.md
-          if git diff --cached --quiet; then echo "No changes"; exit 0; fi
+          git add src/bidrounds/data/blocks docs/webmap/index.html docs/BLOCK_OUTLINES.md docs/COVERAGE.md README.md
+          # Figures are re-rendered on every run and differ by a few bytes between machines; they
+          # only go into a pull request together with a real data change.
+          if git diff --cached --quiet; then echo "No changes (figure re-renders ignored)"; exit 0; fi
+          git add docs/figures
           branch="blocks-update-${{ github.run_id }}"
           git checkout -b "$branch"
           git commit -m "Update block outlines from official sources"
