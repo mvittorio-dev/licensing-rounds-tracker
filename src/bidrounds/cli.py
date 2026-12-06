@@ -52,8 +52,10 @@ def main(argv=None):
     wm.add_argument("--blocks-dir", help="folder of <round_id>.geojson block files (default: shipped)")
     wm.add_argument("--block-zoom", type=int, default=5)
     bk = sub.add_parser("blocks", help="official block outlines: fetch from regulators or export")
-    bk.add_argument("action", choices=["fetch", "export", "list"])
-    bk.add_argument("target", nargs="?", help="fetch: output folder; export: .gpkg/.parquet/.geojson/.fgb file")
+    bk.add_argument("action", choices=["fetch", "export", "list", "probe"])
+    bk.add_argument("target", nargs="?", help="fetch: output folder; export: .gpkg/.parquet/.geojson/.fgb file; "
+                                              "probe: URL of a GIS file or ArcGIS REST layer to describe")
+    bk.add_argument("--field", action="append", help="probe: list the distinct values of this field (repeatable)")
     bk.add_argument("--round", action="append", help="only these round ids (repeatable)")
     lu.add_argument("--send", action="store_true", help="actually POST (default is a dry run)")
     sv = sub.add_parser("serve", help="run the OGC API - Features service")
@@ -156,6 +158,9 @@ def main(argv=None):
             man = B.fetch_blocks(a.target or "blocks", a.round)
             print(man.to_string(index=False))
             return 1 if (man["blocks"] == 0).all() else 0
+        if a.action == "probe":
+            print(B.probe(a.target, a.field or []))
+            return 0
         g = B.load_round_blocks(rounds=with_status(df, a.as_of))
         if a.action == "list":
             print(B.block_summary(g).to_string())

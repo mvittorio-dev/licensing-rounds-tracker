@@ -151,6 +151,27 @@ def _from_file(feed, opener=None):
     return g
 
 
+def probe(url: str, fields=(), opener=None) -> str:
+    """Describe a candidate source before adding it as a feed: feature count, CRS, bounds,
+    columns, a few rows and the distinct values of ``fields``. Accepts a downloadable GIS
+    file (zip, GeoJSON, KML, GeoPackage, WFS output) or an ArcGIS REST layer URL."""
+    import re as _re
+    if _re.search(r"/(MapServer|FeatureServer)/\d+/?$", url):
+        g = arcgis_rest_query(url, "1=1", opener=opener)
+    else:
+        g = _from_file({"url": url}, opener)
+    lines = [f"url: {url}", f"features: {len(g)}", f"crs: {g.crs}",
+             f"bounds (lon/lat): {[round(v, 3) for v in g.to_crs('EPSG:4326').total_bounds]}" if len(g) else "",
+             f"geometry types: {sorted(g.geom_type.dropna().unique())}",
+             "columns: " + ", ".join(c for c in g.columns if c != "geometry"),
+             g.drop(columns="geometry").head(5).to_string()]
+    for f in fields:
+        if f in g:
+            vc = g[f].astype(str).value_counts().head(60)
+            lines.append(f"distinct {f}: " + "; ".join(f"{k} ({v})" for k, v in vc.items()))
+    return "\n".join(x for x in lines if x)
+
+
 def fetch_feed(feed: dict, opener=None):
     """Download one round's blocks from its official source (see data/block_feeds.json).
 

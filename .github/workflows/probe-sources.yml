@@ -1,0 +1,35 @@
+# Describes candidate block sources (feature count, CRS, columns, distinct values) so a
+# feed can be configured correctly before it is added. Read-only: writes nothing.
+name: Probe block sources
+
+on:
+  workflow_dispatch:
+    inputs:
+      urls:
+        description: "One URL per line (GIS file, WFS output or ArcGIS REST layer); optional ' | field,field' after a URL"
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e ".[gis]"
+      - name: Probe
+        env:
+          URLS: ${{ inputs.urls }}
+        run: |
+          printf '%s\n' "$URLS" | while IFS= read -r line; do
+            [ -z "$line" ] && continue
+            url="${line%% | *}"; fields=""
+            [ "$url" != "$line" ] && fields="${line#* | }"
+            args=(); IFS=',' read -ra fs <<< "$fields"; for f in "${fs[@]}"; do [ -n "$f" ] && args+=(--field "$f"); done
+            echo "=================================================="
+            bidrounds blocks probe "$url" "${args[@]}" || echo "FAILED: $url"
+          done
