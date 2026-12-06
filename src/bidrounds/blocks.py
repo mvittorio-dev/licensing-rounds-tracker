@@ -220,6 +220,19 @@ def fetch_feed(feed: dict, opener=None):
     return out
 
 
+def _dates_as_text(g):
+    """ISO text for every date/time column, so GeoJSON writing and the web map never see Timestamps."""
+    import datetime as _dt
+    for c in g.columns:
+        if c == "geometry":
+            continue
+        if pd.api.types.is_datetime64_any_dtype(g[c]):
+            g[c] = g[c].dt.strftime("%Y-%m-%d").where(g[c].notna(), None)
+        elif g[c].dtype == object and g[c].map(lambda v: isinstance(v, (_dt.date, pd.Timestamp))).any():
+            g[c] = g[c].map(lambda v: v.strftime("%Y-%m-%d") if isinstance(v, (_dt.date, pd.Timestamp)) else v)
+    return g
+
+
 def fetch_blocks(out_dir, round_ids=None, opener=None, simplify_m: float = 50.0) -> pd.DataFrame:
     """Fetch every configured feed (or only ``round_ids``) to ``<out_dir>/<round_id>.geojson``.
 
@@ -248,7 +261,7 @@ def fetch_blocks(out_dir, round_ids=None, opener=None, simplify_m: float = 50.0)
             rows.append({"round_id": f["round_id"], "type": f.get("type", "arcgis_rest"), "blocks": 0,
                          "error": str(e)[:200], "check": ""})
     for rid, parts in per_round.items():
-        g = pd.concat(parts, ignore_index=True)
+        g = _dates_as_text(pd.concat(parts, ignore_index=True))
         g.to_file(out_dir / f"{rid}.geojson", driver="GeoJSON", COORDINATE_PRECISION=6)
     return pd.DataFrame(rows)
 
@@ -264,9 +277,7 @@ def load_round_blocks(folder=None, rounds: pd.DataFrame | None = None):
         return gpd.GeoDataFrame({"block_id": [], "round_id": []}, geometry=[], crs="EPSG:4326")
     g = pd.concat([gpd.read_file(p) for p in files], ignore_index=True)
     g = gpd.GeoDataFrame(g, geometry="geometry", crs="EPSG:4326")
-    for c in g.columns:          # GeoJSON readers turn ISO dates into datetimes; keep them as text
-        if pd.api.types.is_datetime64_any_dtype(g[c]):
-            g[c] = g[c].dt.strftime("%Y-%m-%d")
+    g = _dates_as_text(g)        # GeoJSON readers turn ISO dates into datetimes; keep them as text
     if rounds is not None:
         meta = ["round_id", "country", "round_name", "authority", "terrain", "regime", "status",
                 "bid_deadline", "award_date", "source_url"]

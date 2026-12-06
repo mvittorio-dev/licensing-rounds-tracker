@@ -71,3 +71,16 @@ def test_total_area_gate_rejects_merged_sub_polygons():
     b = {"a": [(23.0, 49.0), (23.1, 49.0), (23.1, 49.1), (23.0, 49.1)]}
     g, rejected = quality_gate(polygons(b), {"expected_total_km2": 1515.61})
     assert g.empty and "whole area" in rejected[-1]
+
+
+def test_mixed_date_columns_become_text(tmp_path):
+    import datetime, json
+    import geopandas as gpd
+    import pandas as pd
+    from shapely.geometry import box
+    from bidrounds.blocks import _dates_as_text
+    g = gpd.GeoDataFrame({"block_id": ["a", "b"], "sale_date": [pd.Timestamp("2026-11-04"), None],
+                          "other": [datetime.date(2025, 1, 15), "x"]}, geometry=[box(0, 0, 1, 1)] * 2, crs=4326)
+    out = _dates_as_text(g)
+    assert out.sale_date.iloc[0] == "2026-11-04" and out.other.iloc[0] == "2025-01-15"
+    json.loads(out.to_json(na="drop"))
