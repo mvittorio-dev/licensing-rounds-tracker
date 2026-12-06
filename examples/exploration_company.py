@@ -2,9 +2,10 @@
 
 python examples/exploration_company.py [--quick]
 
-The rounds are the real shipped dataset. The blocks and their scores are made up (a
-synthetic grid), because real block outlines must come from each regulator; see
-bidrounds.sources.BLOCK_SOURCES for where to download them.
+The rounds are the real shipped dataset. The block screening step uses a synthetic grid
+with made-up geoscience scores, so its ranking cannot be mistaken for advice on real
+acreage. Real outlines ship for the rounds listed in docs/BLOCK_OUTLINES.md
+(bidrounds.blocks.load_round_blocks) and can be screened the same way with your own scores.
 """
 import pathlib
 import sys
@@ -27,6 +28,11 @@ rounds = with_status(load_rounds(), AS_OF)
 if not quick:
     world_map(rounds, fig / "world_map.png")
 
+# 0. Which live rounds are realistic for a small company to enter?
+from bidrounds.smallco import shortlist
+print("Small-company shortlist (practical access only, not prospectivity):")
+print(shortlist(load_rounds(), AS_OF).head(8)[["access_score", "round_id", "why"]].to_string(index=False))
+
 # 1. Bid pipeline: internal milestones counted back from each deadline
 tracker = pipeline.load(root / "examples" / "config" / "bid_tracker.example.csv")
 ms = pipeline.milestones(rounds, tracker)
@@ -44,7 +50,7 @@ print(to_markdown(diff(old, load_rounds())))
 try:
     import geopandas  # noqa: F401
 except ImportError:
-    print("geopandas not installed: skipping block screening, maps and LUMIN package")
+    print("geopandas not installed: skipping block screening, maps and the connector package")
     sys.exit(0)
 
 from bidrounds import blocks as B
@@ -70,7 +76,7 @@ if not quick:
     block_map(ranked, "score", fig / "block_screening.png", "Synthetic blocks: screening score",
               overlay=infra, overlay_label="existing field (made up)")
 
-# 4. Outputs for GIS, Excel and LUMIN
+# 4. Outputs for GIS, Excel and external software (generic connector package)
 ranked.to_file(out / "blocks.gpkg", layer="blocks", driver="GPKG")
 to_excel(out / "bid_pack.xlsx", rounds, blocks=ranked, bid_tracker=tracker, milestones=ms)
 export_package(out / "connector_package", {"licensing_rounds": rounds}, {"screened_blocks": ranked},

@@ -18,3 +18,17 @@ def test_found_outlines_override_the_recorded_reason():
                               geometry=[box(0, 0, 1, 1)], crs=4326)
     row = outline_status(r, blocks).set_index("round_id").loc[rid]
     assert row.outline_status == "official_gis" and row.n_blocks == 1 and row.reason == ""
+
+
+def test_small_company_shortlist_ranks_live_rounds_with_reasons():
+    from bidrounds.smallco import shortlist
+    t = shortlist(load_rounds(), "2026-12-05")
+    assert len(t) and t["access_score"].between(0, 100).all()
+    assert t["access_score"].is_monotonic_decreasing
+    assert (t["why"].str.len() > 0).all()
+
+
+def test_reported_award_without_date_stays_awarded():
+    from bidrounds import with_status
+    r = with_status(load_rounds(), "2026-12-05").set_index("round_id")
+    assert r.loc["IDN-2025-III", "status"] == "awarded"

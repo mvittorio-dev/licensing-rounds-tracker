@@ -58,6 +58,10 @@ def main(argv=None):
     bk.add_argument("--field", action="append", help="probe: list the distinct values of this field (repeatable)")
     bk.add_argument("--round", action="append", help="only these round ids (repeatable)")
     lu.add_argument("--send", action="store_true", help="actually POST (default is a dry run)")
+    sc = sub.add_parser("shortlist", help="live rounds ranked by practical accessibility for a small company")
+    sc.add_argument("--min-prep-days", type=int, default=45)
+    sc.add_argument("--any-terrain", action="store_true", help="do not favour onshore acreage")
+    sc.add_argument("--top", type=int, default=20)
     ol = sub.add_parser("outlines", help="per round: are block outlines available, and if not, why")
     ol.add_argument("--csv", help="write the table to this CSV file")
     sv = sub.add_parser("serve", help="run the OGC API - Features service")
@@ -170,6 +174,14 @@ def main(argv=None):
             if not a.target:
                 p.error("blocks export needs an output file")
             export(json.loads(g.to_json(na="drop")), a.target, "licensing_blocks"); print(a.target)
+    elif a.cmd == "shortlist":
+        from .availability import outline_status
+        from .blocks import load_round_blocks
+        from .smallco import shortlist
+        s = with_status(df, a.as_of)
+        t = shortlist(df, a.as_of, a.min_prep_days, outline_status(s, load_round_blocks(rounds=s)),
+                      prefer_onshore=not a.any_terrain)
+        print(t.head(a.top)[["access_score", "round_id", "country", "bid_deadline", "why"]].to_string(index=False))
     elif a.cmd == "outlines":
         from .availability import outline_status
         from .blocks import load_round_blocks

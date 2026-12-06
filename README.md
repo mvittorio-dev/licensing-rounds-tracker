@@ -147,7 +147,9 @@ bidrounds map rounds_map.png
 | Module | What it is for |
 |---|---|
 | `blocks` | Load block outlines from a regulator's shapefile, geodatabase or ArcGIS REST layer (e.g. Sodir FactMaps, BOEM) into one schema; area on an equal-area projection; distance to fields, pipelines or ports |
-| `sources` | Where each regulator publishes its block data (Norway, US Gulf, UK, Falklands so far) |
+| `sources`, `data/block_feeds.json` | Where each regulator publishes its block data: GIS layers, shapefiles and coordinate tables in gazettes, for the rounds listed in [docs/BLOCK_OUTLINES.md](docs/BLOCK_OUTLINES.md) |
+| `availability` | For every round, whether outlines are public and, if not, why (paid data package, portal, map image only, not yet published) with the open sources found |
+| `smallco` | Shortlist of live rounds a small company can realistically enter (see below) |
 | `screening` | Weighted multi-criteria ranking of blocks or rounds with your own criteria, plus a test of how much the shortlist depends on the exact weights |
 | `pipeline` | Your bid tracker (a CSV: stage, owner, partners, budget) and the internal milestones counted back from each deadline, exported to a calendar |
 | `changes` | Field-by-field change log between two versions of the dataset, as a table or Markdown |
@@ -157,6 +159,28 @@ bidrounds map rounds_map.png
 ![block screening](docs/figures/block_screening.png)
 
 The blocks in this figure are a made-up grid. Real outlines come from the regulator feeds described above. Nothing in the screening is pre-scored: prospectivity, fiscal take and country risk are your company's own judgement, and the tool only makes the weighting explicit and testable.
+
+### For small companies
+
+A small team usually cannot buy every data package or chase every deadline. `bidrounds shortlist` ranks the rounds that are open or announced on practical grounds only, and says why:
+
+```bash
+bidrounds shortlist                    # favours onshore; at least 45 days to prepare
+bidrounds shortlist --any-terrain --min-prep-days 60
+```
+
+| Points | For |
+|---|---|
+| 30 | Time to prepare: twice your minimum preparation time, or a rolling offer with no single deadline |
+| 20 | Onshore acreage (10 for rounds with both onshore and offshore blocks) |
+| 15 | Open-door or rolling format |
+| 15 | Official source (trade-press-only records are flagged) |
+| 10 | Block outlines on the map |
+| 10 | Entry terms recorded |
+
+Entry terms (data package cost, application fee, minimum work commitment, operator pre-qualification, whether non-operators can bid, local-partner rules) go in `src/bidrounds/data/entry_terms.csv`, filled only from the round documents. A blank means *not checked yet*, never *free* or *not required*. The scheduled research run fills it in as it re-checks rounds. The shortlist is a starting list for a conversation, not a recommendation: prospectivity and fiscal terms are for your team to judge.
+
+Records whose status lags the dates, or that have been "open" for over a year with no deadline, are flagged `needs_review` with a `review_reason`, so you know which ones to re-check before relying on them.
 
 ## Connectors for external software
 
