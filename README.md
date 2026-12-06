@@ -86,6 +86,8 @@ bidrounds dashboard rounds.html      # single-file offline dashboard with source
 
 ![web map: blocks](docs/figures/webmap_blocks.png)
 
+![web map: Norway APA blocks](docs/figures/webmap_blocks_norway.png)
+
 ### Where the block outlines come from
 
 Blocks are read from each regulator's own GIS service, configured in [`src/bidrounds/data/block_feeds.json`](src/bidrounds/data/block_feeds.json), and stored per round in `src/bidrounds/data/blocks/`.
@@ -93,8 +95,8 @@ Blocks are read from each regulator's own GIS service, configured in [`src/bidro
 | Round | Source layer | Blocks on file |
 |---|---|---|
 | US Gulf BBG1, BBG2, BBG3 | BOEM lease-sale bid layers (blocks that received bids) | 181, 25, 59 (match the sale results in the dataset) |
-| Norway APA 2025, APA 2026 | Sodir FactMaps layer 620, "Announced blocks hst" | 1,144 and 1,204, arriving through the update workflow |
-| Australia 2025 Otway release | NOPTA Acreage Release Areas 2025 | 5, arriving through the update workflow |
+| Norway APA 2025, APA 2026 | Sodir FactMaps layer 620, "Announced blocks hst" | 1,144 and 1,204 (blocks open for application at each round's lock date) |
+| Australia 2025 Otway release | NOPTA Acreage Release Areas 2025 | 5 (their areas add up to 24,676 km², matching NOPTA's published areas) |
 
 `bidrounds blocks fetch <folder>` downloads them again. The `Update block outlines (pull request)` GitHub workflow does the same on GitHub's servers and opens a pull request with the new files, so every change is reviewed before it reaches `main`. Each block records where its outline comes from in `geometry_source`:
 

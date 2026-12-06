@@ -97,7 +97,9 @@ def test_shipped_blocks_match_round_records(rounds):
     per_round = pd.Series([f["properties"]["round_id"] for f in fc["features"]]).value_counts()
     recorded = rounds.set_index("round_id")["blocks_awarded"]
     for rid, n in per_round.items():          # BOEM "received bids" layers vs the sale results
-        assert n == recorded[rid], rid
+        if rid.startswith("USA-BBG"):
+            assert n == recorded[rid], rid
+    assert per_round["AUS-OTWAY2025"] == 5    # NOPTA 2025 release areas
     f = fc["features"][0]
     assert f["geometry"]["type"] in ("Polygon", "MultiPolygon")
     assert {"block_id", "source_layer", "retrieved", "round_name", "source_url"} <= set(f["properties"])
