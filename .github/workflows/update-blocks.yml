@@ -32,6 +32,13 @@ jobs:
         run: bidrounds --as-of "$(date +%F)" webmap docs/webmap/index.html
       - name: Refresh coverage pages (README summary, docs/BLOCK_OUTLINES.md, figures)
         run: python examples/coverage_report.py
+      - name: Run the tests on the fetched data
+        # GitHub does not run CI on pull requests opened with the workflow token, so test here
+        # and put the result in the pull request description.
+        run: |
+          pip install -e ".[dev]" > /dev/null
+          if pytest -q > test_report.txt 2>&1; then echo "TESTS=passed" >> "$GITHUB_ENV"; else echo "TESTS=FAILED" >> "$GITHUB_ENV"; fi
+          tail -5 test_report.txt
       - name: Open a pull request if anything changed
         env:
           GH_TOKEN: ${{ github.token }}
@@ -49,6 +56,8 @@ jobs:
           git push origin "$branch"
           {
             echo "Automated fetch of official block outlines. Review before merging."
+            echo
+            echo "Tests on this data: **$TESTS** ($(tail -1 test_report.txt))"
             echo
             echo '```'
             cat fetch_report.txt
