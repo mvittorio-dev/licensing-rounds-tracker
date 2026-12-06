@@ -89,10 +89,10 @@ from bidrounds.availability import REASONS, outline_status
 from bidrounds.blocks import load_round_blocks
 
 av = outline_status(rounds, load_round_blocks(rounds=rounds)).merge(rounds[["round_id", "country", "round_name"]])
-shown = av["outline_status"].isin(["official_gis", "pdf_coordinates", "mixed"])
+shown = av["outline_status"].isin(["official_gis", "pdf_coordinates", "map_digitised", "mixed"])
 summary = av["outline_label"].value_counts()
 orows = ["| Round | Country | Block outlines | Why not / notes | Open sources found |", "|---|---|---|---|---|"]
-order = {k: i for i, k in enumerate(["official_gis", "mixed", "pdf_coordinates", "pending_review", *REASONS, "not_checked"])}
+order = {k: i for i, k in enumerate(["official_gis", "mixed", "pdf_coordinates", "map_digitised", "pending_review", *REASONS, "not_checked"])}
 for _, r in av.assign(o=av["outline_status"].map(order)).sort_values(["o", "country", "round_id"]).iterrows():
     links = " ".join(f"[{i + 1}]({u})" for i, u in enumerate(x for x in r.open_sources.split(" ; ") if x))
     label = r.outline_label + (f" ({r.n_blocks})" if r.n_blocks else "")

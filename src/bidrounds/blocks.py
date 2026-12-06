@@ -175,8 +175,9 @@ def probe(url: str, fields=(), opener=None) -> str:
 def fetch_feed(feed: dict, opener=None):
     """Download one round's blocks from its official source (see data/block_feeds.json).
 
-    ``type`` is "arcgis_rest" (default), "file", "pdf_coordinates" or "graticular" (Australian
-    block numbers transcribed from a gazette, see ``graticular.py``). The result records
+    ``type`` is "arcgis_rest" (default), "file", "pdf_coordinates", "graticular" (Australian
+    block numbers transcribed from a gazette, see ``graticular.py``) or "map_digitised"
+    (approximate outlines traced from an official map image, see ``mapdigitise.py``). The result records
     where the geometry came from in ``geometry_source``: "official_gis" for a regulator's
     GIS layer or file, "pdf_coordinates" for outlines this app rebuilt from coordinates
     printed in an official PDF.
@@ -194,6 +195,23 @@ def fetch_feed(feed: dict, opener=None):
         out["block_status"] = feed.get("block_status", "")
         out["source"] = feed.get("source", "")
         out["source_layer"] = feed["url"]
+        out["retrieved"] = pd.Timestamp.now(tz="UTC").strftime("%Y-%m-%d")
+        return out
+    if kind == "map_digitised":
+        from .mapdigitise import from_feed as traced
+        g = traced(feed)
+        if g.empty:
+            raise RuntimeError(f"{feed['round_id']}: {'; '.join(g.attrs.get('rejected', [])) or 'nothing traced'}")
+        out = standardize(g, "block_id", feed["round_id"], None)
+        for c in ("n_vertices", "error_km", "accuracy_note", "area_check"):
+            if c in g:
+                out[c] = g[c].to_numpy()
+        out["geometry_source"] = "map_digitised"
+        out["source_map"] = feed["url"]
+        out["block_status"] = feed.get("block_status", "")
+        out["source"] = feed.get("source", "")
+        out["source_layer"] = feed["url"]
+        out.attrs["rejected"] = g.attrs.get("rejected", [])
         out["retrieved"] = pd.Timestamp.now(tz="UTC").strftime("%Y-%m-%d")
         return out
     if kind == "pdf_coordinates":
@@ -265,7 +283,7 @@ def fetch_blocks(out_dir, round_ids=None, opener=None, simplify_m: float = 50.0)
             continue
         try:
             g = fetch_feed(f, opener)
-            if f.get("type", "arcgis_rest") not in ("pdf_coordinates", "graticular"):
+            if f.get("type", "arcgis_rest") not in ("pdf_coordinates", "graticular", "map_digitised"):
                 if simplify_m:
                     g["geometry"] = g.to_crs(EQUAL_AREA).simplify(simplify_m).to_crs("EPSG:4326")
                 # Official layers (and simplification) can leave self-touching rings; repair them so

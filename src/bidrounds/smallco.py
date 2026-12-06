@@ -41,7 +41,7 @@ def shortlist(rounds: pd.DataFrame, as_of=None, min_prep_days: int = 45, outline
     terms = load_entry_terms().set_index("round_id")
     shown = set()
     if outlines is not None:
-        shown = set(outlines.loc[outlines["outline_status"].isin(["official_gis", "pdf_coordinates", "mixed"]),
+        shown = set(outlines.loc[outlines["outline_status"].isin(["official_gis", "pdf_coordinates", "map_digitised", "mixed"]),
                                  "round_id"])
     rows = []
     for _, r in live.iterrows():
