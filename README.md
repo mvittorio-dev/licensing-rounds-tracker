@@ -21,7 +21,7 @@ Every country is drawn. Colours show how each country awards oil and gas acreage
 | Rounds recorded (2025-2027) | 137 in 59 countries |
 | Rounds from official sources | 74 (others from trade press, marked `secondary`) |
 | Rounds open or announced | 26 open, 14 announced |
-| Rounds with block outlines on the map | 6 (2618 blocks); 20 more awaiting review |
+| Rounds with block outlines on the map | 26 (3179 blocks); 0 more awaiting review |
 | Rounds without public outlines | 111, each with the reason and the open sources found: see [docs/BLOCK_OUTLINES.md](docs/BLOCK_OUTLINES.md) |
 <!-- coverage:end -->
 
