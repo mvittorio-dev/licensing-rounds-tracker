@@ -30,7 +30,7 @@ _DATE = re.compile(r"^\d{4}-\d{2}(-\d{2})?$")
 
 def parse_partial_date(value):
     """Return (Timestamp, precision) for 'YYYY-MM-DD' or 'YYYY-MM'; (NaT, None) if empty."""
-    if value is None or (isinstance(value, float) and pd.isna(value)) or str(value).strip() == "":
+    if value is None or (pd.api.types.is_scalar(value) and pd.isna(value)) or str(value).strip() == "":
         return pd.NaT, None
     s = str(value).strip()
     if not _DATE.match(s):
