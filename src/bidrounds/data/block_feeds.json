@@ -1,28 +1,259 @@
 [
-  {"round_id": "USA-BBG1", "url": "https://services5.arcgis.com/g7OtfotLzNoMMSUp/arcgis/rest/services/SaleBBG1Bids/FeatureServer/0", "where": "1=1",
-   "id_field": "AC_LAB", "block_status": "received bids",
-   "keep": {"AREA_CODE": "area_code", "PROT_NUMBER": "protraction", "BLOCK_LAB": "block_number", "NUMBIDS": "bids_received"},
-   "source": "BOEM lease sale BBG1 bids layer (BOEM ArcGIS Online organisation)"},
-  {"round_id": "USA-BBG2", "url": "https://services5.arcgis.com/g7OtfotLzNoMMSUp/arcgis/rest/services/SaleBBG2Bids/FeatureServer/0", "where": "1=1",
-   "id_field": "AC_LAB", "block_status": "received bids",
-   "keep": {"AREA_CODE": "area_code", "PROT_NUMBER": "protraction", "BLOCK_LAB": "block_number", "NUMBIDS": "bids_received"},
-   "source": "BOEM lease sale BBG2 bids layer (BOEM ArcGIS Online organisation)"},
-  {"round_id": "USA-BBG3", "url": "https://services5.arcgis.com/g7OtfotLzNoMMSUp/arcgis/rest/services/SaleBBG3Bids/FeatureServer/0", "where": "1=1",
-   "id_field": "AC_LAB", "block_status": "received bids",
-   "keep": {"AREA_CODE": "area_code", "PROT_NUMBER": "protraction", "BLOCK_LAB": "block_number", "NUMBIDS": "bids_received"},
-   "source": "BOEM/MMA lease sale BBG3 bids layer (BOEM ArcGIS Online organisation)"},
-  {"round_id": "NOR-APA2025", "url": "https://factmaps.sodir.no/api/rest/services/Factmaps/FactMapsWGS84/MapServer/620",
-   "where": "ApaRoundNameEN='APA2025'", "id_field": "blockName", "block_status": "offered",
-   "keep": {"quadrantNumber": "quadrant", "blockNumber": "block_number", "dateApplicationDeadline": "application_deadline",
-            "stratigraphical": "stratigraphical", "z_from": "z_from", "z_to": "z_to"},
-   "source": "Norwegian Offshore Directorate FactMaps, layer 620 'Announced blocks hst'"},
-  {"round_id": "NOR-APA2026", "url": "https://factmaps.sodir.no/api/rest/services/Factmaps/FactMapsWGS84/MapServer/620",
-   "where": "ApaRoundNameEN='APA2026'", "id_field": "blockName", "block_status": "offered",
-   "keep": {"quadrantNumber": "quadrant", "blockNumber": "block_number", "dateApplicationDeadline": "application_deadline",
-            "stratigraphical": "stratigraphical", "z_from": "z_from", "z_to": "z_to"},
-   "source": "Norwegian Offshore Directorate FactMaps, layer 620 'Announced blocks hst'"},
-  {"round_id": "AUS-OTWAY2025", "url": "https://gis.spatial.nopta.gov.au/gis/rest/services/Public/Acreage_Release_Areas/FeatureServer/0",
-   "where": "1=1", "id_field": "Area_Name", "block_status": "offered",
-   "keep": {"Area_KM2": "official_area_km2", "Bids_Open": "bids_open", "Bids_Close": "bids_close"},
-   "source": "NOPTA Acreage Release Areas 2025 (supplied by Geoscience Australia)"}
+ {
+  "round_id": "USA-BBG1",
+  "url": "https://services5.arcgis.com/g7OtfotLzNoMMSUp/arcgis/rest/services/SaleBBG1Bids/FeatureServer/0",
+  "where": "1=1",
+  "id_field": "AC_LAB",
+  "block_status": "received bids",
+  "keep": {
+   "AREA_CODE": "area_code",
+   "PROT_NUMBER": "protraction",
+   "BLOCK_LAB": "block_number",
+   "NUMBIDS": "bids_received"
+  },
+  "source": "BOEM lease sale BBG1 bids layer (BOEM ArcGIS Online organisation)"
+ },
+ {
+  "round_id": "USA-BBG2",
+  "url": "https://services5.arcgis.com/g7OtfotLzNoMMSUp/arcgis/rest/services/SaleBBG2Bids/FeatureServer/0",
+  "where": "1=1",
+  "id_field": "AC_LAB",
+  "block_status": "received bids",
+  "keep": {
+   "AREA_CODE": "area_code",
+   "PROT_NUMBER": "protraction",
+   "BLOCK_LAB": "block_number",
+   "NUMBIDS": "bids_received"
+  },
+  "source": "BOEM lease sale BBG2 bids layer (BOEM ArcGIS Online organisation)"
+ },
+ {
+  "round_id": "USA-BBG3",
+  "url": "https://services5.arcgis.com/g7OtfotLzNoMMSUp/arcgis/rest/services/SaleBBG3Bids/FeatureServer/0",
+  "where": "1=1",
+  "id_field": "AC_LAB",
+  "block_status": "received bids",
+  "keep": {
+   "AREA_CODE": "area_code",
+   "PROT_NUMBER": "protraction",
+   "BLOCK_LAB": "block_number",
+   "NUMBIDS": "bids_received"
+  },
+  "source": "BOEM/MMA lease sale BBG3 bids layer (BOEM ArcGIS Online organisation)"
+ },
+ {
+  "round_id": "NOR-APA2025",
+  "url": "https://factmaps.sodir.no/api/rest/services/Factmaps/FactMapsWGS84/MapServer/620",
+  "where": "ApaRoundNameEN='APA2025'",
+  "id_field": "blockName",
+  "block_status": "offered",
+  "keep": {
+   "quadrantNumber": "quadrant",
+   "blockNumber": "block_number",
+   "dateApplicationDeadline": "application_deadline",
+   "stratigraphical": "stratigraphical",
+   "z_from": "z_from",
+   "z_to": "z_to"
+  },
+  "source": "Norwegian Offshore Directorate FactMaps, layer 620 'Announced blocks hst'"
+ },
+ {
+  "round_id": "NOR-APA2026",
+  "url": "https://factmaps.sodir.no/api/rest/services/Factmaps/FactMapsWGS84/MapServer/620",
+  "where": "ApaRoundNameEN='APA2026'",
+  "id_field": "blockName",
+  "block_status": "offered",
+  "keep": {
+   "quadrantNumber": "quadrant",
+   "blockNumber": "block_number",
+   "dateApplicationDeadline": "application_deadline",
+   "stratigraphical": "stratigraphical",
+   "z_from": "z_from",
+   "z_to": "z_to"
+  },
+  "source": "Norwegian Offshore Directorate FactMaps, layer 620 'Announced blocks hst'"
+ },
+ {
+  "round_id": "AUS-OTWAY2025",
+  "url": "https://gis.spatial.nopta.gov.au/gis/rest/services/Public/Acreage_Release_Areas/FeatureServer/0",
+  "where": "1=1",
+  "id_field": "Area_Name",
+  "block_status": "offered",
+  "keep": {
+   "Area_KM2": "official_area_km2",
+   "Bids_Open": "bids_open",
+   "Bids_Close": "bids_close"
+  },
+  "source": "NOPTA Acreage Release Areas 2025 (supplied by Geoscience Australia)"
+ },
+ {
+  "round_id": "GRC-HEREMA2025",
+  "type": "pdf_coordinates",
+  "url": "https://eur-lex.europa.eu/eli/C/2025/3335/oj/eng/pdf",
+  "notation": "dms",
+  "order": "lon_lat",
+  "crs": "EPSG:4326",
+  "block_pattern": "^\\s*(South of Crete \\d|South of the Peloponnese|A2)\\b",
+  "block_status": "offered",
+  "source": "EUR-Lex, Official Journal of the European Union C/2025/3335 (HEREMA notice; WGS 84 corner coordinates)"
+ },
+ {
+  "round_id": "POL-R7-2025",
+  "type": "pdf_coordinates",
+  "url": "https://eur-lex.europa.eu/eli/C/2025/3002/oj/eng/pdf",
+  "notation": "projected",
+  "order": "y_x",
+  "crs": "EPSG:2180",
+  "thousands": " ",
+  "single_block": "Gostyń",
+  "point_range": [
+   1,
+   7
+  ],
+  "start": "(?i)III\\.?\\s*.*?\\n",
+  "stop": "(?i)\\n\\s*IV\\b",
+  "block_status": "offered",
+  "source": "EUR-Lex, Official Journal of the European Union C/2025/3002 (Poland 7th round, PL-1992 coordinates; X = northing)"
+ },
+ {
+  "round_id": "POL-DUNAJEC2025",
+  "type": "pdf_coordinates",
+  "url": "https://eur-lex.europa.eu/eli/C/2025/5530/oj/eng/pdf",
+  "notation": "projected",
+  "order": "y_x",
+  "crs": "EPSG:2180",
+  "thousands": " ",
+  "single_block": "Dunajec",
+  "point_range": [
+   1,
+   18
+  ],
+  "accuracy_extra": "Outer boundary only (points 1-18): the three exclusion areas listed as points 19-44 are not subtracted.",
+  "block_status": "offered",
+  "source": "EUR-Lex, Official Journal of the European Union C/2025/5530 (Dunajec area, PL-1992 coordinates)"
+ },
+ {
+  "round_id": "HRV-ONSHORE2025",
+  "type": "pdf_coordinates",
+  "url": "https://azu.hr/media/oryhkzuu/tender-documentation_onshore_open-door_eng_2025.pdf",
+  "pages": [
+   23,
+   24,
+   25,
+   26,
+   27,
+   28,
+   29,
+   30
+  ],
+  "notation": "projected",
+  "order": "x_y",
+  "crs": "EPSG:3765",
+  "thousands": ".",
+  "block_pattern": "Exploration Block\\s+([A-Z]{2,3}-\\d{2}(?:/\\d)?)",
+  "expected_area_km2": {
+   "DR-02/2": 1732.91,
+   "SZH-01": 1361.38,
+   "SA-10/1": 1848.56
+  },
+  "accuracy_extra": "Points marked * lie on the state border as published.",
+  "block_status": "offered",
+  "source": "Croatian Hydrocarbon Agency (AZU) onshore tender documentation 2025, Annex 3 (HTRS96/TM)"
+ },
+ {
+  "round_id": "BGR-HANTERVEL2024",
+  "type": "pdf_coordinates",
+  "url": "https://eur-lex.europa.eu/eli/C/2024/3850/oj/eng/pdf",
+  "notation": "dms",
+  "order": "lon_lat",
+  "crs": "EPSG:4326",
+  "single_block": "1-26 Khan Tervel",
+  "point_range": [
+   1,
+   7
+  ],
+  "block_status": "offered",
+  "source": "EUR-Lex, Official Journal of the European Union C/2024/3850 (Block 1-26 Khan Tervel, WGS84)"
+ },
+ {
+  "round_id": "UKR-PSA2025",
+  "type": "pdf_coordinates",
+  "url": "https://mev.gov.ua/sites/default/files/2025-09/konkursna-dokumentaciya.pdf",
+  "pages": [
+   16,
+   17,
+   18
+  ],
+  "notation": "dms",
+  "order": "lat_lon",
+  "crs": "EPSG:4326",
+  "block_pattern": "(Рава-Руськ\\w*|Відно-Калуськ\\w*|Південно-Богородчанськ\\w*|Рожинськ\\w*|Межигірськ\\w*|Тершівськ\\w*)",
+  "expected_area_km2": {},
+  "accuracy_extra": "The document does not state the datum (Ukrainian practice is SK-42 or USK-2000); plotted as WGS84, which can shift outlines by up to about 100 m.",
+  "block_status": "offered",
+  "source": "Ministry of Energy of Ukraine, PSA tender documentation (Mezhyhirska area), section 2.2"
+ },
+ {
+  "round_id": "UKR-PSA2025",
+  "type": "pdf_coordinates",
+  "url": "https://mev.gov.ua/sites/default/files/2025-09/svichanska-kd_200825dgs.pdf",
+  "pages": [
+   17
+  ],
+  "notation": "dms",
+  "order": "lat_lon",
+  "crs": "EPSG:4326",
+  "single_block": "Svichanska",
+  "accuracy_extra": "The document does not state the datum (Ukrainian practice is SK-42 or USK-2000); plotted as WGS84, which can shift outlines by up to about 100 m.",
+  "block_status": "offered",
+  "source": "Ministry of Energy of Ukraine, PSA tender documentation (Svichanska area), section 6.2"
+ },
+ {
+  "round_id": "LBN-LR3",
+  "type": "pdf_coordinates",
+  "url": "https://faolex.fao.org/docs/pdf/leb165725.pdf",
+  "notation": "decimal",
+  "order": "lon_lat",
+  "crs": "EPSG:4326",
+  "block_pattern": "BLOCK\\s*(\\d{1,2})\\s*-\\s*COORDINATES",
+  "accuracy_extra": "Source is a scanned decree; check vertices against the UTM 36N columns in the same table.",
+  "block_status": "offered",
+  "source": "Lebanon Council of Ministers Decree 42/2017 (offshore block delineation), via FAOLEX"
+ },
+ {
+  "round_id": "AGO-LPT2023KON13",
+  "type": "pdf_coordinates",
+  "url": "https://lex.ao/docs/presidente-da-republica/2026/decreto-presidencial-n-o-10-26-de-08-de-janeiro/",
+  "notation": "dms",
+  "order": "lat_lon",
+  "crs": "EPSG:4326",
+  "single_block": "KON 13",
+  "accuracy_extra": "Decree gives coordinates on the Angolan RSAO13 datum (printed 'RSA013'); plotted as WGS84, difference is well under 10 m.",
+  "block_status": "awarded",
+  "source": "Angola presidential decree awarding KON 13 (Anexo A), via lex.ao"
+ },
+ {
+  "round_id": "AGO-LPT2023REM",
+  "type": "pdf_coordinates",
+  "url": "https://lex.ao/docs/presidente-da-republica/2025/decreto-presidencial-n-o-270-25-de-19-de-dezembro/",
+  "notation": "dms",
+  "order": "lat_lon",
+  "crs": "EPSG:4326",
+  "single_block": "KON 14",
+  "accuracy_extra": "Decree gives coordinates on the Angolan RSAO13 datum (printed 'RSA013'); plotted as WGS84, difference is well under 10 m.",
+  "block_status": "awarded",
+  "source": "Angola presidential decree awarding KON 14 (Anexo A), via lex.ao"
+ },
+ {
+  "round_id": "AGO-LPT2023REM",
+  "type": "pdf_coordinates",
+  "url": "https://lex.ao/docs/presidente-da-republica/2026/decreto-presidencial-n-o-8-26-de-08-de-janeiro/",
+  "notation": "dms",
+  "order": "lat_lon",
+  "crs": "EPSG:4326",
+  "single_block": "KON 3",
+  "accuracy_extra": "Decree gives coordinates on the Angolan RSAO13 datum (printed 'RSA013'); plotted as WGS84, difference is well under 10 m.",
+  "block_status": "awarded",
+  "source": "Angola presidential decree awarding KON 3 (Anexo A), via lex.ao"
+ }
 ]

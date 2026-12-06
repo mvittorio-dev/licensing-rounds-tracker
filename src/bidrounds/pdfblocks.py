@@ -29,9 +29,9 @@ from __future__ import annotations
 
 import re
 
-_CORE = r"""(?P<deg>\d{1,3})\s*(?:°|º|˚|d|\s)\s*
+_CORE = r"""(?P<deg>\d{1,3})\s*(?:°|º|˚|o(?=\s*\d)|d|\s)\s*
         (?P<min>\d{1,2}(?:[.,]\d+)?)\s*(?:'|′|’|m)?\s*
-        (?:(?P<sec>\d{1,2}(?:[.,]\d+)?)\s*(?:"|″|”|''|s)?)?"""
+        (?:(?P<sec>\d{1,2}(?:[.,]\d+)?)\s*(?:"|″|”|''|’’|s)?)?"""
 _DMS_PREFIX = re.compile(r"(?P<hem>[NSEW])\s*" + _CORE, re.X)    # N 33 10 00
 _DMS_SUFFIX = re.compile(_CORE + r"\s*(?P<hem>[NSEW])?", re.X)    # 33°10'00"N
 _DEC = re.compile(r"[-+]?\d{1,3}[.,]\d{3,}")
@@ -40,6 +40,15 @@ _PROJ = re.compile(r"\d{5,7}(?:[.,]\d+)?")
 
 def _num(s: str) -> float:
     return float(s.replace(",", "."))
+
+
+def normalise_numbers(line: str, thousands: str | None) -> str:
+    """Remove thousands separators ("458 612,86" or "5.137.121,94") so numbers parse."""
+    if thousands in (" ", "."):
+        sep = re.escape(thousands)
+        rx = re.compile(r"(?<![\d,.])\d{1,3}(?:" + sep + r"\d{3})+(?:,\d+)?(?![\d])")
+        line = rx.sub(lambda m: m.group(0).replace(thousands, ""), line)
+    return line
 
 
 _INDEX = re.compile(r"^\s*(?:P|Pt\.?|Point)?\s*\d{1,3}[.)]?\s+(?=[NSEW]?\s*\d{1,3}\s*[°º˚\s]\s*\d)")
@@ -84,16 +93,49 @@ def coordinate_pair(line: str, notation: str, order: str):
     nums = [_num(x) for x in pat.findall(line)]
     if len(nums) < 2:
         return None
-    a, b = nums[-2], nums[-1]          # tables often start with a point number
-    return (b, a) if order == "lat_lon" else (a, b)
+    a, b = (nums[0], nums[1]) if notation == "decimal" else (nums[-2], nums[-1])
+    return (b, a) if order in ("lat_lon", "y_x") else (a, b)
 
 
-def parse_blocks(text: str, block_pattern: str, notation: str = "dms", order: str = "lat_lon"):
-    """Map block id -> list of (x, y) vertices from plain text extracted from a PDF."""
-    blocks, current = {}, None
-    pat = re.compile(block_pattern)
+def section(text: str, start: str | None = None, stop: str | None = None) -> str:
+    """The part of ``text`` after the first match of ``start`` and before ``stop``."""
+    if start:
+        m = re.search(start, text)
+        text = text[m.end():] if m else ""
+    if stop:
+        m = re.search(stop, text)
+        text = text[:m.start()] if m else text
+    return text
+
+
+def parse_blocks(text: str, block_pattern: str | None, notation: str = "dms", order: str = "lat_lon",
+                 thousands: str | None = None, single_block: str | None = None,
+                 point_range: tuple | None = None):
+    """Map block id -> list of (x, y) vertices from plain text extracted from a PDF.
+
+    ``single_block`` names the only block when the document has one table without a
+    heading. ``point_range`` keeps only vertices whose leading point number is in range
+    (e.g. the outer boundary when exclusion areas follow).
+    """
+    blocks = {single_block: []} if single_block else {}
+    seen = {}                 # vertex labels already read per block (tables are often repeated)
+    current = single_block
+    pat = re.compile(block_pattern) if block_pattern else None
     for line in text.splitlines():
-        m = pat.search(line)
+        label = None
+        if notation != "dms":     # a leading vertex number ("1", "12*", "3.") is a label, not a coordinate
+            lm = re.match(r"\s*(\d{1,3})\*?[.)]?\s+(?=\S)", line)
+            if lm and len(re.findall(r"\d", line[lm.end():])) >= 8:
+                label, line = int(lm.group(1)), line[lm.end():]
+        line = normalise_numbers(line, thousands)
+        if point_range:
+            m = re.match(r"\s*(\d{1,3})\*?\b", line) if label is None else None
+            num = label if label is not None else (int(m.group(1)) if m else None)
+            if num is not None and not (point_range[0] <= num <= point_range[1]):
+                continue
+            if num is None and current is not None and single_block:
+                continue
+        m = pat.search(line) if pat else None
         if m:
             current = m.group(1).strip()
             blocks.setdefault(current, [])
@@ -106,6 +148,10 @@ def parse_blocks(text: str, block_pattern: str, notation: str = "dms", order: st
             continue
         xy = coordinate_pair(line, notation, order)
         if xy:
+            key = (round(xy[0], 7), round(xy[1], 7))
+            if key in seen.setdefault(current, set()):   # closing vertex or a repeated table
+                continue
+            seen[current].add(key)
             blocks[current].append(xy)
     return blocks
 
@@ -132,10 +178,23 @@ def polygons(blocks: dict, crs: str = "EPSG:4326"):
     return gdf
 
 
+def html_text(content: bytes) -> str:
+    """Visible text of an HTML page, one table row or paragraph per line."""
+    import html as _html
+    t = content.decode("utf-8", "replace")
+    t = re.sub(r"(?is)<(script|style).*?</\1>", " ", t)
+    t = re.sub(r"(?i)</(tr|p|div|li|h\d)>|<br\s*/?>", "\n", t)
+    t = re.sub(r"(?i)</t[dh]>", "  ", t)
+    t = re.sub(r"<[^>]+>", " ", t)
+    return "\n".join(re.sub(r"[ \t\xa0]+", " ", _html.unescape(x)).strip() for x in t.splitlines())
+
+
 def pdf_text(path_or_bytes, pages=None) -> str:
     """Text of the given 1-based pages (all pages if None), via pdfplumber."""
     import io
     import pdfplumber
+    if isinstance(path_or_bytes, (bytes, bytearray)) and not bytes(path_or_bytes[:5]).startswith(b"%PDF"):
+        return html_text(bytes(path_or_bytes))
     src = io.BytesIO(path_or_bytes) if isinstance(path_or_bytes, (bytes, bytearray)) else path_or_bytes
     out = []
     with pdfplumber.open(src) as pdf:
@@ -147,13 +206,21 @@ def pdf_text(path_or_bytes, pages=None) -> str:
 
 def from_pdf(feed: dict, content: bytes):
     """Build the block GeoDataFrame for one ``pdf_coordinates`` feed from the PDF bytes."""
-    text = pdf_text(content, feed.get("pages"))
-    blocks = parse_blocks(text, feed["block_pattern"], feed.get("notation", "dms"), feed.get("order", "lat_lon"))
+    text = section(pdf_text(content, feed.get("pages")), feed.get("start"), feed.get("stop"))
+    blocks = parse_blocks(text, feed.get("block_pattern"), feed.get("notation", "dms"), feed.get("order", "lat_lon"),
+                          feed.get("thousands"), feed.get("single_block"),
+                          tuple(feed["point_range"]) if feed.get("point_range") else None)
     g = polygons(blocks, feed.get("crs", "EPSG:4326"))
+    expected = feed.get("expected_area_km2") or {}
+    if expected and len(g):
+        area = g.to_crs("EPSG:6933").area / 1e6
+        g["area_check"] = [f"{a:.1f} km2 vs published {expected[b]}" if b in expected else ""
+                           for b, a in zip(g.block_id, area)]
     g["geometry_source"] = "pdf_coordinates"
     g["source_pdf"] = feed["url"]
     g["source_pages"] = ",".join(str(p) for p in feed.get("pages") or [])
     g["crs_published"] = feed.get("crs", "EPSG:4326")
     g["accuracy_note"] = ("Generated by licensing-rounds-tracker from the corner coordinates printed in the "
-                          "official PDF; exact to the published coordinates, straight edges between them.")
+                          "official document; exact to the published coordinates, straight edges between them. "
+                          + feed.get("accuracy_extra", ""))
     return g

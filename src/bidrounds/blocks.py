@@ -166,8 +166,10 @@ def fetch_feed(feed: dict, opener=None):
         if g.empty:
             raise RuntimeError(f"{feed['round_id']}: no blocks parsed from {feed['url']}")
         out = standardize(g, "block_id", feed["round_id"], None)
-        for c in ("geometry_source", "source_pdf", "source_pages", "crs_published", "accuracy_note", "n_vertices"):
-            out[c] = g[c].to_numpy()
+        for c in ("geometry_source", "source_pdf", "source_pages", "crs_published", "accuracy_note", "n_vertices",
+                  "area_check"):
+            if c in g:
+                out[c] = g[c].to_numpy()
         out["block_status"] = feed.get("block_status", "")
         out["source"] = feed.get("source", "")
         out["source_layer"] = feed["url"]
@@ -198,25 +200,32 @@ def fetch_feed(feed: dict, opener=None):
 def fetch_blocks(out_dir, round_ids=None, opener=None, simplify_m: float = 50.0) -> pd.DataFrame:
     """Fetch every configured feed (or only ``round_ids``) to ``<out_dir>/<round_id>.geojson``.
 
-    Geometries are simplified by ``simplify_m`` metres (keeps files small enough for the web
-    map; use 0 to keep full detail). Returns a manifest of what was written or what failed.
+    Several feeds may serve one round (e.g. one decree per block); their blocks are combined.
+    Official GIS geometries are simplified by ``simplify_m`` metres to keep files small; outlines
+    built from published coordinates are kept exactly. A round whose feeds all fail keeps its
+    previous file. Returns a report with one row per feed.
     """
     import pathlib
     out_dir = pathlib.Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
-    rows = []
+    rows, per_round = [], {}
     for f in _feeds():
         if round_ids and f["round_id"] not in round_ids:
             continue
         try:
             g = fetch_feed(f, opener)
-            if simplify_m:
+            if simplify_m and f.get("type", "arcgis_rest") != "pdf_coordinates":
                 g["geometry"] = g.to_crs(EQUAL_AREA).simplify(simplify_m).to_crs("EPSG:4326")
-            path = out_dir / f"{f['round_id']}.geojson"
-            g.to_file(path, driver="GeoJSON", COORDINATE_PRECISION=5)
-            rows.append({"round_id": f["round_id"], "blocks": len(g), "file": path.name, "error": ""})
+            per_round.setdefault(f["round_id"], []).append(g)
+            note = "; ".join(x for x in g.get("area_check", pd.Series(dtype=str)).fillna("") if x)
+            rows.append({"round_id": f["round_id"], "type": f.get("type", "arcgis_rest"), "blocks": len(g),
+                         "error": "", "check": note[:300]})
         except Exception as e:  # keep going; report per feed
-            rows.append({"round_id": f["round_id"], "blocks": 0, "file": "", "error": str(e)[:200]})
+            rows.append({"round_id": f["round_id"], "type": f.get("type", "arcgis_rest"), "blocks": 0,
+                         "error": str(e)[:200], "check": ""})
+    for rid, parts in per_round.items():
+        g = pd.concat(parts, ignore_index=True)
+        g.to_file(out_dir / f"{rid}.geojson", driver="GeoJSON", COORDINATE_PRECISION=6)
     return pd.DataFrame(rows)
 
 
