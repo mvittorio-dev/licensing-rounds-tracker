@@ -1,11 +1,14 @@
 # Downloads official block outlines (GIS layers, files, and coordinate tables in PDFs) for
 # the feeds in src/bidrounds/data/block_feeds.json, rebuilds the web map, and opens a pull
 # request with the changes for review. Nothing is written to main without a merge.
+# Runs every Monday and whenever block_feeds.json changes; opens a pull request only if something changed.
 # Needs: Settings > Actions > General > "Allow GitHub Actions to create and approve pull requests".
 name: Update block outlines (pull request)
 
 on:
   workflow_dispatch:
+  schedule:
+    - cron: "17 6 * * 1"   # every Monday, 06:17 UTC
   push:
     branches: [main]
     paths: ["src/bidrounds/data/block_feeds.json"]
