@@ -1,6 +1,6 @@
 # Coverage by country
 
-Data checked up to 2026-12-06. 159 of the 177 countries on the map are verified, plus 7 too small to draw at this scale (166 verified in all, 72 from an official source); 137 rounds are recorded (74 from official sources, the rest from trade press, marked `secondary`).
+Data checked up to 2026-12-06. 159 of the 177 countries on the map are verified, plus 7 too small to draw at this scale (166 verified in all, 67 from an official source); 137 rounds are recorded (74 from official sources, the rest from trade press, marked `secondary`).
 
 The status column is a short summary; see `src/bidrounds/data/countries.csv` for the full text and notes.
 
@@ -32,7 +32,7 @@ The status column is a short summary; see `src/bidrounds/data/countries.csv` for
 | Brunei | licensing rounds | BRN-BOLR2025 | [official](https://www.pa.gov.bn/?p=3948) | 2026-12-05 |
 | Bulgaria | licensing rounds | BGR-HANTERVEL2024 | [official](https://www.me.government.bg/en/news/kompaniyata-shel-e-izbrana-da-tarsi-i-prouchva-neft-i-priroden-gaz-v-blok-1-26-han-tervel-3551.html) | 2026-12-05 |
 | Burkina Faso | not yet verified | - | not yet verified | 2026-12-05 |
-| Burundi | open door / permanent offer | - | [official](https://eapce25.eac.int/index.php/exploration/exploration-burundi) | 2026-12-05 |
+| Burundi | open door / permanent offer | - | [secondary](https://eapce25.eac.int/index.php/exploration/exploration-burundi) | 2026-12-05 |
 | Cambodia | open door / permanent offer | - | [official](https://mme.gov.kh/strategic-sectors/petroleum/permits-and-licenses/upstream-activities) | 2026-12-05 |
 | Cameroon | licensing rounds | CMR-LR2026, CMR-BR2026B | [secondary](https://www.spglobal.com/energy/en/news-research/latest-news/crude-oil/101326-cameroon-launches-oil-bid-round-in-effort-to-double-production) | 2026-12-05 |
 | Canada | mixed | CAN-NL2025, CAN-NL2026, CAN-NS25-1P, CAN-AB2025, CAN-AB2026, CAN-SK2526, CAN-SK2627, CAN-BC2025, CAN-BC2026, CAN-MB2025, CAN-MB2026 | [official](https://www.cnlopb.ca/exploration/issuance/) | 2026-12-05 |
@@ -50,7 +50,7 @@ The status column is a short summary; see `src/bidrounds/data/countries.csv` for
 | Côte d'Ivoire | direct negotiation | - | [secondary](https://www.energy-pedia.com/news/cote-divoire/petrobras-submits-a-declaration-of-interest-for-exploratory-blocks-in-cote-divoire-200073) | 2026-12-05 |
 | DR Congo | licensing rounds | COD-LR2025 | [secondary](https://acp.cd/economie/rdc-cinquante-deux-blocs-petroliers-sains-prets-pour-lexploration-ministre-des-hydrocarbures/) | 2026-12-05 |
 | Denmark | moratorium / no new licences | - | [official](https://ens.dk/en/energy-sources/licences-oil-and-gas) | 2026-12-05 |
-| Djibouti | open door / permanent offer | - | [official](https://faolex.fao.org/docs/pdf/dji60817.pdf) | 2026-12-05 |
+| Djibouti | open door / permanent offer | - | [secondary](https://faolex.fao.org/docs/pdf/dji60817.pdf) | 2026-12-05 |
 | Dominican Republic | licensing rounds | DOM-R2 | [secondary](https://diariolibre.com/economia/energia/2025/08/31/rd-contrata-con-empresa-para-la-exploracion-de-hidrocarburos/3229337) | 2026-12-05 |
 | Ecuador | licensing rounds | ECU-INTRA3, ECU-ROE2026 | [secondary](https://www.primicias.ec/economia/empresas-ofertas-campos-tetete-sur-lumbaqui-ronda-intracampos-sucumbios-inversion-128138/) | 2026-12-05 |
 | Egypt | licensing rounds | EGY-EGAS2024, EGY-EGPC-EUG2025, EGY-GANOPE2025, EGY-EUG2026 | [official](https://egas.com.eg/bid-round) | 2026-12-05 |
@@ -65,14 +65,14 @@ The status column is a short summary; see `src/bidrounds/data/countries.csv` for
 | Fiji | open door / permanent offer | - | [official](https://pacliirms.paclii.org/fj/legis/consol_act/paea439) | 2026-12-05 |
 | Finland | not yet verified | - | not yet verified | 2026-12-05 |
 | France | moratorium / no new licences | - | [secondary](https://cms.law/fr/fra/a-la-une/loi-hydrocarbures-et-actualite-miniere) | 2026-12-05 |
-| French Southern and Antarctic Lands | moratorium / no new licences | - | [official](https://faolex.fao.org/docs/pdf/Fra172273.pdf) | 2026-12-05 |
+| French Southern and Antarctic Lands | moratorium / no new licences | - | [secondary](https://faolex.fao.org/docs/pdf/Fra172273.pdf) | 2026-12-05 |
 | Gabon | direct negotiation | - | [secondary](https://www.spglobal.com/energy/en/news-research/latest-news/crude-oil/101226-gabon-in-talks-with-more-iocs-on-offshore-exploration-after-sector-rejig-official) | 2026-12-05 |
 | Georgia | mixed | - | [official](https://www.gogc.ge/en/article/production-sharing-agreement-signed-between-gogc-state-agency-of-oil-and-gas-and-an-indian-company/626) | 2026-12-06 |
 | Germany | open door / permanent offer | - | [official](https://www.lbeg.niedersachsen.de/download/92403/Merkblatt_fuer_die_Erteilung_und_Bearbeitung_von_Bergbauberechtigungen_fuer_Kohlenwasserstoffe_in_Niedersachsen_Hamburg_Bremen_und_Schleswig-Holstein.pdf) | 2026-12-05 |
 | Ghana | mixed | - | [secondary](https://www.trade.gov/market-intelligence/ghana-new-oil-blocks) | 2026-12-05 |
 | Greece | mixed | GRC-HEREMA2025 | [official](https://eur-lex.europa.eu/eli/C/2025/3335/oj) | 2026-12-05 |
 | Greenland | moratorium / no new licences | - | [secondary](https://www.newsweek.com/greenland-casts-doubt-trump-linked-oil-firms-drilling-schedule-12317875) | 2026-12-05 |
-| Guatemala | licensing rounds | - | [official](https://faolex.fao.org/docs/pdf/gua141594.pdf) | 2026-12-05 |
+| Guatemala | licensing rounds | - | [secondary](https://faolex.fao.org/docs/pdf/gua141594.pdf) | 2026-12-05 |
 | Guinea | direct negotiation | - | [secondary](https://www.spglobal.com/energy/en/news-research/latest-news/crude-oil/060326-italys-eni-wins-exploration-rights-for-oil-gas-blocks-off-guinea) | 2026-12-05 |
 | Guinea-Bissau | direct negotiation | - | [secondary](https://www.spglobal.com/energy/en/news-research/latest-news/crude-oil/110325-chevron-eyes-first-mover-advantage-with-guinea-bissau-exploration-deal) | 2026-12-06 |
 | Guyana | licensing rounds | GUY-LR2022 | [official](https://dpi.gov.gy/guyana-inks-rich-block-s7-oil-deal-with-ghanas-cybele-energy) | 2026-12-05 |
@@ -122,7 +122,7 @@ The status column is a short summary; see `src/bidrounds/data/countries.csv` for
 | Netherlands | mixed | - | [official](https://www.nlog.nl/sites/default/files/2026-09/vergunningenepkwst_mutaties20260901nl.pdf) | 2026-12-05 |
 | New Caledonia | moratorium / no new licences | - | [secondary](https://outremers360.com/bassin-pacifique-appli/nouvelle-caledonie-le-congres-confirme-linterdiction-de-lexploitation-miniere-des-fonds-marins-pour-50-ans-en-seconde-lecture) | 2026-12-05 |
 | New Zealand | mixed | - | [official](https://www.nzpam.govt.nz/permits/petroleum/block-offer) | 2026-12-05 |
-| Nicaragua | direct negotiation | - | [official](https://nicaragua.justia.com/nacionales/acuerdos-presidenciales/autorizar-al-ministerio-de-energia-y-minas-mem-para-que-proceda-a-negociar-la-celebracion-de-contratos-de-exploracion-y-explotacion/gdoc) | 2026-12-05 |
+| Nicaragua | direct negotiation | - | [secondary](https://nicaragua.justia.com/nacionales/acuerdos-presidenciales/autorizar-al-ministerio-de-energia-y-minas-mem-para-que-proceda-a-negociar-la-celebracion-de-contratos-de-exploracion-y-explotacion/gdoc) | 2026-12-05 |
 | Niger | direct negotiation | - | [secondary](https://www.africanews.com/2026/11/30/niger-blocks-operations-of-chinese-oil-giant-subsidiaries/) | 2026-12-06 |
 | Nigeria | licensing rounds | NGA-LR2025, NGA-LR2026 | [official](https://www.nuprc.gov.ng/media/news/da615e788349024b8e175e3f) | 2026-12-05 |
 | North Korea | not yet verified | - | not yet verified | 2026-12-05 |
@@ -144,7 +144,7 @@ The status column is a short summary; see `src/bidrounds/data/countries.csv` for
 | Republic of the Congo | mixed | COG-LR2025 | [secondary](https://worldoil.com/news/2025/4/29/congo-s-hydrocarbons-minister-to-advance-licensing-round-gas-agenda-at-aew-2025/) | 2026-12-05 |
 | Romania | licensing rounds | - | [secondary](https://www.energynomics.ro/en/?p=138934) | 2026-12-05 |
 | Russia | licensing rounds | RUS-ROSNEDRA2025 | [official](https://rosnedra.gov.ru/upload/iblock/e93/h2f6zh1it3y71kkf3hhnaxpla81hhe7w.pdf) | 2026-12-05 |
-| Rwanda | not yet verified | - | [official](https://eapce25.eac.int/index.php/exploration/exploration-rwanda) | 2026-12-05 |
+| Rwanda | not yet verified | - | [secondary](https://eapce25.eac.int/index.php/exploration/exploration-rwanda) | 2026-12-05 |
 | Saudi Arabia | no upstream licensing | - | [secondary](https://www.meed.com/saudi-arabia-formalises-aramco-concession-agreement/) | 2026-12-05 |
 | Senegal | mixed | SEN-AR2026 | [official](https://www.vie-publique.sn/docs/b2d6e2ac-0463-43fc-9337-ac4a5e6821d7/octroi-et-gestion-des-permis-petroliers-senegal.pdf) | 2026-12-05 |
 | Serbia | licensing rounds | - | [secondary](https://ceelegalmatters.com/oil-gas-2024/oil-gas-serbia-2024) | 2026-12-05 |

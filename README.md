@@ -16,8 +16,9 @@ Every country is drawn. Colours show how each country awards oil and gas acreage
 |---|---|
 | Data checked up to | **2026-12-06** |
 | Countries on the map | 177 (all of them are drawn) |
-| Countries verified | 166 (72 from an official source); 7 of them are too small to be drawn as outlines at the map scale |
+| Countries verified | 166 (67 from an official source); 7 of them are too small to be drawn as outlines at the map scale |
 | Countries not yet verified | 18 (hatched on the maps) |
+| How to apply | official procedure link for 54 countries: see [docs/APPLYING.md](docs/APPLYING.md) and [docs/BEFORE_YOU_APPLY.md](docs/BEFORE_YOU_APPLY.md) |
 | Rounds recorded (2025-2027) | 137 in 59 countries |
 | Rounds from official sources | 74 (others from trade press, marked `secondary`) |
 | Rounds open or announced | 26 open, 14 announced |
@@ -30,6 +31,8 @@ Regional maps: [Europe](docs/figures/coverage_europe.png) · [Africa and the Mid
 ![coverage: Europe](docs/figures/coverage_europe.png)
 
 ![coverage charts](docs/figures/coverage_charts.png)
+
+**Thinking of applying for a licence?** Each country lists the official application procedure, when applications are possible and what to verify, with every source labelled *official* or *secondary*: see [docs/APPLYING.md](docs/APPLYING.md) and read [docs/BEFORE_YOU_APPLY.md](docs/BEFORE_YOU_APPLY.md) first. This tracker is not an official source; always confirm with the licensing authority.
 
 **How complete and how current is it?** Each country row and each round carries a source link, a `source_type` (`official` for the regulator or ministry, `secondary` for trade press) and a `last_verified` date. The numbers above are recomputed from the data by `examples/coverage_report.py`, so they always match the files. Rounds move quickly (deadlines get extended, results come out late), so treat anything older than a few weeks as needing a re-check; `bidrounds status` flags rounds whose dates imply a newer status than the one last reported. Updates are welcome as pull requests (see [Contributing a round](#contributing-a-round)).
 

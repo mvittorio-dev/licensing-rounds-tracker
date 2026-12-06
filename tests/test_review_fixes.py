@@ -173,3 +173,14 @@ def test_disabled_feed_is_reported_not_fetched(monkeypatch, tmp_path):
     monkeypatch.setattr(blocks, "_feeds", lambda: [{"round_id": "X", "url": "https://example.org", "disabled": "why"}])
     rep = blocks.fetch_blocks(tmp_path, opener=lambda u: pytest.fail("no download"))
     assert rep.error.iloc[0] == "disabled: why" and not list(tmp_path.iterdir())
+
+
+def test_country_procedure_columns_and_checks():
+    from bidrounds.countries import PROCEDURE_COLUMNS, load_countries, validate_countries
+    c = load_countries()
+    assert all(col in c for col in PROCEDURE_COLUMNS)
+    assert validate_countries(c) == []
+    bad = c.copy()
+    i = bad.index[bad.acreage_system != "not yet verified"][0]
+    bad.loc[i, ["application_timing", "timing_source_url", "procedure_official_url"]] = ["any time", "", ""]
+    assert any("application_timing needs a source" in x for x in validate_countries(bad))

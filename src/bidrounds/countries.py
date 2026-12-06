@@ -21,13 +21,21 @@ SYSTEM_COLORS = {"licensing rounds": "#2b8cbe", "open door / permanent offer": "
                  "not yet verified": "#ffffff"}
 COLUMNS = ["country", "iso3", "acreage_system", "regulator", "terrain", "status_summary",
            "round_ids", "source_url", "source_type", "notes", "last_verified"]
+# How to apply: the official procedure page, when applications are possible, and how to check
+# the official information before applying. Blank means not found / not checked.
+PROCEDURE_COLUMNS = ["procedure_official_url", "procedure_official_title", "procedure_secondary_url",
+                     "procedure_secondary_title", "application_timing", "timing_source_url",
+                     "how_to_verify", "procedure_notes", "procedure_checked"]
 
 
 def load_countries(path=None) -> pd.DataFrame:
     if path is None:
         path = resources.files("bidrounds").joinpath("data/countries.csv")
     df = pd.read_csv(path, dtype=str, keep_default_na=False)
-    return df[COLUMNS]
+    for c in PROCEDURE_COLUMNS:
+        if c not in df:
+            df[c] = ""
+    return df[COLUMNS + PROCEDURE_COLUMNS]
 
 
 def validate_countries(df: pd.DataFrame, rounds: pd.DataFrame | None = None) -> list[str]:
@@ -41,6 +49,12 @@ def validate_countries(df: pd.DataFrame, rounds: pd.DataFrame | None = None) -> 
             continue
         if not r.source_url.startswith("https://"):
             issues.append(f"{r.iso3}: source_url must be https")
+        for col in ("procedure_official_url", "procedure_secondary_url", "timing_source_url"):
+            v = r.get(col, "")
+            if v and not v.startswith(("https://", "http://")):
+                issues.append(f"{r.iso3}: {col} must be a web address")
+        if r.get("application_timing") and not (r.get("timing_source_url") or r.get("procedure_official_url")):
+            issues.append(f"{r.iso3}: application_timing needs a source")
         if r.source_type not in ("official", "secondary"):
             issues.append(f"{r.iso3}: source_type must be official or secondary")
         if rounds is not None:
@@ -95,11 +109,11 @@ def country_features(df: pd.DataFrame, all_countries: bool = True) -> dict:
             continue
         seen.add(r["iso3"])
         feats.append({"type": "Feature", "id": r["iso3"], "geometry": f["geometry"],
-                      "properties": {k: r[k] for k in COLUMNS}})
+                      "properties": {k: r.get(k, "") for k in COLUMNS + PROCEDURE_COLUMNS}})
     if all_countries:
         for iso, f in outl.items():
             if iso not in seen:
-                props = {k: "" for k in COLUMNS} | {"country": f["properties"]["name"], "iso3": iso,
+                props = {k: "" for k in COLUMNS + PROCEDURE_COLUMNS} | {"country": f["properties"]["name"], "iso3": iso,
                                                      "acreage_system": "not yet verified"}
                 feats.append({"type": "Feature", "id": iso, "geometry": f["geometry"], "properties": props})
     return {"type": "FeatureCollection", "features": feats}

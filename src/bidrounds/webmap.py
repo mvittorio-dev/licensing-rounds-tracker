@@ -190,12 +190,23 @@ function blockPopup(p) {
    <table>${rows({country: r.country, authority: r.authority, status: r.status, bid_deadline: r.bid_deadline,
                   award_date: r.award_date, regime: r.regime, source_url: r.source_url})}</table></div>`;
 }
+function applyBox(p) {
+  if (!p.procedure_official_url && !p.procedure_secondary_url && !p.application_timing && !p.how_to_verify) return '';
+  const a = (u, t) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t || u)}</a>`;
+  return `<h3 style="margin-top:6px">How to apply</h3><table>`
+    + (p.procedure_official_url ? `<tr><td class="k">official procedure</td><td>${a(p.procedure_official_url, p.procedure_official_title)}</td></tr>`
+                                : `<tr><td class="k">official procedure</td><td>no official page found</td></tr>`)
+    + (p.procedure_secondary_url ? `<tr><td class="k">secondary guide</td><td>${a(p.procedure_secondary_url, p.procedure_secondary_title)} <i>(not official)</i></td></tr>` : '')
+    + (p.application_timing ? `<tr><td class="k">when</td><td>${esc(p.application_timing)}${p.timing_source_url ? ' (' + a(p.timing_source_url, 'source') + ')' : ''}</td></tr>` : '')
+    + (p.how_to_verify ? `<tr><td class="k">verify first</td><td>${esc(p.how_to_verify)}</td></tr>` : '')
+    + `<tr><td class="k">checked</td><td>${esc(p.procedure_checked || '')}. First-pass link found by web search, page not yet reviewed. Always confirm with the regulator before applying.</td></tr></table>`;
+}
 const systems = L.geoJSON(STATUS, {
   style: f => ({color: '#888', weight: 0.5, dashArray: f.properties.acreage_system === 'not yet verified' ? '3 3' : null, fillColor: SYS_COLORS[f.properties.acreage_system] || '#eee', fillOpacity: 0.55}),
   onEachFeature: (f, l) => { const p = f.properties;
     l.bindPopup(`<div class="pop"><h3>${esc(p.country)}</h3><table>${rows({acreage_system: p.acreage_system,
       regulator: p.regulator, terrain: p.terrain, status: p.status_summary, rounds: (p.round_ids || '').replace(/;/g, ', '),
-      notes: p.notes, source_type: p.source_type, last_verified: p.last_verified, source_url: p.source_url})}</table></div>`, {maxWidth: 400});
+      notes: p.notes, source_type: p.source_type, last_verified: p.last_verified, source_url: p.source_url})}</table>${applyBox(p)}</div>`, {maxWidth: 420});
     l.bindTooltip(`${esc(p.country)}: ${esc(p.acreage_system)}`, {sticky: true}); }
 }).addTo(map);
 L.control.layers({'Natural Earth (offline)': outline, 'OpenStreetMap (online)': osm},

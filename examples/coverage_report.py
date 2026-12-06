@@ -108,6 +108,32 @@ for _, r in av.assign(o=av["outline_status"].map(order)).sort_values(["o", "coun
     + "\n\n**What the reasons mean**\n\n" + "\n".join(f"- **{lab}**: {txt}" for lab, txt in REASONS.values())
     + "\n\n" + "\n".join(orows) + "\n", encoding="utf-8")
 
+# How to apply, country by country
+arows = ["| Country | How acreage is awarded | When applications are possible | Official procedure | Secondary guide | Checked |",
+         "|---|---|---|---|---|---|"]
+def _cell(t):
+    return str(t).replace("|", "/").replace("\n", " ")
+napply = 0
+for _, c in countries.sort_values("country").iterrows():
+    off = f"[{_cell(c.procedure_official_title) or 'official page'}]({c.procedure_official_url})" if c.procedure_official_url else "not found"
+    sec = f"[{_cell(c.procedure_secondary_title) or 'guide'}]({c.procedure_secondary_url}) (not official)" if c.procedure_secondary_url else ""
+    when = _cell(c.application_timing) + (f" ([source]({c.timing_source_url}))" if c.timing_source_url else "")
+    napply += bool(c.procedure_official_url)
+    arows.append(f"| {c.country} | {c.acreage_system} | {when} | {off} | {sec} | {c.procedure_checked} |")
+vrows = [f"- **{c.country}**: {_cell(c.how_to_verify)}" for _, c in countries.sort_values("country").iterrows()
+         if c.how_to_verify]
+(DOCS / "APPLYING.md").write_text(
+    "# How to apply for a licence, country by country\n\n"
+    "**Status of this table (6 Dec 2026): first pass.** The links were found by web search and chosen from the "
+    "search results' titles and addresses; the pages themselves have not yet been read and checked. Treat every "
+    "entry as a pointer to verify, not as a confirmed fact. Countries with no entry were not reached in this pass.\n\n"
+    "Not official and not legal advice: read [BEFORE_YOU_APPLY.md](BEFORE_YOU_APPLY.md) first and confirm every "
+    "detail with the licensing authority. *Official procedure* links go to a ministry, regulator, national oil "
+    "company, official gazette or legislation portal; *secondary guide* links (law firms, trade press) are pointers "
+    f"only. {napply} of {len(countries)} countries have an official procedure link; blank or 'not found' means none "
+    "was found on the check date.\n\n" + "\n".join(arows)
+    + "\n\n## What to verify, by country\n\n" + "\n".join(vrows) + "\n", encoding="utf-8")
+
 # README summary block between markers
 block = (f"<!-- coverage:start -->\n"
          f"| | |\n|---|---|\n"
@@ -116,6 +142,8 @@ block = (f"<!-- coverage:start -->\n"
          f"| Countries verified | {cov['countries_verified']} ({cov['countries_official_source']} from an official source); "
          f"{cov['countries_verified_not_drawn']} of them are too small to be drawn as outlines at the map scale |\n"
          f"| Countries not yet verified | {cov['countries_not_verified']} (hatched on the maps) |\n"
+         f"| How to apply | official procedure link for {napply} countries: see [docs/APPLYING.md](docs/APPLYING.md) and "
+         f"[docs/BEFORE_YOU_APPLY.md](docs/BEFORE_YOU_APPLY.md) |\n"
          f"| Rounds recorded (2025-2027) | {cov['rounds']} in {cov['countries_with_rounds']} countries |\n"
          f"| Rounds from official sources | {cov['rounds_official_source']} (others from trade press, marked `secondary`) |\n"
          f"| Rounds open or announced | {int(st.get('open', 0))} open, {int(st.get('announced', 0))} announced |\n"
