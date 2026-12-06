@@ -237,9 +237,15 @@ def quality_gate(g, feed: dict):
     bbox = feed.get("bbox")
     keep, why, checks = [], [], []
     for i, (bid, geom, a) in enumerate(zip(g.block_id, wgs.geometry, area)):
-        n = len(geom.exterior.coords) - 1 if geom is not None and not geom.is_empty else 0
         reason = ""
-        if n < feed.get("min_vertices", 3):
+        if geom is None or geom.is_empty or geom.geom_type != "Polygon":
+            n = 0
+            reason = "outline does not form a single ring (corner order not understood)"
+        else:
+            n = len(geom.exterior.coords) - 1
+        if reason:
+            pass
+        elif n < feed.get("min_vertices", 3):
             reason = f"only {n} corners parsed"
         elif not geom.is_valid:
             reason = "self-intersecting outline (corner order not understood)"
@@ -253,6 +259,11 @@ def quality_gate(g, feed: dict):
         if reason:
             why.append(f"{bid}: {reason}")
     g = g.assign(area_check=checks)
+    total = feed.get("expected_total_km2")
+    if total and len(g):
+        got = float(area[keep].sum())
+        if abs(got - total) > tol * total:
+            return g.iloc[0:0], why + [f"all blocks: total {got:.1f} km2 vs {total} km2 published for the whole area"]
     return g[keep].reset_index(drop=True), why
 
 

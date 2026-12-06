@@ -64,3 +64,10 @@ def test_greek_alpha_block_id_and_quality_gate():
     assert len(g) == 1 and not rejected
     g, rejected = quality_gate(polygons(b), {"expected_area_km2": {"A2": 10.0}})
     assert g.empty and "published" in rejected[0]
+
+
+def test_total_area_gate_rejects_merged_sub_polygons():
+    from bidrounds.pdfblocks import quality_gate
+    b = {"a": [(23.0, 49.0), (23.1, 49.0), (23.1, 49.1), (23.0, 49.1)]}
+    g, rejected = quality_gate(polygons(b), {"expected_total_km2": 1515.61})
+    assert g.empty and "whole area" in rejected[-1]

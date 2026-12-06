@@ -169,7 +169,7 @@
   "order": "x_y",
   "crs": "EPSG:3765",
   "thousands": ".",
-  "block_pattern": "Exploration\\s+Block\\s+([A-ZŠČĆŽĐ]{2,3}\\s*[-–‐‑]\\s*\\d{2}(?:\\s*/\\s*\\d)?)",
+  "block_pattern": "(?i)exploration\\s+block\\s+([A-ZŠČĆŽĐ]{2,3}\\s*[-–‐‑]\\s*\\d{2}(?:\\s*/\\s*\\d)?)",
   "expected_area_km2": {
    "DR-02/2": 1732.91,
    "SZH-01": 1361.38,
@@ -218,8 +218,7 @@
   "notation": "dms",
   "order": "lat_lon",
   "crs": "EPSG:4326",
-  "block_pattern": "(Рава-Руськ\\w*|Відно-Калуськ\\w*|Південно-Богородчанськ\\w*|Рожинськ\\w*|Межигірськ\\w*|Тершівськ\\w*)",
-  "expected_area_km2": {},
+  "block_pattern": "(Рава[-–‐‑\\s]*Руськ\\w*|Відно[-–‐‑\\s]*Калуськ\\w*|Південно[-–‐‑\\s]*Богородчанськ\\w*|Рожинськ\\w*|Межигірськ\\w*|Тершівськ\\w*)",
   "accuracy_extra": "The document does not state the datum (Ukrainian practice is SK-42 or USK-2000); plotted as WGS84, which can shift outlines by up to about 100 m.",
   "block_status": "offered",
   "source": "Ministry of Energy of Ukraine, PSA tender documentation (Mezhyhirska area), section 2.2",
@@ -228,7 +227,8 @@
    44,
    40.3,
    52.5
-  ]
+  ],
+  "expected_total_km2": 1515.61
  },
  {
   "round_id": "UKR-PSA2025",
