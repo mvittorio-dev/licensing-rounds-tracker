@@ -37,21 +37,49 @@ def _basemap(ax):
     ax.set_xticks([]); ax.set_yticks([])
 
 
-def world_map(df, path=None, title="Licensing rounds and lease sales"):
-    """Rounds as points coloured by status; marker size grows with blocks offered or awarded."""
+def _country_systems(ax, countries):
+    from .countries import SYSTEM_COLORS, country_features
+    from matplotlib.patches import Patch
+    fc = country_features(countries)
+    for f in fc["features"]:
+        g = f["geometry"]
+        polys = g["coordinates"] if g["type"] == "MultiPolygon" else [g["coordinates"]]
+        system = f["properties"]["acreage_system"]
+        c = SYSTEM_COLORS.get(system, "#fff")
+        ax.add_collection(PatchCollection([Polygon(p[0], closed=True) for p in polys], facecolor=c,
+                                          edgecolor="#8a8a8a", lw=0.3, alpha=0.8,
+                                          hatch="////" if system == "not yet verified" else None))
+    present = {f["properties"]["acreage_system"] for f in fc["features"]}
+    return [Patch(facecolor=SYSTEM_COLORS[k], edgecolor="#8a8a8a", alpha=0.8, label=k,
+                  hatch="////" if k == "not yet verified" else None) for k in SYSTEM_COLORS if k in present]
+
+
+def world_map(df, path=None, title="Licensing rounds and lease sales", countries=None,
+              extent=(-180, 180, -60, 85), figsize=(12, 6.2), note=None):
+    """Rounds as points coloured by status; marker size grows with blocks offered or awarded.
+
+    With ``countries`` (see ``countries.load_countries``), countries are shaded by how they
+    award acreage.
+    """
     pts = round_points(df)
-    fig, ax = plt.subplots(figsize=(12, 6.2))
+    fig, ax = plt.subplots(figsize=figsize)
     _basemap(ax)
+    ax.set_xlim(extent[0], extent[1]); ax.set_ylim(extent[2], extent[3])
+    sys_handles = _country_systems(ax, countries) if countries is not None else []
     size = pts[["blocks_offered", "blocks_awarded"]].max(axis=1).fillna(10).clip(5, 200)
     for status, color in COLORS.items():
         sel = pts["status"] == status
         if sel.any():
             ax.scatter(pts.loc[sel, "lon"], pts.loc[sel, "lat"], s=20 + size[sel] * 1.5, c=color,
                        alpha=0.8, edgecolor="white", lw=0.8, label=status, zorder=3)
-    ax.legend(title="Status", loc="lower left", fontsize=8, title_fontsize=9, frameon=True)
+    leg = ax.legend(title="Round status", loc="lower left", fontsize=8, title_fontsize=9, frameon=True)
+    if sys_handles:
+        ax.add_artist(leg)
+        ax.legend(handles=sys_handles, title="Country: how acreage is awarded", loc="upper center",
+                  bbox_to_anchor=(0.5, -0.02), fontsize=7.5, title_fontsize=8, ncol=4, frameon=False)
     ax.set_title(title, fontsize=12)
-    ax.text(178, -58, "Basemap: Natural Earth. Point positions are approximate round areas, not block outlines.",
-            ha="right", fontsize=7, color="#555")
+    ax.text(0.995, 0.005, note or "Basemap: Natural Earth. Points mark the approximate area of each round, not block outlines.",
+            transform=ax.transAxes, ha="right", va="bottom", fontsize=7, color="#555")
     fig.tight_layout()
     if path:
         fig.savefig(path, dpi=130, bbox_inches="tight")

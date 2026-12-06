@@ -34,7 +34,8 @@ with pd.option_context("display.width", 140, "display.float_format", "{:.2f}".fo
     print(series_trend(df, "USA-BBG").to_string(index=False))
     print("\nBy country:\n", country_summary(df).to_string())
 
-timeline(df, as_of, out / "timeline.png")
+timeline(df, as_of, out / "timeline.png", live_only=True,
+         title="Open, announced and recently closed rounds: launch to bid deadline (red line = today)")
 (out / "dashboard.html").write_text(build_html(df, as_of), encoding="utf-8")
 (out / "rounds.ics").write_text(to_ics(df), newline="")
 export(build_layer(as_of=as_of), out / "licensing_rounds.geojson")

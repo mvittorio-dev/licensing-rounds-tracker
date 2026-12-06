@@ -31,6 +31,7 @@ def main(argv=None):
     ex = sub.add_parser("export", help="write map layers for ArcGIS Pro / QGIS / GeoLibre")
     ex.add_argument("folder")
     ex.add_argument("--format", default="geojson", choices=["geojson", "gpkg", "parquet", "fgb"])
+    sub.add_parser("countries", help="how each country awards acreage (table)")
     mp = sub.add_parser("map", help="world map of rounds (PNG)")
     mp.add_argument("out")
     pl = sub.add_parser("plan", help="bid-pipeline milestones from your tracker CSV")
@@ -63,6 +64,13 @@ def main(argv=None):
     df = load_rounds(a.data)
     if a.cmd == "validate":
         issues = validate(df)
+        try:
+            from .countries import load_countries, validate_countries
+            c = load_countries()
+            issues += validate_countries(c, df)
+            print(f"{len(c)} countries checked")
+        except FileNotFoundError:
+            pass
         print("\n".join(issues) if issues else f"OK: {len(df)} rounds pass validation")
         return 1 if issues else 0
     if a.cmd == "status":
@@ -82,9 +90,20 @@ def main(argv=None):
             out = export(gis_layers.build_layer(layer["id"], a.data, a.as_of),
                          pathlib.Path(a.folder) / f"{layer['id']}.{a.format}")
             print(out)
+    elif a.cmd == "countries":
+        from .countries import load_countries
+        c = load_countries()
+        with pd.option_context("display.width", 200, "display.max_colwidth", 70, "display.max_rows", 500):
+            print(c[["country", "acreage_system", "regulator", "round_ids"]].to_string(index=False))
+        print("\n" + c.acreage_system.value_counts().to_string())
     elif a.cmd == "map":
         from .maps import world_map
-        world_map(with_status(df, a.as_of), a.out); print(a.out)
+        from .countries import load_countries
+        try:
+            c = load_countries()
+        except FileNotFoundError:
+            c = None
+        world_map(with_status(df, a.as_of), a.out, countries=c); print(a.out)
     elif a.cmd == "plan":
         from . import pipeline
         tr = pipeline.load(a.tracker)

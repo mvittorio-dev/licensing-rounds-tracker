@@ -5,9 +5,34 @@ A tracker of oil and gas licensing rounds and lease sales around the world, onsh
 ![CI](https://github.com/mvittorio-dev/licensing-rounds-tracker/actions/workflows/ci.yml/badge.svg)
 ![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)
 
-![web map: rounds](docs/figures/webmap_world.png)
+## Coverage at a glance
+
+![coverage: world](docs/figures/coverage_world.png)
+
+Every country is drawn. Colours show how each country awards oil and gas acreage; points are the licensing rounds, lease sales and acreage releases recorded for 2025-2027. Hatched countries have not been verified yet, which is not the same as "no licensing": they are on the list for the next update.
+
+<!-- coverage:start -->
+| | |
+|---|---|
+| Data checked up to | **2026-12-05** |
+| Countries on the map | 177 (all of them are drawn) |
+| Countries verified | 147 (67 from an official source) |
+| Countries not yet verified | 30 (hatched on the maps) |
+| Rounds recorded (2025-2027) | 137 in 59 countries |
+| Rounds from official sources | 74 (others from trade press, marked `secondary`) |
+| Rounds open or announced | 26 open, 14 announced |
+<!-- coverage:end -->
+
+Regional maps: [Europe](docs/figures/coverage_europe.png) · [Africa and the Middle East](docs/figures/coverage_africa_mideast.png) · [the Americas](docs/figures/coverage_americas.png) · [Asia and the Pacific](docs/figures/coverage_asia_pacific.png). The full country-by-country list, with the source for each, is in [docs/COVERAGE.md](docs/COVERAGE.md).
+
+![coverage: Europe](docs/figures/coverage_europe.png)
+
+![coverage charts](docs/figures/coverage_charts.png)
+
+**How complete and how current is it?** Each country row and each round carries a source link, a `source_type` (`official` for the regulator or ministry, `secondary` for trade press) and a `last_verified` date. The numbers above are recomputed from the data by `examples/coverage_report.py`, so they always match the files. Rounds move quickly (deadlines get extended, results come out late), so treat anything older than a few weeks as needing a re-check; `bidrounds status` flags rounds whose dates imply a newer status than the one last reported. Updates are welcome as pull requests (see [Contributing a round](#contributing-a-round)).
 
 ![timeline](docs/figures/timeline.png)
+
 
 ## Background
 
@@ -15,9 +40,12 @@ Licensing rounds decide who explores where for the next decade. The information 
 
 This repository keeps a small, auditable dataset in which every row links to its source, says whether that source is official or secondary, and records when it was last checked. Anyone, from a policy analyst or journalist to a student, can see the overall picture and check each number against its source.
 
-## What is in the dataset (status: 5 December 2026)
+## What is in the dataset
 
-24 rounds in 13 countries, covering 2025–2027: Norway APA 2025/2026; the US Gulf "Big Beautiful Gulf" lease sales 1–3; Brazil's Open Acreage concession and production-sharing cycles; Nigeria 2025; Libya's first round since 2007; Algeria 2026; India OALP-X / XI and the special CBM round; Bangladesh 2026; Sri Lanka 2026; Indonesia 2026 phases I–II; Malaysia MBR 2026; three Australian releases; Cameroon 2025–26.
+Two tables, both in `src/bidrounds/data/`:
+
+- `rounds.csv`: one row per licensing round, bid round, lease sale or acreage release launched, open, closed or awarded from January 2025, plus rounds officially announced for 2027. The numbers are in the coverage table above. For large recurring programmes (US onshore federal sales, Canadian provincial land sales, Russian subsoil auctions) a row covers a quarter, a year or a province, as its notes explain, so adding those rows together can double-count.
+- `countries.csv`: one row per country with how it awards acreage (licensing rounds, open door or permanent offer, direct negotiation, mixed, moratorium, or no upstream licensing), the regulator, a two-sentence status, its rounds and a source. See [docs/COVERAGE.md](docs/COVERAGE.md).
 
 Each row includes launch, bid deadline and results dates; blocks offered and awarded; companies; bids; high bids or signature bonus; regime; and terrain. Rules the data follows:
 
@@ -50,9 +78,11 @@ bidrounds dashboard rounds.html      # single-file offline dashboard with source
 
 `bidrounds webmap rounds_map.html` writes one HTML file that works offline (Leaflet and the Natural Earth basemap are embedded; an OpenStreetMap background can be switched on when online). A copy is in [`docs/webmap/index.html`](docs/webmap/index.html): download it and open it in a browser, or enable GitHub Pages on the `docs` folder to host it.
 
-- Zoomed out, each round is a point coloured by status. Click it for the full record and the source link.
+- Zoomed out, every country is shaded by how it awards acreage (click for regulator, status and source), and each round is a point coloured by status (click for the full record and the source link).
 - From zoom level 5, the block polygons appear. Click a block for its own attributes (block id, area, bids received, protraction or quadrant, depth limits where the regulator gives them), the regulator layer it came from, the retrieval date, and the round's authority, deadline, status and source.
 - The side table lists the blocks in view; click a row to zoom to that block. The visible blocks can be downloaded as GeoJSON.
+
+![web map: world](docs/figures/webmap_world.png)
 
 ![web map: blocks](docs/figures/webmap_blocks.png)
 

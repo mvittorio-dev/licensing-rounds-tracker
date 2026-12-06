@@ -20,6 +20,16 @@ def status_as_of(row, as_of) -> str:
         return "closed"
     if not pd.isna(row["launch_date"]) and row["launch_date"] > as_of:
         return "announced"
+    reported = row.get("status_reported")
+    # Dates cannot move a round past what was reported when the deciding date is missing:
+    # results reported without a date, a closing reported without a deadline, or a round
+    # announced without a launch date.
+    if reported == "awarded" and pd.isna(row["award_date"]):
+        return "awarded"
+    if reported == "closed" and pd.isna(row["bid_deadline"]):
+        return "closed"
+    if pd.isna(row["launch_date"]) and pd.isna(row["bid_deadline"]) and reported == "announced":
+        return "announced"
     return "open"
 
 

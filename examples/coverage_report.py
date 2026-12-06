@@ -1,0 +1,100 @@
+"""Coverage report: world and regional maps, completeness charts, and the README summary.
+
+    python examples/coverage_report.py            # figures in docs/figures, docs/COVERAGE.md, README block
+    python examples/coverage_report.py --quick    # same, into a temp folder (CI)
+
+Every country on the map is shown. Countries not yet checked against an official or
+reputable source are hatched as "not yet verified", so a blank area is never mistaken for
+"no licensing".
+"""
+import pathlib
+import sys
+import tempfile
+
+import matplotlib
+
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+import pandas as pd
+
+from bidrounds import load_rounds, with_status
+from bidrounds.countries import SYSTEM_COLORS, coverage, load_countries
+from bidrounds.maps import world_map
+
+quick = "--quick" in sys.argv
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+FIG = pathlib.Path(tempfile.mkdtemp()) if quick else ROOT / "docs" / "figures"
+DOCS = FIG if quick else ROOT / "docs"
+AS_OF = "2026-12-05"
+
+rounds = with_status(load_rounds(), AS_OF)
+countries = load_countries()
+cov = coverage(countries, rounds)
+stamp = f"Data checked up to {cov['last_verified']}"
+
+REGIONS = {
+    "world": ((-180, 180, -58, 84), (13, 7.4), "All countries"),
+    "europe": ((-25, 45, 34, 72), (10, 8.2), "Europe"),
+    "africa_mideast": ((-20, 65, -36, 40), (10, 8.6), "Africa and the Middle East"),
+    "americas": ((-170, -30, -56, 75), (9, 9.5), "The Americas"),
+    "asia_pacific": ((60, 180, -48, 56), (11, 7.4), "Asia and the Pacific"),
+}
+for key, (extent, size, label) in REGIONS.items():
+    if quick and key != "world":
+        continue
+    world_map(rounds, FIG / f"coverage_{key}.png", countries=countries, extent=extent, figsize=size,
+              title=f"Licensing rounds 2025-2027 and how each country awards acreage: {label}",
+              note=f"{stamp}. Hatched = not yet verified. Points = rounds (approximate area). Basemap: Natural Earth.")
+    plt.close("all")
+
+# Completeness charts
+fig, ax = plt.subplots(1, 3, figsize=(15, 4.2))
+sysc = pd.Series(cov["by_system"]).reindex([k for k in SYSTEM_COLORS if k in cov["by_system"]])
+ax[0].barh(sysc.index[::-1], sysc.values[::-1], color=[SYSTEM_COLORS[k] for k in sysc.index[::-1]],
+           edgecolor="#777", hatch=None)
+ax[0].set_title("Countries by acreage system", fontsize=10); ax[0].set_xlabel("countries")
+st = rounds["status"].value_counts().reindex(["announced", "open", "closed", "awarded", "cancelled"]).fillna(0)
+ax[1].bar(st.index, st.values, color=["#7b4fc0", "#1b9e4b", "#d98a1c", "#4a5a80", "#999999"])
+ax[1].set_title("Rounds by status (as of " + AS_OF + ")", fontsize=10); ax[1].set_ylabel("rounds")
+src = pd.crosstab(rounds["country"].map(lambda c: c), rounds["source_type"]).sum()
+ax[2].bar(["countries\nverified", "countries\nofficial source", "rounds\nofficial source", "rounds\ntrade press"],
+          [cov["countries_verified"], cov["countries_official_source"], cov["rounds_official_source"],
+           cov["rounds"] - cov["rounds_official_source"]], color=["#2b8cbe", "#08589e", "#41ab5d", "#c7e9c0"])
+ax[2].set_title("How well it is sourced", fontsize=10)
+for a in ax:
+    a.grid(axis="x" if a is ax[0] else "y", alpha=0.3)
+fig.suptitle(f"Coverage: {cov['countries_verified']} of {cov['countries_on_map']} countries verified, "
+             f"{cov['rounds']} rounds in {cov['countries_with_rounds']} countries. {stamp}.", fontsize=11)
+fig.tight_layout(); fig.savefig(FIG / "coverage_charts.png", dpi=130); plt.close(fig)
+
+# Per-country table
+rows = ["| Country | How acreage is awarded | Rounds in the tracker | Source | Checked |", "|---|---|---|---|---|"]
+for _, c in countries.sort_values("country").iterrows():
+    src = f"[{c.source_type}]({c.source_url})" if c.source_url else "not yet verified"
+    rows.append(f"| {c.country} | {c.acreage_system} | {c.round_ids.replace(';', ', ') or '-'} | {src} | {c.last_verified} |")
+(DOCS / "COVERAGE.md").write_text(
+    f"# Coverage by country\n\n{stamp}. {cov['countries_verified']} of {cov['countries_on_map']} countries on the "
+    f"map are verified ({cov['countries_official_source']} from an official source); {cov['rounds']} rounds are "
+    f"recorded ({cov['rounds_official_source']} from official sources, the rest from trade press, marked "
+    f"`secondary`).\n\nThe status column is a short summary; see `src/bidrounds/data/countries.csv` for the full "
+    f"text and notes.\n\n" + "\n".join(rows) + "\n", encoding="utf-8")
+
+# README summary block between markers
+block = (f"<!-- coverage:start -->\n"
+         f"| | |\n|---|---|\n"
+         f"| Data checked up to | **{cov['last_verified']}** |\n"
+         f"| Countries on the map | {cov['countries_on_map']} (all of them are drawn) |\n"
+         f"| Countries verified | {cov['countries_verified']} ({cov['countries_official_source']} from an official source) |\n"
+         f"| Countries not yet verified | {cov['countries_not_verified']} (hatched on the maps) |\n"
+         f"| Rounds recorded (2025-2027) | {cov['rounds']} in {cov['countries_with_rounds']} countries |\n"
+         f"| Rounds from official sources | {cov['rounds_official_source']} (others from trade press, marked `secondary`) |\n"
+         f"| Rounds open or announced | {int(st.get('open', 0))} open, {int(st.get('announced', 0))} announced |\n"
+         f"<!-- coverage:end -->")
+if not quick:
+    readme = ROOT / "README.md"
+    text = readme.read_text(encoding="utf-8")
+    if "<!-- coverage:start -->" in text:
+        pre, rest = text.split("<!-- coverage:start -->", 1)
+        text = pre + block + rest.split("<!-- coverage:end -->", 1)[1]
+        readme.write_text(text, encoding="utf-8")
+print(block)

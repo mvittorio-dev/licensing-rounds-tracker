@@ -14,8 +14,14 @@ COLORS = {"open": "#1b9e4b", "announced": "#7b4fc0", "closed": "#d98a1c", "award
           "cancelled": "#999999"}
 
 
-def timeline(df: pd.DataFrame, as_of=None, path=None):
+def timeline(df: pd.DataFrame, as_of=None, path=None, live_only: bool = False, title=None):
+    """Gantt-style bars from launch to deadline (or results). ``live_only`` keeps rounds that
+    are open or announced, or whose deadline is within the last 120 days."""
     s = with_status(df, as_of).sort_values("bid_deadline", na_position="last")
+    if live_only:
+        ref = pd.Timestamp(as_of or pd.Timestamp.today())
+        recent = s["bid_deadline"] >= ref - pd.Timedelta(days=120)
+        s = s[s["status"].isin(["open", "announced"]) | recent]
     s = s[~s["bid_deadline"].isna() | ~s["launch_date"].isna()]
     fig, ax = plt.subplots(figsize=(11, 0.34 * len(s) + 1.6))
     for i, (_, r) in enumerate(s.iterrows()):
@@ -33,7 +39,7 @@ def timeline(df: pd.DataFrame, as_of=None, path=None):
     handles = [plt.Rectangle((0, 0), 1, 1, color=c) for c in COLORS.values()][:4]
     ax.legend(handles + [plt.Line2D([], [], marker="D", ls="", color="#222")],
               list(COLORS)[:4] + ["results"], loc="lower left", fontsize=8, ncol=5)
-    ax.set_title("Licensing rounds: launch to bid deadline (red line = status date)")
+    ax.set_title(title or "Licensing rounds: launch to bid deadline (red line = status date)")
     ax.grid(axis="x", alpha=0.3)
     fig.tight_layout()
     if path:

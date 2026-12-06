@@ -23,6 +23,8 @@ AREA_POINTS = {
     "LKA-SL": (8.6, 79.3, "area"),           # Mannar basin
     "AUS-OTWAY": (-38.9, 142.0, "area"),     # offshore Otway basin
     "AUS-NT": (-16.7, 133.5, "area"),        # Beetaloo Sub-basin
+    "STP-": (0.6, 6.0, "area"),              # Sao Tome and Principe EEZ (not in the 1:110m layer)
+    "BRB-": (13.2, -58.5, "area"),           # offshore Barbados (not in the 1:110m layer)
     "AUS-WA": (-25.0, 121.0, "area"),        # Western Australia
 }
 COUNTRY_POINTS = {  # approximate country centres
@@ -33,7 +35,8 @@ COUNTRY_POINTS = {  # approximate country centres
 }
 
 LAYERS = [{"id": "licensing_rounds", "title": "Oil and gas licensing rounds", "geometry": "POINT"},
-          {"id": "licensing_blocks", "title": "Blocks offered or bid in licensing rounds", "geometry": "POLYGON"}]
+          {"id": "licensing_blocks", "title": "Blocks offered or bid in licensing rounds", "geometry": "POLYGON"},
+          {"id": "licensing_countries", "title": "How each country awards oil and gas acreage", "geometry": "POLYGON"}]
 BLOCK_ROUND_FIELDS = ["country", "round_name", "authority", "terrain", "regime", "status",
                       "bid_deadline", "award_date", "source_url"]
 
@@ -44,6 +47,9 @@ def round_points(df: pd.DataFrame) -> pd.DataFrame:
         hit = next((v for k, v in AREA_POINTS.items() if rid.startswith(k)), None)
         if hit is None:
             c = COUNTRY_POINTS.get(iso)
+            if c is None:
+                from .countries import country_centre
+                c = country_centre(iso)
             hit = (c[0], c[1], "country") if c else (None, None, None)
         lat.append(hit[0]); lon.append(hit[1]); kind.append(hit[2])
     out = df.copy()
@@ -79,6 +85,9 @@ def block_features(rounds: pd.DataFrame, folder=None) -> dict:
 
 
 def build_layer(layer_id: str = "licensing_rounds", path=None, as_of=None) -> dict:
+    if layer_id == "licensing_countries":
+        from .countries import country_features, load_countries
+        return country_features(load_countries())
     if layer_id == "licensing_blocks":
         return block_features(with_status(load_rounds(path), as_of))
     if layer_id != "licensing_rounds":

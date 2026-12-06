@@ -87,8 +87,11 @@ def validate(df: pd.DataFrame) -> List[str]:
             issues.append(f"{rid}: bid_deadline before launch_date")
         if not pd.isna(d) and not pd.isna(a) and a < d and r["award_date_precision"] == "day":
             issues.append(f"{rid}: award_date before bid_deadline")
-        if r["status_reported"] == "awarded" and pd.isna(r["award_date"]):
-            issues.append(f"{rid}: status 'awarded' needs award_date")
+        # aggregate rows (e.g. a year of land sales) may be 'awarded' without one award date,
+        # but the notes must then say how the awards are dated
+        if r["status_reported"] == "awarded" and pd.isna(r["award_date"]) \
+                and "award" not in str(r["notes"]).lower():
+            issues.append(f"{rid}: status 'awarded' needs award_date (or notes explaining the awards)")
         if not pd.isna(r["blocks_offered"]) and not pd.isna(r["blocks_awarded"]) \
                 and r["blocks_awarded"] > r["blocks_offered"]:
             issues.append(f"{rid}: more blocks awarded than offered")

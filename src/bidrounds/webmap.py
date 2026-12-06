@@ -42,7 +42,7 @@ def _jsonable(df: pd.DataFrame) -> list[dict]:
 
 
 def build_webmap(rounds: pd.DataFrame, blocks=None, title="Oil and gas licensing rounds",
-                 block_zoom: int = 5) -> str:
+                 block_zoom: int = 5, countries: pd.DataFrame | None = None) -> str:
     pts = round_points(rounds)
     pts = pts[pts["lat"].notna()]
     recs = _jsonable(pts[[c for c in ROUND_FIELDS if c in pts] + ["lat", "lon", "point_type"]
@@ -58,12 +58,21 @@ def build_webmap(rounds: pd.DataFrame, blocks=None, title="Oil and gas licensing
         block_fc = json.loads(bl.to_json(na="drop"))
     else:
         block_fc = {"type": "FeatureCollection", "features": []}
+    from .countries import SYSTEM_COLORS, country_features, load_countries
+    if countries is None:
+        try:
+            countries = load_countries()
+        except FileNotFoundError:
+            countries = None
+    country_fc = country_features(countries) if countries is not None and len(countries) else \
+        {"type": "FeatureCollection", "features": []}
     html = TEMPLATE
     for k, v in {"__TITLE__": title, "__LEAFLET_CSS__": _read("data/vendor/leaflet.css"),
                  "__LEAFLET_JS__": _read("data/vendor/leaflet.js"),
                  "__COUNTRIES__": _read("data/countries_110m.geojson"),
                  "__ROUNDS__": json.dumps(recs), "__BLOCKS__": json.dumps(block_fc),
-                 "__COLORS__": json.dumps(COLORS), "__BLOCK_ZOOM__": str(block_zoom)}.items():
+                 "__COLORS__": json.dumps(COLORS), "__BLOCK_ZOOM__": str(block_zoom),
+                 "__STATUS__": json.dumps(country_fc), "__SYS_COLORS__": json.dumps(SYSTEM_COLORS)}.items():
         html = html.replace(k, v)
     return html
 
@@ -92,7 +101,7 @@ TEMPLATE = r"""<!DOCTYPE html>
  .pop h3{margin:0 0 4px;font-size:13px}
  .pop .k{color:#666;white-space:nowrap}
  .legend{background:#fff;padding:6px 8px;border-radius:4px;box-shadow:0 0 4px #0003;font-size:12px}
- .sw{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px}
+ .sw{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;border:1px solid #999;box-sizing:border-box}
  footer{padding:6px 12px;font-size:11px;color:#666;border-top:1px solid #ddd}
  .leaflet-control-layers-toggle{background-image:none!important;width:auto!important;height:auto!important;padding:4px 8px;font-size:12px;color:#333;text-decoration:none}
  .leaflet-control-layers-toggle:after{content:'Basemap'}
@@ -112,11 +121,12 @@ TEMPLATE = r"""<!DOCTYPE html>
 <script>__LEAFLET_JS__</script>
 <script>
 const COUNTRIES = __COUNTRIES__, ROUNDS = __ROUNDS__, BLOCKS = __BLOCKS__, COLORS = __COLORS__, BLOCK_ZOOM = __BLOCK_ZOOM__;
+const STATUS = __STATUS__, SYS_COLORS = __SYS_COLORS__;
 const byRound = Object.fromEntries(ROUNDS.map(r => [r.round_id, r]));
 const map = L.map('map', {worldCopyJump: true, preferCanvas: true}).setView([20, 10], 2);
 const outline = L.geoJSON(COUNTRIES, {style: {color: '#b9b5aa', weight: 0.6, fillColor: '#eceae4', fillOpacity: 1}, interactive: false}).addTo(map);
 const osm = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom: 18, attribution: '&copy; OpenStreetMap contributors'});
-L.control.layers({'Natural Earth (offline)': outline, 'OpenStreetMap (online)': osm}, {}, {position: 'topleft'}).addTo(map);
+
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const fmt = v => (typeof v === 'number' ? v.toLocaleString() : esc(v));
 function rows(obj, skip) {
@@ -136,6 +146,16 @@ function blockPopup(p) {
    <table>${rows({country: r.country, authority: r.authority, status: r.status, bid_deadline: r.bid_deadline,
                   award_date: r.award_date, regime: r.regime, source_url: r.source_url})}</table></div>`;
 }
+const systems = L.geoJSON(STATUS, {
+  style: f => ({color: '#888', weight: 0.5, dashArray: f.properties.acreage_system === 'not yet verified' ? '3 3' : null, fillColor: SYS_COLORS[f.properties.acreage_system] || '#eee', fillOpacity: 0.55}),
+  onEachFeature: (f, l) => { const p = f.properties;
+    l.bindPopup(`<div class="pop"><h3>${esc(p.country)}</h3><table>${rows({acreage_system: p.acreage_system,
+      regulator: p.regulator, terrain: p.terrain, status: p.status_summary, rounds: (p.round_ids || '').replace(/;/g, ', '),
+      notes: p.notes, source_type: p.source_type, last_verified: p.last_verified, source_url: p.source_url})}</table></div>`, {maxWidth: 400});
+    l.bindTooltip(`${esc(p.country)}: ${esc(p.acreage_system)}`, {sticky: true}); }
+}).addTo(map);
+L.control.layers({'Natural Earth (offline)': outline, 'OpenStreetMap (online)': osm},
+                 {'How acreage is awarded (countries)': systems}, {position: 'topleft'}).addTo(map);
 const points = L.layerGroup(ROUNDS.map(r => L.circleMarker([r.lat, r.lon], {radius: 7, color: '#fff', weight: 1,
   fillColor: COLORS[r.status] || '#888', fillOpacity: 0.9}).bindPopup(roundPopup(r), {maxWidth: 380})
   .bindTooltip(`${esc(r.round_name)} (${esc(r.status)})`))).addTo(map);
@@ -147,7 +167,9 @@ const blocks = L.geoJSON(BLOCKS, {
 });
 const legend = L.control({position: 'bottomleft'});
 legend.onAdd = () => { const d = L.DomUtil.create('div', 'legend');
-  d.innerHTML = '<b>Round status</b><br>' + Object.entries(COLORS).map(([k, c]) => `<span class="sw" style="background:${c}"></span>${k}`).join('<br>'); return d; };
+  d.innerHTML = '<b>Round status</b><br>' + Object.entries(COLORS).map(([k, c]) => `<span class="sw" style="background:${c}"></span>${k}`).join('<br>')
+    + (STATUS.features.length ? '<br><b>Country: how acreage is awarded</b><br>' + Object.entries(SYS_COLORS).map(([k, c]) =>
+      `<span class="sw" style="background:${c};border-radius:2px"></span>${k}`).join('<br>') : ''); return d; };
 legend.addTo(map);
 const sel = document.getElementById('roundSel');
 [...new Set(BLOCKS.features.map(f => f.properties.round_id))].sort().forEach(id =>

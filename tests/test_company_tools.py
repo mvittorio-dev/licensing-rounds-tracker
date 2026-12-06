@@ -71,7 +71,7 @@ def test_connector_send_uses_token(monkeypatch, rounds):
         p.push(rounds, sender=sent.append)
     monkeypatch.setenv("CONNECTOR_TOKEN", "t")
     codes = p.push(rounds, sender=lambda req: sent.append(req) or 200)
-    assert codes == [200, 200, 200] and sent[-1].get_header("Authorization") == "Bearer t"
+    assert codes == [200] * -(-len(rounds) // 10) and sent[-1].get_header("Authorization") == "Bearer t"
 
 
 def test_blocks_area_distance_and_rest_paging():
