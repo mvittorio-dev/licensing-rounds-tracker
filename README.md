@@ -21,8 +21,8 @@ Every country is drawn. Colours show how each country awards oil and gas acreage
 | Rounds recorded (2025-2027) | 137 in 59 countries |
 | Rounds from official sources | 74 (others from trade press, marked `secondary`) |
 | Rounds open or announced | 26 open, 14 announced |
-| Rounds with block outlines on the map | 26 (3179 blocks); 0 more awaiting review |
-| Rounds without public outlines | 111, each with the reason and the open sources found: see [docs/BLOCK_OUTLINES.md](docs/BLOCK_OUTLINES.md) |
+| Rounds with block outlines on the map | 27 (3180 blocks); 0 more awaiting review |
+| Rounds without public outlines | 110, each with the reason and the open sources found: see [docs/BLOCK_OUTLINES.md](docs/BLOCK_OUTLINES.md) |
 <!-- coverage:end -->
 
 Regional maps: [Europe](docs/figures/coverage_europe.png) · [Africa and the Middle East](docs/figures/coverage_africa_mideast.png) · [the Americas](docs/figures/coverage_americas.png) · [Asia and the Pacific](docs/figures/coverage_asia_pacific.png). The full country-by-country list, with the source for each, is in [docs/COVERAGE.md](docs/COVERAGE.md).
@@ -119,8 +119,9 @@ Rounds configured to be rebuilt from official documents (each one opens a pull r
 | Ukraine, PSA 2025 (Mezhyhirska, Svichanska) | Ministry of Energy tender documents | DMS | datum not stated; plotted as WGS 84 (possible shift up to ~100 m) |
 | Lebanon, 3rd licensing round | Decree 42/2017 (FAOLEX copy) | decimal degrees + UTM 36N | scanned text; check vertices |
 | Angola, KON 3, 13, 14 | Presidential decrees, Anexo A (lex.ao) | DMS in sentences, RSAO13 datum | plotted as WGS 84 (difference under 10 m) |
+| Australia, Northern Territory EPNT26-1 | NT Government Gazette S11 | graticular block numbers on map sheets SD53 and SE53 (not coordinates) | 46 full 5-minute blocks drawn; the 4 part blocks are left out because their boundaries are not given |
 
-The regulators' sites are fetched by the GitHub workflow, so the outlines appear after the first workflow run and review.
+The regulators' sites are fetched by the GitHub workflow, so the outlines appear after the first workflow run and review. Australian releases that list graticular block numbers instead of coordinates are converted by `graticular.py`: blocks are 5-minute cells numbered row by row from the north-west corner of each 1:1,000,000 map sheet, starting at 1 in the Northern Territory and at 5001 in Western Australia (checked against WA's official release-area outlines).
 
 **Rounds without outlines are not hidden.** Many regulators keep block coordinates in paid bid packages, data rooms or registration portals, or have not released the blocks yet. Every round still appears on the map, and its popup says why outlines are missing and links to the open sources that were found (announcements, maps, gazettes). The full list is in [docs/BLOCK_OUTLINES.md](docs/BLOCK_OUTLINES.md). When an official source turns up, it is added as a feed and the round switches to *Shown* after review. `bidrounds outlines` prints the same table.
 

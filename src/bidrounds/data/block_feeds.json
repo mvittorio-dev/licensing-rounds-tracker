@@ -688,5 +688,19 @@
   },
   "block_status": "received bids",
   "source": "BLM Alaska, NPR-A 2026 lease sale tract winners shapefile (187 tracts)"
+ },
+ {
+  "round_id": "AUS-NT2026",
+  "type": "graticular",
+  "url": "https://nt.gov.au/__data/assets/pdf_file/0009/1592964/S11.pdf",
+  "first_number": 1,
+  "block_status": "offered",
+  "areas": {
+   "EPNT26-1": {
+    "SD53": "3258, 3259, 3330, 3331, 3332, 3402, 3403, 3404, 3405",
+    "SE53": "14, 15, 16, 17, 18, 86, 87, 88, 89, 158, 159, 160, 161 part, 230, 231, 232, 302, 303, 304, 374, 375, 446, 447, 518, 519, 590, 591, 662, 663, 664, 665, 734 part, 735 part, 736, 737, 807 part, 808, 809, 881, 953, 954"
+   }
+  },
+  "source": "Northern Territory Government Gazette S11: Acreage Release Area EPNT26-1 (46 full and 4 part blocks)"
  }
 ]
