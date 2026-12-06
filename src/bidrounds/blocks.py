@@ -281,6 +281,10 @@ def fetch_blocks(out_dir, round_ids=None, opener=None, simplify_m: float = 50.0)
     for f in _feeds():
         if round_ids and f["round_id"] not in round_ids:
             continue
+        if f.get("disabled"):         # kept for the record, not fetched until the problem is fixed
+            rows.append({"round_id": f["round_id"], "type": f.get("type", "arcgis_rest"), "blocks": 0,
+                         "error": f"disabled: {f['disabled']}"[:200], "check": ""})
+            continue
         try:
             g = fetch_feed(f, opener)
             if f.get("type", "arcgis_rest") not in ("pdf_coordinates", "graticular", "map_digitised"):
@@ -321,9 +325,20 @@ def _valid_polygons(geoms):
     return geoms.map(fix)
 
 
+def _rounded(v):
+    if isinstance(v, float):
+        return round(v, 6)
+    if isinstance(v, list):
+        return [_rounded(x) for x in v]
+    if isinstance(v, dict):
+        return {k: _rounded(x) for k, x in v.items()}
+    return v
+
+
 def _comparable(fc: dict) -> list:
-    """Features without the retrieval date, to tell a real change from a re-download."""
-    return [{**f, "properties": {k: v for k, v in f["properties"].items() if k != "retrieved"}}
+    """Features without the retrieval date and with floats rounded to 6 decimals, to tell a
+    real change from a re-download (computed areas differ in the last digits between machines)."""
+    return [_rounded({**f, "properties": {k: v for k, v in f["properties"].items() if k != "retrieved"}})
             for f in fc.get("features", [])]
 
 

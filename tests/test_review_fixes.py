@@ -153,3 +153,23 @@ def test_webmap_split_blocks(tmp_path):
     assert sum(len(json.loads(p.read_text())["features"]) for p in (tmp_path / "blocks").glob("*.json")) == len(b)
     assert '"NOR-APA2025": {"n":' in page                   # index embedded, outlines not
     assert len(page) < len(build_webmap(s, b)) / 2
+
+
+def test_float_noise_is_not_a_change(tmp_path):
+    gpd = pytest.importorskip("geopandas")
+    from shapely.geometry import box
+    from bidrounds.blocks import _write_if_changed
+    g = gpd.GeoDataFrame({"block_id": ["A"], "area_km2": [3776.5356891866968]}, geometry=[box(0, 0, 1, 1)],
+                         crs="EPSG:4326")
+    p = tmp_path / "X.geojson"
+    _write_if_changed(g, p)
+    g["area_km2"] = 3776.5356891866923
+    assert not _write_if_changed(g, p)
+
+
+def test_disabled_feed_is_reported_not_fetched(monkeypatch, tmp_path):
+    pytest.importorskip("geopandas")
+    from bidrounds import blocks
+    monkeypatch.setattr(blocks, "_feeds", lambda: [{"round_id": "X", "url": "https://example.org", "disabled": "why"}])
+    rep = blocks.fetch_blocks(tmp_path, opener=lambda u: pytest.fail("no download"))
+    assert rep.error.iloc[0] == "disabled: why" and not list(tmp_path.iterdir())
