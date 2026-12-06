@@ -4,22 +4,36 @@ from __future__ import annotations
 import pandas as pd
 
 
+def deadline_end(value, precision):
+    """Last day a deadline can fall on: the date itself, or the month's last day for 'YYYY-MM'."""
+    if pd.isna(value):
+        return value
+    return value + pd.offsets.MonthEnd(0) if precision == "month" else value
+
+
 def status_as_of(row, as_of) -> str:
     """Status implied by the dates, independent of what was last reported.
 
     announced -> open (launched, deadline ahead) -> closed (deadline passed, no results)
-    -> awarded (results public). Month-precision dates count from the 1st of the month.
-    A cancelled round stays cancelled.
+    -> awarded (results public). A month-precision launch counts from the 1st of the month;
+    a month-precision deadline counts to the last day of the month, so a round due "in
+    December" is not shown as closed on 2 December. A round that ended with zero blocks
+    awarded (no bids, or all bids rejected) is closed, never awarded. A cancelled round
+    stays cancelled.
     """
     as_of = pd.Timestamp(as_of)
     if row.get("status_reported") == "cancelled":
         return "cancelled"
-    if not pd.isna(row["award_date"]) and row["award_date"] <= as_of:
+    no_awards = row.get("blocks_awarded") == 0
+    if not pd.isna(row["award_date"]) and row["award_date"] <= as_of and not no_awards:
         return "awarded"
     # Results reported without a date: keep "awarded" even though the deadline has passed.
-    if row.get("status_reported") == "awarded" and pd.isna(row["award_date"]):
+    if row.get("status_reported") == "awarded" and pd.isna(row["award_date"]) and not no_awards:
         return "awarded"
-    if not pd.isna(row["bid_deadline"]) and row["bid_deadline"] < as_of:
+    deadline = deadline_end(row["bid_deadline"], row.get("bid_deadline_precision"))
+    if not pd.isna(deadline) and deadline < as_of:
+        return "closed"
+    if no_awards and not pd.isna(row["award_date"]) and row["award_date"] <= as_of:
         return "closed"
     if not pd.isna(row["launch_date"]) and row["launch_date"] > as_of:
         return "announced"
@@ -44,7 +58,10 @@ def with_status(df: pd.DataFrame, as_of=None) -> pd.DataFrame:
     as_of = pd.Timestamp(as_of or pd.Timestamp.today().normalize())
     out = df.copy()
     out["status"] = [status_as_of(r, as_of) for _, r in out.iterrows()]
-    out["days_to_deadline"] = (out["bid_deadline"] - as_of).dt.days
+    prec = out["bid_deadline_precision"] if "bid_deadline_precision" in out else pd.Series(None, index=out.index)
+    ends = pd.to_datetime([deadline_end(v, p) for v, p in zip(out["bid_deadline"], prec)])
+    # Days to the latest possible deadline; for month-only deadlines the exact day is unknown.
+    out["days_to_deadline"] = (pd.Series(ends, index=out.index) - as_of).dt.days
     order = {"announced": 0, "open": 1, "closed": 2, "awarded": 3, "cancelled": 4}
     lagging = [order.get(s, 0) > order.get(rep, 0) for s, rep in zip(out["status"], out["status_reported"])]
     # "Open" for more than a year with no deadline on file usually means the record is stale
@@ -70,6 +87,24 @@ def _ics_escape(text: str) -> str:
     return str(text).replace("\\", "\\\\").replace(";", "\\;").replace(",", "\\,").replace("\n", "\\n")
 
 
+def ics_fold(line: str) -> str:
+    """Fold a content line at 75 octets (RFC 5545 section 3.1), never splitting a UTF-8 character."""
+    out, cur, size = [], "", 0
+    for ch in line:
+        n = len(ch.encode("utf-8"))
+        if size + n > (75 if not out else 74):
+            out.append(cur)
+            cur, size = "", 0
+        cur += ch
+        size += n
+    out.append(cur)
+    return "\r\n ".join(out)
+
+
+def ics_join(lines) -> str:
+    return "\r\n".join(ics_fold(x) for x in lines) + "\r\n"
+
+
 def to_ics(df: pd.DataFrame, stamp: str = "20261205T000000Z") -> str:
     """iCalendar (RFC 5545) with an all-day event per bid deadline and per result date.
 
@@ -91,4 +126,4 @@ def to_ics(df: pd.DataFrame, stamp: str = "20261205T000000Z") -> str:
                       f"DESCRIPTION:{_ics_escape(r['source_url'])}", f"URL:{r['source_url']}",
                       "END:VEVENT"]
     lines.append("END:VCALENDAR")
-    return "\r\n".join(lines) + "\r\n"
+    return ics_join(lines)

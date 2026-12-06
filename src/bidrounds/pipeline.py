@@ -7,10 +7,11 @@ drive, in git or in a database. Milestones go to an iCalendar file for the team.
 from __future__ import annotations
 
 import pathlib
+import re
 
 import pandas as pd
 
-from .status import _ics_escape
+from .status import _ics_escape, ics_join
 
 STAGES = ["watching", "screening", "data review", "bid decision", "bid submitted",
           "awarded", "not awarded", "withdrawn"]
@@ -79,13 +80,16 @@ def agenda(ms: pd.DataFrame, as_of, within_days: int = 30) -> pd.DataFrame:
 
 
 def milestones_ics(ms: pd.DataFrame, stamp: str = "20261205T000000Z") -> str:
+    """iCalendar of milestones. Each UID is built from the round and the milestone name, so
+    re-importing an updated file moves events instead of duplicating them."""
     lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//licensing-rounds-tracker//bid-plan//EN"]
-    for i, r in ms.reset_index(drop=True).iterrows():
+    for _, r in ms.iterrows():
         day = r["date"].strftime("%Y%m%d")
         nxt = (r["date"] + pd.Timedelta(days=1)).strftime("%Y%m%d")
-        lines += ["BEGIN:VEVENT", f"UID:{r['round_id']}-m{i}@licensing-rounds-tracker", f"DTSTAMP:{stamp}",
+        slug = re.sub(r"[^a-z0-9]+", "-", str(r["milestone"]).lower()).strip("-")
+        lines += ["BEGIN:VEVENT", f"UID:{r['round_id']}-{slug}@licensing-rounds-tracker", f"DTSTAMP:{stamp}",
                   f"DTSTART;VALUE=DATE:{day}", f"DTEND;VALUE=DATE:{nxt}",
                   f"SUMMARY:{_ics_escape(r['milestone'] + ': ' + str(r['round_name']))}",
                   f"DESCRIPTION:{_ics_escape('Owner: ' + str(r['owner']))}", "END:VEVENT"]
     lines.append("END:VCALENDAR")
-    return "\r\n".join(lines) + "\r\n"
+    return ics_join(lines)

@@ -22,7 +22,7 @@ table{border-collapse:collapse;width:100%;margin-top:12px;font-size:13px}
 th,td{border-bottom:1px solid #e6e9ef;padding:6px 8px;text-align:left;vertical-align:top}
 th{cursor:pointer;background:#f5f7fa;position:sticky;top:0}
 .s-open{color:#0a7d32;font-weight:600}.s-closed{color:#a15c00}.s-awarded{color:#3b4a6b}
-.s-announced{color:#6b3fa0}.review{background:#fff6e0}
+.s-announced{color:#6b3fa0}.s-cancelled{color:#888;text-decoration:line-through}.review{background:#fff6e0}
 </style></head><body>
 <h1>Oil and gas licensing rounds</h1>
 <div class="sub">Status as of __ASOF__ &middot; every row links to its source &middot;
@@ -30,7 +30,7 @@ rows highlighted need re-verification (dates suggest a newer status than last re
 <div class="kpis" id="kpis"></div>
 <input id="q" placeholder="Search country, round, authority">
 <select id="st"><option value="">All statuses</option><option>open</option><option>announced</option>
-<option>closed</option><option>awarded</option></select>
+<option>closed</option><option>awarded</option><option>cancelled</option></select>
 <select id="te"><option value="">All terrains</option><option>offshore</option><option>onshore</option>
 <option>mixed</option></select>
 <table><thead><tr>__HEAD__</tr></thead><tbody id="tb"></tbody></table>
@@ -38,16 +38,18 @@ rows highlighted need re-verification (dates suggest a newer status than last re
 const DATA = __DATA__;
 const COLS = __COLS__;
 let sortKey = "bid_deadline", asc = true;
-function fmt(v){return v===null||v===undefined?"":v}
+function fmt(v){return v===null||v===undefined?"":String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function render(){
   const q=document.getElementById("q").value.toLowerCase(), st=document.getElementById("st").value,
         te=document.getElementById("te").value;
   let rows=DATA.filter(r=>(!st||r.status===st)&&(!te||r.terrain===te)&&
     (!q||[r.country,r.round_name,r.authority].join(" ").toLowerCase().includes(q)));
-  rows.sort((a,b)=>{const x=fmt(a[sortKey]),y=fmt(b[sortKey]);return (x>y?1:x<y?-1:0)*(asc?1:-1)});
+  rows.sort((a,b)=>{const x=a[sortKey],y=b[sortKey];
+    if(x==null||x==="")return (y==null||y==="")?0:1; if(y==null||y==="")return -1;   // blanks last
+    return (x>y?1:x<y?-1:0)*(asc?1:-1)});
   document.getElementById("tb").innerHTML=rows.map(r=>"<tr class='"+(r.needs_review?"review":"")+"'>"+
-    COLS.map(c=>c==="source_url"?"<td><a href='"+r[c]+"' target='_blank' rel='noopener'>"+r.source_type+"</a></td>":
-      c==="status"?"<td class='s-"+r[c]+"'>"+r[c]+"</td>":"<td>"+fmt(r[c])+"</td>").join("")+"</tr>").join("");
+    COLS.map(c=>c==="source_url"?"<td><a href='"+fmt(r[c])+"' target='_blank' rel='noopener'>"+fmt(r.source_type)+"</a></td>":
+      c==="status"?"<td class='s-"+fmt(r[c])+"'>"+fmt(r[c])+"</td>":"<td>"+fmt(r[c])+"</td>").join("")+"</tr>").join("");
   const k={rounds:rows.length,open:rows.filter(r=>r.status==="open").length,
     blocks:rows.reduce((s,r)=>s+(r.blocks_offered||0),0),countries:new Set(rows.map(r=>r.country)).size};
   document.getElementById("kpis").innerHTML=[["Rounds",k.rounds],["Open now",k.open],

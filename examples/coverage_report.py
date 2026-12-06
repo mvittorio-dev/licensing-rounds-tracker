@@ -2,11 +2,13 @@
 
     python examples/coverage_report.py            # figures in docs/figures, docs/COVERAGE.md, README block
     python examples/coverage_report.py --quick    # same, into a temp folder (CI)
+    python examples/coverage_report.py --as-of 2026-12-05   # status as of a given day (default: today)
 
 Every country on the map is shown. Countries not yet checked against an official or
 reputable source are hatched as "not yet verified", so a blank area is never mistaken for
 "no licensing".
 """
+import datetime
 import pathlib
 import sys
 import tempfile
@@ -25,7 +27,8 @@ quick = "--quick" in sys.argv
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 FIG = pathlib.Path(tempfile.mkdtemp()) if quick else ROOT / "docs" / "figures"
 DOCS = FIG if quick else ROOT / "docs"
-AS_OF = "2026-12-05"
+AS_OF = (sys.argv[sys.argv.index("--as-of") + 1] if "--as-of" in sys.argv
+         else datetime.date.today().isoformat())
 
 rounds = with_status(load_rounds(), AS_OF)
 countries = load_countries()
@@ -60,10 +63,10 @@ src = pd.crosstab(rounds["country"].map(lambda c: c), rounds["source_type"]).sum
 ax[2].bar(["countries\nverified", "countries\nofficial source", "rounds\nofficial source", "rounds\ntrade press"],
           [cov["countries_verified"], cov["countries_official_source"], cov["rounds_official_source"],
            cov["rounds"] - cov["rounds_official_source"]], color=["#2b8cbe", "#08589e", "#41ab5d", "#c7e9c0"])
-ax[2].set_title("How well it is sourced", fontsize=10)
+ax[2].set_title("How well it is sourced", fontsize=10); ax[2].tick_params(axis="x", labelsize=8)
 for a in ax:
     a.grid(axis="x" if a is ax[0] else "y", alpha=0.3)
-fig.suptitle(f"Coverage: {cov['countries_verified']} of {cov['countries_on_map']} countries verified, "
+fig.suptitle(f"Coverage: {cov['countries_verified_on_map']} of {cov['countries_on_map']} mapped countries verified, "
              f"{cov['rounds']} rounds in {cov['countries_with_rounds']} countries. {stamp}.", fontsize=11)
 fig.tight_layout(); fig.savefig(FIG / "coverage_charts.png", dpi=130); plt.close(fig)
 
@@ -73,8 +76,10 @@ for _, c in countries.sort_values("country").iterrows():
     src = f"[{c.source_type}]({c.source_url})" if c.source_url else "not yet verified"
     rows.append(f"| {c.country} | {c.acreage_system} | {c.round_ids.replace(';', ', ') or '-'} | {src} | {c.last_verified} |")
 (DOCS / "COVERAGE.md").write_text(
-    f"# Coverage by country\n\n{stamp}. {cov['countries_verified']} of {cov['countries_on_map']} countries on the "
-    f"map are verified ({cov['countries_official_source']} from an official source); {cov['rounds']} rounds are "
+    f"# Coverage by country\n\n{stamp}. {cov['countries_verified_on_map']} of the {cov['countries_on_map']} countries on "
+    f"the map are verified, plus {cov['countries_verified_not_drawn']} too small to draw at this scale "
+    f"({cov['countries_verified']} verified in all, {cov['countries_official_source']} from an official source); "
+    f"{cov['rounds']} rounds are "
     f"recorded ({cov['rounds_official_source']} from official sources, the rest from trade press, marked "
     f"`secondary`).\n\nThe status column is a short summary; see `src/bidrounds/data/countries.csv` for the full "
     f"text and notes.\n\n" + "\n".join(rows) + "\n", encoding="utf-8")
@@ -108,7 +113,8 @@ block = (f"<!-- coverage:start -->\n"
          f"| | |\n|---|---|\n"
          f"| Data checked up to | **{cov['last_verified']}** |\n"
          f"| Countries on the map | {cov['countries_on_map']} (all of them are drawn) |\n"
-         f"| Countries verified | {cov['countries_verified']} ({cov['countries_official_source']} from an official source) |\n"
+         f"| Countries verified | {cov['countries_verified']} ({cov['countries_official_source']} from an official source); "
+         f"{cov['countries_verified_not_drawn']} of them are too small to be drawn as outlines at the map scale |\n"
          f"| Countries not yet verified | {cov['countries_not_verified']} (hatched on the maps) |\n"
          f"| Rounds recorded (2025-2027) | {cov['rounds']} in {cov['countries_with_rounds']} countries |\n"
          f"| Rounds from official sources | {cov['rounds_official_source']} (others from trade press, marked `secondary`) |\n"

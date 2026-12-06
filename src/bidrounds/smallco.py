@@ -74,7 +74,7 @@ def shortlist(rounds: pd.DataFrame, as_of=None, min_prep_days: int = 45, outline
             why.append("trade-press source only")
         if r["round_id"] in shown:
             pts += 10; why.append("block outlines on the map")
-        if r["round_id"] in terms.index:
+        if r["round_id"] in terms.index and (terms.loc[[r["round_id"]]] != "").any(axis=None):
             pts += 10; why.append("entry terms recorded")
         if r.get("needs_review"):
             why.append("record needs re-checking")

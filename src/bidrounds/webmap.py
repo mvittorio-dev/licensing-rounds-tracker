@@ -74,15 +74,20 @@ def build_webmap(rounds: pd.DataFrame, blocks=None, title="Oil and gas licensing
             countries = None
     country_fc = country_features(countries) if countries is not None and len(countries) else \
         {"type": "FeatureCollection", "features": []}
-    html = TEMPLATE
-    for k, v in {"__TITLE__": title, "__LEAFLET_CSS__": _read("data/vendor/leaflet.css"),
+    import html as _html
+
+    def js(obj) -> str:
+        # Safe inside <script>: a "</script>" in a source attribute must not end the script.
+        return json.dumps(obj).replace("</", "<\\/")
+    page = TEMPLATE
+    for k, v in {"__TITLE__": _html.escape(title), "__LEAFLET_CSS__": _read("data/vendor/leaflet.css"),
                  "__LEAFLET_JS__": _read("data/vendor/leaflet.js"),
                  "__COUNTRIES__": _read("data/countries_110m.geojson"),
-                 "__ROUNDS__": json.dumps(recs), "__BLOCKS__": json.dumps(block_fc),
-                 "__COLORS__": json.dumps(COLORS), "__BLOCK_ZOOM__": str(block_zoom),
-                 "__STATUS__": json.dumps(country_fc), "__OUTLINES__": json.dumps(outline_summary), "__SYS_COLORS__": json.dumps(SYSTEM_COLORS)}.items():
-        html = html.replace(k, v)
-    return html
+                 "__ROUNDS__": js(recs), "__BLOCKS__": js(block_fc),
+                 "__COLORS__": js(COLORS), "__BLOCK_ZOOM__": str(block_zoom),
+                 "__STATUS__": js(country_fc), "__OUTLINES__": js(outline_summary), "__SYS_COLORS__": js(SYSTEM_COLORS)}.items():
+        page = page.replace(k, v)
+    return page
 
 
 TEMPLATE = r"""<!DOCTYPE html>
@@ -199,14 +204,15 @@ const sel = document.getElementById('roundSel');
   sel.insertAdjacentHTML('beforeend', `<option value="${esc(id)}">${esc((byRound[id] || {}).round_name || id)}</option>`));
 sel.onchange = () => { selected = sel.value; blocks.clearLayers(); blocks.addData(BLOCKS);
   if (selected) { const b = blocks.getBounds(); if (b.isValid()) map.fitBounds(b, {maxZoom: 8}); } refresh(); };
+const showBlocks = () => map.getZoom() >= BLOCK_ZOOM || !!selected;   // a chosen round shows at any zoom
 function inView() {
-  if (map.getZoom() < BLOCK_ZOOM) return [];
+  if (!showBlocks()) return [];
   const view = map.getBounds(), out = [];
   blocks.eachLayer(l => { if (view.intersects(l.getBounds())) out.push(l); });
   return out;
 }
 function refresh() {
-  const z = map.getZoom(), show = z >= BLOCK_ZOOM;
+  const show = showBlocks();
   if (show && !map.hasLayer(blocks)) map.addLayer(blocks);
   if (!show && map.hasLayer(blocks)) map.removeLayer(blocks);
   const vis = inView();
@@ -220,6 +226,7 @@ function refresh() {
   window._vis = vis;
 }
 document.getElementById('dl').onclick = () => {
+  if (!(window._vis || []).length) { alert('No blocks in view: zoom in or choose a round first.'); return; }
   const fc = {type: 'FeatureCollection', features: (window._vis || []).map(l => l.feature)};
   const a = document.createElement('a');
   a.href = URL.createObjectURL(new Blob([JSON.stringify(fc)], {type: 'application/geo+json'}));

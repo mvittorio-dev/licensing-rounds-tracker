@@ -184,10 +184,10 @@ def polygons(blocks: dict, crs: str = "EPSG:4326"):
         if len(pts) < 3:
             skipped.append(bid)
             continue
-        poly = Polygon(pts)
-        if not poly.is_valid:
-            poly = poly.buffer(0)
-        rows.append({"block_id": bid, "n_vertices": len(pts), "geometry": poly})
+        # Kept exactly as published. An invalid ring (e.g. corners read in the wrong order) is
+        # not repaired here: repairing would silently draw a different shape, so the quality
+        # gate rejects it instead.
+        rows.append({"block_id": bid, "n_vertices": len(pts), "geometry": Polygon(pts)})
     gdf = gpd.GeoDataFrame(rows, geometry="geometry", crs=crs).to_crs("EPSG:4326") if rows else \
         gpd.GeoDataFrame({"block_id": [], "n_vertices": []}, geometry=[], crs="EPSG:4326")
     gdf.attrs["skipped"] = skipped
@@ -238,7 +238,10 @@ def quality_gate(g, feed: dict):
     keep, why, checks = [], [], []
     for i, (bid, geom, a) in enumerate(zip(g.block_id, wgs.geometry, area)):
         reason = ""
-        if geom is None or geom.is_empty or geom.geom_type != "Polygon":
+        if geom is not None and not geom.is_empty and geom.geom_type == "Polygon" and not geom.is_valid:
+            n = len(geom.exterior.coords) - 1
+            reason = "self-intersecting outline (corner order not understood)"
+        elif geom is None or geom.is_empty or geom.geom_type != "Polygon":
             n = 0
             reason = "outline does not form a single ring (corner order not understood)"
         else:

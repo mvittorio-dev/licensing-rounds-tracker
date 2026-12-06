@@ -250,8 +250,13 @@ def fetch_blocks(out_dir, round_ids=None, opener=None, simplify_m: float = 50.0)
             continue
         try:
             g = fetch_feed(f, opener)
-            if simplify_m and f.get("type", "arcgis_rest") != "pdf_coordinates":
-                g["geometry"] = g.to_crs(EQUAL_AREA).simplify(simplify_m).to_crs("EPSG:4326")
+            if f.get("type", "arcgis_rest") != "pdf_coordinates":
+                if simplify_m:
+                    g["geometry"] = g.to_crs(EQUAL_AREA).simplify(simplify_m).to_crs("EPSG:4326")
+                # Official layers (and simplification) can leave self-touching rings; repair them so
+                # every client can read the file. App-generated outlines are never repaired: the
+                # quality gate rejects invalid ones instead.
+                g["geometry"] = _valid_polygons(g.geometry)
             per_round.setdefault(f["round_id"], []).append(g)
             note = "; ".join([x for x in g.get("area_check", pd.Series(dtype=str)).fillna("") if x]
                              + [f"rejected {x}" for x in g.attrs.get("rejected", [])])
@@ -262,8 +267,52 @@ def fetch_blocks(out_dir, round_ids=None, opener=None, simplify_m: float = 50.0)
                          "error": str(e)[:200], "check": ""})
     for rid, parts in per_round.items():
         g = _dates_as_text(pd.concat(parts, ignore_index=True))
-        g.to_file(out_dir / f"{rid}.geojson", driver="GeoJSON", COORDINATE_PRECISION=6)
+        _write_if_changed(g, out_dir / f"{rid}.geojson")
     return pd.DataFrame(rows)
+
+
+def _valid_polygons(geoms):
+    """make_valid, keeping only the polygon parts (a repair can add stray lines or points)."""
+    from shapely.validation import make_valid
+    from shapely.geometry import MultiPolygon, Polygon
+
+    def fix(geom):
+        if geom is None or geom.is_empty or geom.is_valid:
+            return geom
+        fixed = make_valid(geom)
+        if isinstance(fixed, (Polygon, MultiPolygon)):
+            return fixed
+        polys = [p for p in getattr(fixed, "geoms", []) if isinstance(p, (Polygon, MultiPolygon))]
+        parts = [q for p in polys for q in (p.geoms if isinstance(p, MultiPolygon) else [p])]
+        return MultiPolygon(parts) if len(parts) > 1 else (parts[0] if parts else geom)
+    return geoms.map(fix)
+
+
+def _comparable(fc: dict) -> list:
+    """Features without the retrieval date, to tell a real change from a re-download."""
+    return [{**f, "properties": {k: v for k, v in f["properties"].items() if k != "retrieved"}}
+            for f in fc.get("features", [])]
+
+
+def _write_if_changed(g, path) -> bool:
+    """Write the round's GeoJSON only if outlines or attributes changed (the retrieval date
+    alone does not count), so the weekly update does not open a pull request for nothing.
+    ``retrieved`` therefore records when the current version was first downloaded."""
+    import pathlib
+    import tempfile
+    path = pathlib.Path(path)
+    with tempfile.TemporaryDirectory() as d:
+        tmp = pathlib.Path(d) / path.name
+        g.to_file(tmp, driver="GeoJSON", COORDINATE_PRECISION=6)
+        if path.exists():
+            try:
+                same = _comparable(json.loads(tmp.read_text())) == _comparable(json.loads(path.read_text()))
+            except (ValueError, KeyError):
+                same = False
+            if same:
+                return False
+        path.write_bytes(tmp.read_bytes())
+    return True
 
 
 def load_round_blocks(folder=None, rounds: pd.DataFrame | None = None):

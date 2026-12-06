@@ -15,6 +15,7 @@ needs only FastAPI and uvicorn (``pip install ".[server]"``).
 
 import math
 from typing import Callable, Dict, Optional
+from urllib.parse import quote
 
 CONFORMANCE = [
     "http://www.opengis.net/spec/ogcapi-features-1/1.0/conf/core",
@@ -154,13 +155,14 @@ def create_app(collections: Dict[str, dict], title: str, description: str = ""):
         return geo({"type": "FeatureCollection", "features": page, "numberMatched": matched,
                     "numberReturned": len(page), "links": links})
 
-    @app.get("/collections/{cid}/items/{fid}")
+    # ``:path`` because block ids contain slashes (Norwegian blocks such as "NOR-APA2025:1/2").
+    @app.get("/collections/{cid}/items/{fid:path}")
     def item(cid: str, fid: str, request: Request):
         fc = get_meta(cid)["loader"]()
         for f in fc["features"]:
             if str(f.get("id")) == fid:
                 out = dict(f)
-                out["links"] = [{"href": f"{base(request)}/collections/{cid}/items/{fid}",
+                out["links"] = [{"href": f"{base(request)}/collections/{cid}/items/{quote(fid, safe='')}",
                                  "rel": "self", "type": GEOJSON}]
                 return geo(out)
         raise HTTPException(404, f"Feature '{fid}' not found")

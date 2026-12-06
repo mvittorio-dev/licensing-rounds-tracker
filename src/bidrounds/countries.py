@@ -107,14 +107,19 @@ def country_features(df: pd.DataFrame, all_countries: bool = True) -> dict:
 
 def coverage(countries: pd.DataFrame, rounds: pd.DataFrame) -> dict:
     """Completeness numbers for the README and reports."""
-    n_map = len(_outlines())
+    on_map = set(_outlines())
     ver = countries[countries.acreage_system != "not yet verified"]
+    ver_iso = set(ver.iso3)
     return {
-        "countries_on_map": n_map,
+        "countries_on_map": len(on_map),
         "countries_with_row": len(countries),
         "countries_verified": len(ver),
+        "countries_verified_on_map": len(on_map & ver_iso),
+        # verified, but too small for the 1:110m outlines (listed in the tables, not drawn)
+        "countries_verified_not_drawn": len(ver_iso - on_map),
         "countries_official_source": int((ver.source_type == "official").sum()),
-        "countries_not_verified": n_map - len(ver),
+        # hatched on the maps: drawn countries without a verified row
+        "countries_not_verified": len(on_map - ver_iso),
         "by_system": countries.acreage_system.value_counts().to_dict(),
         "rounds": len(rounds),
         "rounds_official_source": int((rounds.source_type == "official").sum()),
