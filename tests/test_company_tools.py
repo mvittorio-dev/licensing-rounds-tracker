@@ -110,3 +110,34 @@ def test_webmap_embeds_rounds_and_blocks(rounds):
     html = build_webmap(rounds, load_round_blocks(rounds=rounds), block_zoom=6)
     assert "BLOCK_ZOOM = 6" in html and "USA-BBG1" in html and "L.geoJSON" in html
     assert "__" + "ROUNDS__" not in html
+
+
+def test_pdf_coordinate_parser():
+    pytest.importorskip("geopandas")
+    from bidrounds.pdfblocks import parse_blocks, polygons
+    text = """Block A-1
+1  33°10'00"N  34°20'00"E
+2  33°10'00"N  34°40'00"E
+3. 32°50'00"N  34°40'00"E
+P4 32°50.000'N  34°20.000'E
+Block B-2 N 33 10 00 E 34 40 00
+N 33 10 00 E 35 00 00
+S 02 30 15.5 W 045 10 00
+Block C-3
+1  33°00'00"N  35°00'00"E
+"""
+    b = parse_blocks(text, r"Block\s+([A-Z]-\d)")
+    assert b["A-1"][0] == pytest.approx((34 + 20 / 60, 33 + 10 / 60))
+    assert b["B-2"][2] == pytest.approx((-(45 + 10 / 60), -(2 + 30 / 60 + 15.5 / 3600)))
+    g = polygons(b)
+    assert list(g.block_id) == ["A-1", "B-2"] and g.attrs["skipped"] == ["C-3"]
+    assert g.iloc[0].geometry.bounds == pytest.approx((34 + 1 / 3, 32 + 5 / 6, 34 + 2 / 3, 33 + 1 / 6))
+
+
+def test_projected_coordinates_are_reprojected():
+    pytest.importorskip("geopandas")
+    from bidrounds.pdfblocks import parse_blocks, polygons
+    text = "Block 7\n1 500000 6600000\n2 510000 6600000\n3 510000 6590000\n"
+    g = polygons(parse_blocks(text, r"Block\s+(\d+)", "projected", "x_y"), "EPSG:32631")
+    lon, lat = g.iloc[0].geometry.exterior.coords[0]
+    assert 2.9 < lon < 3.1 and 59.4 < lat < 59.6

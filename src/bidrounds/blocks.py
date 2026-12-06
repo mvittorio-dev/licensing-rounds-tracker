@@ -128,9 +128,53 @@ def _epoch_to_date(v):
     return v
 
 
+def _download(url, opener=None) -> bytes:
+    fetch = opener or (lambda u: urllib.request.urlopen(
+        urllib.request.Request(u, headers={"User-Agent": "licensing-rounds-tracker"}), timeout=120).read())
+    return fetch(url)
+
+
+def _from_file(feed, opener=None):
+    """Shapefile (zip), GeoJSON, KML or GeoPackage published for download."""
+    import os
+    import tempfile
+    gpd = _gpd()
+    data = _download(feed["url"], opener)
+    suffix = os.path.splitext(feed["url"].split("?")[0])[1] or ".zip"
+    with tempfile.TemporaryDirectory() as d:
+        path = os.path.join(d, "src" + suffix)
+        with open(path, "wb") as f:
+            f.write(data)
+        g = gpd.read_file(path, layer=feed["layer"]) if feed.get("layer") else gpd.read_file(path)
+    for col, values in (feed.get("filter") or {}).items():
+        g = g[g[col].astype(str).isin([str(v) for v in values])]
+    return g
+
+
 def fetch_feed(feed: dict, opener=None):
-    """Download one round's blocks from its official ArcGIS REST layer (see data/block_feeds.json)."""
-    raw = arcgis_rest_query(feed["url"], where=feed.get("where", "1=1"), opener=opener)
+    """Download one round's blocks from its official source (see data/block_feeds.json).
+
+    ``type`` is "arcgis_rest" (default), "file" or "pdf_coordinates". The result records
+    where the geometry came from in ``geometry_source``: "official_gis" for a regulator's
+    GIS layer or file, "pdf_coordinates" for outlines this app rebuilt from coordinates
+    printed in an official PDF.
+    """
+    kind = feed.get("type", "arcgis_rest")
+    if kind == "pdf_coordinates":
+        from .pdfblocks import from_pdf
+        g = from_pdf(feed, _download(feed["url"], opener))
+        if g.empty:
+            raise RuntimeError(f"{feed['round_id']}: no blocks parsed from {feed['url']}")
+        out = standardize(g, "block_id", feed["round_id"], None)
+        for c in ("geometry_source", "source_pdf", "source_pages", "crs_published", "accuracy_note", "n_vertices"):
+            out[c] = g[c].to_numpy()
+        out["block_status"] = feed.get("block_status", "")
+        out["source"] = feed.get("source", "")
+        out["source_layer"] = feed["url"]
+        out["retrieved"] = pd.Timestamp.now(tz="UTC").strftime("%Y-%m-%d")
+        return out
+    raw = _from_file(feed, opener) if kind == "file" else \
+        arcgis_rest_query(feed["url"], where=feed.get("where", "1=1"), opener=opener)
     if raw.empty:
         raise RuntimeError(f"{feed['round_id']}: no features returned from {feed['url']}")
     keep = feed.get("keep", {})
@@ -146,6 +190,7 @@ def fetch_feed(feed: dict, opener=None):
     out["block_status"] = feed.get("block_status", "")
     out["source"] = feed.get("source", "")
     out["source_layer"] = feed["url"]
+    out["geometry_source"] = "official_gis"
     out["retrieved"] = pd.Timestamp.now(tz="UTC").strftime("%Y-%m-%d")
     return out
 
