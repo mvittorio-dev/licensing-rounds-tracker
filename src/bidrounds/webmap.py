@@ -43,9 +43,17 @@ def _jsonable(df: pd.DataFrame) -> list[dict]:
 
 def build_webmap(rounds: pd.DataFrame, blocks=None, title="Oil and gas licensing rounds",
                  block_zoom: int = 5, countries: pd.DataFrame | None = None) -> str:
-    pts = round_points(rounds)
+    from .availability import outline_status
+    av = outline_status(rounds, blocks)
+    av["block_outlines"] = av["outline_label"] + av["n_blocks"].map(lambda n: f" ({n} blocks)" if n else "")
+    av["why_no_outlines"] = (av["reason"] + " " + av["detail"]).str.strip()
+    av["open_sources_found"] = av["open_sources"]
+    av["outlines_checked"] = av["last_checked"]
+    av_cols = ["block_outlines", "why_no_outlines", "open_sources_found", "outlines_checked"]
+    pts = round_points(rounds).merge(av[["round_id"] + av_cols], on="round_id", how="left")
     pts = pts[pts["lat"].notna()]
-    recs = _jsonable(pts[[c for c in ROUND_FIELDS if c in pts] + ["lat", "lon", "point_type"]
+    outline_summary = av["outline_label"].value_counts().to_dict()
+    recs = _jsonable(pts[[c for c in ROUND_FIELDS + av_cols if c in pts] + ["lat", "lon", "point_type"]
                         + [c + "_precision" for c in ("launch_date", "bid_deadline", "award_date")
                            if c + "_precision" in pts]])
     for r in recs:
@@ -72,7 +80,7 @@ def build_webmap(rounds: pd.DataFrame, blocks=None, title="Oil and gas licensing
                  "__COUNTRIES__": _read("data/countries_110m.geojson"),
                  "__ROUNDS__": json.dumps(recs), "__BLOCKS__": json.dumps(block_fc),
                  "__COLORS__": json.dumps(COLORS), "__BLOCK_ZOOM__": str(block_zoom),
-                 "__STATUS__": json.dumps(country_fc), "__SYS_COLORS__": json.dumps(SYSTEM_COLORS)}.items():
+                 "__STATUS__": json.dumps(country_fc), "__OUTLINES__": json.dumps(outline_summary), "__SYS_COLORS__": json.dumps(SYSTEM_COLORS)}.items():
         html = html.replace(k, v)
     return html
 
@@ -90,6 +98,7 @@ TEMPLATE = r"""<!DOCTYPE html>
  #side header{padding:10px 12px;border-bottom:1px solid #ddd}
  #side h1{font-size:15px;margin:0 0 4px}
  #hint{color:#555;font-size:12px}
+ #outl{font-size:12px;margin-top:4px} #outl summary{cursor:pointer;color:#1b4f8a} #outlbody{padding:4px 0 0 8px;color:#333}
  #controls{padding:8px 12px;border-bottom:1px solid #ddd;display:flex;gap:6px;flex-wrap:wrap}
  #controls select,#controls button{font:inherit;padding:2px 6px}
  #tablewrap{flex:1;overflow:auto}
@@ -109,7 +118,8 @@ TEMPLATE = r"""<!DOCTYPE html>
 </style></head><body>
 <div id="wrap"><div id="map"></div>
 <aside id="side">
- <header><h1>__TITLE__</h1><div id="hint"></div></header>
+ <header><h1>__TITLE__</h1><div id="hint"></div>
+  <details id="outl"><summary>Block outlines: which rounds have them, and why some do not</summary><div id="outlbody"></div></details></header>
  <div id="controls">
   <select id="roundSel"><option value="">All rounds</option></select>
   <button id="dl">Download blocks in view (GeoJSON)</button>
@@ -121,7 +131,7 @@ TEMPLATE = r"""<!DOCTYPE html>
 </aside></div>
 <script>__LEAFLET_JS__</script>
 <script>
-const COUNTRIES = __COUNTRIES__, ROUNDS = __ROUNDS__, BLOCKS = __BLOCKS__, COLORS = __COLORS__, BLOCK_ZOOM = __BLOCK_ZOOM__;
+const COUNTRIES = __COUNTRIES__, ROUNDS = __ROUNDS__, BLOCKS = __BLOCKS__, COLORS = __COLORS__, BLOCK_ZOOM = __BLOCK_ZOOM__, OUTLINES = __OUTLINES__;
 const STATUS = __STATUS__, SYS_COLORS = __SYS_COLORS__;
 const byRound = Object.fromEntries(ROUNDS.map(r => [r.round_id, r]));
 const map = L.map('map', {worldCopyJump: true, preferCanvas: true}).setView([20, 10], 2);
@@ -130,10 +140,14 @@ const osm = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZo
 
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const fmt = v => (typeof v === 'number' ? v.toLocaleString() : esc(v));
+function links(v) {
+  const urls = String(v).split(' ; ').filter(u => /^https?:/.test(u));
+  return urls.map((u, i) => `<a href="${esc(u)}" target="_blank" rel="noopener">${urls.length > 1 ? 'link ' + (i + 1) : 'source'}</a>`).join(' · ');
+}
 function rows(obj, skip) {
   return Object.entries(obj).filter(([k, v]) => v !== null && v !== '' && !(skip || []).includes(k))
     .map(([k, v]) => `<tr><td class="k">${esc(k.replace(/_/g, ' '))}</td><td>${
-      /^https?:/.test(v) ? `<a href="${esc(v)}" target="_blank" rel="noopener">source</a>` : fmt(v)}</td></tr>`).join('');
+      /^https?:/.test(v) ? links(v) : fmt(v)}</td></tr>`).join('');
 }
 function roundPopup(r) {
   return `<div class="pop"><h3>${esc(r.round_name)}</h3><table>${rows(r, ['round_name','lat','lon','point_type'])}</table></div>`;
@@ -176,6 +190,10 @@ legend.onAdd = () => { const d = L.DomUtil.create('div', 'legend');
     + (STATUS.features.length ? '<br><b>Country: how acreage is awarded</b><br>' + Object.entries(SYS_COLORS).map(([k, c]) =>
       `<span class="sw" style="background:${c};border-radius:2px"></span>${k}`).join('<br>') : ''); return d; };
 legend.addTo(map);
+document.getElementById('outlbody').innerHTML = Object.entries(OUTLINES).map(([k, n]) =>
+  `<div>${esc(k)}: <b>${n}</b> round${n > 1 ? 's' : ''}</div>`).join('')
+  + '<div style="color:#666;margin-top:3px">Click a round marker to see the reason and the open sources that were found. '
+  + 'Outlines are added as soon as an official source is found and reviewed.</div>';
 const sel = document.getElementById('roundSel');
 [...new Set(BLOCKS.features.map(f => f.properties.round_id))].sort().forEach(id =>
   sel.insertAdjacentHTML('beforeend', `<option value="${esc(id)}">${esc((byRound[id] || {}).round_name || id)}</option>`));

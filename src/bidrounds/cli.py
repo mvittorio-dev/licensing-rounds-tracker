@@ -58,6 +58,8 @@ def main(argv=None):
     bk.add_argument("--field", action="append", help="probe: list the distinct values of this field (repeatable)")
     bk.add_argument("--round", action="append", help="only these round ids (repeatable)")
     lu.add_argument("--send", action="store_true", help="actually POST (default is a dry run)")
+    ol = sub.add_parser("outlines", help="per round: are block outlines available, and if not, why")
+    ol.add_argument("--csv", help="write the table to this CSV file")
     sv = sub.add_parser("serve", help="run the OGC API - Features service")
     sv.add_argument("--host", default="127.0.0.1")
     sv.add_argument("--port", type=int, default=8080)
@@ -168,6 +170,15 @@ def main(argv=None):
             if not a.target:
                 p.error("blocks export needs an output file")
             export(json.loads(g.to_json(na="drop")), a.target, "licensing_blocks"); print(a.target)
+    elif a.cmd == "outlines":
+        from .availability import outline_status
+        from .blocks import load_round_blocks
+        s = with_status(df, a.as_of)
+        t = outline_status(s, load_round_blocks(rounds=s))
+        if a.csv:
+            t.to_csv(a.csv, index=False); print(a.csv)
+        else:
+            print(t[["round_id", "outline_label", "n_blocks"]].to_string(index=False))
     elif a.cmd == "serve":  # pragma: no cover
         from .ogcapi import serve
         serve(create_service(a.data), a.host, a.port)

@@ -21,6 +21,8 @@ Every country is drawn. Colours show how each country awards oil and gas acreage
 | Rounds recorded (2025-2027) | 137 in 59 countries |
 | Rounds from official sources | 74 (others from trade press, marked `secondary`) |
 | Rounds open or announced | 26 open, 14 announced |
+| Rounds with block outlines on the map | 6 (2618 blocks); 20 more awaiting review |
+| Rounds without public outlines | 111, each with the reason and the open sources found: see [docs/BLOCK_OUTLINES.md](docs/BLOCK_OUTLINES.md) |
 <!-- coverage:end -->
 
 Regional maps: [Europe](docs/figures/coverage_europe.png) · [Africa and the Middle East](docs/figures/coverage_africa_mideast.png) · [the Americas](docs/figures/coverage_americas.png) · [Asia and the Pacific](docs/figures/coverage_asia_pacific.png). The full country-by-country list, with the source for each, is in [docs/COVERAGE.md](docs/COVERAGE.md).
@@ -119,6 +121,8 @@ Rounds configured to be rebuilt from official documents (each one opens a pull r
 | Angola, KON 3, 13, 14 | Presidential decrees, Anexo A (lex.ao) | DMS in sentences, RSAO13 datum | plotted as WGS 84 (difference under 10 m) |
 
 The regulators' sites are fetched by the GitHub workflow, so the outlines appear after the first workflow run and review.
+
+**Rounds without outlines are not hidden.** Many regulators keep block coordinates in paid bid packages, data rooms or registration portals, or have not released the blocks yet. Every round still appears on the map, and its popup says why outlines are missing and links to the open sources that were found (announcements, maps, gazettes). The full list is in [docs/BLOCK_OUTLINES.md](docs/BLOCK_OUTLINES.md). When an official source turns up, it is added as a feed and the round switches to *Shown* after review. `bidrounds outlines` prints the same table.
 
 Where a regulator publishes only a map picture or nothing at all, the round has no outline and its record says so. Adding a feed takes one entry in `block_feeds.json`: an ArcGIS REST layer, a downloadable file, or a PDF with the pages, coordinate notation, datum and a pattern that marks where each block starts (see `bidrounds.pdfblocks`).
 

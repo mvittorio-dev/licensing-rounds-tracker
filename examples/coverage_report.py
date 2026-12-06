@@ -79,6 +79,30 @@ for _, c in countries.sort_values("country").iterrows():
     f"`secondary`).\n\nThe status column is a short summary; see `src/bidrounds/data/countries.csv` for the full "
     f"text and notes.\n\n" + "\n".join(rows) + "\n", encoding="utf-8")
 
+# Block outlines: which rounds have them, and why the others do not
+from bidrounds.availability import REASONS, outline_status
+from bidrounds.blocks import load_round_blocks
+
+av = outline_status(rounds, load_round_blocks(rounds=rounds)).merge(rounds[["round_id", "country", "round_name"]])
+shown = av["outline_status"].isin(["official_gis", "pdf_coordinates", "mixed"])
+summary = av["outline_label"].value_counts()
+orows = ["| Round | Country | Block outlines | Why not / notes | Open sources found |", "|---|---|---|---|---|"]
+order = {k: i for i, k in enumerate(["official_gis", "mixed", "pdf_coordinates", "pending_review", *REASONS, "not_checked"])}
+for _, r in av.assign(o=av["outline_status"].map(order)).sort_values(["o", "country", "round_id"]).iterrows():
+    links = " ".join(f"[{i + 1}]({u})" for i, u in enumerate(x for x in r.open_sources.split(" ; ") if x))
+    label = r.outline_label + (f" ({r.n_blocks})" if r.n_blocks else "")
+    why = (r.reason + " " + r.detail).strip().replace("|", "/")
+    orows.append(f"| {r.round_name} (`{r.round_id}`) | {r.country} | {label} | {why} | {links} |")
+(DOCS / "BLOCK_OUTLINES.md").write_text(
+    "# Block outlines by round\n\n"
+    f"{stamp}. For every round the tracker says whether block outlines are on the map and, if not, why not, "
+    "together with the open sources that were found. When an official map, coordinate list or GIS file turns up, "
+    "it is added as a feed in `src/bidrounds/data/block_feeds.json`; the update workflow opens a pull request, and "
+    "once it is merged the round switches to *Shown* here and on the web map automatically.\n\n"
+    "| Block outlines | Rounds |\n|---|---|\n" + "\n".join(f"| {k} | {v} |" for k, v in summary.items())
+    + "\n\n**What the reasons mean**\n\n" + "\n".join(f"- **{lab}**: {txt}" for lab, txt in REASONS.values())
+    + "\n\n" + "\n".join(orows) + "\n", encoding="utf-8")
+
 # README summary block between markers
 block = (f"<!-- coverage:start -->\n"
          f"| | |\n|---|---|\n"
@@ -89,6 +113,10 @@ block = (f"<!-- coverage:start -->\n"
          f"| Rounds recorded (2025-2027) | {cov['rounds']} in {cov['countries_with_rounds']} countries |\n"
          f"| Rounds from official sources | {cov['rounds_official_source']} (others from trade press, marked `secondary`) |\n"
          f"| Rounds open or announced | {int(st.get('open', 0))} open, {int(st.get('announced', 0))} announced |\n"
+         f"| Rounds with block outlines on the map | {int(shown.sum())} ({int(av.loc[shown, 'n_blocks'].sum())} blocks); "
+         f"{int((av.outline_status == 'pending_review').sum())} more awaiting review |\n"
+         f"| Rounds without public outlines | {int((~shown & (av.outline_status != 'pending_review')).sum())}, each with the reason and the open "
+         f"sources found: see [docs/BLOCK_OUTLINES.md](docs/BLOCK_OUTLINES.md) |\n"
          f"<!-- coverage:end -->")
 if not quick:
     readme = ROOT / "README.md"
