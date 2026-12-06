@@ -42,7 +42,14 @@ def _jsonable(df: pd.DataFrame) -> list[dict]:
 
 
 def build_webmap(rounds: pd.DataFrame, blocks=None, title="Oil and gas licensing rounds",
-                 block_zoom: int = 5, countries: pd.DataFrame | None = None) -> str:
+                 block_zoom: int = 5, countries: pd.DataFrame | None = None, split_dir=None) -> str:
+    """Return the page's HTML.
+
+    By default the block outlines are embedded, so the single file works offline. With
+    ``split_dir`` (for a hosted site) each round's blocks are written to
+    ``<split_dir>/<round_id>.json`` and the page fetches a round only when it is in view or
+    chosen, so the first load stays small. Put the folder next to the page as ``blocks/``.
+    """
     from .availability import outline_status
     av = outline_status(rounds, blocks)
     av["block_outlines"] = av["outline_label"] + av["n_blocks"].map(lambda n: f" ({n} blocks)" if n else "")
@@ -59,13 +66,23 @@ def build_webmap(rounds: pd.DataFrame, blocks=None, title="Oil and gas licensing
     for r in recs:
         for k in [k for k in r if k.endswith("_precision")]:
             r.pop(k)
+    block_fc, index = {"type": "FeatureCollection", "features": []}, {}
     if blocks is not None and len(blocks):
         bl = blocks.copy()
         bl["area_km2"] = bl["area_km2"].round(1)
         bl = bl.drop(columns=[c for c in ("lon", "lat") if c in bl])
-        block_fc = json.loads(bl.to_json(na="drop"))
-    else:
-        block_fc = {"type": "FeatureCollection", "features": []}
+        if split_dir is None:
+            block_fc = json.loads(bl.to_json(na="drop"))
+        else:
+            import pathlib
+            out = pathlib.Path(split_dir)
+            out.mkdir(parents=True, exist_ok=True)
+            for old in out.glob("*.json"):
+                old.unlink()
+            for rid, grp in bl.groupby("round_id"):
+                (out / f"{rid}.json").write_text(grp.to_json(na="drop"), encoding="utf-8")
+                x0, y0, x1, y1 = (round(float(v), 4) for v in grp.total_bounds)
+                index[rid] = {"n": int(len(grp)), "bbox": [x0, y0, x1, y1]}
     from .countries import SYSTEM_COLORS, country_features, load_countries
     if countries is None:
         try:
@@ -83,7 +100,7 @@ def build_webmap(rounds: pd.DataFrame, blocks=None, title="Oil and gas licensing
     for k, v in {"__TITLE__": _html.escape(title), "__LEAFLET_CSS__": _read("data/vendor/leaflet.css"),
                  "__LEAFLET_JS__": _read("data/vendor/leaflet.js"),
                  "__COUNTRIES__": _read("data/countries_110m.geojson"),
-                 "__ROUNDS__": js(recs), "__BLOCKS__": js(block_fc),
+                 "__ROUNDS__": js(recs), "__BLOCKS__": js(block_fc), "__BLOCK_INDEX__": js(index),
                  "__COLORS__": js(COLORS), "__BLOCK_ZOOM__": str(block_zoom),
                  "__STATUS__": js(country_fc), "__OUTLINES__": js(outline_summary), "__SYS_COLORS__": js(SYSTEM_COLORS)}.items():
         page = page.replace(k, v)
@@ -138,6 +155,9 @@ TEMPLATE = r"""<!DOCTYPE html>
 <script>
 const COUNTRIES = __COUNTRIES__, ROUNDS = __ROUNDS__, BLOCKS = __BLOCKS__, COLORS = __COLORS__, BLOCK_ZOOM = __BLOCK_ZOOM__, OUTLINES = __OUTLINES__;
 const STATUS = __STATUS__, SYS_COLORS = __SYS_COLORS__;
+// Hosted build: blocks live in blocks/<round_id>.json and load on demand (INDEX has their extents).
+const INDEX = __BLOCK_INDEX__, SPLIT = Object.keys(INDEX).length > 0, loaded = new Set(), loading = new Set();
+const totalBlocks = () => SPLIT ? Object.values(INDEX).reduce((s, v) => s + v.n, 0) : BLOCKS.features.length;
 const byRound = Object.fromEntries(ROUNDS.map(r => [r.round_id, r]));
 const map = L.map('map', {worldCopyJump: true, preferCanvas: true}).setView([20, 10], 2);
 const outline = L.geoJSON(COUNTRIES, {style: {color: '#b9b5aa', weight: 0.6, fillColor: '#eceae4', fillOpacity: 1}, interactive: false}).addTo(map);
@@ -200,9 +220,20 @@ document.getElementById('outlbody').innerHTML = Object.entries(OUTLINES).map(([k
   + '<div style="color:#666;margin-top:3px">Click a round marker to see the reason and the open sources that were found. '
   + 'Outlines are added as soon as an official source is found and reviewed.</div>';
 const sel = document.getElementById('roundSel');
-[...new Set(BLOCKS.features.map(f => f.properties.round_id))].sort().forEach(id =>
+(SPLIT ? Object.keys(INDEX) : [...new Set(BLOCKS.features.map(f => f.properties.round_id))]).sort().forEach(id =>
   sel.insertAdjacentHTML('beforeend', `<option value="${esc(id)}">${esc((byRound[id] || {}).round_name || id)}</option>`));
+function load(ids) {
+  return Promise.all(ids.filter(id => !loaded.has(id) && !loading.has(id)).map(id => {
+    loading.add(id);
+    return fetch('blocks/' + encodeURIComponent(id) + '.json').then(r => r.json()).then(fc => {
+      BLOCKS.features.push(...fc.features); blocks.addData(fc); loaded.add(id);
+    }).catch(() => { loaded.add(id); console.warn('could not load blocks for ' + id); })   // no retry loop
+      .finally(() => loading.delete(id));
+  }));
+}
 sel.onchange = () => { selected = sel.value; blocks.clearLayers(); blocks.addData(BLOCKS);
+  if (selected && SPLIT && INDEX[selected]) { const b = INDEX[selected].bbox; map.fitBounds([[b[1], b[0]], [b[3], b[2]]], {maxZoom: 8});
+    load([selected]).then(refresh); return; }
   if (selected) { const b = blocks.getBounds(); if (b.isValid()) map.fitBounds(b, {maxZoom: 8}); } refresh(); };
 const showBlocks = () => map.getZoom() >= BLOCK_ZOOM || !!selected;   // a chosen round shows at any zoom
 function inView() {
@@ -211,14 +242,20 @@ function inView() {
   blocks.eachLayer(l => { if (view.intersects(l.getBounds())) out.push(l); });
   return out;
 }
+function wanted() {
+  const v = map.getBounds();
+  return Object.entries(INDEX).filter(([id, e]) => (!selected || id === selected) &&
+    v.intersects(L.latLngBounds([e.bbox[1], e.bbox[0]], [e.bbox[3], e.bbox[2]]))).map(([id]) => id);
+}
 function refresh() {
   const show = showBlocks();
+  if (SPLIT && show) { const ids = wanted().filter(id => !loaded.has(id) && !loading.has(id)); if (ids.length) load(ids).then(refresh); }
   if (show && !map.hasLayer(blocks)) map.addLayer(blocks);
   if (!show && map.hasLayer(blocks)) map.removeLayer(blocks);
   const vis = inView();
   document.getElementById('hint').textContent = show
     ? `${vis.length} block(s) in view. Click a block or a table row for details.`
-    : `${ROUNDS.length} rounds. Zoom in (level ${BLOCK_ZOOM}+) to see the ${BLOCKS.features.length} block outlines on file.`;
+    : `${ROUNDS.length} rounds. Zoom in (level ${BLOCK_ZOOM}+) to see the ${totalBlocks()} block outlines on file.`;
   document.getElementById('rows').innerHTML = vis.slice(0, 500).map((l, i) => { const p = l.feature.properties;
     return `<tr data-i="${i}"><td>${esc(p.block_id)}</td><td>${esc(p.round_id)}</td><td>${fmt(p.area_km2)}</td><td>${esc(p.block_status)}</td><td>${fmt(p.bids_received ?? '')}</td></tr>`; }).join('');
   [...document.querySelectorAll('#rows tr')].forEach(tr => tr.onclick = () => {

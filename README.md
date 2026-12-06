@@ -78,7 +78,7 @@ bidrounds dashboard rounds.html      # single-file offline dashboard with source
 
 ## Web map with block outlines
 
-`bidrounds webmap rounds_map.html` writes one HTML file that works offline (Leaflet and the Natural Earth basemap are embedded; an OpenStreetMap background can be switched on when online). A copy is in [`docs/webmap/index.html`](docs/webmap/index.html): download it and open it in a browser, or enable GitHub Pages on the `docs` folder to host it.
+`bidrounds webmap rounds_map.html` writes one HTML file that works offline (Leaflet and the Natural Earth basemap are embedded; an OpenStreetMap background can be switched on when online). A copy is in [`docs/webmap/index.html`](docs/webmap/index.html): download it and open it in a browser, or enable GitHub Pages on the `docs` folder to host it. For a hosted site, `bidrounds webmap site/index.html --split-blocks` writes each round's blocks to `site/blocks/<round_id>.json` and the page fetches a round only when it comes into view or is chosen, so the first load is about 1.4 MB instead of about 5 MB (this version needs a web server; the single file does not).
 
 - Zoomed out, every country is shaded by how it awards acreage (click for regulator, status and source), and each round is a point coloured by status (click for the full record and the source link).
 - From zoom level 5, the block polygons appear. Click a block for its own attributes (block id, area, bids received, protraction or quadrant, depth limits where the regulator gives them), the regulator layer it came from, the retrieval date, and the round's authority, deadline, status and source.

@@ -139,3 +139,17 @@ def test_entry_terms_need_content(monkeypatch):
                         lambda: pd.DataFrame({"round_id": [rid], "data_package_cost": [""]}))
     t = smallco.shortlist(load_rounds(), "2026-12-06")
     assert "entry terms recorded" not in t.set_index("round_id").loc[rid, "why"]
+
+
+def test_webmap_split_blocks(tmp_path):
+    pytest.importorskip("geopandas")
+    from bidrounds.blocks import load_round_blocks
+    from bidrounds.webmap import build_webmap
+    s = with_status(load_rounds(), "2026-12-06")
+    b = load_round_blocks(rounds=s)
+    page = build_webmap(s, b, split_dir=tmp_path / "blocks")
+    files = sorted(p.stem for p in (tmp_path / "blocks").glob("*.json"))
+    assert files == sorted(b.round_id.unique())
+    assert sum(len(json.loads(p.read_text())["features"]) for p in (tmp_path / "blocks").glob("*.json")) == len(b)
+    assert '"NOR-APA2025": {"n":' in page                   # index embedded, outlines not
+    assert len(page) < len(build_webmap(s, b)) / 2

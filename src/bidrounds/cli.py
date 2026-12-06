@@ -51,6 +51,8 @@ def main(argv=None):
     wm.add_argument("out")
     wm.add_argument("--blocks-dir", help="folder of <round_id>.geojson block files (default: shipped)")
     wm.add_argument("--block-zoom", type=int, default=5)
+    wm.add_argument("--split-blocks", action="store_true",
+                    help="for a hosted site: write blocks/<round_id>.json next to the page and load them on demand")
     bk = sub.add_parser("blocks", help="official block outlines: fetch from regulators or export")
     bk.add_argument("action", choices=["fetch", "export", "list", "probe"])
     bk.add_argument("target", nargs="?", help="fetch: output folder; export: .gpkg/.parquet/.geojson/.fgb file; "
@@ -155,8 +157,9 @@ def main(argv=None):
         from .webmap import build_webmap
         s = with_status(df, a.as_of)
         pathlib.Path(a.out).parent.mkdir(parents=True, exist_ok=True)
-        pathlib.Path(a.out).write_text(build_webmap(s, load_round_blocks(a.blocks_dir, s), block_zoom=a.block_zoom),
-                                       encoding="utf-8")
+        split = pathlib.Path(a.out).parent / "blocks" if a.split_blocks else None
+        pathlib.Path(a.out).write_text(build_webmap(s, load_round_blocks(a.blocks_dir, s), block_zoom=a.block_zoom,
+                                                    split_dir=split), encoding="utf-8")
         print(a.out)
     elif a.cmd == "blocks":
         from . import blocks as B
