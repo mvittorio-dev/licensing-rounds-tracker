@@ -450,5 +450,243 @@
   },
   "block_status": "offered",
   "source": "BLM New Mexico State Office lease sale parcels (NM, OK, KS, TX only; other BLM state offices not included)"
+ },
+ {
+  "round_id": "CAN-NL2025",
+  "type": "file",
+  "url": "https://www.arcgis.com/sharing/rest/content/items/a214067bd11c45cb86cf01aebec13fe5/data",
+  "id_field": "Parcel",
+  "keep": {
+   "Status": "call_status",
+   "ParHectare": "hectares",
+   "CFBClseDte": "closing_date",
+   "LTR": "land_tenure_region"
+  },
+  "block_status": "offered",
+  "source": "C-NLOER call for bids parcels (shapefile published by the regulator on ArcGIS Online)"
+ },
+ {
+  "round_id": "CAN-NL2025",
+  "type": "file",
+  "url": "https://www.arcgis.com/sharing/rest/content/items/65b42cccd97f4dd398bd67939122284f/data",
+  "id_field": "Parcel",
+  "keep": {
+   "Status": "call_status",
+   "ParHectare": "hectares",
+   "CFBClseDte": "closing_date",
+   "LTR": "land_tenure_region"
+  },
+  "block_status": "offered",
+  "source": "C-NLOER call for bids parcels (shapefile published by the regulator on ArcGIS Online)"
+ },
+ {
+  "round_id": "CAN-NL2026",
+  "type": "file",
+  "url": "https://www.arcgis.com/sharing/rest/content/items/c5c454a331d84db7aa3fb0ffa442c975/data",
+  "id_field": "Parcel",
+  "keep": {
+   "Status": "call_status",
+   "ParHectare": "hectares",
+   "CFBClseDte": "closing_date",
+   "LTR": "land_tenure_region"
+  },
+  "block_status": "offered",
+  "source": "C-NLOER call for bids parcels (shapefile published by the regulator on ArcGIS Online)"
+ },
+ {
+  "round_id": "CAN-NL2026",
+  "type": "file",
+  "url": "https://www.arcgis.com/sharing/rest/content/items/e4fd6cd8e6024bf381d94e8c74c6e4d0/data",
+  "id_field": "Parcel",
+  "keep": {
+   "Status": "call_status",
+   "ParHectare": "hectares",
+   "CFBClseDte": "closing_date",
+   "LTR": "land_tenure_region"
+  },
+  "block_status": "offered",
+  "source": "C-NLOER call for bids parcels (shapefile published by the regulator on ArcGIS Online)"
+ },
+ {
+  "round_id": "CAN-BC2025",
+  "type": "file",
+  "url": "https://www2.gov.bc.ca/assets/gov/farming-natural-resources-and-industry/natural-gas-oil/png-crown-sale/postings/2025/jan25_referred.zip",
+  "id_field": "REF_NO",
+  "keep": {
+   "TYPE": "tenure_type",
+   "SALE_DATE": "sale_date",
+   "PARCEL_ID": "parcel_id"
+  },
+  "block_status": "posted for sale",
+  "source": "BC Ministry of Energy, Crown PNG sale posting parcels (jan 2025); not every posted parcel sells"
+ },
+ {
+  "round_id": "CAN-BC2025",
+  "type": "file",
+  "url": "https://www2.gov.bc.ca/assets/gov/farming-natural-resources-and-industry/natural-gas-oil/png-crown-sale/postings/2025/feb25_referred.zip",
+  "id_field": "REF_NO",
+  "keep": {
+   "TYPE": "tenure_type",
+   "SALE_DATE": "sale_date",
+   "PARCEL_ID": "parcel_id"
+  },
+  "block_status": "posted for sale",
+  "source": "BC Ministry of Energy, Crown PNG sale posting parcels (feb 2025); not every posted parcel sells"
+ },
+ {
+  "round_id": "CAN-BC2025",
+  "type": "file",
+  "url": "https://www2.gov.bc.ca/assets/gov/farming-natural-resources-and-industry/natural-gas-oil/png-crown-sale/postings/2025/mar25_referred.zip",
+  "id_field": "REF_NO",
+  "keep": {
+   "TYPE": "tenure_type",
+   "SALE_DATE": "sale_date",
+   "PARCEL_ID": "parcel_id"
+  },
+  "block_status": "posted for sale",
+  "source": "BC Ministry of Energy, Crown PNG sale posting parcels (mar 2025); not every posted parcel sells"
+ },
+ {
+  "round_id": "CAN-BC2025",
+  "type": "file",
+  "url": "https://www2.gov.bc.ca/assets/gov/farming-natural-resources-and-industry/natural-gas-oil/png-crown-sale/postings/2025/apr25_referred.zip",
+  "id_field": "REF_NO",
+  "keep": {
+   "TYPE": "tenure_type",
+   "SALE_DATE": "sale_date",
+   "PARCEL_ID": "parcel_id"
+  },
+  "block_status": "posted for sale",
+  "source": "BC Ministry of Energy, Crown PNG sale posting parcels (apr 2025); not every posted parcel sells"
+ },
+ {
+  "round_id": "CAN-BC2025",
+  "type": "file",
+  "url": "https://www2.gov.bc.ca/assets/gov/farming-natural-resources-and-industry/natural-gas-oil/png-crown-sale/postings/2025/may25_referred.zip",
+  "id_field": "REF_NO",
+  "keep": {
+   "TYPE": "tenure_type",
+   "SALE_DATE": "sale_date",
+   "PARCEL_ID": "parcel_id"
+  },
+  "block_status": "posted for sale",
+  "source": "BC Ministry of Energy, Crown PNG sale posting parcels (may 2025); not every posted parcel sells"
+ },
+ {
+  "round_id": "CAN-BC2025",
+  "type": "file",
+  "url": "https://www2.gov.bc.ca/assets/gov/farming-natural-resources-and-industry/natural-gas-oil/png-crown-sale/postings/2025/jun25_referred.zip",
+  "id_field": "REF_NO",
+  "keep": {
+   "TYPE": "tenure_type",
+   "SALE_DATE": "sale_date",
+   "PARCEL_ID": "parcel_id"
+  },
+  "block_status": "posted for sale",
+  "source": "BC Ministry of Energy, Crown PNG sale posting parcels (jun 2025); not every posted parcel sells"
+ },
+ {
+  "round_id": "CAN-BC2025",
+  "type": "file",
+  "url": "https://www2.gov.bc.ca/assets/gov/farming-natural-resources-and-industry/natural-gas-oil/png-crown-sale/postings/2025/sep25_referred.zip",
+  "id_field": "REF_NO",
+  "keep": {
+   "TYPE": "tenure_type",
+   "SALE_DATE": "sale_date",
+   "PARCEL_ID": "parcel_id"
+  },
+  "block_status": "posted for sale",
+  "source": "BC Ministry of Energy, Crown PNG sale posting parcels (sep 2025); not every posted parcel sells"
+ },
+ {
+  "round_id": "CAN-BC2025",
+  "type": "file",
+  "url": "https://www2.gov.bc.ca/assets/gov/farming-natural-resources-and-industry/natural-gas-oil/png-crown-sale/postings/2025/oct25_referred.zip",
+  "id_field": "REF_NO",
+  "keep": {
+   "TYPE": "tenure_type",
+   "SALE_DATE": "sale_date",
+   "PARCEL_ID": "parcel_id"
+  },
+  "block_status": "posted for sale",
+  "source": "BC Ministry of Energy, Crown PNG sale posting parcels (oct 2025); not every posted parcel sells"
+ },
+ {
+  "round_id": "CAN-BC2025",
+  "type": "file",
+  "url": "https://www2.gov.bc.ca/assets/gov/farming-natural-resources-and-industry/natural-gas-oil/png-crown-sale/postings/2025/nov25_referred.zip",
+  "id_field": "REF_NO",
+  "keep": {
+   "TYPE": "tenure_type",
+   "SALE_DATE": "sale_date",
+   "PARCEL_ID": "parcel_id"
+  },
+  "block_status": "posted for sale",
+  "source": "BC Ministry of Energy, Crown PNG sale posting parcels (nov 2025); not every posted parcel sells"
+ },
+ {
+  "round_id": "CAN-BC2026",
+  "type": "file",
+  "url": "https://www2.gov.bc.ca/assets/gov/farming-natural-resources-and-industry/natural-gas-oil/png-crown-sale/postings/2026/may26_referred.zip",
+  "id_field": "REF_NO",
+  "keep": {
+   "TYPE": "tenure_type",
+   "SALE_DATE": "sale_date",
+   "PARCEL_ID": "parcel_id"
+  },
+  "block_status": "posted for sale",
+  "source": "BC Ministry of Energy, Crown PNG sale posting parcels (may 2026); not every posted parcel sells"
+ },
+ {
+  "round_id": "CAN-BC2026",
+  "type": "file",
+  "url": "https://www2.gov.bc.ca/assets/gov/farming-natural-resources-and-industry/natural-gas-oil/png-crown-sale/postings/2026/jul26_referred.zip",
+  "id_field": "REF_NO",
+  "keep": {
+   "TYPE": "tenure_type",
+   "SALE_DATE": "sale_date",
+   "PARCEL_ID": "parcel_id"
+  },
+  "block_status": "posted for sale",
+  "source": "BC Ministry of Energy, Crown PNG sale posting parcels (jul 2026); not every posted parcel sells"
+ },
+ {
+  "round_id": "CAN-BC2026",
+  "type": "file",
+  "url": "https://www2.gov.bc.ca/assets/gov/farming-natural-resources-and-industry/natural-gas-oil/png-crown-sale/postings/2026/sep26_referred.zip",
+  "id_field": "REF_NO",
+  "keep": {
+   "TYPE": "tenure_type",
+   "SALE_DATE": "sale_date",
+   "PARCEL_ID": "parcel_id"
+  },
+  "block_status": "posted for sale",
+  "source": "BC Ministry of Energy, Crown PNG sale posting parcels (sep 2026); not every posted parcel sells"
+ },
+ {
+  "round_id": "CAN-BC2026",
+  "type": "file",
+  "url": "https://www2.gov.bc.ca/assets/gov/farming-natural-resources-and-industry/natural-gas-oil/png-crown-sale/postings/2026/nov26_referred.zip",
+  "id_field": "REF_NO",
+  "keep": {
+   "TYPE": "tenure_type",
+   "SALE_DATE": "sale_date",
+   "PARCEL_ID": "parcel_id"
+  },
+  "block_status": "posted for sale",
+  "source": "BC Ministry of Energy, Crown PNG sale posting parcels (nov 2026); not every posted parcel sells"
+ },
+ {
+  "round_id": "USA-NPRA2026",
+  "type": "file",
+  "url": "https://www.blm.gov/sites/default/files/docs/2026-05/Sale26Tracts_BidWinners%201.zip",
+  "id_field": "Tract26",
+  "keep": {
+   "Acres": "acres",
+   "No_Bids": "bids_received",
+   "HighBidder": "high_bidder"
+  },
+  "block_status": "received bids",
+  "source": "BLM Alaska, NPR-A 2026 lease sale tract winners shapefile (187 tracts)"
  }
 ]
