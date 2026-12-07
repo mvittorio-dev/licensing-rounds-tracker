@@ -31,6 +31,16 @@ EXAMPLE_CRITERIA = {
 }
 
 
+def _weights(criteria: dict) -> np.ndarray:
+    w = np.array([criteria[c][1] for c in criteria], float)
+    bad = [c for c in criteria if criteria[c][0] not in ("max", "min")]
+    if bad:
+        raise ValueError(f"direction must be 'max' or 'min' for {bad}")
+    if not np.all(np.isfinite(w)) or (w < 0).any() or w.sum() <= 0:
+        raise ValueError("weights must be non-negative numbers with a positive sum")
+    return w / w.sum()
+
+
 def _normalise(df: pd.DataFrame, criteria: dict) -> pd.DataFrame:
     out = pd.DataFrame(index=df.index)
     for c, (direction, _) in criteria.items():
@@ -46,8 +56,7 @@ def score(df: pd.DataFrame, criteria: dict = EXAMPLE_CRITERIA, id_col: str | Non
     missing = [c for c in criteria if c not in df]
     if missing:
         raise KeyError(f"missing criteria columns: {missing}")
-    w = np.array([criteria[c][1] for c in criteria], float)
-    w = w / w.sum()
+    w = _weights(criteria)
     z = _normalise(df, criteria).fillna(0.0)
     out = df.copy()
     out["score"] = z.to_numpy() @ w
@@ -65,8 +74,10 @@ def weight_sensitivity(df: pd.DataFrame, criteria: dict = EXAMPLE_CRITERIA, top_
     lets them move a lot.
     """
     rng = np.random.default_rng(seed)
-    base = np.array([criteria[c][1] for c in criteria], float)
-    base = base / base.sum()
+    base = _weights(criteria)
+    if (base == 0).any():
+        raise ValueError("weight_sensitivity needs every weight above zero (the Dirichlet draw "
+                         "is undefined for a zero weight); drop that criterion instead")
     z = _normalise(df, criteria).fillna(0.0).to_numpy()
     hits = np.zeros(len(df))
     for _ in range(n):

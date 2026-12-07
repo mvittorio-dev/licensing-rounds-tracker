@@ -143,3 +143,19 @@ def test_projected_coordinates_are_reprojected():
     g = polygons(parse_blocks(text, r"Block\s+(\d+)", "projected", "x_y"), "EPSG:32631")
     lon, lat = g.iloc[0].geometry.exterior.coords[0]
     assert 2.9 < lon < 3.1 and 59.4 < lat < 59.6
+
+
+def test_screening_rejects_unusable_weights():
+    import pandas as pd
+    import pytest
+    from bidrounds.screening import score, weight_sensitivity
+    df = pd.DataFrame({"a": [1, 2, 3], "b": [3, 2, 1]})
+    with pytest.raises(ValueError):
+        score(df, {"a": ("max", 0)})
+    with pytest.raises(ValueError):
+        score(df, {"a": ("max", -1), "b": ("min", 2)})
+    with pytest.raises(ValueError):
+        score(df, {"a": ("up", 1)})
+    with pytest.raises(ValueError):
+        weight_sensitivity(df, {"a": ("max", 1), "b": ("min", 0)})
+    assert score(df, {"a": ("max", 1), "b": ("min", 0)})["rank"].tolist() == [1, 2, 3]
