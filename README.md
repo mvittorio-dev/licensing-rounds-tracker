@@ -269,6 +269,10 @@ New rounds and corrections are welcome. Every change needs an `https` source URL
 
 This is an overview, not bidding advice. Always confirm dates, terms and eligibility with the regulator's official documents before acting. Data marked `secondary` comes from reputable trade press and should be re-checked against the regulator when an official page becomes available. Cross-country comparisons are rough: fiscal terms, block sizes and data access differ. Area-wide lease sales (like the US Gulf) are excluded from award rates because they offer the whole open area.
 
+## Learning with this repo
+
+If you are studying data journalism, energy policy or exploration strategy, this repo doubles as a course module: building a dataset anyone can check, computing status from dates, and the traps of weighted acreage screening (with an example where the ranking flips). The questions and exercises are in [LEARNING.md](LEARNING.md), with answer sketches you can open after trying them. Corrections and better answers are welcome.
+
 ## Citation and license
 
 See [`CITATION.cff`](CITATION.cff). Code under MIT; the dataset compiles facts from public sources, each attributed by URL.
