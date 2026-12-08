@@ -167,6 +167,51 @@ for fd in sorted(_feeds(), key=lambda f: (f["country"], KINDS.index(f["kind"]), 
     lrows.append(f"| {fd['country']} | {_cell(fd['title'])} (`{fd['layer_id']}`) | {fd['kind']} | {n} | "
                  f"[{_cell(fd['source'])}]({fd['url']}) | {e['retrieved'] if e else ''} |")
 lcountries = sorted({e["country"] for e in lidx.values()})
+
+# Mediterranean and Adriatic: what is covered, per country, and what is missing (checked 8 Dec 2026)
+from bidrounds.layers import coverage as _coverage
+
+MED_NOTES = {
+    "HRV": "Official national layers from the Croatian Hydrocarbon Agency (AZU), onshore and offshore: granted "
+           "exploration areas, exploitation fields, open exploration areas, areas and fields in preparation, potential "
+           "fields and the national well register (wells marked *Brisana*, deleted from the register, are left out). "
+           "Offshore pipelines and platforms from EMODnet. Onshore pipelines: not covered.",
+    "ITA": "Offshore only, from EMODnet. No official national GIS service was found (the Ministry's UNMIG publishes "
+           "maps and lists as PDF and web pages), so onshore permits, concessions and wells are not covered and no "
+           "pipelines are on file.",
+    "MLT": "Offshore, from EMODnet.",
+    "GRC": "EMODnet has wells only. Greece's active offshore leases (Ionian Sea, south and west of Crete, Peloponnese) "
+           "are **not** on the map: HEREMA publishes them as maps, not as an open GIS service.",
+    "CYP": "Offshore licences and wells from EMODnet.",
+    "ESP": "From EMODnet (offshore, Mediterranean and Atlantic together). The national hydrocarbon permits and wells "
+           "service of the Ministry (MITECO) was not found as an open GIS service.",
+    "FRA": "From EMODnet (offshore, Mediterranean and Atlantic together).",
+    "MNE": "EMODnet has a few wells only; no licence layer.",
+    "SVN": "Not covered: no open layer found.",
+    "ALB": "Not covered: no open layer found.",
+    "BIH": "Not covered: no open layer found.",
+    "TUR": "Not covered: licences are published in the Official Gazette, not as an open GIS layer.",
+    "EGY": "Not covered: block maps are on the Egypt Upstream Gateway, which needs registration.",
+    "ISR": "Not covered here: no open layer configured.",
+    "LBN": "Not covered: no open layer found.",
+    "LBY": "EMODnet has one installation only.",
+    "TUN": "Not covered: no open layer found.",
+    "DZA": "Not covered: no open layer found.",
+    "MAR": "Not covered: no open layer found.",
+    "SYR": "Not covered: no open layer found.",
+}
+_cov = _coverage(lidx) if lidx else None
+mrows = ["| Country | Licences | Wells | Pipelines | Facilities | Fields | What is covered and what is missing |",
+         "|---|---|---|---|---|---|---|"]
+for iso, note in MED_NOTES.items():
+    r = _cov.loc[iso] if _cov is not None and iso in _cov.index else None
+    nums = " | ".join(f"{int(r[k]):,}" if r is not None else "0" for k in KINDS)
+    mrows.append(f"| {iso} | {nums} | {note} |")
+med_section = (
+    "\n## Mediterranean and Adriatic: completeness by country\n\n"
+    "Checked on 8 Dec 2026. Counts are features on file per country in all layers together. A zero means the layer "
+    "is missing here, not that the country has none. For anything not covered, use the regulator's own maps and "
+    "registers listed in [APPLYING.md](APPLYING.md) before relying on the map.\n\n" + "\n".join(mrows) + "\n")
 (DOCS / "LAYERS.md").write_text(
     "# Awarded licences, wells and pipelines\n\n"
     "The web map can show, as switchable layers, the licences and leases already awarded, wells with their status, "
@@ -183,7 +228,7 @@ lcountries = sorted({e["country"] for e in lidx.values()})
     "regulator documents them (BOEM pipeline status codes, see `status_map_source` in `layer_feeds.json`).\n\n"
     f"Countries with at least one layer on file: {', '.join(lcountries) or 'none yet'}. The layers are refreshed "
     "weekly by `.github/workflows/update-layers.yml`, which opens a pull request for review.\n\n"
-    + "\n".join(lrows) + "\n", encoding="utf-8")
+    + "\n".join(lrows) + "\n" + med_section, encoding="utf-8")
 
 # README summary block between markers
 block = (f"<!-- coverage:start -->\n"
