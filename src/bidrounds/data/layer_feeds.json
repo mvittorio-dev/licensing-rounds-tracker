@@ -1111,16 +1111,14 @@
   "layer_id": "CAN-BC-titles",
   "country": "CAN",
   "kind": "licences",
-  "title": "British Columbia petroleum and natural gas titles in force",
+  "title": "British Columbia petroleum and natural gas titles, not cancelled",
   "url": "https://delivery.maps.gov.bc.ca/arcgis/rest/services/whse/bcgw_pub_whse_mineral_tenure/MapServer/78",
   "source": "Province of British Columbia, BC Geographic Warehouse (BC Energy Regulator data), Open Government Licence - British Columbia",
-  "where": "CANCEL_DATE IS NULL AND EXPIRY_DATE > CURRENT_DATE",
+  "where": "CANCEL_DATE IS NULL",
   "fields": {
    "name": "TITLE_NUMBER_ID",
    "status": "TITLE_STATUS_CODE"
-  },
-  "status_group_constant": "active",
-  "status_group_source": "filtered to titles with no cancel date and an expiry date after today"
+  }
  },
  {
   "layer_id": "CAN-BC-wells",

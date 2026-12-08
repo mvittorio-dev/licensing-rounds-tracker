@@ -73,6 +73,27 @@ def arcgis_rest_query(layer_url: str, where: str = "1=1", out_fields: str = "*",
         if not feats or more is False or (more is None and len(feats) < page_size):
             break
         offset += len(feats)
+    got = sum(len(f) for f in frames)
+    if opener is None:
+        # Some servers stop paging at a fixed offset (often 10,000) without saying so. Compare
+        # with the server's own count and, if short, fetch by object id in chunks instead.
+        base = layer_url.rstrip("/")
+        meta = json.loads(fetch(f"{base}/query?" + urllib.parse.urlencode(
+            {"where": where, "returnCountOnly": "true", "f": "json"})))
+        expected = meta.get("count")
+        if expected is not None and got < expected:
+            ids = json.loads(fetch(f"{base}/query?" + urllib.parse.urlencode(
+                {"where": where, "returnIdsOnly": "true", "f": "json"})))
+            oids, frames = sorted(ids.get("objectIds") or []), []
+            for i in range(0, len(oids), 500):
+                q = urllib.parse.urlencode({"objectIds": ",".join(map(str, oids[i:i + 500])),
+                                            "outFields": out_fields, "outSR": 4326, "f": "geojson"})
+                feats = json.loads(fetch(f"{base}/query?{q}")).get("features", [])
+                if feats:
+                    frames.append(gpd.GeoDataFrame.from_features(feats, crs="EPSG:4326"))
+            got = sum(len(f) for f in frames)
+            if got < expected:
+                raise RuntimeError(f"incomplete download: {got} of {expected} features")
     if not frames:
         return gpd.GeoDataFrame(geometry=[], crs="EPSG:4326")
     return pd.concat(frames, ignore_index=True)
