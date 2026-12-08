@@ -171,6 +171,8 @@ for fd in sorted(_feeds(), key=lambda f: (f["country"], KINDS.index(f["kind"]), 
                      + (f" ... ({len(e['countries'])} in all)" if e and len(e["countries"]) > 12 else "")
                      + (f". {_cell(fd['note'])}" if fd.get("note") else "") + " |")
         continue
+    if fd.get("note"):
+        n += f". {_cell(fd['note'])}"
     lrows.append(f"| {fd['country']} | {_cell(fd['title'])} (`{fd['layer_id']}`) | {fd['kind']} | {n} | "
                  f"[{_cell(fd['source'])}]({fd['url']}) | {e['retrieved'] if e else ''} |")
 def _iso_set(official):
@@ -269,7 +271,8 @@ REGION_NOTES = [
      "outside Alaska (the BLM national lease service refused automated access)."),
     ("Canada", "Official: British Columbia titles in force, wells, pipeline permits, facilities and field areas "
      "(BC Energy Regulator data); Saskatchewan licensed pipelines; Northwest Territories and Arctic discovery and "
-     "production rights (GNWT); federally regulated pipeline systems (CER). Not covered yet: Alberta (AER wells and "
+     "production rights (GNWT); federally regulated pipeline systems (CER). The BC wells and facilities services "
+     "each return exactly 10,000 records, which may be a limit of the public view. Not covered yet: Alberta (AER wells and "
      "pipelines; OGIM counts about 685,000 Canadian wells, mostly Alberta), Saskatchewan wells, and offshore "
      "Newfoundland and Labrador and Nova Scotia licences."),
 ]

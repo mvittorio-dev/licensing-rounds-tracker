@@ -1133,7 +1133,8 @@
    "status": "WELL_ACTIVITY",
    "operator": "OPERATOR_ABBREVIATION"
   },
-  "page_by_oid": "OBJECTID"
+  "page_by_oid": "OBJECTID",
+  "note": "The service's own statistics report exactly 10,000 records (object ids 365,811 to 375,810), a round number that may be a limit of this public view rather than the full register; check BC Energy Regulator data before relying on completeness."
  },
  {
   "layer_id": "CAN-BC-pipelines",
@@ -1161,7 +1162,8 @@
    "status": "STATUS",
    "operator": "PROPONENT"
   },
-  "page_by_oid": "OBJECTID"
+  "page_by_oid": "OBJECTID",
+  "note": "The service's own statistics report exactly 10,000 records (object ids up to 44,762), a round number that may be a limit of this public view rather than the full register; check BC Energy Regulator data before relying on completeness."
  },
  {
   "layer_id": "CAN-BC-fields",
