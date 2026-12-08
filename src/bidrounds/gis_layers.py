@@ -17,6 +17,8 @@ from .status import with_status
 
 # (lat, lon, point_type) by round_id prefix; first match wins.
 AREA_POINTS = {
+    "ITA-D368CR": (37.5, 12.2, "area"),      # OJ C/2026/4934 vertices (Strait of Sicily)
+    "MLT-": (35.3, 14.3, "area"),            # offshore Malta (not in the 1:110m layer)
     "USA-BBG": (27.0, -90.5, "area"),        # US Gulf of America OCS
     "NOR-APA": (64.0, 6.0, "area"),          # Norwegian continental shelf
     "BGD-OBR": (20.5, 90.5, "area"),         # Bay of Bengal
