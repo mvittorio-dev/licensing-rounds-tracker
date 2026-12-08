@@ -11,6 +11,7 @@ countries. Needs the ``gis`` extra (geopandas).
 from __future__ import annotations
 
 import json
+import re
 import urllib.parse
 import urllib.request
 
@@ -128,10 +129,56 @@ def _epoch_to_date(v):
     return v
 
 
+_EURLEX_OJ = re.compile(r"eur-lex\.europa\.eu/(?:eli/(?P<s1>[CL])/(?P<y1>\d{4})/(?P<n1>\d+)/oj"
+                        r"|legal-content/[A-Z]{2}/TXT/(?:PDF|HTML)/\?uri=OJ(?::|%3A)(?P<s2>[CL])_(?P<y2>\d{4})(?P<n2>\d{5}))",
+                        re.I)
+# Cellar (Publications Office) serves the same authentic PDFs to programs; EUR-Lex's website answers
+# automated requests with an empty "202 Accepted" bot check since Dec 2026.
+CELLAR_ACCEPT = ("application/pdf;type=pdfa2a", "application/pdf", "application/pdf;type=pdfa1a",
+                 "application/pdf;type=pdfa1b", "application/pdf;type=pdfa2b", "application/pdf;type=pdfx")
+
+
+def cellar_oj_uri(url: str):
+    """Cellar URI of an Official Journal act (act-by-act OJ, from Oct 2023) given its EUR-Lex link,
+    e.g. .../eli/C/2025/3335/oj/eng/pdf -> http://publications.europa.eu/resource/oj/C_202503335."""
+    m = _EURLEX_OJ.search(url or "")
+    if not m:
+        return None
+    series, year, num = (m.group("s1"), m.group("y1"), m.group("n1")) if m.group("s1") else \
+        (m.group("s2"), m.group("y2"), m.group("n2"))
+    return f"http://publications.europa.eu/resource/oj/{series.upper()}_{year}{int(num):05d}"
+
+
+def _http_get(url, headers=None) -> bytes:
+    h = {"User-Agent": "licensing-rounds-tracker"}
+    h.update(headers or {})
+    with urllib.request.urlopen(urllib.request.Request(url, headers=h), timeout=120) as r:
+        body = r.read()
+        if r.status == 202 and not body:
+            raise OSError(f"{url}: the site answered 202 with no content (a bot check); no document received")
+        return body
+
+
 def _download(url, opener=None) -> bytes:
-    fetch = opener or (lambda u: urllib.request.urlopen(
-        urllib.request.Request(u, headers={"User-Agent": "licensing-rounds-tracker"}), timeout=120).read())
-    return fetch(url)
+    if opener:
+        return opener(url)
+    cellar = cellar_oj_uri(url)
+    if cellar:      # Official Journal act: ask the Publications Office's Cellar for the English PDF
+        errors = []
+        for accept in CELLAR_ACCEPT:
+            try:
+                body = _http_get(cellar, {"Accept": accept, "Accept-Language": "eng"})
+                if body[:5] == b"%PDF-":
+                    return body
+                errors.append(f"{accept}: not a PDF")
+            except Exception as exc:  # 404 when that PDF flavour does not exist
+                errors.append(f"{accept}: {exc}")
+        try:
+            return _http_get(url)
+        except Exception as exc:
+            raise OSError(f"Official Journal PDF not available from Cellar ({cellar}: {'; '.join(errors)}) "
+                          f"or EUR-Lex ({exc})") from exc
+    return _http_get(url)
 
 
 def _from_file(feed, opener=None):
