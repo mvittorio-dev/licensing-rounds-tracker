@@ -57,3 +57,30 @@ Countries with at least one layer on file: AUS, BRA, EUR, GBR, HRV, NLD, NOR, US
 | USA | US federal offshore pipelines (Pacific) (`USA-POC-pipelines`) | pipelines | 55 | [BOEM / BSEE ArcGIS REST services](https://gis.boem.gov/arcgis/rest/services/BOEM_BSEE/POC_Layers/MapServer/2) | 2026-12-08 |
 | USA | US federal offshore platforms (Gulf) (`USA-GOA-platforms`) | facilities | 1,278 | [BOEM / BSEE ArcGIS REST services](https://gis.boem.gov/arcgis/rest/services/BOEM_BSEE/GOA_Layers/MapServer/0) | 2026-12-08 |
 | USA | US federal offshore platforms (Pacific) (`USA-POC-platforms`) | facilities | 23 | [BOEM / BSEE ArcGIS REST services](https://gis.boem.gov/arcgis/rest/services/BOEM_BSEE/POC_Layers/MapServer/0) | 2026-12-08 |
+
+## Mediterranean and Adriatic: completeness by country
+
+Checked on 8 Dec 2026. Counts are features on file per country in all layers together. A zero means the layer is missing here, not that the country has none. For anything not covered, use the regulator's own maps and registers listed in [APPLYING.md](APPLYING.md) before relying on the map.
+
+| Country | Licences | Wells | Pipelines | Facilities | Fields | What is covered and what is missing |
+|---|---|---|---|---|---|---|
+| HRV | 117 | 3,580 | 16 | 19 | 7 | Official national layers from the Croatian Hydrocarbon Agency (AZU), onshore and offshore: granted exploration areas, exploitation fields, open exploration areas, areas and fields in preparation, potential fields and the national well register (wells marked *Brisana*, deleted from the register, are left out). Offshore pipelines and platforms from EMODnet. Onshore pipelines: not covered. |
+| ITA | 68 | 2,011 | 0 | 140 | 0 | Offshore only, from EMODnet. No official national GIS service was found (the Ministry's UNMIG publishes maps and lists as PDF and web pages), so onshore permits, concessions and wells are not covered and no pipelines are on file. |
+| MLT | 20 | 11 | 0 | 0 | 0 | Offshore, from EMODnet. |
+| GRC | 0 | 18 | 0 | 0 | 0 | EMODnet has wells only. Greece's active offshore leases (Ionian Sea, south and west of Crete, Peloponnese) are **not** on the map: HEREMA publishes them as maps, not as an open GIS service. |
+| CYP | 10 | 15 | 0 | 0 | 0 | Offshore licences and wells from EMODnet. |
+| ESP | 11 | 283 | 2 | 5 | 0 | From EMODnet (offshore, Mediterranean and Atlantic together). The national hydrocarbon permits and wells service of the Ministry (MITECO) was not found as an open GIS service. |
+| FRA | 5 | 53 | 0 | 0 | 0 | From EMODnet (offshore, Mediterranean and Atlantic together). |
+| MNE | 0 | 4 | 0 | 0 | 0 | EMODnet has a few wells only; no licence layer. |
+| SVN | 0 | 0 | 0 | 0 | 0 | Not covered: no open layer found. |
+| ALB | 0 | 0 | 0 | 0 | 0 | Not covered: no open layer found. |
+| BIH | 0 | 0 | 0 | 0 | 0 | Not covered: no open layer found. |
+| TUR | 0 | 0 | 0 | 0 | 0 | Not covered: licences are published in the Official Gazette, not as an open GIS layer. |
+| EGY | 0 | 0 | 0 | 0 | 0 | Not covered: block maps are on the Egypt Upstream Gateway, which needs registration. |
+| ISR | 0 | 0 | 0 | 0 | 0 | Not covered here: no open layer configured. |
+| LBN | 0 | 0 | 0 | 0 | 0 | Not covered: no open layer found. |
+| LBY | 0 | 0 | 0 | 1 | 0 | EMODnet has one installation only. |
+| TUN | 0 | 0 | 0 | 0 | 0 | Not covered: no open layer found. |
+| DZA | 0 | 0 | 0 | 0 | 0 | Not covered: no open layer found. |
+| MAR | 0 | 0 | 0 | 0 | 0 | Not covered: no open layer found. |
+| SYR | 0 | 0 | 0 | 0 | 0 | Not covered: no open layer found. |

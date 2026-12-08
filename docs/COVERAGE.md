@@ -1,6 +1,6 @@
 # Coverage by country
 
-Data checked up to 2026-12-08. 159 of the 177 countries on the map are verified, plus 7 too small to draw at this scale (166 verified in all, 68 from an official source); 141 rounds are recorded (78 from official sources, the rest from trade press, marked `secondary`).
+Data checked up to 2026-12-08. 159 of the 177 countries on the map are verified, plus 7 too small to draw at this scale (166 verified in all, 68 from an official source); 142 rounds are recorded (79 from official sources, the rest from trade press, marked `secondary`).
 
 The status column is a short summary; see `src/bidrounds/data/countries.csv` for the full text and notes.
 
@@ -53,7 +53,7 @@ The status column is a short summary; see `src/bidrounds/data/countries.csv` for
 | Djibouti | open door / permanent offer | - | [secondary](https://faolex.fao.org/docs/pdf/dji60817.pdf) | 2026-12-05 |
 | Dominican Republic | licensing rounds | DOM-R2 | [secondary](https://diariolibre.com/economia/energia/2025/08/31/rd-contrata-con-empresa-para-la-exploracion-de-hidrocarburos/3229337) | 2026-12-05 |
 | Ecuador | licensing rounds | ECU-INTRA3, ECU-ROE2026 | [secondary](https://www.primicias.ec/economia/empresas-ofertas-campos-tetete-sur-lumbaqui-ronda-intracampos-sucumbios-inversion-128138/) | 2026-12-05 |
-| Egypt | licensing rounds | EGY-EGAS2024, EGY-EGPC-EUG2025, EGY-GANOPE2025, EGY-EUG2026 | [official](https://egas.com.eg/bid-round) | 2026-12-05 |
+| Egypt | licensing rounds | EGY-EGAS2024, EGY-EGPC-EUG2025, EGY-GANOPE2025, EGY-EUG2026, EGY-EGPC2026 | [official](https://egas.com.eg/bid-round) | 2026-12-08 |
 | El Salvador | not yet verified | - | [secondary](https://diario.elmundo.sv/politica/avalan-reforma-para-contratar-exploracion-de-gas-natural-y-petroleo) | 2026-12-05 |
 | Equatorial Guinea | direct negotiation | GNQ-EGRONDA2026 | [secondary](https://africa.com/apo/equatorial-guinea-has-fewer-than-seven-open-blocks-after-year-of-investor-uptake-minister-says) | 2026-12-05 |
 | Eritrea | direct negotiation | - | [secondary](https://globalshift.co.uk/eritnews.html) | 2026-12-05 |
