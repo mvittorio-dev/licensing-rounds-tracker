@@ -1,6 +1,6 @@
 # Coverage by country
 
-Data checked up to 2026-12-06. 159 of the 177 countries on the map are verified, plus 7 too small to draw at this scale (166 verified in all, 68 from an official source); 138 rounds are recorded (76 from official sources, the rest from trade press, marked `secondary`).
+Data checked up to 2026-12-08. 159 of the 177 countries on the map are verified, plus 7 too small to draw at this scale (166 verified in all, 68 from an official source); 142 rounds are recorded (79 from official sources, the rest from trade press, marked `secondary`).
 
 The status column is a short summary; see `src/bidrounds/data/countries.csv` for the full text and notes.
 
@@ -43,9 +43,9 @@ The status column is a short summary; see `src/bidrounds/data/countries.csv` for
 | Colombia | moratorium / no new licences | - | [secondary](https://www.hklaw.com/en/insights/publications/2026/10/anh-amplia-areas-reservadas-en-el-mapa-de-tierras) | 2026-12-05 |
 | Comoros | direct negotiation | - | [secondary](https://www.energy-pedia.com/news/comoros/data-librarydata-insightstechnologyappsinvestorscompanycontact-us-press-releases-tgs-signs-agreement-with-the-gouvernement-de-lunion-des-comores-an-20) | 2026-12-06 |
 | Costa Rica | moratorium / no new licences | - | [secondary](https://www.hrw.org/news/2025/12/19/costa-ricas-fossil-fuel-ban-hangs-by-a-thread) | 2026-12-05 |
-| Croatia | licensing rounds | HRV-ONSHORE2025 | [official](https://azu.hr/en-us/bidding-rounds-hydrocarbons/) | 2026-12-06 |
+| Croatia | licensing rounds | HRV-ONSHORE2025 | [official](https://azu.hr/en-us/bidding-rounds-hydrocarbons/) | 2026-12-08 |
 | Cuba | direct negotiation | - | [secondary](https://www.riotimesonline.com/cuba-ends-state-oil-monopoly-private-firms-2026/) | 2026-12-05 |
-| Cyprus | mixed | - | [secondary](https://www.mees.com/2026/5/15/corporate/exxon-in-talks-for-new-acreage-offshore-cyprus/644878c0-505d-11f1-99f4-d5c263f44f27) | 2026-12-06 |
+| Cyprus | mixed | - | [secondary](https://www.mees.com/2026/5/15/corporate/exxon-in-talks-for-new-acreage-offshore-cyprus/644878c0-505d-11f1-99f4-d5c263f44f27) | 2026-12-08 |
 | Czechia | open door / permanent offer | - | [secondary](https://ceelm.com/oil-gas-2024/oil-gas-czech-republic-2024) | 2026-12-05 |
 | Côte d'Ivoire | direct negotiation | - | [secondary](https://www.energy-pedia.com/news/cote-divoire/petrobras-submits-a-declaration-of-interest-for-exploratory-blocks-in-cote-divoire-200073) | 2026-12-05 |
 | DR Congo | licensing rounds | COD-LR2025 | [secondary](https://acp.cd/economie/rdc-cinquante-deux-blocs-petroliers-sains-prets-pour-lexploration-ministre-des-hydrocarbures/) | 2026-12-05 |
@@ -53,7 +53,7 @@ The status column is a short summary; see `src/bidrounds/data/countries.csv` for
 | Djibouti | open door / permanent offer | - | [secondary](https://faolex.fao.org/docs/pdf/dji60817.pdf) | 2026-12-05 |
 | Dominican Republic | licensing rounds | DOM-R2 | [secondary](https://diariolibre.com/economia/energia/2025/08/31/rd-contrata-con-empresa-para-la-exploracion-de-hidrocarburos/3229337) | 2026-12-05 |
 | Ecuador | licensing rounds | ECU-INTRA3, ECU-ROE2026 | [secondary](https://www.primicias.ec/economia/empresas-ofertas-campos-tetete-sur-lumbaqui-ronda-intracampos-sucumbios-inversion-128138/) | 2026-12-05 |
-| Egypt | licensing rounds | EGY-EGAS2024, EGY-EGPC-EUG2025, EGY-GANOPE2025, EGY-EUG2026 | [official](https://egas.com.eg/bid-round) | 2026-12-05 |
+| Egypt | licensing rounds | EGY-EGAS2024, EGY-EGPC-EUG2025, EGY-GANOPE2025, EGY-EUG2026, EGY-EGPC2026 | [official](https://egas.com.eg/bid-round) | 2026-12-08 |
 | El Salvador | not yet verified | - | [secondary](https://diario.elmundo.sv/politica/avalan-reforma-para-contratar-exploracion-de-gas-natural-y-petroleo) | 2026-12-05 |
 | Equatorial Guinea | direct negotiation | GNQ-EGRONDA2026 | [secondary](https://africa.com/apo/equatorial-guinea-has-fewer-than-seven-open-blocks-after-year-of-investor-uptake-minister-says) | 2026-12-05 |
 | Eritrea | direct negotiation | - | [secondary](https://globalshift.co.uk/eritnews.html) | 2026-12-05 |
@@ -70,7 +70,7 @@ The status column is a short summary; see `src/bidrounds/data/countries.csv` for
 | Georgia | mixed | - | [official](https://www.gogc.ge/en/article/production-sharing-agreement-signed-between-gogc-state-agency-of-oil-and-gas-and-an-indian-company/626) | 2026-12-06 |
 | Germany | open door / permanent offer | - | [official](https://www.lbeg.niedersachsen.de/download/92403/Merkblatt_fuer_die_Erteilung_und_Bearbeitung_von_Bergbauberechtigungen_fuer_Kohlenwasserstoffe_in_Niedersachsen_Hamburg_Bremen_und_Schleswig-Holstein.pdf) | 2026-12-06 |
 | Ghana | mixed | - | [secondary](https://www.trade.gov/market-intelligence/ghana-new-oil-blocks) | 2026-12-05 |
-| Greece | mixed | GRC-HEREMA2025 | [official](https://eur-lex.europa.eu/eli/C/2025/3335/oj) | 2026-12-06 |
+| Greece | mixed | GRC-HEREMA2025 | [official](https://eur-lex.europa.eu/eli/C/2025/3335/oj) | 2026-12-08 |
 | Greenland | moratorium / no new licences | - | [secondary](https://www.newsweek.com/greenland-casts-doubt-trump-linked-oil-firms-drilling-schedule-12317875) | 2026-12-06 |
 | Guatemala | licensing rounds | - | [secondary](https://faolex.fao.org/docs/pdf/gua141594.pdf) | 2026-12-05 |
 | Guinea | direct negotiation | - | [secondary](https://www.spglobal.com/energy/en/news-research/latest-news/crude-oil/060326-italys-eni-wins-exploration-rights-for-oil-gas-blocks-off-guinea) | 2026-12-05 |
@@ -86,7 +86,7 @@ The status column is a short summary; see `src/bidrounds/data/countries.csv` for
 | Iraq (federal) | mixed | - | [secondary](https://attaqa.net/2026/07/15/%d8%a7%d9%84%d8%aa%d9%86%d9%82%d9%8a%d8%a8-%d8%b9%d9%86-%d8%a7%d9%84%d9%86%d9%81%d8%b7-%d9%88%d8%a7%d9%84%d8%ba%d8%a7%d8%b2-%d9%81%d9%8a-%d8%a7%d9%84%d8%b9%d8%b1%d8%a7%d9%82-%d9%8a%d8%b4%d9%87%d8%af/) | 2026-12-05 |
 | Ireland | moratorium / no new licences | - | [official](https://www.gov.ie/en/policy-information/bf1b50-oil-and-gas-exploration-and-production) | 2026-12-06 |
 | Israel | licensing rounds | ISR-OBR4, ISR-OBR5 | [secondary](https://www.oedigital.com/amp/news/540970-israel-steps-up-mediterranean-gas-search) | 2026-12-05 |
-| Italy | open door / permanent offer | - | [official](https://unmig.mase.gov.it/wp-content/uploads/2026/05/fagiani-il-quadro-normativo-upstream.pdf) | 2026-12-06 |
+| Italy | open door / permanent offer | ITA-D368CR-2026 | [official](https://unmig.mase.gov.it/wp-content/uploads/2026/05/fagiani-il-quadro-normativo-upstream.pdf) | 2026-12-08 |
 | Jamaica | direct negotiation | - | [official](https://jis.gov.jm/united-oil-and-gas-to-launch-surface-geochemical-exploration-programme/) | 2026-12-06 |
 | Japan | mixed | - | [official](https://www.meti.go.jp/english/press/2025/0221_003.html) | 2026-12-05 |
 | Jordan | direct negotiation | - | [official](https://memr.gov.jo/EBV4.0/Root_Storage/EN/Project/OGerJEN2025.pdf) | 2026-12-05 |
@@ -107,7 +107,7 @@ The status column is a short summary; see `src/bidrounds/data/countries.csv` for
 | Malawi | direct negotiation | - | [secondary](https://mwnation.com/four-oil-and-gas-exploration-investors-close-shop/) | 2026-12-06 |
 | Malaysia | licensing rounds | MYS-MBR2026, MYS-MBR2025 | [official](https://www.petronas.com/index.php/media/media-releases/petronas-concludes-malaysia-bid-round-2024-14-new-pscs-and-launches-malaysia) | 2026-12-05 |
 | Mali | direct negotiation | - | [secondary](https://businessday.ng/?p=69272) | 2026-12-06 |
-| Malta | open door / permanent offer | - | [official](https://continentalshelf.gov.mt/our-activities/oil-and-gas-exploration/) | 2026-12-05 |
+| Malta | open door / permanent offer | MLT-OPENACREAGE2026 | [official](https://continentalshelf.gov.mt/our-activities/oil-and-gas-exploration/) | 2026-12-08 |
 | Mauritania | direct negotiation | MRT-LR2026 | [secondary](https://www.mees.com/2026/7/17/corporate/murphy-oil-chariot-eye-mauritania-exploration-blocks/c3880230-81ea-11f1-87e2-0344337384cc) | 2026-12-05 |
 | Mauritius | not yet verified | - | [secondary](https://english.lematinal.media/a-new-legislation-to-regulate-the-conduct-of-petroleum-activities-in-mauritius-maritime-zones) | 2026-12-05 |
 | Mexico | mixed | - | [secondary](https://cms.law/en/mex/news-information/cambio-en-el-sector-energetico-mexicano-ley-del-sector-de-hidrocarburos) | 2026-12-05 |
