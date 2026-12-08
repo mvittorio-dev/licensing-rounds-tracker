@@ -30,6 +30,7 @@ from . import gis_layers
 from .gis_kit import KIT_NAME
 
 TITLE = "Oil and gas licensing tracker"
+KIT_RELEASE = "https://github.com/mvittorio-dev/licensing-rounds-tracker/releases/tag/gis-kit"
 
 
 class _LayerCache:
@@ -152,6 +153,8 @@ def setup_html(base: str, kit: dict | None) -> str:
 publish). All data are WGS 84 (EPSG:4326).</p>
 <div class="card"><b>Live service URL (OGC API - Features)</b><pre>{e(ogc)}</pre></div>
 <h2>GIS kit</h2>{kit_block}
+<p>The latest kit with all layers, including a ready-made QGIS project, is also published as a zip on
+<a href="{KIT_RELEASE}" target="_blank" rel="noopener">GitHub (release gis-kit)</a>.</p>
 <h2>ArcGIS Pro</h2><ul>
 <li>Live: Insert &gt; Connections &gt; Server &gt; <b>New OGC API Server</b>, URL <code>{e(ogc)}</code>; the
 collections appear under Servers in the Catalog pane. Read-only.</li>

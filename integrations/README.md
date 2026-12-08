@@ -35,7 +35,7 @@ must not be public. CORS is open for GET so browser GIS (GeoLibre, ArcGIS Map Vi
 ## 2. The GIS kit (files)
 
 `bidrounds gis-kit kit` writes one folder; a ready-made zip with the latest data is attached to the
-release **gis-kit** of this repository (built by `.github/workflows/gis-integrations.yml`, which
+release [**gis-kit**](https://github.com/mvittorio-dev/licensing-rounds-tracker/releases/tag/gis-kit) of this repository (built by `.github/workflows/gis-integrations.yml`, which
 also checks it with real MapServer and QGIS).
 
 | File | For |
