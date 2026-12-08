@@ -288,3 +288,30 @@ def from_pdf(feed: dict, content: bytes):
                           "official document; exact to the published coordinates, straight edges between them. "
                           + feed.get("accuracy_extra", ""))
     return g
+
+
+def inspect(feed: dict, content: bytes, max_lines: int = 400) -> str:
+    """Debug view of a ``pdf_coordinates`` feed: the text the parser sees, then every block with its
+    corner count, area and first/last corners, and the quality-gate verdict."""
+    text = section(pdf_text(content, feed.get("pages")), feed.get("start"), feed.get("stop"))
+    text = vertex_lines(text, feed.get("vertex_regex"))
+    blocks = parse_blocks(text, feed.get("block_pattern"), feed.get("notation", "dms"), feed.get("order", "lat_lon"),
+                          feed.get("thousands"), feed.get("single_block"),
+                          tuple(feed["point_range"]) if feed.get("point_range") else None)
+    lines = text.splitlines()
+    out = [f"== text ({len(lines)} lines; first {max_lines})"] + [f"{i:4d}| {l}" for i, l in enumerate(lines[:max_lines])]
+    out.append("== parsed corners")
+    for bid, pts in blocks.items():
+        out.append(f"{bid}: {len(pts)} corners")
+        for j, p in enumerate(pts):
+            out.append(f"   {j + 1:3d} {p[0]:.2f} {p[1]:.2f}")
+    g = polygons(blocks, feed.get("crs", "EPSG:4326"))
+    if len(g):
+        area = g.to_crs("EPSG:6933").area / 1e6
+        exp = feed.get("expected_area_km2") or {}
+        out.append("== polygons")
+        for bid, a, geom in zip(g.block_id, area, g.geometry):
+            out.append(f"{bid}: {a:.1f} km2 (published {exp.get(bid, '-')}), valid={geom.is_valid}, bounds={tuple(round(v, 3) for v in geom.bounds)}")
+    _, why = quality_gate(g, feed)
+    out.append("== rejected: " + ("; ".join(why) or "none"))
+    return "\n".join(out)

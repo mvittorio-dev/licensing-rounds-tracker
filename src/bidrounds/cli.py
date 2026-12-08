@@ -56,9 +56,10 @@ def main(argv=None):
     wm.add_argument("--layers-dir", default="layers", help="folder with the context layers' INDEX.json (default: layers)")
     wm.add_argument("--layers-base", help="URL the page loads layer files from (default: the repository on GitHub)")
     bk = sub.add_parser("blocks", help="official block outlines: fetch from regulators or export")
-    bk.add_argument("action", choices=["fetch", "export", "list", "probe"])
+    bk.add_argument("action", choices=["fetch", "export", "list", "probe", "inspect"])
     bk.add_argument("target", nargs="?", help="fetch: output folder; export: .gpkg/.parquet/.geojson/.fgb file; "
-                                              "probe: URL of a GIS file or ArcGIS REST layer to describe")
+                                              "probe: URL of a GIS file or ArcGIS REST layer to describe; "
+                                              "inspect: round id of a pdf_coordinates feed (shows the parse)")
     bk.add_argument("--field", action="append", help="probe: list the distinct values of this field (repeatable)")
     bk.add_argument("--round", action="append", help="only these round ids (repeatable)")
     ly = sub.add_parser("layers", help="awarded licences, wells, pipelines from official open data")
@@ -190,6 +191,11 @@ def main(argv=None):
             return 1 if (man["blocks"] == 0).all() else 0
         if a.action == "probe":
             print(B.probe(a.target, a.field or []))
+            return 0
+        if a.action == "inspect":
+            from .pdfblocks import inspect
+            for feed in [f for f in B._feeds() if f["round_id"] == a.target and f.get("type") == "pdf_coordinates"]:
+                print(inspect(feed, B._download(feed["url"])))
             return 0
         g = B.load_round_blocks(rounds=with_status(df, a.as_of))
         if a.action == "list":

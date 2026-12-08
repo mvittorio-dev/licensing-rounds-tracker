@@ -45,5 +45,6 @@ jobs:
           PY
               continue
             fi
+            if [[ "$url" == inspect:* ]]; then bidrounds blocks inspect "${url#inspect:}" || echo "FAILED: $url"; continue; fi
             bidrounds blocks probe "$url" "${args[@]}" || echo "FAILED: $url"
           done
