@@ -151,12 +151,68 @@ def _from_file(feed, opener=None):
     return g
 
 
+def _first_page(fetch, url):
+    """Opener wrapper that ends paging after the first page (for sampling large layers)."""
+    fc = json.loads(fetch(url))
+    fc["exceededTransferLimit"] = False
+    return json.dumps(fc)
+
+
+def describe_service(url: str, opener=None) -> str:
+    """List what an ArcGIS REST endpoint offers: folders and services for a services
+    directory, or every layer of a MapServer/FeatureServer with its geometry type, feature
+    count and fields. Used to find licence, well and pipeline layers before adding a feed."""
+    fetch = opener or (lambda u: _download(u))
+    base = url.rstrip("/")
+    meta = json.loads(fetch(base + "?f=json"))
+    lines = [f"url: {url}"]
+    if "folders" in meta or "services" in meta:
+        lines += [f"folder: {f}" for f in meta.get("folders", [])]
+        lines += [f"service: {s.get('name')} ({s.get('type')})" for s in meta.get("services", [])]
+        return "\n".join(lines)
+    for lyr in meta.get("layers", []) + meta.get("tables", []):
+        lid = lyr.get("id")
+        line = f"layer {lid}: {lyr.get('name')} | {lyr.get('geometryType', 'table')}"
+        if lyr.get("subLayerIds"):
+            lines.append(line + " | group")
+            continue
+        try:
+            n = json.loads(fetch(f"{base}/{lid}/query?where=1%3D1&returnCountOnly=true&f=json")).get("count")
+            lm = json.loads(fetch(f"{base}/{lid}?f=json"))
+            flds = ", ".join(f["name"] for f in lm.get("fields", [])[:40])
+            lines.append(f"{line} | count {n} | fields: {flds}")
+        except Exception as e:                        # keep listing the other layers
+            lines.append(f"{line} | error: {str(e)[:120]}")
+    return "\n".join(lines)
+
+
 def probe(url: str, fields=(), opener=None) -> str:
     """Describe a candidate source before adding it as a feed: feature count, CRS, bounds,
     columns, a few rows and the distinct values of ``fields``. Accepts a downloadable GIS
     file (zip, GeoJSON, KML, GeoPackage, WFS output) or an ArcGIS REST layer URL."""
     import re as _re
+    if _re.search(r"/(MapServer|FeatureServer)/?$", url) or _re.search(r"/rest/services(/[^/]+)?/?$", url):
+        return describe_service(url, opener)
+    if "getcapabilities" in url.lower():                 # WFS: list the feature types it serves
+        xml = (opener or _download)(url).decode("utf-8", "replace")
+        names = _re.findall(r"<(?:wfs:)?Name>([^<]+)</(?:wfs:)?Name>\s*<(?:wfs:)?Title>([^<]*)</", xml)
+        return "\n".join([f"url: {url}", f"feature types: {len(names)}"] + [f"{n} | {t}" for n, t in names])
     if _re.search(r"/(MapServer|FeatureServer)/\d+/?$", url):
+        fetch = opener or (lambda u: _download(u))
+        base = url.rstrip("/")
+        meta = json.loads(fetch(base + "?f=json"))
+        n = json.loads(fetch(base + "/query?where=1%3D1&returnCountOnly=true&f=json")).get("count")
+        if n is not None and n > 5000:              # large layer: describe from a sample, not a full download
+            g = arcgis_rest_query(url, "1=1", page_size=200, opener=lambda u: _first_page(fetch, u))
+            head = [f"url: {url}", f"layer name: {meta.get('name')}", f"features: {n} (sample of {len(g)} shown)",
+                    f"geometry type: {meta.get('geometryType')}",
+                    "fields: " + ", ".join(f"{f['name']} ({f.get('alias', '')})" for f in meta.get("fields", [])),
+                    g.drop(columns="geometry").head(5).to_string() if len(g) else ""]
+            for f in fields:
+                if f in g:
+                    vc = g[f].astype(str).value_counts().head(60)
+                    head.append(f"distinct {f} (in sample): " + "; ".join(f"{k} ({v})" for k, v in vc.items()))
+            return "\n".join(x for x in head if x)
         g = arcgis_rest_query(url, "1=1", opener=opener)
     else:
         g = _from_file({"url": url}, opener)

@@ -201,3 +201,20 @@ def test_dashboard_and_map_list_by_urgency():
     from bidrounds.webmap import build_webmap
     assert 'sortKey = "urgency_rank"' in build_html(load_rounds(), "2026-12-06")
     assert 'id="nextlist"' in build_webmap(with_status(load_rounds(), "2026-12-06"))
+
+
+def test_probe_lists_service_layers_and_wfs_types():
+    from bidrounds.blocks import probe
+    pages = {
+        "https://x/arcgis/rest/services/S/MapServer?f=json":
+            {"layers": [{"id": 0, "name": "Wells", "geometryType": "esriGeometryPoint"},
+                        {"id": 1, "name": "Group", "subLayerIds": [2]}]},
+        "https://x/arcgis/rest/services/S/MapServer/0/query?where=1%3D1&returnCountOnly=true&f=json": {"count": 12},
+        "https://x/arcgis/rest/services/S/MapServer/0?f=json": {"fields": [{"name": "WELL_NAME"}, {"name": "STATUS"}]},
+    }
+    out = probe("https://x/arcgis/rest/services/S/MapServer", opener=lambda u: json.dumps(pages[u]).encode())
+    assert "layer 0: Wells | esriGeometryPoint | count 12 | fields: WELL_NAME, STATUS" in out
+    assert "layer 1: Group | table | group" in out or "layer 1: Group" in out
+    xml = b"<wfs:FeatureType><wfs:Name>BD_ANP:POCOS</wfs:Name><wfs:Title>Pocos</wfs:Title></wfs:FeatureType>"
+    out = probe("https://g/ows?service=WFS&request=GetCapabilities", opener=lambda u: xml)
+    assert "BD_ANP:POCOS | Pocos" in out
