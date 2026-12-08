@@ -15,8 +15,8 @@ Countries with at least one layer on file: AUS, BRA, EUR, GBR, HRV, NLD, NOR, US
 | AUS | Western Australia onshore petroleum wells (state) (`AUS-WA-wells`) | wells | 4,375 | [Western Australia DMIRS via SLIP public services](https://public-services.slip.wa.gov.au/public/rest/services/SLIP_Public_Services/Industry_and_Mining/MapServer/13) | 2026-12-08 |
 | AUS | Australia offshore petroleum wells (NOPTA) (`AUS-wells`) | wells | 8,038 | [NOPTA (Australia) ArcGIS REST services](https://gis.spatial.nopta.gov.au/gis/rest/services/Public/Wells/MapServer/0) | 2026-12-08 |
 | AUS | Australia offshore petroleum pipelines (NOPTA) (`AUS-pipelines`) | pipelines | 1,552 | [NOPTA (Australia) ArcGIS REST services](https://gis.spatial.nopta.gov.au/gis/rest/services/Public/Petroleum_Pipelines/MapServer/0) | 2026-12-08 |
-| BRA | Brazil exploration blocks under contract (ANP) (`BRA-licences`) | licences | 408 | [ANP (Brazil) GISHub WFS](https://gishub.anp.gov.br/geoserver/BD_ANP/ows) | 2026-12-08 |
-| BRA | Brazil wells (ANP) (`BRA-wells`) | wells | 31,348 | [ANP (Brazil) GISHub WFS](https://gishub.anp.gov.br/geoserver/BD_ANP/ows) | 2026-12-08 |
+| BRA | Brazil exploration blocks under contract (ANP) (`BRA-licences`) | licences | 405 | [ANP (Brazil) GISHub WFS](https://gishub.anp.gov.br/geoserver/BD_ANP/ows) | 2026-12-08 |
+| BRA | Brazil wells (ANP) (`BRA-wells`) | wells | 31,363 | [ANP (Brazil) GISHub WFS](https://gishub.anp.gov.br/geoserver/BD_ANP/ows) | 2026-12-08 |
 | BRA | Brazil gas transport pipelines (ANP) (`BRA-pipelines`) | pipelines | 108 | [ANP (Brazil) GISHub WFS](https://gishub.anp.gov.br/geoserver/BD_ANP/ows) | 2026-12-08 |
 | BRA | Brazil production fields under contract (ANP) (`BRA-fields`) | fields | 427 | [ANP (Brazil) GISHub WFS](https://gishub.anp.gov.br/geoserver/BD_ANP/ows) | 2026-12-08 |
 | EUR | Europe offshore active licences (EMODnet; other than NOR, GBR, NLD, HRV) (`EUR-licences`) | licences | 180 | [EMODnet Human Activities (EU marine data service; compiled from national authorities)](https://ows.emodnet-humanactivities.eu/wfs) | 2026-12-08 |
@@ -55,7 +55,7 @@ Countries with at least one layer on file: AUS, BRA, EUR, GBR, HRV, NLD, NOR, US
 | USA | US federal offshore wells (Pacific) (`USA-POC-wells`) | wells | 1,689 | [BOEM / BSEE ArcGIS REST services](https://gis.boem.gov/arcgis/rest/services/BOEM_BSEE/POC_Layers/MapServer/1) | 2026-12-08 |
 | USA | US federal offshore pipelines (Gulf) (`USA-GOA-pipelines`) | pipelines | 17,108 (+243 listed without a location) | [BOEM / BSEE ArcGIS REST services](https://gis.boem.gov/arcgis/rest/services/BOEM_BSEE/GOA_Layers/MapServer/2) | 2026-12-08 |
 | USA | US federal offshore pipelines (Pacific) (`USA-POC-pipelines`) | pipelines | 55 | [BOEM / BSEE ArcGIS REST services](https://gis.boem.gov/arcgis/rest/services/BOEM_BSEE/POC_Layers/MapServer/2) | 2026-12-08 |
-| USA | US federal offshore platforms (Gulf) (`USA-GOA-platforms`) | facilities | 1,278 | [BOEM / BSEE ArcGIS REST services](https://gis.boem.gov/arcgis/rest/services/BOEM_BSEE/GOA_Layers/MapServer/0) | 2026-12-08 |
+| USA | US federal offshore platforms (Gulf) (`USA-GOA-platforms`) | facilities | 1,277 | [BOEM / BSEE ArcGIS REST services](https://gis.boem.gov/arcgis/rest/services/BOEM_BSEE/GOA_Layers/MapServer/0) | 2026-12-08 |
 | USA | US federal offshore platforms (Pacific) (`USA-POC-platforms`) | facilities | 23 | [BOEM / BSEE ArcGIS REST services](https://gis.boem.gov/arcgis/rest/services/BOEM_BSEE/POC_Layers/MapServer/0) | 2026-12-08 |
 
 ## Mediterranean and Adriatic: completeness by country
@@ -93,12 +93,10 @@ Every outline is drawn exactly as its source publishes it (no simplification). L
 |---|---|---|---|---|---|---|
 | ITA | A.C 16.AG | EUR-licences | HRV | Izabela | HRV-licences-exploitation | 6.75 |
 | DEU | NE3-0005-01 | EUR-licences | NLD | M03b & N01a | NLD-licences | 1.71 |
-| DEU | NE3-0005-01 | EUR-licences | NLD | N04, N05 & N08 | NLD-licences | 1.3 |
-| DNK | Gert | EUR-licences | NOR | 1171 | NOR-licences | 0.45 |
+| DEU | NE3-0005-01 | EUR-licences | NLD | N04, N05 & N08 | NLD-licences | 1.4 |
 | DEU | NB3-0001-00 | EUR-licences | NLD | N04, N05 & N08 | NLD-licences | 0.41 |
-| DEU | NB3-0001-00 | EUR-licences | NLD | N04, N05 & N08 | NLD-licences | 0.37 |
+| DEU | NB3-0001-00 | EUR-licences | NLD | N04, N05 & N08 | NLD-licences | 0.36 |
 | DEU | NE3-0005-01 | EUR-licences | NLD | N04, N05 & N08 | NLD-licences | 0.27 |
-| DNK | Hejre | EUR-licences | NOR | 1171 | NOR-licences | 0.25 |
-| GBR | P2631 | GBR-licences-offshore | NOR | 1147 | NOR-licences | 0.07 |
-| DNK | Lulita | EUR-licences | NOR | 147 | NOR-licences | 0.05 |
+| DNK | Gert | EUR-licences | NOR | 1171 | NOR-licences | 0.18 |
+| DNK | Hejre | EUR-licences | NOR | 1171 | NOR-licences | 0.13 |
 | GBR | P455 | GBR-licences-offshore | NLD | J03b & J06a | NLD-licences | 0.05 |
