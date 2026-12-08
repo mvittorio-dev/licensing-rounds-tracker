@@ -292,7 +292,7 @@ def mapfile(styles: dict, titles: dict, gpkg_name: str) -> str:
 # ---------------------------------------------------------------- build
 def _titles(tables, layers_dir) -> dict:
     t = {"rounds": "Licensing rounds", "blocks": "Blocks offered or bid in licensing rounds",
-         "countries": "How each country awards acreage, and how to apply"}
+         "countries": "How each country awards acreage, and how to apply (generalised 1:110m outlines, for colouring only)"}
     for name in tables:
         base = name.split("_")[0]
         if base in KIND_TITLES and name not in t:

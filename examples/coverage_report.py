@@ -207,6 +207,21 @@ for iso, note in MED_NOTES.items():
     r = _cov.loc[iso] if _cov is not None and iso in _cov.index else None
     nums = " | ".join(f"{int(r[k]):,}" if r is not None else "0" for k in KINDS)
     mrows.append(f"| {iso} | {nums} | {note} |")
+# Where two countries' licence areas overlap (published by different authorities)
+from bidrounds.layers import boundary_conflicts as _bc
+_conf = _bc(ROOT / "layers") if lidx else None
+conflict_section = (
+    "\n## Boundary consistency between countries\n\n"
+    "Every outline is drawn exactly as its source publishes it (no simplification). Licence areas of two "
+    "countries, from different authorities, should not overlap; where they do, the sources locate the "
+    "shared boundary differently (for example from different charts or datums, as with the 1968 "
+    "Italy-Yugoslavia continental shelf line, whose coordinates Italy and Croatia restated in WGS 84 in 2005). "
+    "The tracker does not move either outline: check the boundary treaty or ask the regulators. Overlaps of "
+    "0.05 km2 or more:\n\n"
+    + ("| Country | Licence | Layer | Country | Licence | Layer | Overlap km2 |\n|---|---|---|---|---|---|---|\n"
+       + "\n".join(f"| {r.country_a} | {r.feature_a} | {r.layer_a} | {r.country_b} | {r.feature_b} | {r.layer_b} | {r.overlap_km2} |"
+                    for r in _conf.itertuples()) + "\n"
+       if _conf is not None and len(_conf) else "None found.\n"))
 med_section = (
     "\n## Mediterranean and Adriatic: completeness by country\n\n"
     "Checked on 8 Dec 2026. Counts are features on file per country in all layers together. A zero means the layer "
@@ -228,7 +243,7 @@ med_section = (
     "regulator documents them (BOEM pipeline status codes, see `status_map_source` in `layer_feeds.json`).\n\n"
     f"Countries with at least one layer on file: {', '.join(lcountries) or 'none yet'}. The layers are refreshed "
     "weekly by `.github/workflows/update-layers.yml`, which opens a pull request for review.\n\n"
-    + "\n".join(lrows) + "\n" + med_section, encoding="utf-8")
+    + "\n".join(lrows) + "\n" + med_section + conflict_section, encoding="utf-8")
 
 # README summary block between markers
 block = (f"<!-- coverage:start -->\n"

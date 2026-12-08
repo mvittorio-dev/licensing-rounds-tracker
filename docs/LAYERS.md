@@ -84,3 +84,21 @@ Checked on 8 Dec 2026. Counts are features on file per country in all layers tog
 | DZA | 0 | 0 | 0 | 0 | 0 | Not covered: no open layer found. |
 | MAR | 0 | 0 | 0 | 0 | 0 | Not covered: no open layer found. |
 | SYR | 0 | 0 | 0 | 0 | 0 | Not covered: no open layer found. |
+
+## Boundary consistency between countries
+
+Every outline is drawn exactly as its source publishes it (no simplification). Licence areas of two countries, from different authorities, should not overlap; where they do, the sources locate the shared boundary differently (for example from different charts or datums, as with the 1968 Italy-Yugoslavia continental shelf line, whose coordinates Italy and Croatia restated in WGS 84 in 2005). The tracker does not move either outline: check the boundary treaty or ask the regulators. Overlaps of 0.05 km2 or more:
+
+| Country | Licence | Layer | Country | Licence | Layer | Overlap km2 |
+|---|---|---|---|---|---|---|
+| ITA | A.C 16.AG | EUR-licences | HRV | Izabela | HRV-licences-exploitation | 6.75 |
+| DEU | NE3-0005-01 | EUR-licences | NLD | M03b & N01a | NLD-licences | 1.71 |
+| DEU | NE3-0005-01 | EUR-licences | NLD | N04, N05 & N08 | NLD-licences | 1.3 |
+| DNK | Gert | EUR-licences | NOR | 1171 | NOR-licences | 0.45 |
+| DEU | NB3-0001-00 | EUR-licences | NLD | N04, N05 & N08 | NLD-licences | 0.41 |
+| DEU | NB3-0001-00 | EUR-licences | NLD | N04, N05 & N08 | NLD-licences | 0.37 |
+| DEU | NE3-0005-01 | EUR-licences | NLD | N04, N05 & N08 | NLD-licences | 0.27 |
+| DNK | Hejre | EUR-licences | NOR | 1171 | NOR-licences | 0.25 |
+| GBR | P2631 | GBR-licences-offshore | NOR | 1147 | NOR-licences | 0.07 |
+| DNK | Lulita | EUR-licences | NOR | 147 | NOR-licences | 0.05 |
+| GBR | P455 | GBR-licences-offshore | NLD | J03b & J06a | NLD-licences | 0.05 |

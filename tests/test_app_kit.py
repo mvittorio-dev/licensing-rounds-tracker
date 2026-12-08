@@ -123,3 +123,24 @@ def test_cli_gis_kit(layers_dir, tmp_path, capsys):
           "--no-parquet", "--zip", str(tmp_path / "k.zip")])
     m = json.loads((tmp_path / "k" / "kit.json").read_text())
     assert not any(n.startswith("src_") for n in m["tables"]) and (tmp_path / "k.zip").exists()
+
+
+def test_map_page_has_linked_dashboard_and_exact_geometry():
+    from bidrounds.data_io import load_rounds
+    from bidrounds.status import with_status
+    from bidrounds.webmap import build_webmap
+    page = build_webmap(with_status(load_rounds(), "2026-12-08"))
+    assert 'id="dash"' in page and "function dselect" in page and "smoothFactor: 0" in page
+    assert "tile.openstreetmap.org" in page and "SYS_MAXZOOM" in page
+
+
+def test_boundary_conflicts_lists_cross_country_overlaps(tmp_path):
+    from bidrounds.layers import boundary_conflicts
+    sq = lambda x0: {"type": "Polygon", "coordinates": [[[x0, 44], [x0 + 1, 44], [x0 + 1, 45], [x0, 45], [x0, 44]]]}
+    _layer(tmp_path / "A.geojson.gz", [_f(sq(13.0), kind="licences", country="ITA", layer_id="A", source="S1", feature_name="a")])
+    _layer(tmp_path / "B.geojson.gz", [_f(sq(13.9), kind="licences", country="HRV", layer_id="B", source="S2", feature_name="b")])
+    (tmp_path / "INDEX.json").write_text(json.dumps({
+        "A": {"kind": "licences", "country": "ITA", "file": "A.geojson.gz"},
+        "B": {"kind": "licences", "country": "HRV", "file": "B.geojson.gz"}}))
+    d = boundary_conflicts(tmp_path)
+    assert len(d) == 1 and 700 < d.overlap_km2.iloc[0] < 900     # 0.1 degree x 1 degree near 44.5 N

@@ -392,12 +392,14 @@ def _dates_as_text(g):
     return g
 
 
-def fetch_blocks(out_dir, round_ids=None, opener=None, simplify_m: float = 50.0) -> pd.DataFrame:
+def fetch_blocks(out_dir, round_ids=None, opener=None, simplify_m: float = 0.0) -> pd.DataFrame:
     """Fetch every configured feed (or only ``round_ids``) to ``<out_dir>/<round_id>.geojson``.
 
     Several feeds may serve one round (e.g. one decree per block); their blocks are combined.
-    Official GIS geometries are simplified by ``simplify_m`` metres to keep files small; outlines
-    built from published coordinates are kept exactly. A round whose feeds all fail keeps its
+    Official GIS geometries are kept exactly as published (coordinates to 6 decimals, about
+    0.1 m), so adjoining blocks share their edges; ``simplify_m`` > 0 simplifies them, which can
+    open gaps between neighbours, and is not used by the scheduled updates. Outlines built from
+    published coordinates are always kept exactly. A round whose feeds all fail keeps its
     previous file. Returns a report with one row per feed.
     """
     import pathlib

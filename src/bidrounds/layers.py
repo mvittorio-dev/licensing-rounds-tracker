@@ -24,6 +24,7 @@ which countries and kinds are covered. Nothing is filled in for other countries.
 from __future__ import annotations
 
 import json
+import pathlib
 import re
 import urllib.parse
 
@@ -261,9 +262,8 @@ def fetch_layers(out_dir, layer_ids=None, opener=None) -> pd.DataFrame:
         try:
             g = standardize_layer(_download_layer(feed, opener), feed)
             nogeo = g.attrs.get("without_geometry", 0)
-            simp = feed.get("simplify_deg")
-            if simp and feed["kind"] in ("licences", "pipelines", "fields"):
-                g["geometry"] = g.geometry.simplify(simp, preserve_topology=True)
+            # Geometry is kept exactly as the source publishes it: simplifying each feature on its
+            # own would open gaps and overlaps between adjoining licences.
             changed = write_layer(g, out / f"{lid}.geojson.gz")
             rows.append({"layer_id": lid, "features": len(g), "without_geometry": nogeo, "changed": changed,
                          "error": ""})
@@ -355,3 +355,39 @@ def coverage(index: dict | None = None, out_dir=None) -> pd.DataFrame:
             for c in str(cc).split(";"):              # a cross-border feature counts for each country
                 rows.setdefault(c, {k: 0 for k in KINDS})[e["kind"]] += n
     return pd.DataFrame.from_dict(rows, orient="index").rename_axis("country").sort_index()
+
+
+def boundary_conflicts(layers_dir="layers", min_km2: float = 0.05):
+    """Licence areas of different countries, published by different authorities, that overlap by
+    more than ``min_km2`` (fields are left out: a field that straddles a boundary is legitimately
+    drawn whole by each country). Such overlaps come from the sources (for example two
+    countries locating a maritime boundary from different charts or datums); the tracker shows
+    both outlines as published and lists the overlaps so users know where to check the treaty
+    or the regulators. Returns a DataFrame sorted by overlap."""
+    import geopandas as gpd
+    layers_dir = pathlib.Path(layers_dir)
+    idx = json.loads((layers_dir / "INDEX.json").read_text()) if (layers_dir / "INDEX.json").exists() else {}
+    parts = []
+    for lid, e in idx.items():
+        if e["kind"] != "licences":
+            continue
+        g = read_layer(layers_dir / e.get("file", f"{lid}.geojson.gz"))
+        g = g[g.geometry.notna() & g.geom_type.isin(["Polygon", "MultiPolygon"])]
+        if len(g):
+            parts.append(g[["feature_name", "country", "kind", "layer_id", "source", "geometry"]])
+    cols = ["country_a", "feature_a", "layer_a", "country_b", "feature_b", "layer_b", "overlap_km2"]
+    if not parts:
+        return pd.DataFrame(columns=cols)
+    g = gpd.GeoDataFrame(pd.concat(parts, ignore_index=True), geometry="geometry", crs="EPSG:4326")
+    g["geometry"] = g.geometry.make_valid()
+    j = gpd.sjoin(g, g, predicate="intersects", how="inner", lsuffix="a", rsuffix="b")
+    j = j[(j.index < j["index_b"]) & (j["country_a"] != j["country_b"]) & (j["source_a"] != j["source_b"])]
+    rows = []
+    for ia, r in j.iterrows():
+        inter = g.geometry.iloc[ia].intersection(g.geometry.iloc[r["index_b"]])
+        km2 = float(gpd.GeoSeries([inter], crs="EPSG:4326").to_crs("EPSG:6933").area.iloc[0]) / 1e6
+        if km2 >= min_km2:
+            rows.append({"country_a": r["country_a"], "feature_a": r["feature_name_a"], "layer_a": r["layer_id_a"],
+                         "country_b": r["country_b"], "feature_b": r["feature_name_b"], "layer_b": r["layer_id_b"],
+                         "overlap_km2": round(km2, 2)})
+    return pd.DataFrame(rows, columns=cols).sort_values("overlap_km2", ascending=False).reset_index(drop=True)
