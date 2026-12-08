@@ -162,7 +162,8 @@ lidx = _json.loads(_idx_path.read_text()) if _idx_path.exists() else {}
 lrows = ["| Country | Layer | Kind | Features | Source (official service) | Retrieved |", "|---|---|---|---|---|---|"]
 for fd in sorted(_feeds(), key=lambda f: (f["country"], KINDS.index(f["kind"]), f["layer_id"])):
     e = lidx.get(fd["layer_id"])
-    n = f"{e['n']:,}" if e else "not fetched yet"
+    n = (f"{e['n']:,}" + (f" (+{e['without_geometry']:,} listed without a location)" if e.get("without_geometry") else "")
+         if e else "not fetched yet")
     lrows.append(f"| {fd['country']} | {_cell(fd['title'])} (`{fd['layer_id']}`) | {fd['kind']} | {n} | "
                  f"[{_cell(fd['source'])}]({fd['url']}) | {e['retrieved'] if e else ''} |")
 lcountries = sorted({e["country"] for e in lidx.values()})

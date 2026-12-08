@@ -85,6 +85,11 @@ def _record_url(feed: dict, props: dict) -> str:
     return f"{base}?{q}"
 
 
+def _download_bytes(url: str) -> bytes:
+    from .blocks import _download
+    return _download(url)
+
+
 def _download_layer(feed: dict, opener=None):
     from .blocks import arcgis_rest_query, _from_file
     kind = feed.get("type", "arcgis_rest")
@@ -96,11 +101,30 @@ def _download_layer(feed: dict, opener=None):
         # never truncate a layer silently.
         base, _, _ = feed["url"].partition("?")
         page, start, frames = feed.get("page_size", 10000), 0, []
+        common = {"service": "WFS", "version": "2.0.0", "request": "GetFeature", "typeNames": feed["type_name"]}
+        expected = None
+        if opener is None:                         # how many features the service says it has
+            try:
+                hits = _download_bytes(f"{base}?{urllib.parse.urlencode({**common, 'resultType': 'hits'})}")
+                m = re.search(rb'numberMatched="(\d+)"', hits)
+                expected = int(m.group(1)) if m else None
+            except Exception:
+                expected = None
         while True:
-            q = urllib.parse.urlencode({"service": "WFS", "version": "2.0.0", "request": "GetFeature",
-                                        "typeNames": feed["type_name"], "outputFormat": "application/json",
-                                        "srsName": "EPSG:4326", "count": page, "startIndex": start})
-            part = _from_file({"url": f"{base}?{q}"}, opener)
+            params = {**common, "outputFormat": "application/json", "srsName": "EPSG:4326",
+                      "count": page, "startIndex": start}
+            if feed.get("sort_by"):
+                params["sortBy"] = feed["sort_by"]
+            try:
+                part = _from_file({"url": f"{base}?{urllib.parse.urlencode(params)}"}, opener)
+            except Exception:
+                if start:
+                    raise
+                # some servers refuse paging on layers without a primary key: one request instead,
+                # checked below against the service's own feature count
+                q = urllib.parse.urlencode({**common, "outputFormat": "application/json", "srsName": "EPSG:4326"})
+                part = _from_file({"url": f"{base}?{q}"}, opener)
+                page = len(part) + 1                    # stop after this request
             if part.crs is None:
                 part = part.set_crs("EPSG:4326")
             if len(part):
@@ -111,6 +135,8 @@ def _download_layer(feed: dict, opener=None):
         gpd = __import__("geopandas")
         g = pd.concat(frames, ignore_index=True) if frames else gpd.GeoDataFrame(geometry=[], crs="EPSG:4326")
         g = gpd.GeoDataFrame(g, geometry="geometry", crs="EPSG:4326")
+        if expected is not None and len(g) < expected:
+            raise RuntimeError(f"incomplete download: {len(g)} of {expected} features")
     else:
         raise ValueError(f"unknown layer feed type {kind!r}")
     for col, values in (feed.get("exclude") or {}).items():     # e.g. countries covered by a national feed
@@ -133,6 +159,11 @@ def standardize_layer(g, feed: dict, retrieved: str | None = None):
     """Add the common columns to a downloaded layer; all source columns are kept."""
     f = feed.get("fields", {})
     out = g.copy()
+    for col in list(out.columns):                  # datetime columns -> ISO text (JSON has no dates)
+        if col != "geometry" and (pd.api.types.is_datetime64_any_dtype(out[col]) or
+                                  out[col].map(lambda v: isinstance(v, pd.Timestamp)).any()):
+            out[col] = out[col].map(lambda v: None if v is None or v is pd.NaT or (isinstance(v, float) and pd.isna(v))
+                                    else (v.isoformat()[:10] if isinstance(v, pd.Timestamp) else v)).astype(object)
     for col in list(out.columns):                  # epoch-millisecond dates -> ISO dates
         if col != "geometry" and pd.api.types.is_numeric_dtype(out[col]) and re.search(
                 r"date|dato|_dt$|from|to$", col, re.I):
@@ -177,7 +208,10 @@ def standardize_layer(g, feed: dict, retrieved: str | None = None):
     out["source_layer"] = feed["url"] if feed.get("type", "arcgis_rest") == "arcgis_rest" else \
         f"{feed['url'].partition('?')[0]} ({feed['type_name']})"
     out["retrieved"] = retrieved or pd.Timestamp.now(tz="UTC").strftime("%Y-%m-%d")
-    return out[~out.geometry.isna() & ~out.geometry.is_empty]
+    keep = ~out.geometry.isna() & ~out.geometry.is_empty
+    res = out[keep].copy()
+    res.attrs["without_geometry"] = int((~keep).sum())   # records the source lists without a location
+    return res
 
 
 def fetch_layers(out_dir, layer_ids=None, opener=None) -> pd.DataFrame:
@@ -196,11 +230,18 @@ def fetch_layers(out_dir, layer_ids=None, opener=None) -> pd.DataFrame:
             continue
         try:
             g = standardize_layer(_download_layer(feed, opener), feed)
+            nogeo = g.attrs.get("without_geometry", 0)
             simp = feed.get("simplify_deg")
             if simp and feed["kind"] in ("licences", "pipelines", "fields"):
                 g["geometry"] = g.geometry.simplify(simp, preserve_topology=True)
             changed = write_layer(g, out / f"{lid}.geojson.gz")
-            rows.append({"layer_id": lid, "features": len(g), "changed": changed, "error": ""})
+            rows.append({"layer_id": lid, "features": len(g), "without_geometry": nogeo, "changed": changed,
+                         "error": ""})
+            meta = out / f"{lid}.meta.json"
+            if nogeo:
+                meta.write_text(json.dumps({"without_geometry": nogeo}))
+            elif meta.exists():
+                meta.unlink()
         except Exception as e:                        # keep going; report per layer
             rows.append({"layer_id": lid, "features": None, "error": str(e)[:300]})
     write_index(out)
@@ -266,6 +307,8 @@ def write_index(out_dir) -> dict:
                       "bbox": [round(v, 4) for v in g.total_bounds] if len(g) else None,
                       "source": fd.get("source", ""), "source_layer": fd["url"],
                       "licence": fd.get("data_licence", ""),
+                      "without_geometry": json.loads((p.parent / f"{lid}.meta.json").read_text())["without_geometry"]
+                      if (p.parent / f"{lid}.meta.json").exists() else 0,
                       "retrieved": str(g["retrieved"].iloc[0]) if len(g) and "retrieved" in g else ""}
     (pathlib.Path(out_dir) / "INDEX.json").write_text(json.dumps(index, indent=1))
     return index

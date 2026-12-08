@@ -107,3 +107,14 @@ def test_wfs_pages_until_short_page():
             "type_name": "x:y", "oid_field": "id", "page_size": 2, "fields": {}}
     g = LY._download_layer(feed, opener=opener)
     assert len(g) == 3 and len(calls) == 2 and "startIndex=2" in calls[1]
+
+
+def test_dates_become_text_and_missing_geometry_is_counted(tmp_path):
+    import geopandas as gpd
+    from shapely.geometry import Point
+    feed = {"layer_id": "T", "country": "NLD", "kind": "wells", "url": "https://x/MapServer/1", "fields": {}}
+    g = gpd.GeoDataFrame({"OBJECTID": [1, 2], "D": [pd.Timestamp("2020-01-02"), pd.NaT]},
+                         geometry=[Point(1, 2), None], crs="EPSG:4326")
+    out = LY.standardize_layer(g, feed)
+    assert len(out) == 1 and out.attrs["without_geometry"] == 1 and out.iloc[0]["D"] == "2020-01-02"
+    assert LY.write_layer(out, tmp_path / "T.geojson.gz") is True
