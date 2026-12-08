@@ -619,7 +619,7 @@
   "layer_id": "EUR-licences",
   "country": "EUR",
   "kind": "licences",
-  "title": "Europe offshore active licences (EMODnet; other than NOR, GBR, NLD)",
+  "title": "Europe offshore active licences (EMODnet; other than NOR, GBR, NLD, HRV)",
   "url": "https://ows.emodnet-humanactivities.eu/wfs",
   "source": "EMODnet Human Activities (EU marine data service; compiled from national authorities)",
   "fields": {
@@ -671,7 +671,8 @@
    "country": [
     "Norway",
     "United Kingdom",
-    "Netherlands"
+    "Netherlands",
+    "Croatia"
    ]
   },
   "status_constant": "active (EMODnet 'Active Licences' layer)",
@@ -681,7 +682,7 @@
   "layer_id": "EUR-wells",
   "country": "EUR",
   "kind": "wells",
-  "title": "Europe offshore boreholes (EMODnet; other than NOR, GBR, NLD)",
+  "title": "Europe offshore boreholes (EMODnet; other than NOR, GBR, NLD, HRV)",
   "url": "https://ows.emodnet-humanactivities.eu/wfs",
   "source": "EMODnet Human Activities (EU marine data service; compiled from national authorities)",
   "fields": {
@@ -737,7 +738,8 @@
    "country": [
     "Norway",
     "United Kingdom",
-    "Netherlands"
+    "Netherlands",
+    "Croatia"
    ]
   }
  },
@@ -855,6 +857,130 @@
     "United Kingdom",
     "Netherlands"
    ]
+  }
+ },
+ {
+  "layer_id": "HRV-licences-exploration",
+  "country": "HRV",
+  "kind": "licences",
+  "title": "Croatia hydrocarbon exploration licence areas (granted; AZU)",
+  "url": "https://gis.azu.hr/server/rest/services/IPU/MapServer/0",
+  "source": "Croatian Hydrocarbon Agency (AZU / Agencija za ugljikovodike) official ArcGIS services, gis.azu.hr",
+  "fields": {
+   "name": "Naziv",
+   "operator": "Ovlaštenik"
+  },
+  "status_constant": "granted exploration area (istražni prostor ugljikovodika)",
+  "status_group_constant": "active"
+ },
+ {
+  "layer_id": "HRV-licences-exploitation",
+  "country": "HRV",
+  "kind": "licences",
+  "title": "Croatia hydrocarbon exploitation fields (granted production licence areas; AZU)",
+  "url": "https://gis.azu.hr/server/rest/services/EPU/MapServer/0",
+  "source": "Croatian Hydrocarbon Agency (AZU / Agencija za ugljikovodike) official ArcGIS services, gis.azu.hr",
+  "oid_field": "OBJECTID_1",
+  "fields": {
+   "name": "Ime",
+   "operator": "Ovlašteni"
+  },
+  "status_constant": "granted exploitation field (eksploatacijsko polje ugljikovodika)",
+  "status_group_constant": "active"
+ },
+ {
+  "layer_id": "HRV-licences-open",
+  "country": "HRV",
+  "kind": "licences",
+  "title": "Croatia open hydrocarbon exploration areas (available; AZU)",
+  "url": "https://gis.azu.hr/server/rest/services/Ugljikovodici/MapServer/8",
+  "source": "Croatian Hydrocarbon Agency (AZU / Agencija za ugljikovodike) official ArcGIS services, gis.azu.hr",
+  "fields": {
+   "name": "Naziv_pros"
+  },
+  "status_constant": "open exploration area (otvoreni istražni prostor ugljikovodika); check availability with AZU before applying",
+  "status_group_constant": "open for application"
+ },
+ {
+  "layer_id": "HRV-licences-in-preparation",
+  "country": "HRV",
+  "kind": "licences",
+  "title": "Croatia exploration areas and exploitation fields in preparation (AZU)",
+  "url": "https://gis.azu.hr/server/rest/services/Ugljikovodici/MapServer/7",
+  "source": "Croatian Hydrocarbon Agency (AZU / Agencija za ugljikovodike) official ArcGIS services, gis.azu.hr",
+  "fields": {
+   "name": "Naziv_pros"
+  },
+  "status_constant": "exploration area in preparation (istražni prostor ugljikovodika u pripremi)",
+  "status_group_constant": "application"
+ },
+ {
+  "layer_id": "HRV-fields-in-preparation",
+  "country": "HRV",
+  "kind": "fields",
+  "title": "Croatia exploitation fields in preparation (AZU)",
+  "url": "https://gis.azu.hr/server/rest/services/Ugljikovodici/MapServer/3",
+  "source": "Croatian Hydrocarbon Agency (AZU / Agencija za ugljikovodike) official ArcGIS services, gis.azu.hr",
+  "fields": {
+   "name": "Naziv_pros"
+  },
+  "status_constant": "exploitation field in preparation (eksploatacijsko polje ugljikovodika u pripremi)",
+  "status_group_constant": "development / approved"
+ },
+ {
+  "layer_id": "HRV-fields-potential",
+  "country": "HRV",
+  "kind": "fields",
+  "title": "Croatia potential exploitation fields (AZU)",
+  "url": "https://gis.azu.hr/server/rest/services/Ugljikovodici/MapServer/5",
+  "source": "Croatian Hydrocarbon Agency (AZU / Agencija za ugljikovodike) official ArcGIS services, gis.azu.hr",
+  "fields": {
+   "name": "Naziv",
+   "operator": "Kompanija"
+  },
+  "status_constant": "potential exploitation field (potencijalno eksploatacijsko polje ugljikovodika)",
+  "status_group_constant": "discovery / other"
+ },
+ {
+  "layer_id": "HRV-wells",
+  "country": "HRV",
+  "kind": "wells",
+  "title": "Croatia wells, onshore and offshore (AZU well register)",
+  "url": "https://gis.azu.hr/server/rest/services/Busotine_Methane/MapServer/1",
+  "source": "Croatian Hydrocarbon Agency (AZU / Agencija za ugljikovodike) official ArcGIS services, gis.azu.hr",
+  "fields": {
+   "name": [
+    "Naziv_buš",
+    "Kratica"
+   ],
+   "status": "Status"
+  },
+  "exclude": {
+   "Status": [
+    "Brisana"
+   ]
+  },
+  "status_map": {
+   "Proizvodna-naftna": "oil production well",
+   "Proizvodna-plinska": "gas production well",
+   "Proizvodna": "production well",
+   "Proizvodna-vodna": "water production well",
+   "Likvidirana": "plugged and abandoned (liquidated)",
+   "Likvidirana-buduća proizvodna": "plugged and abandoned; possible future production",
+   "Napuštena": "abandoned",
+   "Mjerna": "observation / measurement well",
+   "Utisna": "injection well",
+   "Utisna za otpadne vode": "waste-water injection well",
+   "Konzervirana": "suspended (conserved)",
+   "Proizvodna plinska (neaktivna)": "gas well, shut in (inactive)",
+   "Proizvodna (neaktivna)": "production well, shut in (inactive)",
+   "Prijedlog": "proposed",
+   "Lokacija": "location (planned, not drilled)",
+   "Razradna": "development well",
+   "Istražna": "exploration well",
+   "Geotermalna": "geothermal well",
+   "Geotermalna-Belneologija": "geothermal well (balneology)",
+   "Vodena bušotina": "water well"
   }
  }
 ]
