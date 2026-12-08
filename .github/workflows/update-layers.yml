@@ -1,0 +1,75 @@
+# Downloads the context layers (awarded licences, wells, pipelines, facilities, fields) from the
+# official open-data services listed in src/bidrounds/data/layer_feeds.json into layers/, and
+# opens a pull request with the changes for review. Nothing is written to main without a merge.
+# Runs every Monday and whenever layer_feeds.json changes; opens a pull request only if data changed.
+name: Update licences, wells and pipelines (pull request)
+
+on:
+  workflow_dispatch:
+    inputs:
+      layers:
+        description: "Only these layer ids, space separated (blank = all)"
+        required: false
+  schedule:
+    - cron: "41 6 * * 1"   # every Monday, 06:41 UTC
+  push:
+    branches: [main]
+    paths: ["src/bidrounds/data/layer_feeds.json"]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e ".[gis]"
+      - name: Fetch layers (a failed layer keeps its previous file)
+        env:
+          ONLY: ${{ inputs.layers }}
+        run: |
+          args=(); for l in $ONLY; do args+=(--layer "$l"); done
+          bidrounds layers fetch layers "${args[@]}" | tee fetch_report.txt
+          bidrounds layers coverage layers | tee -a fetch_report.txt
+      - name: Rebuild web map
+        run: bidrounds --as-of "$(date +%F)" webmap docs/webmap/index.html
+      - name: Refresh coverage pages
+        run: python examples/coverage_report.py
+      - name: Run the tests
+        run: |
+          pip install -e ".[dev]" > /dev/null
+          if pytest -q > test_report.txt 2>&1; then echo "TESTS=passed" >> "$GITHUB_ENV"; else echo "TESTS=FAILED" >> "$GITHUB_ENV"; fi
+          tail -5 test_report.txt
+      - name: Open a pull request if any layer changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add layers
+          if git diff --cached --quiet; then echo "No layer changes"; exit 0; fi
+          git add docs/webmap/index.html docs/LAYERS.md README.md docs/COVERAGE.md docs/APPLYING.md
+          branch="layers-update-${{ github.run_id }}"
+          git checkout -b "$branch"
+          git commit -m "Update licences, wells and pipelines from official open data"
+          git push origin "$branch"
+          {
+            echo "Automated fetch of licences, wells, pipelines, facilities and fields from official open-data services. Review before merging."
+            echo
+            echo "Tests: **$TESTS** ($(tail -1 test_report.txt))"
+            echo
+            echo '```'
+            cat fetch_report.txt
+            echo '```'
+          } > body.md
+          new=$(gh pr create --title "Update licences, wells and pipelines from official open data" --body-file body.md --base main --head "$branch")
+          echo "$new"
+          gh pr list --state open --search "Update licences, wells and pipelines in:title" --json number,headRefName \
+            -q ".[] | select(.headRefName != \"$branch\") | .number" | while read -r n; do
+              gh pr close "$n" --delete-branch --comment "Superseded by $new, which has a newer fetch."
+            done

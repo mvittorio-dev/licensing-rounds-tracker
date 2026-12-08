@@ -1,0 +1,284 @@
+"""Context layers from official open data: awarded licences, wells and pipelines.
+
+Each entry of ``data/layer_feeds.json`` names one official layer (an ArcGIS REST layer or a
+WFS feature type) and which of its fields hold the feature's name, status, operator and
+link. ``fetch_layers`` downloads every layer, keeps **all** the source attributes, adds a
+few common columns and writes ``<out_dir>/<layer_id>.geojson.gz`` plus ``INDEX.json``.
+
+Common columns added to every feature:
+
+* ``layer_id``, ``country`` (ISO3), ``kind`` (licences, wells, pipelines, facilities, fields)
+* ``feature_name``, ``feature_status``, ``operator`` - copied from the source fields named in
+  the feed; blank when the source has no such field (never guessed)
+* ``status_group`` - a coarse group used only for map colours, derived from
+  ``feature_status`` by the keyword rules in ``STATUS_GROUPS`` (the original status is kept)
+* ``feature_url`` - the regulator's own page for the feature when the source gives one
+  (a field, or a URL template that the feed documents); otherwise a link that asks the
+  official service for this one feature, so every feature has a link to its official record
+* ``feature_url_kind`` - "regulator page" or "official service record"
+* ``source``, ``source_layer``, ``retrieved``
+
+Coverage is limited to jurisdictions that publish these layers openly; ``coverage()`` says
+which countries and kinds are covered. Nothing is filled in for other countries.
+"""
+from __future__ import annotations
+
+import json
+import re
+import urllib.parse
+
+import pandas as pd
+
+KINDS = ("licences", "wells", "pipelines", "facilities", "fields")
+
+# Keyword rules for map colours only, checked in order on the lower-cased source status.
+STATUS_GROUPS = {
+    "wells": [("suspended", r"suspend|shut.?in|closed.?in|temporar|fechad"),
+              ("plugged & abandoned", r"p\s*&\s*a|plugged|abandon|arrasad|decommission"),
+              ("producing / injecting", r"produc|produz|inject|injet|online|on stream|observ"),
+              ("drilling / planned", r"drilling|perfura|spud|planned|permit|approved|location|proposed|projet"),
+              ("completed / other final", r"complet|conclu|closed|drilled|junked|dry|seco|present|side.?track")],
+    "pipelines": [("planned / proposed", r"plan|propos|approved|consent|construct|develop|future|project"),
+                  ("removed / abandoned", r"remov|abandon|decommission|out of service|disused|left in place"),
+                  ("in service", r"operat|in service|active|production|installed|use|commission")],
+    "licences": [("expired / relinquished", r"expir|relinq|surrender|terminat|inactive|revoked|cancel"),
+                 ("application", r"applic|pending|offer"),
+                 ("active", r"activ|current|granted|extant|production|exploration|valid|force|effective|extended|contract|produ")],
+    "facilities": [("removed / abandoned", r"remov|abandon|decommission|disused"),
+                   ("shut down / laid up", r"shut|laid up|idle|suspend|out of service"),
+                   ("planned / installation", r"plan|propos|install|construct|develop|future"),
+                   ("in service", r"in service|operat|active|production|use|producing")],
+    "fields": [("ceased / abandoned", r"cease|shut|abandon|decommission|devolu|relinq"),
+               ("producing", r"produc|produ[cç]"),
+               ("development / approved", r"develop|desenvolv|approv|pdo|planned|sanction"),
+               ("discovery / other", r"discover|descob|evaluat|appraisal|.+")],
+}
+
+
+def _feeds():
+    from importlib import resources
+    return json.loads(resources.files("bidrounds").joinpath("data/layer_feeds.json").read_text())
+
+
+def status_group(kind: str, status) -> str:
+    s = "" if status is None or (isinstance(status, float) and pd.isna(status)) else str(status).lower()
+    if not s:
+        return "status not given"
+    for group, pattern in STATUS_GROUPS.get(kind, []):
+        if re.search(pattern, s):
+            return group
+    return "other (see source status)"
+
+
+def _record_url(feed: dict, props: dict) -> str:
+    """Link asking the official service for this one feature (HTML page for ArcGIS REST)."""
+    oid = feed.get("oid_field", "OBJECTID")
+    if props.get(oid) is None:
+        return ""
+    if feed.get("type", "arcgis_rest") == "arcgis_rest":
+        q = urllib.parse.urlencode({"where": f"{oid}={props[oid]}", "outFields": "*", "f": "html"})
+        return f"{feed['url'].rstrip('/')}/query?{q}"
+    base, _, _ = feed["url"].partition("?")
+    sel = {"featureID": props[oid]} if oid == "id" else {"cql_filter": f"{oid}='{props[oid]}'"}
+    q = urllib.parse.urlencode({"service": "WFS", "version": "2.0.0", "request": "GetFeature",
+                                "typeNames": feed["type_name"], "outputFormat": "application/json", **sel})
+    return f"{base}?{q}"
+
+
+def _download_layer(feed: dict, opener=None):
+    from .blocks import arcgis_rest_query, _from_file
+    kind = feed.get("type", "arcgis_rest")
+    if kind == "arcgis_rest":
+        g = arcgis_rest_query(feed["url"], feed.get("where", "1=1"),
+                              page_size=feed.get("page_size", 1000), opener=opener)
+    elif kind == "wfs":
+        # Page through the service (startIndex/count) so a server-side feature limit can
+        # never truncate a layer silently.
+        base, _, _ = feed["url"].partition("?")
+        page, start, frames = feed.get("page_size", 10000), 0, []
+        while True:
+            q = urllib.parse.urlencode({"service": "WFS", "version": "2.0.0", "request": "GetFeature",
+                                        "typeNames": feed["type_name"], "outputFormat": "application/json",
+                                        "srsName": "EPSG:4326", "count": page, "startIndex": start})
+            part = _from_file({"url": f"{base}?{q}"}, opener)
+            if part.crs is None:
+                part = part.set_crs("EPSG:4326")
+            if len(part):
+                frames.append(part.to_crs("EPSG:4326"))
+            if len(part) < page:
+                break
+            start += len(part)
+        gpd = __import__("geopandas")
+        g = pd.concat(frames, ignore_index=True) if frames else gpd.GeoDataFrame(geometry=[], crs="EPSG:4326")
+        g = gpd.GeoDataFrame(g, geometry="geometry", crs="EPSG:4326")
+    else:
+        raise ValueError(f"unknown layer feed type {kind!r}")
+    for col, values in (feed.get("exclude") or {}).items():     # e.g. countries covered by a national feed
+        if col in g:
+            g = g[~g[col].astype(str).isin(values)]
+    return g.reset_index(drop=True)
+
+
+def _countries(feed: dict, g) -> list:
+    """ISO3 code(s) per feature: the feed's country, or mapped from a country-name field
+    (multi-country features such as cross-border pipelines get "DEU;RUS")."""
+    cf, cmap = feed.get("country_field"), feed.get("country_map") or {}
+    if not cf or cf not in g:
+        return [feed["country"]] * len(g)
+    return [";".join(cmap.get(x.strip(), x.strip()) for x in str(v).split(",")) if v is not None else feed["country"]
+            for v in g[cf]]
+
+
+def standardize_layer(g, feed: dict, retrieved: str | None = None):
+    """Add the common columns to a downloaded layer; all source columns are kept."""
+    f = feed.get("fields", {})
+    out = g.copy()
+    for col in list(out.columns):                  # epoch-millisecond dates -> ISO dates
+        if col != "geometry" and pd.api.types.is_numeric_dtype(out[col]) and re.search(
+                r"date|dato|_dt$|from|to$", col, re.I):
+            out[col] = out[col].map(lambda v: pd.Timestamp(int(v), unit="ms").strftime("%Y-%m-%d")
+                                    if isinstance(v, (int, float)) and not pd.isna(v) and v > 1e11 else v)
+
+    def col(key):
+        names = f.get(key) or []
+        for name in ([names] if isinstance(names, str) else names):   # first field present wins
+            if name in out:
+                return out[name].astype("string")
+        return pd.Series("", index=out.index, dtype="string")
+
+    out["layer_id"], out["kind"] = feed["layer_id"], feed["kind"]
+    out["country"] = _countries(feed, out)
+    out["feature_name"] = col("name").fillna("")
+    status = col("status").fillna("")
+    if feed.get("status_map"):                     # decode documented status codes, keep the code
+        status = status.map(lambda v: f"{v} ({feed['status_map'][v]})" if v in feed["status_map"] else v)
+    if feed.get("status_constant"):
+        status = status.mask(status == "", feed["status_constant"])
+    out["feature_status"] = status
+    out["operator"] = col("operator").fillna("")
+    out["status_group"] = [status_group(feed["kind"], s) for s in out["feature_status"]]
+    props = out.drop(columns="geometry").to_dict("records")
+    urls, kinds = [], []
+    links = f.get("link") or []
+    links = [links] if isinstance(links, str) else links
+    for p in props:
+        u = next((str(p[k]) for k in links if p.get(k) and str(p[k]).startswith("http")), "")
+        if not u and feed.get("link_template"):
+            try:
+                u = feed["link_template"].format(**{k: ("" if v is None else v) for k, v in p.items()})
+            except (KeyError, IndexError):
+                u = ""
+        if u.startswith("http"):
+            urls.append(u); kinds.append("regulator page")
+        else:
+            urls.append(_record_url(feed, p)); kinds.append("official service record")
+    out["feature_url"], out["feature_url_kind"] = urls, kinds
+    out["source"] = feed.get("source", "")
+    out["source_layer"] = feed["url"] if feed.get("type", "arcgis_rest") == "arcgis_rest" else \
+        f"{feed['url'].partition('?')[0]} ({feed['type_name']})"
+    out["retrieved"] = retrieved or pd.Timestamp.now(tz="UTC").strftime("%Y-%m-%d")
+    return out[~out.geometry.isna() & ~out.geometry.is_empty]
+
+
+def fetch_layers(out_dir, layer_ids=None, opener=None) -> pd.DataFrame:
+    """Download every configured layer (or ``layer_ids``) to ``out_dir``. Returns one row per
+    layer with its feature count or the error, and rewrites ``INDEX.json``."""
+    import pathlib
+    out = pathlib.Path(out_dir)
+    out.mkdir(parents=True, exist_ok=True)
+    rows = []
+    for feed in _feeds():
+        lid = feed["layer_id"]
+        if layer_ids and lid not in layer_ids:
+            continue
+        if feed.get("disabled"):
+            rows.append({"layer_id": lid, "features": None, "error": f"disabled: {feed['disabled']}"})
+            continue
+        try:
+            g = standardize_layer(_download_layer(feed, opener), feed)
+            simp = feed.get("simplify_deg")
+            if simp and feed["kind"] in ("licences", "pipelines", "fields"):
+                g["geometry"] = g.geometry.simplify(simp, preserve_topology=True)
+            changed = write_layer(g, out / f"{lid}.geojson.gz")
+            rows.append({"layer_id": lid, "features": len(g), "changed": changed, "error": ""})
+        except Exception as e:                        # keep going; report per layer
+            rows.append({"layer_id": lid, "features": None, "error": str(e)[:300]})
+    write_index(out)
+    return pd.DataFrame(rows)
+
+
+def _round_coords(obj, nd=6):
+    if isinstance(obj, float):
+        return round(obj, nd)
+    if isinstance(obj, (list, tuple)):
+        return [_round_coords(v, nd) for v in obj]
+    return obj
+
+
+def write_layer(g, path) -> bool:
+    """Write a layer as gzip-compressed GeoJSON (coordinates to 6 decimals, about 0.1 m).
+    The gzip header carries no timestamp, so an unchanged layer gives identical bytes and
+    the file is only rewritten when the data changed. Returns True if the file changed."""
+    import gzip
+    import pathlib
+    fc = json.loads(g.to_json(na="null", drop_id=True))
+    for ft in fc["features"]:
+        if ft.get("geometry"):
+            ft["geometry"]["coordinates"] = _round_coords(ft["geometry"]["coordinates"])
+        ft["properties"] = {k: v for k, v in ft["properties"].items() if v not in (None, "")}
+    fc["features"].sort(key=lambda ft: json.dumps(ft["properties"], sort_keys=True, default=str))
+    data = gzip.compress(json.dumps(fc, separators=(",", ":"), ensure_ascii=False,
+                                    sort_keys=True, default=str).encode(), mtime=0)
+    path = pathlib.Path(path)
+    if path.exists():
+        old = json.loads(gzip.decompress(path.read_bytes()))
+        strip = lambda c: [{**ft, "properties": {k: v for k, v in ft["properties"].items() if k != "retrieved"}}
+                           for ft in c["features"]]
+        if strip(old) == strip(fc):
+            return False
+    path.write_bytes(data)
+    return True
+
+
+def read_layer(path):
+    import gzip
+    gpd = __import__("geopandas")
+    fc = json.loads(gzip.decompress(open(path, "rb").read()))
+    return gpd.GeoDataFrame.from_features(fc["features"], crs="EPSG:4326")
+
+
+def write_index(out_dir) -> dict:
+    """INDEX.json: for each layer file present, its country, kind, count, extent, source and
+    retrieval date. The web map reads it to load layers on demand."""
+    import pathlib
+    feeds = {f["layer_id"]: f for f in _feeds()}
+    index = {}
+    for p in sorted(pathlib.Path(out_dir).glob("*.geojson.gz")):
+        lid = p.name[:-len(".geojson.gz")]
+        if lid not in feeds:
+            continue
+        g = read_layer(p)
+        fd = feeds[lid]
+        index[lid] = {"country": fd["country"], "kind": fd["kind"],
+                      "countries": g["country"].value_counts().to_dict() if len(g) and "country" in g else {}, "title": fd.get("title", lid),
+                      "n": len(g), "file": p.name,
+                      "status_groups": g["status_group"].value_counts().to_dict() if len(g) else {},
+                      "bbox": [round(v, 4) for v in g.total_bounds] if len(g) else None,
+                      "source": fd.get("source", ""), "source_layer": fd["url"],
+                      "licence": fd.get("data_licence", ""),
+                      "retrieved": str(g["retrieved"].iloc[0]) if len(g) and "retrieved" in g else ""}
+    (pathlib.Path(out_dir) / "INDEX.json").write_text(json.dumps(index, indent=1))
+    return index
+
+
+def coverage(index: dict | None = None, out_dir=None) -> pd.DataFrame:
+    """Which kinds of layer are available for which country (from INDEX.json)."""
+    import pathlib
+    if index is None:
+        index = json.loads((pathlib.Path(out_dir) / "INDEX.json").read_text())
+    rows = {}
+    for lid, e in index.items():
+        for cc, n in (e.get("countries") or {e["country"]: e["n"]}).items():
+            for c in str(cc).split(";"):              # a cross-border feature counts for each country
+                rows.setdefault(c, {k: 0 for k in KINDS})[e["kind"]] += n
+    return pd.DataFrame.from_dict(rows, orient="index").rename_axis("country").sort_index()

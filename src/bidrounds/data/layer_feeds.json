@@ -1,0 +1,854 @@
+[
+ {
+  "layer_id": "NOR-licences",
+  "country": "NOR",
+  "kind": "licences",
+  "title": "Norway production licences (active)",
+  "url": "https://factmaps.sodir.no/api/rest/services/Factmaps/FactMapsWGS84/MapServer/616",
+  "source": "Sodir (Norwegian Offshore Directorate) FactMaps",
+  "fields": {
+   "name": "prlName",
+   "status": "prlStatus",
+   "operator": "cmpLongName",
+   "link": [
+    "prlFactPageUrl"
+   ]
+  },
+  "where": "prlActive='Y'",
+  "simplify_deg": 0.0005
+ },
+ {
+  "layer_id": "NOR-wells",
+  "country": "NOR",
+  "kind": "wells",
+  "title": "Norway wellbores (all)",
+  "url": "https://factmaps.sodir.no/api/rest/services/Factmaps/FactMapsWGS84/MapServer/201",
+  "source": "Sodir (Norwegian Offshore Directorate) FactMaps",
+  "fields": {
+   "name": "wlbWellboreName",
+   "status": "wlbStatus",
+   "operator": "wlbDrillingOperator",
+   "link": [
+    "wlbFactPageUrl"
+   ]
+  }
+ },
+ {
+  "layer_id": "NOR-pipelines",
+  "country": "NOR",
+  "kind": "pipelines",
+  "title": "Norway pipelines",
+  "url": "https://factmaps.sodir.no/api/rest/services/Factmaps/FactMapsWGS84/MapServer/311",
+  "source": "Sodir (Norwegian Offshore Directorate) FactMaps",
+  "fields": {
+   "name": "pplName",
+   "status": "pplCurrentPhase",
+   "operator": "cmpLongName",
+   "link": [
+    "pplFactPageUrl"
+   ]
+  }
+ },
+ {
+  "layer_id": "NOR-facilities",
+  "country": "NOR",
+  "kind": "facilities",
+  "title": "Norway facilities (all)",
+  "url": "https://factmaps.sodir.no/api/rest/services/Factmaps/FactMapsWGS84/MapServer/307",
+  "source": "Sodir (Norwegian Offshore Directorate) FactMaps",
+  "fields": {
+   "name": "fclName",
+   "status": "fclPhase",
+   "operator": "fclCurrentOperatorName",
+   "link": [
+    "fclFactPageUrl"
+   ]
+  }
+ },
+ {
+  "layer_id": "NOR-fields",
+  "country": "NOR",
+  "kind": "fields",
+  "title": "Norway fields",
+  "url": "https://factmaps.sodir.no/api/rest/services/Factmaps/FactMapsWGS84/MapServer/502",
+  "source": "Sodir (Norwegian Offshore Directorate) FactMaps",
+  "fields": {
+   "name": "fldName",
+   "status": "fldCurrentActivitySatus",
+   "operator": "cmpLongName",
+   "link": [
+    "fldFactPageUrl"
+   ]
+  },
+  "simplify_deg": 0.0005
+ },
+ {
+  "layer_id": "GBR-licences-offshore",
+  "country": "GBR",
+  "kind": "licences",
+  "title": "UK offshore petroleum licences",
+  "url": "https://services-eu1.arcgis.com/OZMfUznmLTnWccBc/arcgis/rest/services/UKCS%20offshore%20petroleum%20licences%20WGS84/FeatureServer/0",
+  "source": "North Sea Transition Authority (NSTA) open data, ArcGIS Online",
+  "fields": {
+   "name": "LICREF",
+   "status": "LICSTATUS",
+   "link": [
+    "URL"
+   ]
+  },
+  "simplify_deg": 0.0005
+ },
+ {
+  "layer_id": "GBR-licences-onshore",
+  "country": "GBR",
+  "kind": "licences",
+  "title": "UK (England) onshore petroleum licences",
+  "url": "https://services-eu1.arcgis.com/OZMfUznmLTnWccBc/arcgis/rest/services/England%20onshore%20petroleum%20licences%20WGS84/FeatureServer/0",
+  "source": "North Sea Transition Authority (NSTA) open data, ArcGIS Online",
+  "fields": {
+   "name": "LICREF",
+   "status": "LICSTATUS",
+   "link": [
+    "URL"
+   ]
+  },
+  "simplify_deg": 0.0005
+ },
+ {
+  "layer_id": "GBR-wells-offshore",
+  "country": "GBR",
+  "kind": "wells",
+  "title": "UK offshore wellbores (top holes)",
+  "url": "https://services-eu1.arcgis.com/OZMfUznmLTnWccBc/arcgis/rest/services/UKCS_offshore_wellbore_top_holes_(WGS84)/FeatureServer/0",
+  "source": "North Sea Transition Authority (NSTA) open data, ArcGIS Online",
+  "fields": {
+   "name": [
+    "NAME",
+    "WELLREGNO"
+   ],
+   "status": [
+    "WELLOPSTAT",
+    "ORIGINSTAT"
+   ],
+   "operator": "RESWOP",
+   "link": [
+    "WELLINFO"
+   ]
+  }
+ },
+ {
+  "layer_id": "GBR-wells-onshore",
+  "country": "GBR",
+  "kind": "wells",
+  "title": "UK onshore wellbores (top holes)",
+  "url": "https://services-eu1.arcgis.com/OZMfUznmLTnWccBc/arcgis/rest/services/UKCS%20onshore%20petroleum%20wells%20top%20holes%20WGS84/FeatureServer/0",
+  "source": "North Sea Transition Authority (NSTA) open data, ArcGIS Online",
+  "fields": {
+   "name": [
+    "NAME",
+    "WELLREGNO"
+   ],
+   "status": [
+    "WELLOPSTAT",
+    "ORIGINSTAT"
+   ],
+   "operator": "RESWOP",
+   "link": [
+    "WELLINFO"
+   ]
+  }
+ },
+ {
+  "layer_id": "GBR-fields",
+  "country": "GBR",
+  "kind": "fields",
+  "title": "UK offshore hydrocarbon fields",
+  "url": "https://services-eu1.arcgis.com/OZMfUznmLTnWccBc/arcgis/rest/services/Offshore_hydrocarbon_fields_(WGS84)/FeatureServer/0",
+  "source": "North Sea Transition Authority (NSTA) open data, ArcGIS Online",
+  "fields": {
+   "name": "FIELDNAME",
+   "status": "STATUS",
+   "operator": "CURR_OPER"
+  },
+  "simplify_deg": 0.0005
+ },
+ {
+  "layer_id": "GBR-pipelines",
+  "country": "GBR",
+  "kind": "pipelines",
+  "title": "UK offshore pipelines (NSTA infrastructure)",
+  "url": "https://services-eu1.arcgis.com/OZMfUznmLTnWccBc/arcgis/rest/services/UKCS_offshore_infrastructure_pipeline_linear_(WGS84)/FeatureServer/1",
+  "source": "North Sea Transition Authority (NSTA) open data, ArcGIS Online",
+  "fields": {
+   "name": [
+    "PIPE_NAME",
+    "NSTAPIPNO"
+   ],
+   "status": "STATUS",
+   "operator": [
+    "REP_OPERTR",
+    "REP_OWNER"
+   ]
+  },
+  "simplify_deg": 0.0001
+ },
+ {
+  "layer_id": "GBR-pipelines-removed",
+  "country": "GBR",
+  "kind": "pipelines",
+  "title": "UK offshore pipelines removed (NSTA)",
+  "url": "https://services-eu1.arcgis.com/OZMfUznmLTnWccBc/arcgis/rest/services/UKCS_offshore_infrastructure_pipeline_linear_removed_(WGS84)/FeatureServer/1",
+  "source": "North Sea Transition Authority (NSTA) open data, ArcGIS Online",
+  "fields": {
+   "name": [
+    "PIPE_NAME",
+    "NSTAPIPNO"
+   ],
+   "status": "STATUS",
+   "operator": [
+    "REP_OPERTR",
+    "REP_OWNER"
+   ]
+  },
+  "status_constant": "removed (NSTA 'removed' layer)",
+  "simplify_deg": 0.0001
+ },
+ {
+  "layer_id": "GBR-facilities",
+  "country": "GBR",
+  "kind": "facilities",
+  "title": "UK offshore surface installations (NSTA)",
+  "url": "https://services-eu1.arcgis.com/OZMfUznmLTnWccBc/arcgis/rest/services/UKCS%20offshore%20infrastructure%20surface%20points%20WGS84/FeatureServer/1",
+  "source": "North Sea Transition Authority (NSTA) open data, ArcGIS Online",
+  "fields": {
+   "name": "NAME",
+   "status": "STATUS"
+  }
+ },
+ {
+  "layer_id": "NLD-licences",
+  "country": "NLD",
+  "kind": "licences",
+  "title": "Netherlands licences (NLOG)",
+  "url": "https://www.gdngeoservices.nl/geoserver/nlog/ows",
+  "source": "NLOG (Geological Survey of the Netherlands, TNO) WFS",
+  "fields": {
+   "name": "LICENCE_NAME",
+   "status": "STATUS",
+   "link": [
+    "URL"
+   ]
+  },
+  "type": "wfs",
+  "type_name": "nlog:gdw_ng_licence_utm",
+  "oid_field": "LICENCE_AREA_CODE",
+  "simplify_deg": 0.0005
+ },
+ {
+  "layer_id": "NLD-wells",
+  "country": "NLD",
+  "kind": "wells",
+  "title": "Netherlands boreholes (NLOG)",
+  "url": "https://www.gdngeoservices.nl/geoserver/nlog/ows",
+  "source": "NLOG (Geological Survey of the Netherlands, TNO) WFS",
+  "fields": {
+   "name": "BOREHOLE_NAME",
+   "status": "STATUS",
+   "operator": "CURRENT_OWNER"
+  },
+  "type": "wfs",
+  "type_name": "nlog:gdw_ng_wll_all_utm",
+  "oid_field": "BOREHOLE_CODE"
+ },
+ {
+  "layer_id": "NLD-facilities",
+  "country": "NLD",
+  "kind": "facilities",
+  "title": "Netherlands production platforms (NLOG)",
+  "url": "https://www.gdngeoservices.nl/geoserver/nlog/ows",
+  "source": "NLOG (Geological Survey of the Netherlands, TNO) WFS",
+  "fields": {
+   "name": "FACILITY_NAME",
+   "status": "STATUS_DESCRIPTION",
+   "operator": "OPERATOR"
+  },
+  "type": "wfs",
+  "type_name": "nlog:GDW_NG_FACILITY_UTM",
+  "oid_field": "FACILITY_CODE"
+ },
+ {
+  "layer_id": "NLD-fields",
+  "country": "NLD",
+  "kind": "fields",
+  "title": "Netherlands fields (NLOG)",
+  "url": "https://www.gdngeoservices.nl/geoserver/nlog/ows",
+  "source": "NLOG (Geological Survey of the Netherlands, TNO) WFS",
+  "fields": {
+   "name": [
+    "FIELD_NAME",
+    "NAME"
+   ],
+   "status": [
+    "STATUS",
+    "STATUS_DESCRIPTION"
+   ],
+   "operator": [
+    "OPERATOR",
+    "CURRENT_OPERATOR"
+   ]
+  },
+  "type": "wfs",
+  "type_name": "nlog:gdw_ng_field_utm",
+  "oid_field": "FIELD_CODE",
+  "simplify_deg": 0.0005
+ },
+ {
+  "layer_id": "USA-GOA-leases",
+  "country": "USA",
+  "kind": "licences",
+  "title": "US federal offshore oil and gas leases (Gulf)",
+  "url": "https://gis.boem.gov/arcgis/rest/services/BOEM_BSEE/GOA_Layers/MapServer/7",
+  "source": "BOEM / BSEE ArcGIS REST services",
+  "fields": {
+   "name": "LEASE_NUMBER",
+   "status": "LEASE_STATUS_CD",
+   "operator": "SDE_OPER_NAME"
+  },
+  "simplify_deg": 0.0002
+ },
+ {
+  "layer_id": "USA-POC-leases",
+  "country": "USA",
+  "kind": "licences",
+  "title": "US federal offshore oil and gas leases (Pacific)",
+  "url": "https://gis.boem.gov/arcgis/rest/services/BOEM_BSEE/POC_Layers/MapServer/7",
+  "source": "BOEM / BSEE ArcGIS REST services",
+  "fields": {
+   "name": "LEASE_NUMBER",
+   "status": "LEASE_STATUS_CD",
+   "operator": "SDE_OPER_NAME"
+  },
+  "simplify_deg": 0.0002
+ },
+ {
+  "layer_id": "USA-AK-leases",
+  "country": "USA",
+  "kind": "licences",
+  "title": "US federal offshore oil and gas leases (Alaska)",
+  "url": "https://gis.boem.gov/arcgis/rest/services/BOEM_BSEE/AK_Layers/MapServer/6",
+  "source": "BOEM / BSEE ArcGIS REST services",
+  "fields": {
+   "name": "LEASE_NUMBER",
+   "status": "LEASE_STATUS_CD",
+   "operator": "SDE_OPER_NAME"
+  },
+  "simplify_deg": 0.0002
+ },
+ {
+  "layer_id": "USA-GOA-wells",
+  "country": "USA",
+  "kind": "wells",
+  "title": "US federal offshore wells (Gulf)",
+  "url": "https://gis.boem.gov/arcgis/rest/services/BOEM_BSEE/GOA_Layers/MapServer/1",
+  "source": "BOEM / BSEE ArcGIS REST services",
+  "fields": {
+   "name": "WELL_NAME",
+   "status": "STATUS_DESCRIPTION",
+   "operator": "OPERATOR"
+  }
+ },
+ {
+  "layer_id": "USA-POC-wells",
+  "country": "USA",
+  "kind": "wells",
+  "title": "US federal offshore wells (Pacific)",
+  "url": "https://gis.boem.gov/arcgis/rest/services/BOEM_BSEE/POC_Layers/MapServer/1",
+  "source": "BOEM / BSEE ArcGIS REST services",
+  "fields": {
+   "name": "WELL_NAME",
+   "status": "STATUS_DESCRIPTION",
+   "operator": "OPERATOR"
+  }
+ },
+ {
+  "layer_id": "USA-AK-wells",
+  "country": "USA",
+  "kind": "wells",
+  "title": "US federal offshore wells (Alaska)",
+  "url": "https://gis.boem.gov/arcgis/rest/services/BOEM_BSEE/AK_Layers/MapServer/1",
+  "source": "BOEM / BSEE ArcGIS REST services",
+  "fields": {
+   "name": "WELL_NAME",
+   "status": "STATUS_DESCRIPTION",
+   "operator": "OPERATOR"
+  }
+ },
+ {
+  "layer_id": "USA-GOA-pipelines",
+  "country": "USA",
+  "kind": "pipelines",
+  "title": "US federal offshore pipelines (Gulf)",
+  "url": "https://gis.boem.gov/arcgis/rest/services/BOEM_BSEE/GOA_Layers/MapServer/2",
+  "source": "BOEM / BSEE ArcGIS REST services",
+  "fields": {
+   "name": "SEGMENT_NUM",
+   "status": "STATUS_CODE",
+   "operator": [
+    "SDE_COMPANY_DESG",
+    "FACIL_OPERATOR"
+   ]
+  },
+  "status_map": {
+   "A/C": "abandoned and combined",
+   "ABN": "abandoned",
+   "ACT": "active",
+   "CNCL": "cancelled",
+   "COMB": "combined",
+   "N/A": "not approved at this time",
+   "O/C": "out and combined",
+   "OUT": "out of service",
+   "PABN": "propose abandonment",
+   "PREM": "propose removal",
+   "PROP": "proposed",
+   "R/A": "relinquished and abandoned",
+   "R/C": "relinquished and combined"
+  },
+  "status_map_source": "https://www.data.boem.gov/Mapping/Files/8430_dxf_pipelines.pdf",
+  "simplify_deg": 0.0001
+ },
+ {
+  "layer_id": "USA-POC-pipelines",
+  "country": "USA",
+  "kind": "pipelines",
+  "title": "US federal offshore pipelines (Pacific)",
+  "url": "https://gis.boem.gov/arcgis/rest/services/BOEM_BSEE/POC_Layers/MapServer/2",
+  "source": "BOEM / BSEE ArcGIS REST services",
+  "fields": {
+   "name": "SEGMENT_NUM",
+   "status": "STATUS_CODE",
+   "operator": [
+    "SDE_COMPANY_DESG",
+    "FACIL_OPERATOR"
+   ]
+  },
+  "status_map": {
+   "A/C": "abandoned and combined",
+   "ABN": "abandoned",
+   "ACT": "active",
+   "CNCL": "cancelled",
+   "COMB": "combined",
+   "N/A": "not approved at this time",
+   "O/C": "out and combined",
+   "OUT": "out of service",
+   "PABN": "propose abandonment",
+   "PREM": "propose removal",
+   "PROP": "proposed",
+   "R/A": "relinquished and abandoned",
+   "R/C": "relinquished and combined"
+  },
+  "status_map_source": "https://www.data.boem.gov/Mapping/Files/8430_dxf_pipelines.pdf",
+  "simplify_deg": 0.0001
+ },
+ {
+  "layer_id": "USA-GOA-platforms",
+  "country": "USA",
+  "kind": "facilities",
+  "title": "US federal offshore platforms (Gulf)",
+  "url": "https://gis.boem.gov/arcgis/rest/services/BOEM_BSEE/GOA_Layers/MapServer/0",
+  "source": "BOEM / BSEE ArcGIS REST services",
+  "fields": {
+   "name": "COMPLEX_ID_NUM"
+  }
+ },
+ {
+  "layer_id": "USA-POC-platforms",
+  "country": "USA",
+  "kind": "facilities",
+  "title": "US federal offshore platforms (Pacific)",
+  "url": "https://gis.boem.gov/arcgis/rest/services/BOEM_BSEE/POC_Layers/MapServer/0",
+  "source": "BOEM / BSEE ArcGIS REST services",
+  "fields": {
+   "name": "COMPLEX_ID_NUM"
+  }
+ },
+ {
+  "layer_id": "BRA-licences",
+  "country": "BRA",
+  "kind": "licences",
+  "title": "Brazil exploration blocks under contract (ANP)",
+  "url": "https://gishub.anp.gov.br/geoserver/BD_ANP/ows",
+  "source": "ANP (Brazil) GISHub WFS",
+  "fields": {
+   "name": "NOM_BLOCO",
+   "operator": "OPERADOR_C"
+  },
+  "type": "wfs",
+  "type_name": "BD_ANP:BLOCOS_EXPLORATORIOS_SIRGAS",
+  "oid_field": "COD_BLOCO",
+  "status_constant": "under contract (ANP layer: Áreas sob Contrato)",
+  "simplify_deg": 0.0005
+ },
+ {
+  "layer_id": "BRA-fields",
+  "country": "BRA",
+  "kind": "fields",
+  "title": "Brazil production fields under contract (ANP)",
+  "url": "https://gishub.anp.gov.br/geoserver/BD_ANP/ows",
+  "source": "ANP (Brazil) GISHub WFS",
+  "fields": {
+   "name": "NOM_CAMPO",
+   "status": "ETAPA",
+   "operator": "OPERADOR_C"
+  },
+  "type": "wfs",
+  "type_name": "BD_ANP:CAMPOS_PRODUCAO_SIRGAS",
+  "oid_field": "COD_CAMPO",
+  "simplify_deg": 0.0005
+ },
+ {
+  "layer_id": "BRA-wells",
+  "country": "BRA",
+  "kind": "wells",
+  "title": "Brazil wells (ANP)",
+  "url": "https://gishub.anp.gov.br/geoserver/BD_ANP/ows",
+  "source": "ANP (Brazil) GISHub WFS",
+  "fields": {
+   "name": "POCO",
+   "status": "SITUACAO",
+   "operator": "OPERADOR"
+  },
+  "type": "wfs",
+  "type_name": "BD_ANP:POCOS_SIRGAS",
+  "oid_field": "CADASTRO"
+ },
+ {
+  "layer_id": "BRA-pipelines",
+  "country": "BRA",
+  "kind": "pipelines",
+  "title": "Brazil gas transport pipelines (ANP)",
+  "url": "https://gishub.anp.gov.br/geoserver/BD_ANP/ows",
+  "source": "ANP (Brazil) GISHub WFS",
+  "fields": {
+   "name": "DUTO",
+   "operator": "OPERADOR"
+  },
+  "type": "wfs",
+  "type_name": "BD_ANP:GASODUTOS_TRANSPORTE",
+  "oid_field": "TRECHO",
+  "simplify_deg": 0.0001
+ },
+ {
+  "layer_id": "AUS-titles",
+  "country": "AUS",
+  "kind": "licences",
+  "title": "Australia offshore petroleum titles (NOPTA)",
+  "url": "https://gis.spatial.nopta.gov.au/gis/rest/services/Public/Titles_and_Permits/MapServer/0",
+  "source": "NOPTA (Australia) ArcGIS REST services",
+  "fields": {
+   "name": "Title",
+   "status": "Status",
+   "operator": "TitleHold",
+   "link": [
+    "NEATS_Links"
+   ]
+  },
+  "simplify_deg": 0.0005
+ },
+ {
+  "layer_id": "AUS-wells",
+  "country": "AUS",
+  "kind": "wells",
+  "title": "Australia offshore petroleum wells (NOPTA)",
+  "url": "https://gis.spatial.nopta.gov.au/gis/rest/services/Public/Wells/MapServer/0",
+  "source": "NOPTA (Australia) ArcGIS REST services",
+  "fields": {
+   "name": "WellName",
+   "operator": "Titleholder"
+  }
+ },
+ {
+  "layer_id": "AUS-pipelines",
+  "country": "AUS",
+  "kind": "pipelines",
+  "title": "Australia offshore petroleum pipelines (NOPTA)",
+  "url": "https://gis.spatial.nopta.gov.au/gis/rest/services/Public/Petroleum_Pipelines/MapServer/0",
+  "source": "NOPTA (Australia) ArcGIS REST services",
+  "fields": {
+   "name": "PL_Name",
+   "operator": "Operator",
+   "link": [
+    "NEATS"
+   ]
+  },
+  "simplify_deg": 0.0001
+ },
+ {
+  "layer_id": "AUS-WA-titles",
+  "country": "AUS",
+  "kind": "licences",
+  "title": "Western Australia petroleum titles (state)",
+  "url": "https://public-services.slip.wa.gov.au/public/rest/services/SLIP_Public_Services/Industry_and_Mining/MapServer/9",
+  "source": "Western Australia DMIRS via SLIP public services",
+  "fields": {
+   "name": "title_id",
+   "status": "status",
+   "operator": "holder_1"
+  },
+  "simplify_deg": 0.0005
+ },
+ {
+  "layer_id": "AUS-WA-wells",
+  "country": "AUS",
+  "kind": "wells",
+  "title": "Western Australia onshore petroleum wells (state)",
+  "url": "https://public-services.slip.wa.gov.au/public/rest/services/SLIP_Public_Services/Industry_and_Mining/MapServer/13",
+  "source": "Western Australia DMIRS via SLIP public services",
+  "fields": {
+   "name": "well_name",
+   "status": "status",
+   "operator": "operator"
+  }
+ },
+ {
+  "layer_id": "EUR-licences",
+  "country": "EUR",
+  "kind": "licences",
+  "title": "Europe offshore active licences (EMODnet; other than NOR, GBR, NLD)",
+  "url": "https://ows.emodnet-humanactivities.eu/wfs",
+  "source": "EMODnet Human Activities (EU marine data service; compiled from national authorities)",
+  "fields": {
+   "name": [
+    "name",
+    "code"
+   ],
+   "operator": "operator"
+  },
+  "type": "wfs",
+  "type_name": "emodnet:activelicenses",
+  "oid_field": "id",
+  "country_field": "country",
+  "country_map": {
+   "Italy": "ITA",
+   "Ireland": "IRL",
+   "Denmark": "DNK",
+   "Malta": "MLT",
+   "Spain": "ESP",
+   "Cyprus": "CYP",
+   "Poland": "POL",
+   "Germany": "DEU",
+   "France": "FRA",
+   "Croatia": "HRV",
+   "Faroe Islands": "FRO",
+   "Montenegro": "MNE",
+   "Latvia": "LVA",
+   "Finland": "FIN",
+   "Sweden": "SWE",
+   "Estonia": "EST",
+   "Russia": "RUS",
+   "Ukraine": "UKR",
+   "Bulgaria": "BGR",
+   "Lybia": "LBY",
+   "Libya": "LBY",
+   "Norway": "NOR",
+   "United Kingdom": "GBR",
+   "Netherlands": "NLD",
+   "Romania": "ROU",
+   "Greece": "GRC",
+   "Portugal": "PRT",
+   "Belgium": "BEL",
+   "Lithuania": "LTU",
+   "Albania": "ALB",
+   "Turkey": "TUR",
+   "Georgia": "GEO"
+  },
+  "exclude": {
+   "country": [
+    "Norway",
+    "United Kingdom",
+    "Netherlands"
+   ]
+  },
+  "status_constant": "active (EMODnet 'Active Licences' layer)",
+  "simplify_deg": 0.0005
+ },
+ {
+  "layer_id": "EUR-wells",
+  "country": "EUR",
+  "kind": "wells",
+  "title": "Europe offshore boreholes (EMODnet; other than NOR, GBR, NLD)",
+  "url": "https://ows.emodnet-humanactivities.eu/wfs",
+  "source": "EMODnet Human Activities (EU marine data service; compiled from national authorities)",
+  "fields": {
+   "name": [
+    "name",
+    "code"
+   ],
+   "status": "status",
+   "operator": [
+    "operator",
+    "company"
+   ]
+  },
+  "type": "wfs",
+  "type_name": "emodnet:hydrocarbons",
+  "oid_field": "id",
+  "country_field": "country",
+  "country_map": {
+   "Italy": "ITA",
+   "Ireland": "IRL",
+   "Denmark": "DNK",
+   "Malta": "MLT",
+   "Spain": "ESP",
+   "Cyprus": "CYP",
+   "Poland": "POL",
+   "Germany": "DEU",
+   "France": "FRA",
+   "Croatia": "HRV",
+   "Faroe Islands": "FRO",
+   "Montenegro": "MNE",
+   "Latvia": "LVA",
+   "Finland": "FIN",
+   "Sweden": "SWE",
+   "Estonia": "EST",
+   "Russia": "RUS",
+   "Ukraine": "UKR",
+   "Bulgaria": "BGR",
+   "Lybia": "LBY",
+   "Libya": "LBY",
+   "Norway": "NOR",
+   "United Kingdom": "GBR",
+   "Netherlands": "NLD",
+   "Romania": "ROU",
+   "Greece": "GRC",
+   "Portugal": "PRT",
+   "Belgium": "BEL",
+   "Lithuania": "LTU",
+   "Albania": "ALB",
+   "Turkey": "TUR",
+   "Georgia": "GEO"
+  },
+  "exclude": {
+   "country": [
+    "Norway",
+    "United Kingdom",
+    "Netherlands"
+   ]
+  }
+ },
+ {
+  "layer_id": "EUR-pipelines",
+  "country": "EUR",
+  "kind": "pipelines",
+  "title": "Europe offshore pipelines (EMODnet; other than NOR, GBR)",
+  "url": "https://ows.emodnet-humanactivities.eu/wfs",
+  "source": "EMODnet Human Activities (EU marine data service; compiled from national authorities)",
+  "fields": {
+   "name": "name",
+   "status": "status",
+   "operator": "operator"
+  },
+  "type": "wfs",
+  "type_name": "emodnet:pipelines",
+  "oid_field": "id",
+  "country_field": "country",
+  "country_map": {
+   "Italy": "ITA",
+   "Ireland": "IRL",
+   "Denmark": "DNK",
+   "Malta": "MLT",
+   "Spain": "ESP",
+   "Cyprus": "CYP",
+   "Poland": "POL",
+   "Germany": "DEU",
+   "France": "FRA",
+   "Croatia": "HRV",
+   "Faroe Islands": "FRO",
+   "Montenegro": "MNE",
+   "Latvia": "LVA",
+   "Finland": "FIN",
+   "Sweden": "SWE",
+   "Estonia": "EST",
+   "Russia": "RUS",
+   "Ukraine": "UKR",
+   "Bulgaria": "BGR",
+   "Lybia": "LBY",
+   "Libya": "LBY",
+   "Norway": "NOR",
+   "United Kingdom": "GBR",
+   "Netherlands": "NLD",
+   "Romania": "ROU",
+   "Greece": "GRC",
+   "Portugal": "PRT",
+   "Belgium": "BEL",
+   "Lithuania": "LTU",
+   "Albania": "ALB",
+   "Turkey": "TUR",
+   "Georgia": "GEO"
+  },
+  "exclude": {
+   "country": [
+    "Norway",
+    "United Kingdom"
+   ]
+  },
+  "simplify_deg": 0.0001
+ },
+ {
+  "layer_id": "EUR-platforms",
+  "country": "EUR",
+  "kind": "facilities",
+  "title": "Europe offshore installations (EMODnet; other than NOR, GBR, NLD)",
+  "url": "https://ows.emodnet-humanactivities.eu/wfs",
+  "source": "EMODnet Human Activities (EU marine data service; compiled from national authorities)",
+  "fields": {
+   "name": "name",
+   "status": "current_status",
+   "operator": "operator"
+  },
+  "type": "wfs",
+  "type_name": "emodnet:platforms",
+  "oid_field": "id",
+  "country_field": "country",
+  "country_map": {
+   "Italy": "ITA",
+   "Ireland": "IRL",
+   "Denmark": "DNK",
+   "Malta": "MLT",
+   "Spain": "ESP",
+   "Cyprus": "CYP",
+   "Poland": "POL",
+   "Germany": "DEU",
+   "France": "FRA",
+   "Croatia": "HRV",
+   "Faroe Islands": "FRO",
+   "Montenegro": "MNE",
+   "Latvia": "LVA",
+   "Finland": "FIN",
+   "Sweden": "SWE",
+   "Estonia": "EST",
+   "Russia": "RUS",
+   "Ukraine": "UKR",
+   "Bulgaria": "BGR",
+   "Lybia": "LBY",
+   "Libya": "LBY",
+   "Norway": "NOR",
+   "United Kingdom": "GBR",
+   "Netherlands": "NLD",
+   "Romania": "ROU",
+   "Greece": "GRC",
+   "Portugal": "PRT",
+   "Belgium": "BEL",
+   "Lithuania": "LTU",
+   "Albania": "ALB",
+   "Turkey": "TUR",
+   "Georgia": "GEO"
+  },
+  "exclude": {
+   "country": [
+    "Norway",
+    "United Kingdom",
+    "Netherlands"
+   ]
+  }
+ }
+]

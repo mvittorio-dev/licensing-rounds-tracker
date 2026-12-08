@@ -53,12 +53,18 @@ def main(argv=None):
     wm.add_argument("--block-zoom", type=int, default=5)
     wm.add_argument("--split-blocks", action="store_true",
                     help="for a hosted site: write blocks/<round_id>.json next to the page and load them on demand")
+    wm.add_argument("--layers-dir", default="layers", help="folder with the context layers' INDEX.json (default: layers)")
+    wm.add_argument("--layers-base", help="URL the page loads layer files from (default: the repository on GitHub)")
     bk = sub.add_parser("blocks", help="official block outlines: fetch from regulators or export")
     bk.add_argument("action", choices=["fetch", "export", "list", "probe"])
     bk.add_argument("target", nargs="?", help="fetch: output folder; export: .gpkg/.parquet/.geojson/.fgb file; "
                                               "probe: URL of a GIS file or ArcGIS REST layer to describe")
     bk.add_argument("--field", action="append", help="probe: list the distinct values of this field (repeatable)")
     bk.add_argument("--round", action="append", help="only these round ids (repeatable)")
+    ly = sub.add_parser("layers", help="awarded licences, wells, pipelines from official open data")
+    ly.add_argument("action", choices=["fetch", "list", "coverage"])
+    ly.add_argument("target", nargs="?", default="layers", help="folder for the layer files (default: layers)")
+    ly.add_argument("--layer", action="append", help="fetch: only these layer ids (repeatable)")
     lu.add_argument("--send", action="store_true", help="actually POST (default is a dry run)")
     sc = sub.add_parser("shortlist", help="live rounds ranked by practical accessibility for a small company")
     sc.add_argument("--min-prep-days", type=int, default=45)
@@ -158,8 +164,11 @@ def main(argv=None):
         s = with_status(df, a.as_of)
         pathlib.Path(a.out).parent.mkdir(parents=True, exist_ok=True)
         split = pathlib.Path(a.out).parent / "blocks" if a.split_blocks else None
+        idx_path = pathlib.Path(a.layers_dir) / "INDEX.json"
+        layers_index = json.loads(idx_path.read_text()) if idx_path.exists() else None
+        kw = {"layers_base": a.layers_base} if a.layers_base else {}
         pathlib.Path(a.out).write_text(build_webmap(s, load_round_blocks(a.blocks_dir, s), block_zoom=a.block_zoom,
-                                                    split_dir=split), encoding="utf-8")
+                                                    split_dir=split, layers_index=layers_index, **kw), encoding="utf-8")
         print(a.out)
     elif a.cmd == "blocks":
         from . import blocks as B
@@ -177,6 +186,17 @@ def main(argv=None):
             if not a.target:
                 p.error("blocks export needs an output file")
             export(json.loads(g.to_json(na="drop")), a.target, "licensing_blocks"); print(a.target)
+    elif a.cmd == "layers":
+        from . import layers as LY
+        if a.action == "fetch":
+            man = LY.fetch_layers(a.target, a.layer)
+            print(man.to_string(index=False))
+            return 1 if man["features"].isna().all() else 0
+        if a.action == "list":
+            for fd in LY._feeds():
+                print(f"{fd['layer_id']:24} {fd['kind']:10} {fd['title']}")
+        else:
+            print(LY.coverage(out_dir=a.target).to_string())
     elif a.cmd == "shortlist":
         from .availability import outline_status
         from .blocks import load_round_blocks

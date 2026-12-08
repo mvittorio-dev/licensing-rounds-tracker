@@ -152,6 +152,38 @@ for _, c in countries[countries.acreage_system.isin(CLOSED) | (countries.current
     + "\n".join(crows)
     + "\n\n## What to verify, by country\n\n" + "\n".join(vrows) + "\n", encoding="utf-8")
 
+# Licences, wells and pipelines: which countries are covered, from which official service
+import json as _json
+
+from bidrounds.layers import KINDS, _feeds
+
+_idx_path = ROOT / "layers" / "INDEX.json"
+lidx = _json.loads(_idx_path.read_text()) if _idx_path.exists() else {}
+lrows = ["| Country | Layer | Kind | Features | Source (official service) | Retrieved |", "|---|---|---|---|---|---|"]
+for fd in sorted(_feeds(), key=lambda f: (f["country"], KINDS.index(f["kind"]), f["layer_id"])):
+    e = lidx.get(fd["layer_id"])
+    n = f"{e['n']:,}" if e else "not fetched yet"
+    lrows.append(f"| {fd['country']} | {_cell(fd['title'])} (`{fd['layer_id']}`) | {fd['kind']} | {n} | "
+                 f"[{_cell(fd['source'])}]({fd['url']}) | {e['retrieved'] if e else ''} |")
+lcountries = sorted({e["country"] for e in lidx.values()})
+(DOCS / "LAYERS.md").write_text(
+    "# Awarded licences, wells and pipelines\n\n"
+    "The web map can show, as switchable layers, the licences and leases already awarded, wells with their status, "
+    "existing and planned pipelines, facilities and fields. Every feature keeps **all the attributes of the source "
+    "table** and has a link to its official record: the regulator's own page for the feature when the source gives "
+    "one (Norway, Netherlands, UK licences, Australian titles and pipelines), otherwise a link that asks the official "
+    "service for that one feature.\n\n"
+    "**Coverage is limited to countries whose regulator publishes these layers as open data.** Countries not listed "
+    "below have no layer here; that does not mean they have no licences, wells or pipelines. Planned pipelines are "
+    "included only where the official source records them (for example BOEM status *PROP*, Sodir phase "
+    "*INSTALLATION*); there is no worldwide official register of planned pipelines.\n\n"
+    "The *status group* is a colour key derived by keyword rules (`STATUS_GROUPS` in `src/bidrounds/layers.py`) "
+    "from the source's own status, which is always shown and is authoritative. Codes are decoded only where the "
+    "regulator documents them (BOEM pipeline status codes, see `status_map_source` in `layer_feeds.json`).\n\n"
+    f"Countries with at least one layer on file: {', '.join(lcountries) or 'none yet'}. The layers are refreshed "
+    "weekly by `.github/workflows/update-layers.yml`, which opens a pull request for review.\n\n"
+    + "\n".join(lrows) + "\n", encoding="utf-8")
+
 # README summary block between markers
 block = (f"<!-- coverage:start -->\n"
          f"| | |\n|---|---|\n"
@@ -165,6 +197,10 @@ block = (f"<!-- coverage:start -->\n"
          f"| Rounds recorded (2025-2027) | {cov['rounds']} in {cov['countries_with_rounds']} countries |\n"
          f"| Rounds from official sources | {cov['rounds_official_source']} (others from trade press, marked `secondary`) |\n"
          f"| Rounds open or announced | {int(st.get('open', 0))} open, {int(st.get('announced', 0))} announced |\n"
+         f"| Licences, wells, pipelines (official open data) | "
+         + (", ".join(f"{k} {sum(e['n'] for e in lidx.values() if e['kind'] == k):,}" for k in KINDS
+                      if any(e['kind'] == k for e in lidx.values())) + f" in {len(lcountries)} countries"
+            if lidx else "not fetched yet") + ": see [docs/LAYERS.md](docs/LAYERS.md) |\n"
          f"| Rounds with block outlines on the map | {int(shown.sum())} ({int(av.loc[shown, 'n_blocks'].sum())} blocks); "
          f"{int((av.outline_status == 'pending_review').sum())} more awaiting review |\n"
          f"| Rounds without public outlines | {int((~shown & (av.outline_status != 'pending_review')).sum())}, each with the reason and the open "

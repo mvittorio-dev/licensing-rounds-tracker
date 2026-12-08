@@ -1,0 +1,109 @@
+import gzip
+import json
+
+import pandas as pd
+
+from bidrounds import layers as LY
+
+
+def _fc(features):
+    return json.dumps({"type": "FeatureCollection", "features": features}).encode()
+
+
+def test_status_groups():
+    assert LY.status_group("wells", "P&A") == "plugged & abandoned"
+    assert LY.status_group("wells", "ABANDONADO TEMPORARIAMENTE COM MONITORAMENTO") == "suspended"
+    assert LY.status_group("wells", "PRODUZINDO") == "producing / injecting"
+    assert LY.status_group("wells", "Closed-In") == "suspended"
+    assert LY.status_group("wells", None) == "status not given"
+    assert LY.status_group("pipelines", "PROP (proposed)") == "planned / proposed"
+    assert LY.status_group("pipelines", "IN SERVICE") == "in service"
+    assert LY.status_group("pipelines", "OUT (out of service)") == "removed / abandoned"
+    assert LY.status_group("licences", "EXTENDED") == "active"
+
+
+def test_standardize_keeps_all_fields_and_links(tmp_path):
+    feed = {"layer_id": "T-wells", "country": "NOR", "kind": "wells", "url": "https://x/MapServer/1",
+            "source": "test", "fields": {"name": "N", "status": "S", "operator": "O", "link": ["URL"]}}
+    feats = [{"type": "Feature", "geometry": {"type": "Point", "coordinates": [3.1234567891, 60.0]},
+              "properties": {"OBJECTID": 1, "N": "1/2-3", "S": "P&A", "O": "Co", "URL": "https://reg/1", "X": 7}},
+             {"type": "Feature", "geometry": {"type": "Point", "coordinates": [3.0, 61.0]},
+              "properties": {"OBJECTID": 2, "N": "1/2-4", "S": "SUSPENDED", "O": "Co", "URL": None, "X": 8}}]
+    g = LY._download_layer(feed, opener=lambda u: _fc(feats))
+    out = LY.standardize_layer(g, feed, retrieved="2026-12-07")
+    assert {"X", "N", "feature_name", "feature_status", "status_group", "feature_url"} <= set(out.columns)
+    assert out.loc[0, "feature_url"] == "https://reg/1" and out.loc[0, "feature_url_kind"] == "regulator page"
+    assert out.loc[1, "feature_url"].startswith("https://x/MapServer/1/query?where=OBJECTID%3D2")
+    assert out.loc[1, "feature_url_kind"] == "official service record"
+    p = tmp_path / "T-wells.geojson.gz"
+    assert LY.write_layer(out, p) is True
+    assert LY.write_layer(out, p) is False                  # unchanged data -> no rewrite
+    fc = json.loads(gzip.decompress(p.read_bytes()))
+    assert fc["features"][0]["geometry"]["coordinates"][0] == 3.123457
+    back = LY.read_layer(p)
+    assert len(back) == 2 and set(back["status_group"]) == {"plugged & abandoned", "suspended"}
+
+
+def test_status_map_decodes_and_keeps_code():
+    feed = {"layer_id": "T-p", "country": "USA", "kind": "pipelines", "url": "https://x/MapServer/2",
+            "fields": {"status": "STATUS_CODE"}, "status_map": {"ACT": "active"}}
+    feats = [{"type": "Feature", "geometry": {"type": "LineString", "coordinates": [[0, 0], [1, 1]]},
+              "properties": {"OBJECTID": 1, "STATUS_CODE": "ACT"}},
+             {"type": "Feature", "geometry": {"type": "LineString", "coordinates": [[0, 0], [1, 2]]},
+              "properties": {"OBJECTID": 2, "STATUS_CODE": "ZZZ"}}]
+    out = LY.standardize_layer(LY._download_layer(feed, opener=lambda u: _fc(feats)), feed)
+    assert list(out["feature_status"]) == ["ACT (active)", "ZZZ"]
+    assert list(out["status_group"]) == ["in service", "other (see source status)"]
+
+
+def test_feed_config_is_complete():
+    ids = set()
+    for fd in LY._feeds():
+        assert fd["layer_id"] not in ids; ids.add(fd["layer_id"])
+        assert fd["kind"] in LY.KINDS and len(fd["country"]) == 3
+        if fd["country"] == "EUR":
+            assert fd.get("country_field") and fd.get("country_map")
+        assert fd["url"].startswith("https://") and fd["source"]
+        if fd.get("type") == "wfs":
+            assert fd.get("type_name") and fd.get("oid_field")
+
+
+def test_fetch_layers_writes_index(tmp_path, monkeypatch):
+    feeds = [{"layer_id": "T-a", "country": "NOR", "kind": "pipelines", "url": "https://x/MapServer/3",
+              "source": "s", "title": "t", "fields": {"name": "N"}}]
+    monkeypatch.setattr(LY, "_feeds", lambda: feeds)
+    feats = [{"type": "Feature", "geometry": {"type": "LineString", "coordinates": [[0, 0], [1, 1]]},
+              "properties": {"OBJECTID": 1, "N": "a"}}]
+    man = LY.fetch_layers(tmp_path, opener=lambda u: _fc(feats))
+    assert man.loc[0, "features"] == 1
+    idx = json.loads((tmp_path / "INDEX.json").read_text())
+    assert idx["T-a"]["n"] == 1 and idx["T-a"]["file"] == "T-a.geojson.gz"
+    assert LY.coverage(out_dir=tmp_path).loc["NOR", "pipelines"] == 1
+
+
+def test_multicountry_feed_maps_names_and_excludes():
+    feed = {"layer_id": "EUR-x", "country": "EUR", "kind": "pipelines", "url": "https://e/wfs", "type": "wfs",
+            "type_name": "emodnet:pipelines", "oid_field": "id", "fields": {"name": "name"},
+            "country_field": "country", "country_map": {"Germany": "DEU", "Russia": "RUS", "Italy": "ITA"},
+            "exclude": {"country": ["Norway"]}}
+    feats = [{"type": "Feature", "id": "pipelines.1", "geometry": {"type": "LineString", "coordinates": [[0, 0], [1, 1]]},
+              "properties": {"name": "Nord", "country": "Germany, Russia"}},
+             {"type": "Feature", "id": "pipelines.2", "geometry": {"type": "LineString", "coordinates": [[0, 0], [2, 1]]},
+              "properties": {"name": "X", "country": "Norway"}}]
+    g = LY._download_layer(feed, opener=lambda u: _fc(feats))
+    out = LY.standardize_layer(g, feed)
+    assert list(out["country"]) == ["DEU;RUS"]
+    assert "featureID=pipelines.1" in out.loc[0, "feature_url"]
+
+
+def test_wfs_pages_until_short_page():
+    calls = []
+    def opener(u):
+        calls.append(u)
+        n = 2 if len(calls) == 1 else 1
+        return _fc([{"type": "Feature", "id": f"t.{len(calls)}{i}", "geometry": {"type": "Point", "coordinates": [i, 0]},
+                     "properties": {"a": i}} for i in range(n)])
+    feed = {"layer_id": "T", "country": "NLD", "kind": "wells", "url": "https://w/ows", "type": "wfs",
+            "type_name": "x:y", "oid_field": "id", "page_size": 2, "fields": {}}
+    g = LY._download_layer(feed, opener=opener)
+    assert len(g) == 3 and len(calls) == 2 and "startIndex=2" in calls[1]

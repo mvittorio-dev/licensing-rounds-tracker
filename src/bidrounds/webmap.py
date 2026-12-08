@@ -41,14 +41,23 @@ def _jsonable(df: pd.DataFrame) -> list[dict]:
     return json.loads(out.to_json(orient="records"))
 
 
+LAYERS_BASE = "https://raw.githubusercontent.com/mvittorio-dev/licensing-rounds-tracker/main/layers/"
+
+
 def build_webmap(rounds: pd.DataFrame, blocks=None, title="Oil and gas licensing rounds",
-                 block_zoom: int = 5, countries: pd.DataFrame | None = None, split_dir=None) -> str:
+                 block_zoom: int = 5, countries: pd.DataFrame | None = None, split_dir=None,
+                 layers_index: dict | None = None, layers_base: str = LAYERS_BASE) -> str:
     """Return the page's HTML.
 
     By default the block outlines are embedded, so the single file works offline. With
     ``split_dir`` (for a hosted site) each round's blocks are written to
     ``<split_dir>/<round_id>.json`` and the page fetches a round only when it is in view or
     chosen, so the first load stays small. Put the folder next to the page as ``blocks/``.
+
+    ``layers_index`` (the ``INDEX.json`` written by ``layers.fetch_layers``) adds the context
+    layers: awarded licences, wells, pipelines, facilities and fields from official open data.
+    They are not embedded: the page fetches a layer file from ``layers_base`` only when that
+    kind of layer is switched on and the layer's extent is in view.
     """
     from .availability import outline_status
     av = outline_status(rounds, blocks)
@@ -110,6 +119,7 @@ def build_webmap(rounds: pd.DataFrame, blocks=None, title="Oil and gas licensing
                  "__COUNTRIES__": _read("data/countries_110m.geojson"),
                  "__ROUNDS__": js(recs), "__BLOCKS__": js(block_fc), "__BLOCK_INDEX__": js(index),
                  "__COLORS__": js(COLORS), "__BLOCK_ZOOM__": str(block_zoom),
+                 "__LAYER_INDEX__": js(layers_index or {}), "__LAYERS_BASE__": js(layers_base),
                  "__STATUS__": js(country_fc), "__OUTLINES__": js(outline_summary), "__SYS_COLORS__": js(SYSTEM_COLORS)}.items():
         page = page.replace(k, v)
     return page
@@ -146,6 +156,10 @@ TEMPLATE = r"""<!DOCTYPE html>
  .legend{background:#fff;padding:6px 8px;border-radius:4px;box-shadow:0 0 4px #0003;font-size:12px}
  .sw{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;border:1px solid #999;box-sizing:border-box}
  .gen{color:#b5179e}
+ #ctxbox{padding:6px 12px;border-bottom:1px solid #ddd;font-size:12px}
+ #ctxbox summary{cursor:pointer;font-weight:600} #ctxkinds label{display:block;margin:2px 0}
+ #ctxnote{color:#555;margin-top:4px} .pop details summary{cursor:pointer;color:#1b4f8a}
+ .pop .btn{display:inline-block;margin:3px 0;padding:2px 8px;background:#1b4f8a;color:#fff;border-radius:3px;text-decoration:none}
  footer{padding:6px 12px;font-size:11px;color:#666;border-top:1px solid #ddd}
  .leaflet-control-layers-toggle{background-image:none!important;width:auto!important;height:auto!important;padding:4px 8px;font-size:12px;color:#333;text-decoration:none}
  .leaflet-control-layers-toggle:after{content:'Basemap'}
@@ -154,6 +168,8 @@ TEMPLATE = r"""<!DOCTYPE html>
 <aside id="side">
  <header><h1>__TITLE__</h1><div id="hint"></div>
   <details id="outl"><summary>Block outlines: which rounds have them, and why some do not</summary><div id="outlbody"></div></details></header>
+ <details id="ctxbox"><summary>Licences, wells and pipelines (official open data)</summary>
+  <div id="ctxkinds"></div><div id="ctxnote"></div></details>
  <details id="nextbox" open><summary>Next deadlines (most urgent first)</summary><ol id="nextlist"></ol></details>
  <div id="controls">
   <select id="roundSel"><option value="">All rounds</option></select>
@@ -168,6 +184,7 @@ TEMPLATE = r"""<!DOCTYPE html>
 <script>
 const COUNTRIES = __COUNTRIES__, ROUNDS = __ROUNDS__, BLOCKS = __BLOCKS__, COLORS = __COLORS__, BLOCK_ZOOM = __BLOCK_ZOOM__, OUTLINES = __OUTLINES__;
 const STATUS = __STATUS__, SYS_COLORS = __SYS_COLORS__;
+const LAYER_INDEX = __LAYER_INDEX__, LAYERS_BASE = __LAYERS_BASE__;
 // Hosted build: blocks live in blocks/<round_id>.json and load on demand (INDEX has their extents).
 const INDEX = __BLOCK_INDEX__, SPLIT = Object.keys(INDEX).length > 0, loaded = new Set(), loading = new Set();
 const totalBlocks = () => SPLIT ? Object.values(INDEX).reduce((s, v) => s + v.n, 0) : BLOCKS.features.length;
@@ -313,5 +330,89 @@ document.getElementById('dl').onclick = () => {
 };
 map.on('zoomend moveend', refresh);
 refresh();
+
+// ---- Context layers: awarded licences, wells, pipelines, facilities, fields (official open data) ----
+const KIND_LABEL = {licences: 'Awarded licences / leases', wells: 'Wells (by status)', pipelines: 'Pipelines (existing and planned)',
+                    facilities: 'Facilities / platforms', fields: 'Oil and gas fields'};
+const KIND_MINZOOM = {licences: 3, wells: 6, pipelines: 3, facilities: 5, fields: 3};
+const GROUP_COLORS = {
+  'producing / injecting': '#1a9850', 'drilling / planned': '#7b3294', 'suspended': '#fdae61', 'plugged & abandoned': '#555555',
+  'completed / other final': '#4575b4', 'in service': '#08519c', 'planned / proposed': '#c51b8a', 'removed / abandoned': '#999999',
+  'active': '#238b45', 'application': '#fd8d3c', 'expired / relinquished': '#bdbdbd', 'shut down / laid up': '#fdae61',
+  'planned / installation': '#c51b8a', 'producing': '#d7301f', 'development / approved': '#fc8d59', 'ceased / abandoned': '#999999',
+  'discovery / other': '#fdcc8a', 'status not given': '#6baed6', 'other (see source status)': '#6baed6'};
+const ctx = {}, ctxLoaded = new Set(), ctxLoading = new Set(), ctxOn = new Set();
+Object.keys(KIND_LABEL).forEach(k => ctx[k] = L.layerGroup());
+function ctxPopup(p, lid) {
+  const e = LAYER_INDEX[lid] || {};
+  const main = ['feature_name','feature_status','status_group','operator','country','kind','feature_url','feature_url_kind',
+                'source','source_layer','retrieved','layer_id'];
+  const rest = Object.fromEntries(Object.entries(p).filter(([k]) => !main.includes(k)));
+  const btn = p.feature_url ? `<a class="btn" href="${esc(p.feature_url)}" target="_blank" rel="noopener">${
+      p.feature_url_kind === 'regulator page' ? 'Open regulator page' : 'Open official service record'}</a>` : '';
+  return `<div class="pop"><h3>${esc(p.feature_name || '(no name in source)')}</h3>${btn}<table>${rows({
+      status: p.feature_status, status_group: p.status_group, operator: p.operator, country: p.country,
+      layer: e.title || lid, source: p.source, retrieved: p.retrieved})}</table>
+    <details><summary>All ${Object.keys(rest).length} fields from the source table</summary><table>${rows(rest)}</table></details>
+    <div style="color:#666;margin-top:3px">Status group is a colour key derived from the source status; the source status is authoritative.</div></div>`;
+}
+function ctxStyle(kind, p) {
+  const c = GROUP_COLORS[p.status_group] || '#6baed6';
+  if (kind === 'licences') return {color: c, weight: 1, fillColor: c, fillOpacity: 0.12};
+  if (kind === 'fields') return {color: c, weight: 1, fillColor: c, fillOpacity: 0.35};
+  if (kind === 'pipelines') return {color: c, weight: 1.6, dashArray: p.status_group === 'planned / proposed' ? '6 4'
+    : p.status_group === 'removed / abandoned' ? '2 4' : null};
+  return {};
+}
+async function fetchLayer(lid) {
+  const e = LAYER_INDEX[lid], r = await fetch(LAYERS_BASE + encodeURIComponent(e.file || lid + '.geojson.gz'));
+  if (!r.ok) throw new Error(r.status);
+  const txt = (e.file || '').endsWith('.gz') && typeof DecompressionStream !== 'undefined'
+    ? await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).text() : await r.text();
+  return JSON.parse(txt);
+}
+function ctxWanted(kind) {
+  if (!ctxOn.has(kind) || map.getZoom() < KIND_MINZOOM[kind]) return [];
+  const v = map.getBounds();
+  return Object.entries(LAYER_INDEX).filter(([lid, e]) => e.kind === kind && e.bbox &&
+    v.intersects(L.latLngBounds([e.bbox[1], e.bbox[0]], [e.bbox[3], e.bbox[2]]))).map(([lid]) => lid);
+}
+function ctxRefresh() {
+  Object.keys(KIND_LABEL).forEach(kind => {
+    const show = ctxOn.has(kind) && map.getZoom() >= KIND_MINZOOM[kind];
+    if (show && !map.hasLayer(ctx[kind])) map.addLayer(ctx[kind]);
+    if (!show && map.hasLayer(ctx[kind])) map.removeLayer(ctx[kind]);
+    ctxWanted(kind).filter(lid => !ctxLoaded.has(lid) && !ctxLoading.has(lid)).forEach(lid => {
+      ctxLoading.add(lid); ctxNote(`Loading ${LAYER_INDEX[lid].title}...`);
+      fetchLayer(lid).then(fc => {
+        ctx[kind].addLayer(L.geoJSON(fc, {style: f => ctxStyle(kind, f.properties),
+          pointToLayer: (f, ll) => L.circleMarker(ll, {radius: kind === 'wells' ? 3 : 4, weight: kind === 'facilities' ? 1.5 : 0.5,
+            color: kind === 'facilities' ? '#000' : '#fff', fillColor: GROUP_COLORS[f.properties.status_group] || '#6baed6', fillOpacity: 0.9}),
+          onEachFeature: (f, l) => { l.bindPopup(() => ctxPopup(f.properties, lid), {maxWidth: 440});
+            l.bindTooltip(`${esc(f.properties.feature_name)} (${esc(f.properties.feature_status || 'no status')})`); }}));
+        ctxLoaded.add(lid); ctxNote();
+      }).catch(err => { ctxLoaded.add(lid); ctxNote(`Could not load ${lid} (${err}). Open the page from the project website or check your connection.`); })
+        .finally(() => ctxLoading.delete(lid));
+    });
+  });
+}
+function ctxNote(msg) {
+  const zoomNeed = [...ctxOn].filter(k => map.getZoom() < KIND_MINZOOM[k]).map(k => `${KIND_LABEL[k]}: zoom to level ${KIND_MINZOOM[k]}+`);
+  const cov = {}; Object.values(LAYER_INDEX).forEach(e => (cov[e.kind] = cov[e.kind] || new Set()).add(e.country));
+  document.getElementById('ctxnote').innerHTML = (msg ? `<b>${esc(msg)}</b><br>` : '') + (zoomNeed.length ? esc(zoomNeed.join('; ')) + '<br>' : '')
+    + (Object.keys(LAYER_INDEX).length
+      ? 'Only countries whose regulator (or the EU EMODnet service) publishes these layers as open data are covered. Each feature links to its official record. Status colours: '
+        + Object.entries(GROUP_COLORS).map(([g, c]) => `<span class="sw" style="background:${c}"></span>${esc(g)}`).join(' ')
+      : 'No layer files on file yet.');
+}
+document.getElementById('ctxkinds').innerHTML = Object.entries(KIND_LABEL).map(([k, lab]) => {
+  const es = Object.values(LAYER_INDEX).filter(e => e.kind === k), n = es.reduce((s, e) => s + e.n, 0);
+  const cc = [...new Set(es.flatMap(e => Object.keys(e.countries || {[e.country]: 1}).flatMap(c => c.split(';'))))].sort().join(', ');
+  return `<label><input type="checkbox" data-k="${k}" ${es.length ? '' : 'disabled'}> ${esc(lab)} <span style="color:#666">(${
+    n.toLocaleString()}${cc ? ': ' + esc(cc) : ''})</span></label>`; }).join('');
+[...document.querySelectorAll('#ctxkinds input')].forEach(cb => cb.onchange = () => {
+  cb.checked ? ctxOn.add(cb.dataset.k) : ctxOn.delete(cb.dataset.k); ctxRefresh(); ctxNote(); });
+ctxNote();
+map.on('zoomend moveend', ctxRefresh);
 </script></body></html>
 """
