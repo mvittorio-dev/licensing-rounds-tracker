@@ -104,7 +104,7 @@ def status_group(kind: str, status) -> str:
 def _record_url(feed: dict, props: dict) -> str:
     """Link asking the official service for this one feature (HTML page for ArcGIS REST)."""
     oid = feed.get("oid_field", "OBJECTID")
-    if props.get(oid) is None:
+    if props.get(oid) is None or feed.get("type") == "ogim":
         return ""
     if feed.get("type", "arcgis_rest") == "arcgis_rest":
         q = urllib.parse.urlencode({"where": f"{oid}={props[oid]}", "outFields": "*", "f": "html"})
@@ -169,11 +169,78 @@ def _download_layer(feed: dict, opener=None):
         g = gpd.GeoDataFrame(g, geometry="geometry", crs="EPSG:4326")
         if expected is not None and len(g) < expected:
             raise RuntimeError(f"incomplete download: {len(g)} of {expected} features")
+    elif kind == "ogim":
+        g = _read_ogim(feed)
     else:
         raise ValueError(f"unknown layer feed type {kind!r}")
     for col, values in (feed.get("exclude") or {}).items():     # e.g. countries covered by a national feed
         if col in g:
             g = g[~g[col].astype(str).isin(values)]
+    return g.reset_index(drop=True)
+
+
+OGIM_ENV = "OGIM_GPKG"   # path of a local copy of the OGIM GeoPackage (3.8 GB); see _read_ogim
+OGIM_KEEP = ["OGIM_ID", "COUNTRY", "STATE_PROV", "ON_OFFSHORE", "NAME", "FAC_NAME", "FAC_ID", "FAC_TYPE",
+             "FAC_STATUS", "OGIM_STATUS", "OPERATOR", "RESERVOIR_TYPE", "COMMODITY", "INSTALL_DATE",
+             "AREA_KM2", "PIPE_DIAMETER_MM", "PIPE_LENGTH_KM", "SRC_REF_ID", "SRC_DATE", "AGGREGATE_QUALITY_SCORE"]
+
+
+class SourceUnavailable(RuntimeError):
+    """A static source whose file is not present here: the previous layer file is kept."""
+
+
+def ogim_countries() -> dict:
+    from importlib import resources
+    return json.loads(resources.files("bidrounds").joinpath("data/ogim_countries.json").read_text())
+
+
+def _read_ogim(feed: dict, path: str | None = None):
+    """Features from the Oil and Gas Infrastructure Mapping database (OGIM, EDF / MethaneSAT,
+    CC BY 4.0), a compiled global dataset, used only for countries without an official open
+    layer. OGIM is a fixed, versioned release, so it is read from a local copy named by the
+    OGIM_GPKG environment variable (download: the feed's url) rather than fetched every week.
+
+    Feed keys: ogim_layers (tables of the GeoPackage), where (OGR SQL on the table),
+    exclude_countries (ISO3 codes with an official layer of this kind: a feature is dropped
+    when all its countries are listed), exclude_where (pandas query on the table, optional)."""
+    import os
+    import pyogrio
+    import shapely
+    gpd = __import__("geopandas")
+    path = path or os.environ.get(OGIM_ENV)
+    if not path or not os.path.exists(path):
+        raise SourceUnavailable(f"static release; set {OGIM_ENV} to a local copy of {feed['url']} to re-extract")
+    iso = ogim_countries()
+    cat = pyogrio.read_dataframe(path, layer="Data_Catalog", read_geometry=False)
+    cat = {str(r.SRC_ID): (r.SRC_NAME, r.SRC_URL, r.SRC_TYPE) for r in cat.itertuples()}
+    frames = []
+    for table in feed["ogim_layers"]:
+        cols = [c for c in OGIM_KEEP if c in pyogrio.read_info(path, layer=table)["fields"]]
+        g = pyogrio.read_dataframe(path, layer=table, columns=cols, where=feed.get("where"))
+        if not len(g):
+            continue
+        g["ogim_table"] = table
+        frames.append(g)
+    if not frames:
+        return gpd.GeoDataFrame(geometry=[], crs="EPSG:4326")
+    g = gpd.GeoDataFrame(pd.concat(frames, ignore_index=True), geometry="geometry", crs=frames[0].crs).to_crs("EPSG:4326")
+    g["geometry"] = shapely.force_2d(g.geometry.values)
+    g["ISO3"] = [", ".join(iso.get(x.strip(), x.strip()) for x in str(v).split(",")) for v in g["COUNTRY"]]
+    excl = set(feed.get("exclude_countries") or [])
+    if excl:
+        g = g[[not set(x.split(", ")) <= excl for x in g["ISO3"]]]
+    if feed.get("exclude_where"):
+        g = g.drop(g.query(feed["exclude_where"], engine="python").index)
+    for c in ("OGIM_STATUS", "FAC_STATUS"):                  # "N/A" means the source gave none
+        if c in g:
+            g[c] = g[c].mask(g[c].isin(["N/A", "NOT AVAILABLE"]))
+    # OGIM's harmonised status where it has one, else the status as the source gave it
+    g["status_ogim"] = g.get("OGIM_STATUS", pd.Series(None, index=g.index)).fillna(
+        g.get("FAC_STATUS", pd.Series(None, index=g.index)))
+    refs = [[x.strip() for x in str(v).split(",") if x.strip()] for v in g["SRC_REF_ID"]]
+    g["ogim_source"] = ["; ".join(cat.get(r, (r,))[0] for r in rs) for rs in refs]
+    g["ogim_source_type"] = ["; ".join(sorted({str(cat.get(r, ("", "", ""))[2]) for r in rs})) for rs in refs]
+    g["ogim_source_url"] = [next((cat[r][1] for r in rs if r in cat and str(cat[r][1]).startswith("http")), "") for rs in refs]
     return g.reset_index(drop=True)
 
 
@@ -233,12 +300,14 @@ def standardize_layer(g, feed: dict, retrieved: str | None = None):
             except (KeyError, IndexError):
                 u = ""
         if u.startswith("http"):
-            urls.append(u); kinds.append("regulator page")
+            urls.append(u); kinds.append("source cited by OGIM" if feed.get("type") == "ogim" else "regulator page")
         else:
             urls.append(_record_url(feed, p)); kinds.append("official service record")
     out["feature_url"], out["feature_url_kind"] = urls, kinds
     out["source"] = feed.get("source", "")
-    out["source_layer"] = feed["url"] if feed.get("type", "arcgis_rest") == "arcgis_rest" else \
+    t = feed.get("type", "arcgis_rest")
+    out["source_layer"] = feed["url"] if t == "arcgis_rest" else \
+        f"{feed['url']} ({', '.join(feed['ogim_layers'])})" if t == "ogim" else \
         f"{feed['url'].partition('?')[0]} ({feed['type_name']})"
     out["retrieved"] = retrieved or pd.Timestamp.now(tz="UTC").strftime("%Y-%m-%d")
     keep = ~out.geometry.isna() & ~out.geometry.is_empty
@@ -279,6 +348,8 @@ def fetch_layers(out_dir, layer_ids=None, opener=None) -> pd.DataFrame:
                 meta.write_text(json.dumps({"without_geometry": nogeo}))
             elif meta.exists():
                 meta.unlink()
+        except SourceUnavailable as e:
+            rows.append({"layer_id": lid, "features": None, "error": f"kept previous file: {e}"})
         except Exception as e:                        # keep going; report per layer
             rows.append({"layer_id": lid, "features": None, "error": str(e)[:300]})
     write_index(out)
@@ -344,6 +415,7 @@ def write_index(out_dir) -> dict:
                       "bbox": [round(v, 4) for v in g.total_bounds] if len(g) else None,
                       "source": fd.get("source", ""), "source_layer": fd["url"],
                       "licence": fd.get("data_licence", ""),
+                      "official": not fd.get("compiled"),
                       "without_geometry": json.loads((p.parent / f"{lid}.meta.json").read_text())["without_geometry"]
                       if (p.parent / f"{lid}.meta.json").exists() else 0,
                       "retrieved": str(g["retrieved"].iloc[0]) if len(g) and "retrieved" in g else ""}
@@ -351,13 +423,16 @@ def write_index(out_dir) -> dict:
     return index
 
 
-def coverage(index: dict | None = None, out_dir=None) -> pd.DataFrame:
-    """Which kinds of layer are available for which country (from INDEX.json)."""
+def coverage(index: dict | None = None, out_dir=None, official: bool | None = None) -> pd.DataFrame:
+    """Which kinds of layer are available for which country (from INDEX.json). ``official``
+    True or False keeps only official or only compiled (OGIM) layers; None counts both."""
     import pathlib
     if index is None:
         index = json.loads((pathlib.Path(out_dir) / "INDEX.json").read_text())
     rows = {}
     for lid, e in index.items():
+        if official is not None and e.get("official", True) != official:
+            continue
         for cc, n in (e.get("countries") or {e["country"]: e["n"]}).items():
             for c in str(cc).split(";"):              # a cross-border feature counts for each country
                 rows.setdefault(c, {k: 0 for k in KINDS})[e["kind"]] += n

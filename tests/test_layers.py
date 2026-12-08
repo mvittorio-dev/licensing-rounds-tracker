@@ -1,3 +1,4 @@
+import pytest
 import gzip
 import json
 
@@ -66,7 +67,9 @@ def test_feed_config_is_complete():
     ids = set()
     for fd in LY._feeds():
         assert fd["layer_id"] not in ids; ids.add(fd["layer_id"])
-        assert fd["kind"] in LY.KINDS and len(fd["country"]) == 3
+        assert fd["kind"] in LY.KINDS and (len(fd["country"]) == 3 or fd.get("type") == "ogim")
+        if fd.get("type") == "ogim":     # compiled fallback: must say so and map countries per feature
+            assert fd.get("compiled") and fd.get("ogim_layers") and fd.get("country_field") == "ISO3"
         if fd["country"] == "EUR":
             assert fd.get("country_field") and fd.get("country_map")
         assert fd["url"].startswith("https://") and fd["source"]
@@ -125,3 +128,33 @@ def test_dates_become_text_and_missing_geometry_is_counted(tmp_path):
     out = LY.standardize_layer(g, feed)
     assert len(out) == 1 and out.attrs["without_geometry"] == 1 and out.iloc[0]["D"] == "2020-01-02"
     assert LY.write_layer(out, tmp_path / "T.geojson.gz") is True
+
+
+def test_ogim_fallback_keeps_uncovered_countries_and_cites_source(tmp_path, monkeypatch):
+    import geopandas as gpd
+    from shapely.geometry import Point
+    import pyogrio
+    path = tmp_path / "ogim.gpkg"
+    wells = gpd.GeoDataFrame({"OGIM_ID": [1, 2, 3], "COUNTRY": ["OMAN", "AUSTRALIA", "AUSTRALIA, TIMOR-LESTE"],
+                              "REGION": ["MIDDLE EAST", "ASIA PACIFIC", "ASIA PACIFIC"], "FAC_NAME": ["A", "B", "C"],
+                              "OGIM_STATUS": ["PRODUCING", "N/A", "ABANDONED"], "OPERATOR": ["x", "y", "z"],
+                              "SRC_REF_ID": ["7", "8", "7, 8"], "SRC_DATE": ["2024", "2024", "2024"]},
+                             geometry=[Point(57, 22), Point(130, -20), Point(126, -10)], crs="EPSG:4326")
+    pyogrio.write_dataframe(wells, path, layer="Oil_and_Natural_Gas_Wells")
+    cat = gpd.GeoDataFrame({"SRC_ID": [7, 8], "SRC_NAME": ["MINISTRY X", "AGENCY Y"],
+                            "SRC_URL": ["https://x.example/wells", ""], "SRC_TYPE": ["GOVERNMENT", "GOVERNMENT"]},
+                           geometry=[None, None])
+    pyogrio.write_dataframe(cat, path, layer="Data_Catalog")
+    feed = {"layer_id": "OGIM-wells-T", "country": "TST", "kind": "wells", "type": "ogim", "compiled": True,
+            "url": "https://zenodo.example/OGIM.gpkg", "source": "OGIM", "ogim_layers": ["Oil_and_Natural_Gas_Wells"],
+            "exclude_countries": ["AUS"], "country_field": "ISO3",
+            "fields": {"name": "FAC_NAME", "status": "status_ogim", "link": "ogim_source_url"}}
+    with pytest.raises(LY.SourceUnavailable):
+        LY._download_layer(feed)
+    monkeypatch.setenv(LY.OGIM_ENV, str(path))
+    out = LY.standardize_layer(LY._download_layer(feed), feed)
+    assert list(out["feature_name"]) == ["A", "C"]                 # Australia-only well dropped
+    assert list(out["country"]) == ["OMN", "AUS;TLS"]
+    assert list(out["ogim_source"]) == ["MINISTRY X", "MINISTRY X; AGENCY Y"]
+    assert list(out["feature_url_kind"]) == ["source cited by OGIM"] * 2
+    assert list(out["status_group"]) == ["producing / injecting / active", "plugged & abandoned"]

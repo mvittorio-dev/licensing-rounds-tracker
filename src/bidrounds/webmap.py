@@ -180,8 +180,9 @@ TEMPLATE = r"""<!DOCTYPE html>
 <aside id="side">
  <header><h1>__TITLE__</h1><div id="hint"></div>
   <details id="outl"><summary>Block outlines: which rounds have them, and why some do not</summary><div id="outlbody"></div></details></header>
- <details id="ctxbox"><summary>Licences, wells and pipelines (official open data)</summary>
-  <div id="ctxkinds"></div><div id="ctxnote"></div></details>
+ <details id="ctxbox"><summary>Licences, wells and pipelines (official open data; compiled where none)</summary>
+  <div id="ctxkinds"></div><label style="display:block;margin:4px 0 2px"><input type="checkbox" id="ctxcompiled" checked>
+  Fill gaps with compiled data (OGIM, not official)</label><div id="ctxnote"></div></details>
  <details id="nextbox" open><summary>Next deadlines (most urgent first)</summary><ol id="nextlist"></ol></details>
  <div id="controls">
   <select id="roundSel"><option value="">All rounds</option></select>
@@ -437,17 +438,22 @@ function ctxPopup(p, lid) {
                 'source','source_layer','retrieved','layer_id'];
   const rest = Object.fromEntries(Object.entries(p).filter(([k]) => !main.includes(k)));
   const btn = p.feature_url ? `<a class="btn" href="${esc(p.feature_url)}" target="_blank" rel="noopener">${
-      p.feature_url_kind === 'regulator page' ? 'Open regulator page' : 'Open official service record'}</a>` : '';
-  return `<div class="pop"><h3>${esc(p.feature_name || '(no name in source)')}</h3>${btn}<table>${rows({
+      p.feature_url_kind === 'regulator page' ? 'Open regulator page' : p.feature_url_kind === 'source cited by OGIM'
+      ? 'Open the source OGIM cites' : 'Open official service record'}</a>` : '';
+  const compiled = e.official === false ? `<p style="background:#fff3cd;padding:3px 5px;margin:2px 0 4px"><b>Compiled, not official.</b> From OGIM v3.1
+      (EDF / MethaneSAT, CC BY 4.0), which compiles public sources; original source: ${esc(p.ogim_source || 'not given')}${
+      p.SRC_DATE ? ' (' + esc(p.SRC_DATE) + ')' : ''}. Check the original before relying on it.</p>` : '';
+  return `<div class="pop"><h3>${esc(p.feature_name || '(no name in source)')}</h3>${compiled}${btn}<table>${rows({
       status: p.feature_status, status_group: p.status_group, operator: p.operator, country: p.country,
       layer: e.title || lid, source: p.source, retrieved: p.retrieved})}</table>
     <details><summary>All ${Object.keys(rest).length} fields from the source table</summary><table>${rows(rest)}</table></details>
     <div style="color:#666;margin-top:3px">Status group is a colour key derived from the source status; the source status is authoritative.</div></div>`;
 }
-function ctxStyle(kind, p) {
+function ctxStyle(kind, p, official) {
   const c = GROUP_COLORS[p.status_group] || '#6baed6';
-  if (kind === 'licences') return {color: c, weight: 1, fillColor: c, fillOpacity: 0.12};
-  if (kind === 'fields') return {color: c, weight: 1, fillColor: c, fillOpacity: 0.35};
+  // compiled (non-official) areas are drawn with a dashed outline
+  if (kind === 'licences') return {color: c, weight: 1, fillColor: c, fillOpacity: 0.12, dashArray: official ? null : '5 3'};
+  if (kind === 'fields') return {color: c, weight: 1, fillColor: c, fillOpacity: official ? 0.35 : 0.2, dashArray: official ? null : '5 3'};
   if (kind === 'pipelines') return {color: c, weight: 1.6, dashArray: p.status_group === 'planned / under construction' ? '6 4'
     : p.status_group === 'out of service / abandoned / removed' ? '2 4' : null};
   return {};
@@ -462,7 +468,8 @@ async function fetchLayer(lid) {
 function ctxWanted(kind) {
   if (!ctxOn.has(kind) || map.getZoom() < KIND_MINZOOM[kind]) return [];
   const v = map.getBounds();
-  return Object.entries(LAYER_INDEX).filter(([lid, e]) => e.kind === kind && e.bbox &&
+  const compiledOn = document.getElementById('ctxcompiled').checked;
+  return Object.entries(LAYER_INDEX).filter(([lid, e]) => e.kind === kind && e.bbox && (e.official !== false || compiledOn) &&
     v.intersects(L.latLngBounds([e.bbox[1], e.bbox[0]], [e.bbox[3], e.bbox[2]]))).map(([lid]) => lid);
 }
 function ctxRefresh() {
@@ -473,11 +480,12 @@ function ctxRefresh() {
     ctxWanted(kind).filter(lid => !ctxLoaded.has(lid) && !ctxLoading.has(lid)).forEach(lid => {
       ctxLoading.add(lid); ctxNote(`Loading ${LAYER_INDEX[lid].title}...`);
       fetchLayer(lid).then(fc => {
-        ctx[kind].addLayer(L.geoJSON(fc, {smoothFactor: 0, style: f => ctxStyle(kind, f.properties),
-          pointToLayer: (f, ll) => L.circleMarker(ll, {radius: kind === 'wells' ? 3 : 4, weight: kind === 'facilities' ? 1.5 : 0.5,
-            color: kind === 'facilities' ? '#000' : '#fff', fillColor: GROUP_COLORS[f.properties.status_group] || '#6baed6', fillOpacity: 0.9}),
+        const off = LAYER_INDEX[lid].official !== false, grp = L.geoJSON(fc, {smoothFactor: 0, style: f => ctxStyle(kind, f.properties, off),
+          pointToLayer: (f, ll) => L.circleMarker(ll, {radius: kind === 'wells' ? 3 : 4, weight: kind === 'facilities' ? 1.5 : off ? 0.5 : 1,
+            color: kind === 'facilities' ? '#000' : off ? '#fff' : '#333', fillColor: GROUP_COLORS[f.properties.status_group] || '#6baed6', fillOpacity: 0.9}),
           onEachFeature: (f, l) => { l.bindPopup(() => ctxPopup(f.properties, lid), {maxWidth: 440});
-            l.bindTooltip(`${esc(f.properties.feature_name)} (${esc(f.properties.feature_status || 'no status')})`); }}));
+            l.bindTooltip(`${esc(f.properties.feature_name)} (${esc(f.properties.feature_status || 'no status')})${off ? '' : ' - compiled, not official'}`); }});
+        grp.lid = lid; ctx[kind].addLayer(grp);
         ctxLoaded.add(lid); ctxNote();
       }).catch(err => { ctxLoaded.add(lid); ctxNote(`Could not load ${lid} (${err}). Open the page from the project website or check your connection.`); })
         .finally(() => ctxLoading.delete(lid));
@@ -493,8 +501,9 @@ function ctxNote(msg) {
           Object.values(LAYER_INDEX).filter(e => e.kind === k).forEach(e => Object.entries(e.status_groups || {}).forEach(([g, v]) => n[g] = (n[g] || 0) + v));
           return `<div style="margin-top:3px"><b>${esc(KIND_LABEL[k])}</b>: ` + Object.entries(n).sort((a, b) => b[1] - a[1]).map(([g, v]) =>
             `<span class="sw" style="background:${GROUP_COLORS[g] || '#6baed6'}"></span>${esc(g)} (${v.toLocaleString()})`).join(' ') + '</div>'; }).join('')
-        + '<div style="margin-top:3px">Only countries whose regulator (or the EU EMODnet service) publishes these layers as open data are covered; '
-        + 'each feature links to its official record. The colour group is derived from the source status, which is shown in the popup and is authoritative.</div>'
+        + '<div style="margin-top:3px">Official layers come from each regulator (or the EU EMODnet service) and link to the official record. '
+        + 'Where no official open layer exists, the compiled OGIM v3.1 dataset (EDF / MethaneSAT, CC BY 4.0) fills in, drawn with dashed outlines or dark-rimmed points '
+        + 'and marked in every popup; it can be switched off above. The colour group is derived from the source status, which is shown in the popup and is authoritative.</div>'
       : 'No layer files on file yet.');
 }
 document.getElementById('ctxkinds').innerHTML = Object.entries(KIND_LABEL).map(([k, lab]) => {
@@ -504,6 +513,10 @@ document.getElementById('ctxkinds').innerHTML = Object.entries(KIND_LABEL).map((
     n.toLocaleString()}${cc ? ': ' + esc(cc) : ''})</span></label>`; }).join('');
 [...document.querySelectorAll('#ctxkinds input')].forEach(cb => cb.onchange = () => {
   cb.checked ? ctxOn.add(cb.dataset.k) : ctxOn.delete(cb.dataset.k); ctxRefresh(); ctxNote(); });
+document.getElementById('ctxcompiled').onchange = ev => {
+  if (!ev.target.checked) Object.values(ctx).forEach(g => g.eachLayer(l => { if (l.lid && LAYER_INDEX[l.lid].official === false) {
+    g.removeLayer(l); ctxLoaded.delete(l.lid); } }));
+  ctxRefresh(); ctxNote(); };
 ctxNote();
 map.on('zoomend moveend', ctxRefresh);
 </script></body></html>

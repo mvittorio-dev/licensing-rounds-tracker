@@ -69,8 +69,9 @@ COLUMNS = {"country": "Country", "round_name": "Round", "terrain": "Terrain", "s
 
 
 LAYERS_SECTION = """<h2 style="font-size:18px;margin-top:32px">Licences, wells and pipelines on file, by country</h2>
-<div class="sub">Features from official open data (national regulators, EMODnet). A zero means no layer is on file
-for that country, not that it has none. Open the map to see them.</div>
+<div class="sub">Per kind: features from official open data (national regulators, EMODnet). Last column: features from the
+compiled OGIM v3.1 dataset (EDF / MethaneSAT, CC BY 4.0), used only where no official layer of that kind exists; it is
+not an official register. A blank means nothing is on file for that country, not that it has none. Open the map to see them.</div>
 <input id="lq" placeholder="Search country">
 <table><thead><tr><th>Country</th>__LHEAD__</tr></thead><tbody id="lb"></tbody></table>
 <script>
@@ -85,16 +86,19 @@ document.getElementById("lq").oninput=lrender; lrender();
 def _layers_section(layers_index: dict) -> str:
     from .countries import load_countries
     from .layers import KINDS, coverage
-    cov = coverage(layers_index)
+    cov, comp = coverage(layers_index, official=True), coverage(layers_index, official=False)
     try:
         names = load_countries().set_index("iso3")["country"].to_dict()
     except Exception:  # pragma: no cover
         names = {}
-    rows = [{"country": f"{names.get(iso, iso)} ({iso})", **{k: int(r[k]) for k in KINDS}}
-            for iso, r in cov.iterrows()]
+    isos = sorted(set(cov.index) | set(comp.index))
+    rows = [{"country": f"{names.get(iso, iso)} ({iso})",
+             **{k: int(cov.loc[iso, k]) if iso in cov.index else 0 for k in KINDS},
+             "compiled": int(comp.loc[iso].sum()) if iso in comp.index else 0} for iso in isos]
     rows.sort(key=lambda r: r["country"])
-    head = "".join(f"<th>{html.escape(k.capitalize())}</th>" for k in KINDS)
-    return (LAYERS_SECTION.replace("__LHEAD__", head).replace("__LKINDS__", json.dumps(list(KINDS)))
+    cols = list(KINDS) + ["compiled"]
+    head = "".join(f"<th>{html.escape(k.capitalize())}</th>" for k in KINDS) + "<th>Compiled, not official (OGIM)</th>"
+    return (LAYERS_SECTION.replace("__LHEAD__", head).replace("__LKINDS__", json.dumps(cols))
             .replace("__LROWS__", json.dumps(rows).replace("</", "<\\/")))
 
 

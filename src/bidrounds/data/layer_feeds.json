@@ -960,5 +960,914 @@
    "Geotermalna-Belneologija": "geothermal well (balneology)",
    "Vodena bušotina": "water well"
   }
+ },
+ {
+  "layer_id": "USA-AK-DNR-leases",
+  "country": "USA",
+  "kind": "licences",
+  "title": "Alaska state oil and gas leases (Alaska DNR)",
+  "url": "https://services1.arcgis.com/7HDiw78fcUiM2BWn/ArcGIS/rest/services/Oil_Gas_Lease_Current/FeatureServer/0",
+  "source": "Alaska Department of Natural Resources, Division of Oil and Gas (ArcGIS Online open data)",
+  "fields": {
+   "name": "LeaseNumber",
+   "status": "CaseStatus"
+  },
+  "status_group_constant": "active",
+  "status_group_source": "Alaska DNR publishes this layer as current (in force) leases: Oil_Gas_Lease_Current"
+ },
+ {
+  "layer_id": "USA-AK-DNR-licences",
+  "country": "USA",
+  "kind": "licences",
+  "title": "Alaska state exploration licences (Alaska DNR)",
+  "url": "https://services1.arcgis.com/7HDiw78fcUiM2BWn/ArcGIS/rest/services/Exploration_License_Current/FeatureServer/0",
+  "source": "Alaska Department of Natural Resources, Division of Oil and Gas (ArcGIS Online open data)",
+  "fields": {
+   "name": "LeaseNumber",
+   "status": "StatusDescription",
+   "operator": "LicenseeName",
+   "link": "LASCaseFileHyperlink"
+  }
+ },
+ {
+  "layer_id": "USA-AK-DNR-units",
+  "country": "USA",
+  "kind": "fields",
+  "title": "Alaska oil and gas units (Alaska DNR)",
+  "url": "https://services1.arcgis.com/7HDiw78fcUiM2BWn/ArcGIS/rest/services/Unit_Boundary_Current_/FeatureServer/0",
+  "source": "Alaska Department of Natural Resources, Division of Oil and Gas (ArcGIS Online open data)",
+  "fields": {
+   "name": "UnitName",
+   "status": "ISProducing",
+   "operator": "Operator"
+  },
+  "status_map": {
+   "y": "producing unit",
+   "Y": "producing unit",
+   "n": "unit, not producing",
+   "N": "unit, not producing"
+  }
+ },
+ {
+  "layer_id": "USA-AK-DNR-wells",
+  "country": "USA",
+  "kind": "wells",
+  "title": "Alaska wells, surface locations (AOGCC data via Alaska DNR)",
+  "url": "https://services1.arcgis.com/7HDiw78fcUiM2BWn/ArcGIS/rest/services/Well_Surface_Hole_Location/FeatureServer/0",
+  "source": "Alaska Department of Natural Resources, Division of Oil and Gas (ArcGIS Online open data)",
+  "fields": {
+   "name": "WellName",
+   "status": "CurrentStatus",
+   "operator": "Operator"
+  }
+ },
+ {
+  "layer_id": "USA-AK-BLM-NPRA",
+  "country": "USA",
+  "kind": "licences",
+  "title": "Federal oil and gas leases, NPR-A (BLM Alaska)",
+  "url": "https://gis.blm.gov/akarcgis/rest/services/Energy/BLM_AK_Oil_Gas_Lease_Tracts/FeatureServer/1",
+  "source": "Bureau of Land Management, Alaska (ArcGIS REST, Energy/BLM_AK_Oil_Gas_Lease_Tracts)",
+  "fields": {
+   "name": "CSE_NR",
+   "status": "CSE_DISP",
+   "operator": "CUST_NM"
+  },
+  "status_group_constant": "active",
+  "status_group_source": "BLM layer title: 'Oil and Gas Authorized Lease - NPRA'"
+ },
+ {
+  "layer_id": "USA-AK-BLM-CookInlet",
+  "country": "USA",
+  "kind": "licences",
+  "title": "Federal oil and gas leases, Cook Inlet (BLM Alaska)",
+  "url": "https://gis.blm.gov/akarcgis/rest/services/Energy/BLM_AK_Oil_Gas_Lease_Tracts/FeatureServer/10",
+  "source": "Bureau of Land Management, Alaska (ArcGIS REST, Energy/BLM_AK_Oil_Gas_Lease_Tracts)",
+  "fields": {
+   "name": "CSE_NR",
+   "status": "CSE_DISP",
+   "operator": "CUST_NM"
+  },
+  "status_group_constant": "active",
+  "status_group_source": "BLM layer title: 'Oil and Gas Authorized Lease - Cook Inlet'"
+ },
+ {
+  "layer_id": "USA-EIA-gas-pipelines",
+  "country": "USA",
+  "kind": "pipelines",
+  "title": "US interstate and intrastate natural gas pipelines (EIA)",
+  "url": "https://geo.dot.gov/server/rest/services/hosted/Natural_Gas_Pipelines_US_EIA/FeatureServer/0",
+  "source": "U.S. Energy Information Administration, via US DOT / BTS National Transportation Atlas (ArcGIS REST)",
+  "fields": {
+   "name": "operator",
+   "status": "status",
+   "operator": "operator"
+  },
+  "oid_field": "objectid"
+ },
+ {
+  "layer_id": "USA-EIA-crude-pipelines",
+  "country": "USA",
+  "kind": "pipelines",
+  "title": "US crude oil trunk pipelines (EIA)",
+  "url": "https://geo.dot.gov/server/rest/services/hosted/Crude_Oil_Pipelines_US_EIA/FeatureServer/0",
+  "source": "U.S. Energy Information Administration, via US DOT / BTS National Transportation Atlas (ArcGIS REST)",
+  "fields": {
+   "name": "pipename",
+   "operator": "opername"
+  },
+  "oid_field": "objectid",
+  "status_constant": "operating (EIA map of existing pipelines)"
+ },
+ {
+  "layer_id": "USA-EIA-products-pipelines",
+  "country": "USA",
+  "kind": "pipelines",
+  "title": "US petroleum product pipelines (EIA)",
+  "url": "https://arcgis.netl.doe.gov/server/rest/services/Hosted/EIA_pipeline_data/FeatureServer/1",
+  "source": "U.S. Energy Information Administration data, hosted by DOE NETL (ArcGIS REST)",
+  "fields": {
+   "name": "pipename",
+   "operator": "opername"
+  },
+  "oid_field": "fid",
+  "status_constant": "operating (EIA map of existing pipelines)"
+ },
+ {
+  "layer_id": "USA-EIA-hgl-pipelines",
+  "country": "USA",
+  "kind": "pipelines",
+  "title": "US hydrocarbon gas liquids pipelines (EIA)",
+  "url": "https://arcgis.netl.doe.gov/server/rest/services/Hosted/EIA_pipeline_data/FeatureServer/0",
+  "source": "U.S. Energy Information Administration data, hosted by DOE NETL (ArcGIS REST)",
+  "fields": {
+   "name": "pipename",
+   "operator": "opername"
+  },
+  "oid_field": "fid",
+  "status_constant": "operating (EIA map of existing pipelines)"
+ },
+ {
+  "layer_id": "CAN-BC-titles",
+  "country": "CAN",
+  "kind": "licences",
+  "title": "British Columbia petroleum and natural gas titles in force",
+  "url": "https://delivery.maps.gov.bc.ca/arcgis/rest/services/whse/bcgw_pub_whse_mineral_tenure/MapServer/78",
+  "source": "Province of British Columbia, BC Geographic Warehouse (BC Energy Regulator data), Open Government Licence - British Columbia",
+  "where": "CANCEL_DATE IS NULL AND EXPIRY_DATE > CURRENT_DATE",
+  "fields": {
+   "name": "TITLE_NUMBER_ID",
+   "status": "TITLE_STATUS_CODE"
+  },
+  "status_group_constant": "active",
+  "status_group_source": "filtered to titles with no cancel date and an expiry date after today"
+ },
+ {
+  "layer_id": "CAN-BC-wells",
+  "country": "CAN",
+  "kind": "wells",
+  "title": "British Columbia wells, surface holes (BC Energy Regulator)",
+  "url": "https://delivery.maps.gov.bc.ca/arcgis/rest/services/whse/bcgw_pub_whse_mineral_tenure/MapServer/49",
+  "source": "Province of British Columbia, BC Geographic Warehouse (BC Energy Regulator data), Open Government Licence - British Columbia",
+  "fields": {
+   "name": "WELL_NAME",
+   "status": "WELL_ACTIVITY",
+   "operator": "OPERATOR_ABBREVIATION"
+  }
+ },
+ {
+  "layer_id": "CAN-BC-pipelines",
+  "country": "CAN",
+  "kind": "pipelines",
+  "title": "British Columbia pipeline segment permits (BC Energy Regulator)",
+  "url": "https://delivery.maps.gov.bc.ca/arcgis/rest/services/whse/bcgw_pub_whse_mineral_tenure/MapServer/73",
+  "source": "Province of British Columbia, BC Geographic Warehouse (BC Energy Regulator data), Open Government Licence - British Columbia",
+  "fields": {
+   "name": "PROJECT_NUMBER",
+   "status": "STATUS",
+   "operator": "PROPONENT"
+  }
+ },
+ {
+  "layer_id": "CAN-BC-facilities",
+  "country": "CAN",
+  "kind": "facilities",
+  "title": "British Columbia oil and gas facilities (BC Energy Regulator)",
+  "url": "https://delivery.maps.gov.bc.ca/arcgis/rest/services/whse/bcgw_pub_whse_mineral_tenure/MapServer/42",
+  "source": "Province of British Columbia, BC Geographic Warehouse (BC Energy Regulator data), Open Government Licence - British Columbia",
+  "fields": {
+   "name": "FACILITY_NAME",
+   "status": "STATUS",
+   "operator": "PROPONENT"
+  }
+ },
+ {
+  "layer_id": "CAN-BC-fields",
+  "country": "CAN",
+  "kind": "fields",
+  "title": "British Columbia oil and gas field areas",
+  "url": "https://delivery.maps.gov.bc.ca/arcgis/rest/services/whse/bcgw_pub_whse_mineral_tenure/MapServer/50",
+  "source": "Province of British Columbia, BC Geographic Warehouse (BC Energy Regulator data), Open Government Licence - British Columbia",
+  "fields": {
+   "name": "FIELD_AREA_NAME",
+   "status": "FIELD_TYPE"
+  },
+  "status_group_constant": "discovery / other"
+ },
+ {
+  "layer_id": "CAN-SK-pipelines",
+  "country": "CAN",
+  "kind": "pipelines",
+  "title": "Saskatchewan licensed pipelines (Ministry of Energy and Resources)",
+  "url": "https://gis.saskatchewan.ca/arcgis/rest/services/Economy/Pipelines/MapServer/0",
+  "source": "Government of Saskatchewan, GeoHub ArcGIS REST (Economy/Pipelines)",
+  "fields": {
+   "name": "PIPELINENAME",
+   "status": "SEGMENTSTATUS",
+   "operator": "OWNERNAME"
+  }
+ },
+ {
+  "layer_id": "CAN-NWT-rights",
+  "country": "CAN",
+  "kind": "licences",
+  "title": "Northwest Territories and Arctic oil and gas rights (GNWT)",
+  "url": "https://www.apps.geomatics.gov.nt.ca/arcgis/rest/services/GNWT/Economy_LCC/MapServer/25",
+  "source": "Government of the Northwest Territories, Centre for Geomatics (ArcGIS REST)",
+  "fields": {
+   "name": [
+    "SHORT_DESC",
+    "LAND_CODE"
+   ],
+   "status": "AGREETYP_E",
+   "operator": "COMPANY_NM",
+   "link": "Ttl_URL"
+  },
+  "status_group_constant": "active",
+  "status_group_source": "rights listed as current (significant/commercial discovery declarations and licences, production licences)"
+ },
+ {
+  "layer_id": "CAN-CER-pipelines",
+  "country": "CAN",
+  "kind": "pipelines",
+  "title": "Canada federally regulated pipeline systems (Canada Energy Regulator)",
+  "url": "https://services5.arcgis.com/vNzamREXvX2WcX6d/arcgis/rest/services/CER_Pipeline_Systems_WGS84_view/FeatureServer/3",
+  "source": "Canada Energy Regulator (ArcGIS Online open data)",
+  "fields": {
+   "name": "Pipeline_Name",
+   "operator": "Company"
+  },
+  "status_constant": "regulated system (CER)",
+  "status_group_constant": "in service"
+ },
+ {
+  "layer_id": "COL-areas",
+  "country": "COL",
+  "kind": "licences",
+  "title": "Colombia hydrocarbon areas: contracts, reserved and available (ANH 'Mapa de tierras')",
+  "url": "https://geovisor.anh.gov.co/server/rest/services/GEOVISOR_v32/ANH_TIERRAS_EGDB_ATTACH/MapServer/0",
+  "source": "Agencia Nacional de Hidrocarburos (ANH), Geovisor ArcGIS REST",
+  "fields": {
+   "name": [
+    "AREA_NOMBR",
+    "CONTRATO_N"
+   ],
+   "status": "ESTAD_AREA",
+   "operator": "OPERADOR"
+  },
+  "status_map": {
+   "PRODUCCION": "production",
+   "EXPLORACION": "exploration",
+   "EVALUACION": "evaluation",
+   "ESTUDIO ANH": "under ANH study",
+   "TRAMITE AMPLIACION": "extension being processed",
+   "AMBIENTAL": "environmental",
+   "SIN ASIGNAR": "not assigned",
+   "BASAMENTO CRISTALINO": "crystalline basement"
+  }
+ },
+ {
+  "layer_id": "COL-wells",
+  "country": "COL",
+  "kind": "wells",
+  "title": "Colombia wells (ANH)",
+  "url": "https://geovisor.anh.gov.co/server/rest/services/GEOVISOR_v32/ANH_InsGDB/MapServer/1",
+  "source": "Agencia Nacional de Hidrocarburos (ANH), Geovisor ArcGIS REST",
+  "fields": {
+   "name": "WELL_NAME",
+   "link": "URL_CONSULTA"
+  }
+ },
+ {
+  "url": "https://zenodo.org/api/records/24505991/files/OGIM_v3.1.gpkg/content",
+  "type": "ogim",
+  "compiled": true,
+  "data_licence": "CC BY 4.0",
+  "source": "OGIM v3.1 (O'Brien, Omara et al., EDF / MethaneSAT, 2026, doi:10.5281/zenodo.24505991), compiled from public sources; not an official regulator layer",
+  "fields": {
+   "name": [
+    "FAC_NAME",
+    "NAME"
+   ],
+   "status": "status_ogim",
+   "operator": "OPERATOR",
+   "link": "ogim_source_url"
+  },
+  "country_field": "ISO3",
+  "layer_id": "OGIM-licences-MEA",
+  "country": "MEA",
+  "kind": "licences",
+  "title": "Licence blocks, Middle East (compiled: OGIM v3.1, not official)",
+  "ogim_layers": [
+   "Oil_and_Natural_Gas_License_Blocks"
+  ],
+  "where": "REGION = 'MIDDLE EAST'",
+  "exclude_countries": [
+   "AUS",
+   "BRA",
+   "COL"
+  ]
+ },
+ {
+  "url": "https://zenodo.org/api/records/24505991/files/OGIM_v3.1.gpkg/content",
+  "type": "ogim",
+  "compiled": true,
+  "data_licence": "CC BY 4.0",
+  "source": "OGIM v3.1 (O'Brien, Omara et al., EDF / MethaneSAT, 2026, doi:10.5281/zenodo.24505991), compiled from public sources; not an official regulator layer",
+  "fields": {
+   "name": [
+    "FAC_NAME",
+    "NAME"
+   ],
+   "status": "status_ogim",
+   "operator": "OPERATOR",
+   "link": "ogim_source_url"
+  },
+  "country_field": "ISO3",
+  "layer_id": "OGIM-licences-ASIA",
+  "country": "ASIA",
+  "kind": "licences",
+  "title": "Licence blocks, Asia, Pacific and Eurasia (compiled: OGIM v3.1, not official)",
+  "ogim_layers": [
+   "Oil_and_Natural_Gas_License_Blocks"
+  ],
+  "where": "REGION IN ('ASIA PACIFIC', 'EURASIA')",
+  "exclude_countries": [
+   "AUS",
+   "BRA",
+   "COL"
+  ]
+ },
+ {
+  "url": "https://zenodo.org/api/records/24505991/files/OGIM_v3.1.gpkg/content",
+  "type": "ogim",
+  "compiled": true,
+  "data_licence": "CC BY 4.0",
+  "source": "OGIM v3.1 (O'Brien, Omara et al., EDF / MethaneSAT, 2026, doi:10.5281/zenodo.24505991), compiled from public sources; not an official regulator layer",
+  "fields": {
+   "name": [
+    "FAC_NAME",
+    "NAME"
+   ],
+   "status": "status_ogim",
+   "operator": "OPERATOR",
+   "link": "ogim_source_url"
+  },
+  "country_field": "ISO3",
+  "layer_id": "OGIM-licences-LATAM",
+  "country": "LATAM",
+  "kind": "licences",
+  "title": "Licence blocks, Latin America and Mexico (compiled: OGIM v3.1, not official)",
+  "ogim_layers": [
+   "Oil_and_Natural_Gas_License_Blocks"
+  ],
+  "where": "REGION = 'CENTRAL AND SOUTH AMERICA' OR COUNTRY LIKE '%MEXICO%'",
+  "exclude_countries": [
+   "AUS",
+   "BRA",
+   "COL"
+  ]
+ },
+ {
+  "url": "https://zenodo.org/api/records/24505991/files/OGIM_v3.1.gpkg/content",
+  "type": "ogim",
+  "compiled": true,
+  "data_licence": "CC BY 4.0",
+  "source": "OGIM v3.1 (O'Brien, Omara et al., EDF / MethaneSAT, 2026, doi:10.5281/zenodo.24505991), compiled from public sources; not an official regulator layer",
+  "fields": {
+   "name": [
+    "FAC_NAME",
+    "NAME"
+   ],
+   "status": "status_ogim",
+   "operator": "OPERATOR",
+   "link": "ogim_source_url"
+  },
+  "country_field": "ISO3",
+  "layer_id": "OGIM-fields-MEA",
+  "country": "MEA",
+  "kind": "fields",
+  "title": "Oil and gas fields, Middle East (compiled: OGIM v3.1, not official)",
+  "ogim_layers": [
+   "Oil_and_Natural_Gas_Fields"
+  ],
+  "where": "REGION = 'MIDDLE EAST'",
+  "exclude_countries": [
+   "BRA"
+  ]
+ },
+ {
+  "url": "https://zenodo.org/api/records/24505991/files/OGIM_v3.1.gpkg/content",
+  "type": "ogim",
+  "compiled": true,
+  "data_licence": "CC BY 4.0",
+  "source": "OGIM v3.1 (O'Brien, Omara et al., EDF / MethaneSAT, 2026, doi:10.5281/zenodo.24505991), compiled from public sources; not an official regulator layer",
+  "fields": {
+   "name": [
+    "FAC_NAME",
+    "NAME"
+   ],
+   "status": "status_ogim",
+   "operator": "OPERATOR",
+   "link": "ogim_source_url"
+  },
+  "country_field": "ISO3",
+  "layer_id": "OGIM-fields-ASIA",
+  "country": "ASIA",
+  "kind": "fields",
+  "title": "Oil and gas fields, Asia, Pacific and Eurasia (compiled: OGIM v3.1, not official)",
+  "ogim_layers": [
+   "Oil_and_Natural_Gas_Fields"
+  ],
+  "where": "REGION IN ('ASIA PACIFIC', 'EURASIA')",
+  "exclude_countries": [
+   "BRA"
+  ]
+ },
+ {
+  "url": "https://zenodo.org/api/records/24505991/files/OGIM_v3.1.gpkg/content",
+  "type": "ogim",
+  "compiled": true,
+  "data_licence": "CC BY 4.0",
+  "source": "OGIM v3.1 (O'Brien, Omara et al., EDF / MethaneSAT, 2026, doi:10.5281/zenodo.24505991), compiled from public sources; not an official regulator layer",
+  "fields": {
+   "name": [
+    "FAC_NAME",
+    "NAME"
+   ],
+   "status": "status_ogim",
+   "operator": "OPERATOR",
+   "link": "ogim_source_url"
+  },
+  "country_field": "ISO3",
+  "layer_id": "OGIM-fields-LATAM",
+  "country": "LATAM",
+  "kind": "fields",
+  "title": "Oil and gas fields, Latin America and Mexico (compiled: OGIM v3.1, not official)",
+  "ogim_layers": [
+   "Oil_and_Natural_Gas_Fields"
+  ],
+  "where": "REGION = 'CENTRAL AND SOUTH AMERICA' OR COUNTRY LIKE '%MEXICO%'",
+  "exclude_countries": [
+   "BRA"
+  ]
+ },
+ {
+  "url": "https://zenodo.org/api/records/24505991/files/OGIM_v3.1.gpkg/content",
+  "type": "ogim",
+  "compiled": true,
+  "data_licence": "CC BY 4.0",
+  "source": "OGIM v3.1 (O'Brien, Omara et al., EDF / MethaneSAT, 2026, doi:10.5281/zenodo.24505991), compiled from public sources; not an official regulator layer",
+  "fields": {
+   "name": [
+    "FAC_NAME",
+    "NAME"
+   ],
+   "status": "status_ogim",
+   "operator": "OPERATOR",
+   "link": "ogim_source_url"
+  },
+  "country_field": "ISO3",
+  "layer_id": "OGIM-fields-AFR",
+  "country": "AFR",
+  "kind": "fields",
+  "title": "Oil and gas fields, Africa (compiled: OGIM v3.1, not official)",
+  "ogim_layers": [
+   "Oil_and_Natural_Gas_Fields"
+  ],
+  "where": "REGION = 'AFRICA'",
+  "exclude_countries": [
+   "BRA"
+  ]
+ },
+ {
+  "url": "https://zenodo.org/api/records/24505991/files/OGIM_v3.1.gpkg/content",
+  "type": "ogim",
+  "compiled": true,
+  "data_licence": "CC BY 4.0",
+  "source": "OGIM v3.1 (O'Brien, Omara et al., EDF / MethaneSAT, 2026, doi:10.5281/zenodo.24505991), compiled from public sources; not an official regulator layer",
+  "fields": {
+   "name": [
+    "FAC_NAME",
+    "NAME"
+   ],
+   "status": "status_ogim",
+   "operator": "OPERATOR",
+   "link": "ogim_source_url"
+  },
+  "country_field": "ISO3",
+  "layer_id": "OGIM-wells-MEA",
+  "country": "MEA",
+  "kind": "wells",
+  "title": "Wells, Middle East (compiled: OGIM v3.1, not official)",
+  "ogim_layers": [
+   "Oil_and_Natural_Gas_Wells"
+  ],
+  "where": "REGION = 'MIDDLE EAST'",
+  "exclude_countries": [
+   "AUS",
+   "BRA",
+   "COL"
+  ]
+ },
+ {
+  "url": "https://zenodo.org/api/records/24505991/files/OGIM_v3.1.gpkg/content",
+  "type": "ogim",
+  "compiled": true,
+  "data_licence": "CC BY 4.0",
+  "source": "OGIM v3.1 (O'Brien, Omara et al., EDF / MethaneSAT, 2026, doi:10.5281/zenodo.24505991), compiled from public sources; not an official regulator layer",
+  "fields": {
+   "name": [
+    "FAC_NAME",
+    "NAME"
+   ],
+   "status": "status_ogim",
+   "operator": "OPERATOR",
+   "link": "ogim_source_url"
+  },
+  "country_field": "ISO3",
+  "layer_id": "OGIM-wells-ASIA",
+  "country": "ASIA",
+  "kind": "wells",
+  "title": "Wells, Asia, Pacific and Eurasia (compiled: OGIM v3.1, not official)",
+  "ogim_layers": [
+   "Oil_and_Natural_Gas_Wells"
+  ],
+  "where": "REGION IN ('ASIA PACIFIC', 'EURASIA')",
+  "exclude_countries": [
+   "AUS",
+   "BRA",
+   "COL"
+  ]
+ },
+ {
+  "url": "https://zenodo.org/api/records/24505991/files/OGIM_v3.1.gpkg/content",
+  "type": "ogim",
+  "compiled": true,
+  "data_licence": "CC BY 4.0",
+  "source": "OGIM v3.1 (O'Brien, Omara et al., EDF / MethaneSAT, 2026, doi:10.5281/zenodo.24505991), compiled from public sources; not an official regulator layer",
+  "fields": {
+   "name": [
+    "FAC_NAME",
+    "NAME"
+   ],
+   "status": "status_ogim",
+   "operator": "OPERATOR",
+   "link": "ogim_source_url"
+  },
+  "country_field": "ISO3",
+  "layer_id": "OGIM-wells-ARG",
+  "country": "ARG",
+  "kind": "wells",
+  "title": "Wells, Argentina (compiled: OGIM v3.1, not official)",
+  "ogim_layers": [
+   "Oil_and_Natural_Gas_Wells"
+  ],
+  "where": "COUNTRY = 'ARGENTINA'"
+ },
+ {
+  "url": "https://zenodo.org/api/records/24505991/files/OGIM_v3.1.gpkg/content",
+  "type": "ogim",
+  "compiled": true,
+  "data_licence": "CC BY 4.0",
+  "source": "OGIM v3.1 (O'Brien, Omara et al., EDF / MethaneSAT, 2026, doi:10.5281/zenodo.24505991), compiled from public sources; not an official regulator layer",
+  "fields": {
+   "name": [
+    "FAC_NAME",
+    "NAME"
+   ],
+   "status": "status_ogim",
+   "operator": "OPERATOR",
+   "link": "ogim_source_url"
+  },
+  "country_field": "ISO3",
+  "layer_id": "OGIM-wells-MEX",
+  "country": "MEX",
+  "kind": "wells",
+  "title": "Wells, Mexico (compiled: OGIM v3.1, not official)",
+  "ogim_layers": [
+   "Oil_and_Natural_Gas_Wells"
+  ],
+  "where": "COUNTRY = 'MEXICO'"
+ },
+ {
+  "url": "https://zenodo.org/api/records/24505991/files/OGIM_v3.1.gpkg/content",
+  "type": "ogim",
+  "compiled": true,
+  "data_licence": "CC BY 4.0",
+  "source": "OGIM v3.1 (O'Brien, Omara et al., EDF / MethaneSAT, 2026, doi:10.5281/zenodo.24505991), compiled from public sources; not an official regulator layer",
+  "fields": {
+   "name": [
+    "FAC_NAME",
+    "NAME"
+   ],
+   "status": "status_ogim",
+   "operator": "OPERATOR",
+   "link": "ogim_source_url"
+  },
+  "country_field": "ISO3",
+  "layer_id": "OGIM-wells-LATAM",
+  "country": "LATAM",
+  "kind": "wells",
+  "title": "Wells, Latin America and Mexico except Argentina and Mexico (compiled: OGIM v3.1, not official)",
+  "ogim_layers": [
+   "Oil_and_Natural_Gas_Wells"
+  ],
+  "where": "REGION = 'CENTRAL AND SOUTH AMERICA' OR COUNTRY LIKE '%MEXICO%'",
+  "exclude_countries": [
+   "AUS",
+   "BRA",
+   "COL",
+   "ARG",
+   "MEX"
+  ]
+ },
+ {
+  "url": "https://zenodo.org/api/records/24505991/files/OGIM_v3.1.gpkg/content",
+  "type": "ogim",
+  "compiled": true,
+  "data_licence": "CC BY 4.0",
+  "source": "OGIM v3.1 (O'Brien, Omara et al., EDF / MethaneSAT, 2026, doi:10.5281/zenodo.24505991), compiled from public sources; not an official regulator layer",
+  "fields": {
+   "name": [
+    "FAC_NAME",
+    "NAME"
+   ],
+   "status": "status_ogim",
+   "operator": "OPERATOR",
+   "link": "ogim_source_url"
+  },
+  "country_field": "ISO3",
+  "layer_id": "OGIM-wells-AFR",
+  "country": "AFR",
+  "kind": "wells",
+  "title": "Wells, Africa (compiled: OGIM v3.1, not official)",
+  "ogim_layers": [
+   "Oil_and_Natural_Gas_Wells"
+  ],
+  "where": "REGION = 'AFRICA'",
+  "exclude_countries": [
+   "AUS",
+   "BRA",
+   "COL"
+  ]
+ },
+ {
+  "url": "https://zenodo.org/api/records/24505991/files/OGIM_v3.1.gpkg/content",
+  "type": "ogim",
+  "compiled": true,
+  "data_licence": "CC BY 4.0",
+  "source": "OGIM v3.1 (O'Brien, Omara et al., EDF / MethaneSAT, 2026, doi:10.5281/zenodo.24505991), compiled from public sources; not an official regulator layer",
+  "fields": {
+   "name": [
+    "FAC_NAME",
+    "NAME"
+   ],
+   "status": "status_ogim",
+   "operator": "OPERATOR",
+   "link": "ogim_source_url"
+  },
+  "country_field": "ISO3",
+  "layer_id": "OGIM-pipelines-MEA",
+  "country": "MEA",
+  "kind": "pipelines",
+  "title": "Pipelines, Middle East (compiled: OGIM v3.1, not official)",
+  "ogim_layers": [
+   "Oil_and_Natural_Gas_Pipelines"
+  ],
+  "where": "REGION = 'MIDDLE EAST'",
+  "exclude_countries": [
+   "AUS",
+   "BRA"
+  ]
+ },
+ {
+  "url": "https://zenodo.org/api/records/24505991/files/OGIM_v3.1.gpkg/content",
+  "type": "ogim",
+  "compiled": true,
+  "data_licence": "CC BY 4.0",
+  "source": "OGIM v3.1 (O'Brien, Omara et al., EDF / MethaneSAT, 2026, doi:10.5281/zenodo.24505991), compiled from public sources; not an official regulator layer",
+  "fields": {
+   "name": [
+    "FAC_NAME",
+    "NAME"
+   ],
+   "status": "status_ogim",
+   "operator": "OPERATOR",
+   "link": "ogim_source_url"
+  },
+  "country_field": "ISO3",
+  "layer_id": "OGIM-pipelines-ASIA",
+  "country": "ASIA",
+  "kind": "pipelines",
+  "title": "Pipelines, Asia, Pacific and Eurasia (compiled: OGIM v3.1, not official)",
+  "ogim_layers": [
+   "Oil_and_Natural_Gas_Pipelines"
+  ],
+  "where": "REGION IN ('ASIA PACIFIC', 'EURASIA')",
+  "exclude_countries": [
+   "AUS",
+   "BRA"
+  ]
+ },
+ {
+  "url": "https://zenodo.org/api/records/24505991/files/OGIM_v3.1.gpkg/content",
+  "type": "ogim",
+  "compiled": true,
+  "data_licence": "CC BY 4.0",
+  "source": "OGIM v3.1 (O'Brien, Omara et al., EDF / MethaneSAT, 2026, doi:10.5281/zenodo.24505991), compiled from public sources; not an official regulator layer",
+  "fields": {
+   "name": [
+    "FAC_NAME",
+    "NAME"
+   ],
+   "status": "status_ogim",
+   "operator": "OPERATOR",
+   "link": "ogim_source_url"
+  },
+  "country_field": "ISO3",
+  "layer_id": "OGIM-pipelines-LATAM",
+  "country": "LATAM",
+  "kind": "pipelines",
+  "title": "Pipelines, Latin America and Mexico (compiled: OGIM v3.1, not official)",
+  "ogim_layers": [
+   "Oil_and_Natural_Gas_Pipelines"
+  ],
+  "where": "REGION = 'CENTRAL AND SOUTH AMERICA' OR COUNTRY LIKE '%MEXICO%'",
+  "exclude_countries": [
+   "AUS",
+   "BRA"
+  ],
+  "exclude_where": "ISO3 == 'ARG' and FAC_TYPE.str.contains('GATHERING', na=False)",
+  "note": "Argentina gathering lines (about 122,000 short segments) are left out for size; they are in OGIM and in the Secretaría de Energía source."
+ },
+ {
+  "url": "https://zenodo.org/api/records/24505991/files/OGIM_v3.1.gpkg/content",
+  "type": "ogim",
+  "compiled": true,
+  "data_licence": "CC BY 4.0",
+  "source": "OGIM v3.1 (O'Brien, Omara et al., EDF / MethaneSAT, 2026, doi:10.5281/zenodo.24505991), compiled from public sources; not an official regulator layer",
+  "fields": {
+   "name": [
+    "FAC_NAME",
+    "NAME"
+   ],
+   "status": "status_ogim",
+   "operator": "OPERATOR",
+   "link": "ogim_source_url"
+  },
+  "country_field": "ISO3",
+  "layer_id": "OGIM-pipelines-AFR",
+  "country": "AFR",
+  "kind": "pipelines",
+  "title": "Pipelines, Africa (compiled: OGIM v3.1, not official)",
+  "ogim_layers": [
+   "Oil_and_Natural_Gas_Pipelines"
+  ],
+  "where": "REGION = 'AFRICA'",
+  "exclude_countries": [
+   "AUS",
+   "BRA"
+  ]
+ },
+ {
+  "url": "https://zenodo.org/api/records/24505991/files/OGIM_v3.1.gpkg/content",
+  "type": "ogim",
+  "compiled": true,
+  "data_licence": "CC BY 4.0",
+  "source": "OGIM v3.1 (O'Brien, Omara et al., EDF / MethaneSAT, 2026, doi:10.5281/zenodo.24505991), compiled from public sources; not an official regulator layer",
+  "fields": {
+   "name": [
+    "FAC_NAME",
+    "NAME"
+   ],
+   "status": "status_ogim",
+   "operator": "OPERATOR",
+   "link": "ogim_source_url"
+  },
+  "country_field": "ISO3",
+  "layer_id": "OGIM-facilities-MEA",
+  "country": "MEA",
+  "kind": "facilities",
+  "title": "Facilities (platforms, plants, LNG, refineries, terminals, compressors), Middle East (compiled: OGIM v3.1, not official)",
+  "ogim_layers": [
+   "Offshore_Platforms",
+   "Gathering_and_Processing",
+   "LNG_Facilities",
+   "Crude_Oil_Refineries",
+   "Petroleum_Terminals",
+   "Natural_Gas_Compressor_Stations"
+  ],
+  "where": "REGION = 'MIDDLE EAST'"
+ },
+ {
+  "url": "https://zenodo.org/api/records/24505991/files/OGIM_v3.1.gpkg/content",
+  "type": "ogim",
+  "compiled": true,
+  "data_licence": "CC BY 4.0",
+  "source": "OGIM v3.1 (O'Brien, Omara et al., EDF / MethaneSAT, 2026, doi:10.5281/zenodo.24505991), compiled from public sources; not an official regulator layer",
+  "fields": {
+   "name": [
+    "FAC_NAME",
+    "NAME"
+   ],
+   "status": "status_ogim",
+   "operator": "OPERATOR",
+   "link": "ogim_source_url"
+  },
+  "country_field": "ISO3",
+  "layer_id": "OGIM-facilities-ASIA",
+  "country": "ASIA",
+  "kind": "facilities",
+  "title": "Facilities (platforms, plants, LNG, refineries, terminals, compressors), Asia, Pacific and Eurasia (compiled: OGIM v3.1, not official)",
+  "ogim_layers": [
+   "Offshore_Platforms",
+   "Gathering_and_Processing",
+   "LNG_Facilities",
+   "Crude_Oil_Refineries",
+   "Petroleum_Terminals",
+   "Natural_Gas_Compressor_Stations"
+  ],
+  "where": "REGION IN ('ASIA PACIFIC', 'EURASIA')"
+ },
+ {
+  "url": "https://zenodo.org/api/records/24505991/files/OGIM_v3.1.gpkg/content",
+  "type": "ogim",
+  "compiled": true,
+  "data_licence": "CC BY 4.0",
+  "source": "OGIM v3.1 (O'Brien, Omara et al., EDF / MethaneSAT, 2026, doi:10.5281/zenodo.24505991), compiled from public sources; not an official regulator layer",
+  "fields": {
+   "name": [
+    "FAC_NAME",
+    "NAME"
+   ],
+   "status": "status_ogim",
+   "operator": "OPERATOR",
+   "link": "ogim_source_url"
+  },
+  "country_field": "ISO3",
+  "layer_id": "OGIM-facilities-LATAM",
+  "country": "LATAM",
+  "kind": "facilities",
+  "title": "Facilities (platforms, plants, LNG, refineries, terminals, compressors), Latin America and Mexico (compiled: OGIM v3.1, not official)",
+  "ogim_layers": [
+   "Offshore_Platforms",
+   "Gathering_and_Processing",
+   "LNG_Facilities",
+   "Crude_Oil_Refineries",
+   "Petroleum_Terminals",
+   "Natural_Gas_Compressor_Stations"
+  ],
+  "where": "REGION = 'CENTRAL AND SOUTH AMERICA' OR COUNTRY LIKE '%MEXICO%'"
+ },
+ {
+  "url": "https://zenodo.org/api/records/24505991/files/OGIM_v3.1.gpkg/content",
+  "type": "ogim",
+  "compiled": true,
+  "data_licence": "CC BY 4.0",
+  "source": "OGIM v3.1 (O'Brien, Omara et al., EDF / MethaneSAT, 2026, doi:10.5281/zenodo.24505991), compiled from public sources; not an official regulator layer",
+  "fields": {
+   "name": [
+    "FAC_NAME",
+    "NAME"
+   ],
+   "status": "status_ogim",
+   "operator": "OPERATOR",
+   "link": "ogim_source_url"
+  },
+  "country_field": "ISO3",
+  "layer_id": "OGIM-facilities-AFR",
+  "country": "AFR",
+  "kind": "facilities",
+  "title": "Facilities (platforms, plants, LNG, refineries, terminals, compressors), Africa (compiled: OGIM v3.1, not official)",
+  "ogim_layers": [
+   "Offshore_Platforms",
+   "Gathering_and_Processing",
+   "LNG_Facilities",
+   "Crude_Oil_Refineries",
+   "Petroleum_Terminals",
+   "Natural_Gas_Compressor_Stations"
+  ],
+  "where": "REGION = 'AFRICA'"
  }
 ]

@@ -160,13 +160,29 @@ from bidrounds.layers import KINDS, _feeds
 _idx_path = ROOT / "layers" / "INDEX.json"
 lidx = _json.loads(_idx_path.read_text()) if _idx_path.exists() else {}
 lrows = ["| Country | Layer | Kind | Features | Source (official service) | Retrieved |", "|---|---|---|---|---|---|"]
+orows = ["| Region | Layer | Kind | Features | Countries (features) |", "|---|---|---|---|---|"]
 for fd in sorted(_feeds(), key=lambda f: (f["country"], KINDS.index(f["kind"]), f["layer_id"])):
     e = lidx.get(fd["layer_id"])
     n = (f"{e['n']:,}" + (f" (+{e['without_geometry']:,} listed without a location)" if e.get("without_geometry") else "")
          if e else "not fetched yet")
+    if fd.get("compiled"):
+        cc = ", ".join(f"{k} {v:,}" for k, v in sorted((e or {}).get("countries", {}).items(), key=lambda kv: -kv[1])[:12])
+        orows.append(f"| {fd['country']} | {_cell(fd['title'])} (`{fd['layer_id']}`) | {fd['kind']} | {n} | {cc}"
+                     + (f" ... ({len(e['countries'])} in all)" if e and len(e["countries"]) > 12 else "")
+                     + (f". {_cell(fd['note'])}" if fd.get("note") else "") + " |")
+        continue
     lrows.append(f"| {fd['country']} | {_cell(fd['title'])} (`{fd['layer_id']}`) | {fd['kind']} | {n} | "
                  f"[{_cell(fd['source'])}]({fd['url']}) | {e['retrieved'] if e else ''} |")
-lcountries = sorted({e["country"] for e in lidx.values()})
+def _iso_set(official):
+    return sorted({c for e in lidx.values() if e.get("official", True) == official
+                   for k in e.get("countries", {}) for c in k.split(";")})
+lcountries, ccountries = _iso_set(True), _iso_set(False)
+_compiled_n = {}
+for e in lidx.values():
+    if e.get("official", True) is False:
+        for k, v in e.get("countries", {}).items():
+            for c in k.split(";"):
+                _compiled_n[c] = _compiled_n.get(c, 0) + v
 
 # Mediterranean and Adriatic: what is covered, per country, and what is missing (checked 8 Dec 2026)
 from bidrounds.layers import coverage as _coverage
@@ -206,7 +222,8 @@ mrows = ["| Country | Licences | Wells | Pipelines | Facilities | Fields | What 
 for iso, note in MED_NOTES.items():
     r = _cov.loc[iso] if _cov is not None and iso in _cov.index else None
     nums = " | ".join(f"{int(r[k]):,}" if r is not None else "0" for k in KINDS)
-    mrows.append(f"| {iso} | {nums} | {note} |")
+    extra = (f" Compiled OGIM data on file (not official): {_compiled_n[iso]:,} features." if iso in _compiled_n else "")
+    mrows.append(f"| {iso} | {nums} | {note}{extra} |")
 # Where two countries' licence areas overlap (published by different authorities)
 from bidrounds.layers import boundary_conflicts as _bc
 _conf = _bc(ROOT / "layers") if lidx else None
@@ -227,6 +244,50 @@ med_section = (
     "Checked on 8 Dec 2026. Counts are features on file per country in all layers together. A zero means the layer "
     "is missing here, not that the country has none. For anything not covered, use the regulator's own maps and "
     "registers listed in [APPLYING.md](APPLYING.md) before relying on the map.\n\n" + "\n".join(mrows) + "\n")
+REGION_NOTES = [
+    ("Middle East", "No regulator in the region was found publishing licences, wells or pipelines as an open GIS "
+     "service, so only compiled OGIM data is shown: fields for most producing countries, pipelines, and facilities "
+     "(platforms, plants, LNG, refineries, terminals). OGIM has wells only for Saudi Arabia and the UAE and almost no "
+     "licence blocks (5, on borders) in the region."),
+    ("China", "No open official layer exists: the Ministry of Natural Resources announces block auctions as notices "
+     "with maps, not GIS data. OGIM has no blocks, fields or wells for China, only pipelines, LNG terminals and "
+     "refineries. China blocks, fields and wells are therefore not on the map."),
+    ("Asia and Pacific", "Official: Australia (NOPTA, Western Australia). Compiled (OGIM): licence blocks for India, "
+     "Kazakhstan, New Zealand, Bangladesh, Timor-Leste, Turkmenistan, Indonesia (few) and border areas; fields, "
+     "pipelines and facilities across the region; wells for New Zealand and Papua New Guinea only. Indonesia's "
+     "ESDM One Map, Malaysia, Thailand, Vietnam and the Philippines publish no open service that was found."),
+    ("South America and Mexico", "Official: Brazil (ANP) and Colombia (ANH: all 470 contract, reserved and "
+     "available areas, and the national well register). Compiled (OGIM, which cites each country's official "
+     "source): Argentina wells (Secretaría de Energía) and transport pipelines, Mexico wells, fields and pipelines "
+     "(CNH), Peru wells (Perupetro), Bolivia (GeoBolivia), Venezuela, Ecuador and others. Argentina's own open-data "
+     "portal (datos.energia.gob.ar) and Peru's INGEMMET map services could not be reached from the build "
+     "environment this round, and no open service was found for Mexico's CNH map, so these stay compiled for now."),
+    ("United States and Alaska", "Official: federal offshore leases, wells, pipelines and platforms (BOEM/BSEE); "
+     "Alaska state leases, exploration licences, units and wells (Alaska DNR / AOGCC); federal leases in NPR-A and "
+     "Cook Inlet (BLM Alaska); interstate and intrastate gas, crude, product and HGL pipelines (EIA). Not covered: "
+     "onshore wells in the lower 48 (held by each state; OGIM counts about 3.5 million) and federal onshore leases "
+     "outside Alaska (the BLM national lease service refused automated access)."),
+    ("Canada", "Official: British Columbia titles in force, wells, pipeline permits, facilities and field areas "
+     "(BC Energy Regulator data); Saskatchewan licensed pipelines; Northwest Territories and Arctic discovery and "
+     "production rights (GNWT); federally regulated pipeline systems (CER). Not covered yet: Alberta (AER wells and "
+     "pipelines; OGIM counts about 685,000 Canadian wells, mostly Alberta), Saskatchewan wells, and offshore "
+     "Newfoundland and Labrador and Nova Scotia licences."),
+]
+region_section = ("\n## Coverage by region (checked 8 Dec 2026)\n\n"
+                  + "\n".join(f"- **{r}.** {t}" for r, t in REGION_NOTES) + "\n")
+compiled_section = (
+    "\n## Compiled data where no official layer exists (OGIM)\n\n"
+    "Where no regulator publishes an open layer, the map fills in from the **Oil and Gas Infrastructure Mapping "
+    "database (OGIM) v3.1** (O'Brien, Omara, Himmelberger, Weatherby, Gautam; Environmental Defense Fund / "
+    "MethaneSAT, 2026; [doi:10.5281/zenodo.24505991](https://doi.org/10.5281/zenodo.24505991); licence CC BY 4.0). "
+    "OGIM compiles public sources (government data where it exists, otherwise company, academic and other sources). "
+    "**It is not an official register**: each feature keeps OGIM's source name (`ogim_source`), source type and "
+    "source date (`SRC_DATE`), links to the source OGIM cites where it gives a web address, and is drawn with dashed "
+    "outlines or dark-rimmed points. A country or kind with an official layer here is left out of the compiled layers "
+    "(features shared with an uncovered country are kept). OGIM is a fixed release, so these layers are not "
+    "refreshed weekly: to re-extract them set `OGIM_GPKG` to a local copy of the 3.8 GB GeoPackage and run "
+    "`bidrounds layers fetch layers --layer OGIM-...`.\n\n"
+    f"Countries with compiled data on file: {', '.join(ccountries) or 'none'}.\n\n" + "\n".join(orows) + "\n")
 (DOCS / "LAYERS.md").write_text(
     "# Awarded licences, wells and pipelines\n\n"
     "The web map can show, as switchable layers, the licences and leases already awarded, wells with their status, "
@@ -241,9 +302,9 @@ med_section = (
     "The *status group* is a colour key derived by keyword rules (`STATUS_GROUPS` in `src/bidrounds/layers.py`) "
     "from the source's own status, which is always shown and is authoritative. Codes are decoded only where the "
     "regulator documents them (BOEM pipeline status codes, see `status_map_source` in `layer_feeds.json`).\n\n"
-    f"Countries with at least one layer on file: {', '.join(lcountries) or 'none yet'}. The layers are refreshed "
-    "weekly by `.github/workflows/update-layers.yml`, which opens a pull request for review.\n\n"
-    + "\n".join(lrows) + "\n" + med_section + conflict_section, encoding="utf-8")
+    f"Countries with at least one official layer on file: {', '.join(lcountries) or 'none yet'}. The official layers "
+    "are refreshed weekly by `.github/workflows/update-layers.yml`, which opens a pull request for review.\n\n"
+    + "\n".join(lrows) + "\n" + region_section + compiled_section + med_section + conflict_section, encoding="utf-8")
 
 # README summary block between markers
 block = (f"<!-- coverage:start -->\n"
@@ -259,9 +320,13 @@ block = (f"<!-- coverage:start -->\n"
          f"| Rounds from official sources | {cov['rounds_official_source']} (others from trade press, marked `secondary`) |\n"
          f"| Rounds open or announced | {int(st.get('open', 0))} open, {int(st.get('announced', 0))} announced |\n"
          f"| Licences, wells, pipelines (official open data) | "
-         + (", ".join(f"{k} {sum(e['n'] for e in lidx.values() if e['kind'] == k):,}" for k in KINDS
-                      if any(e['kind'] == k for e in lidx.values())) + f" in {len(lcountries)} countries"
+         + (", ".join(f"{k} {sum(e['n'] for e in lidx.values() if e['kind'] == k and e.get('official', True)):,}" for k in KINDS
+                      if any(e['kind'] == k and e.get('official', True) for e in lidx.values())) + f" in {len(lcountries)} countries"
             if lidx else "not fetched yet") + ": see [docs/LAYERS.md](docs/LAYERS.md) |\n"
+         f"| Compiled, not official (OGIM v3.1) | "
+         + (", ".join(f"{k} {sum(e['n'] for e in lidx.values() if e['kind'] == k and not e.get('official', True)):,}" for k in KINDS
+                      if any(e['kind'] == k and not e.get('official', True) for e in lidx.values())) + f" covering {len(ccountries)} countries, only where no official layer of that kind exists"
+            if ccountries else "none") + " |\n"
          f"| Rounds with block outlines on the map | {int(shown.sum())} ({int(av.loc[shown, 'n_blocks'].sum())} blocks); "
          f"{int((av.outline_status == 'pending_review').sum())} more awaiting review |\n"
          f"| Rounds without public outlines | {int((~shown & (av.outline_status != 'pending_review')).sum())}, each with the reason and the open "

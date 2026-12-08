@@ -6,7 +6,7 @@ The web map can show, as switchable layers, the licences and leases already awar
 
 The *status group* is a colour key derived by keyword rules (`STATUS_GROUPS` in `src/bidrounds/layers.py`) from the source's own status, which is always shown and is authoritative. Codes are decoded only where the regulator documents them (BOEM pipeline status codes, see `status_map_source` in `layer_feeds.json`).
 
-Countries with at least one layer on file: AUS, BRA, EUR, GBR, HRV, NLD, NOR, USA. The layers are refreshed weekly by `.github/workflows/update-layers.yml`, which opens a pull request for review.
+Countries with at least one official layer on file: AUS, BGR, BRA, CYP, DEU, DNK, ESP, EST, FIN, FRA, FRO, GBR, GRC, HRV, IRL, ITA, LBY, LVA, MLT, MNE, NLD, NOR, POL, PRT, RUS, SWE, UKR, USA. The official layers are refreshed weekly by `.github/workflows/update-layers.yml`, which opens a pull request for review.
 
 | Country | Layer | Kind | Features | Source (official service) | Retrieved |
 |---|---|---|---|---|---|
@@ -19,6 +19,16 @@ Countries with at least one layer on file: AUS, BRA, EUR, GBR, HRV, NLD, NOR, US
 | BRA | Brazil wells (ANP) (`BRA-wells`) | wells | 31,363 | [ANP (Brazil) GISHub WFS](https://gishub.anp.gov.br/geoserver/BD_ANP/ows) | 2026-12-08 |
 | BRA | Brazil gas transport pipelines (ANP) (`BRA-pipelines`) | pipelines | 108 | [ANP (Brazil) GISHub WFS](https://gishub.anp.gov.br/geoserver/BD_ANP/ows) | 2026-12-08 |
 | BRA | Brazil production fields under contract (ANP) (`BRA-fields`) | fields | 427 | [ANP (Brazil) GISHub WFS](https://gishub.anp.gov.br/geoserver/BD_ANP/ows) | 2026-12-08 |
+| CAN | British Columbia petroleum and natural gas titles in force (`CAN-BC-titles`) | licences | not fetched yet | [Province of British Columbia, BC Geographic Warehouse (BC Energy Regulator data), Open Government Licence - British Columbia](https://delivery.maps.gov.bc.ca/arcgis/rest/services/whse/bcgw_pub_whse_mineral_tenure/MapServer/78) |  |
+| CAN | Northwest Territories and Arctic oil and gas rights (GNWT) (`CAN-NWT-rights`) | licences | not fetched yet | [Government of the Northwest Territories, Centre for Geomatics (ArcGIS REST)](https://www.apps.geomatics.gov.nt.ca/arcgis/rest/services/GNWT/Economy_LCC/MapServer/25) |  |
+| CAN | British Columbia wells, surface holes (BC Energy Regulator) (`CAN-BC-wells`) | wells | not fetched yet | [Province of British Columbia, BC Geographic Warehouse (BC Energy Regulator data), Open Government Licence - British Columbia](https://delivery.maps.gov.bc.ca/arcgis/rest/services/whse/bcgw_pub_whse_mineral_tenure/MapServer/49) |  |
+| CAN | British Columbia pipeline segment permits (BC Energy Regulator) (`CAN-BC-pipelines`) | pipelines | not fetched yet | [Province of British Columbia, BC Geographic Warehouse (BC Energy Regulator data), Open Government Licence - British Columbia](https://delivery.maps.gov.bc.ca/arcgis/rest/services/whse/bcgw_pub_whse_mineral_tenure/MapServer/73) |  |
+| CAN | Canada federally regulated pipeline systems (Canada Energy Regulator) (`CAN-CER-pipelines`) | pipelines | not fetched yet | [Canada Energy Regulator (ArcGIS Online open data)](https://services5.arcgis.com/vNzamREXvX2WcX6d/arcgis/rest/services/CER_Pipeline_Systems_WGS84_view/FeatureServer/3) |  |
+| CAN | Saskatchewan licensed pipelines (Ministry of Energy and Resources) (`CAN-SK-pipelines`) | pipelines | not fetched yet | [Government of Saskatchewan, GeoHub ArcGIS REST (Economy/Pipelines)](https://gis.saskatchewan.ca/arcgis/rest/services/Economy/Pipelines/MapServer/0) |  |
+| CAN | British Columbia oil and gas facilities (BC Energy Regulator) (`CAN-BC-facilities`) | facilities | not fetched yet | [Province of British Columbia, BC Geographic Warehouse (BC Energy Regulator data), Open Government Licence - British Columbia](https://delivery.maps.gov.bc.ca/arcgis/rest/services/whse/bcgw_pub_whse_mineral_tenure/MapServer/42) |  |
+| CAN | British Columbia oil and gas field areas (`CAN-BC-fields`) | fields | not fetched yet | [Province of British Columbia, BC Geographic Warehouse (BC Energy Regulator data), Open Government Licence - British Columbia](https://delivery.maps.gov.bc.ca/arcgis/rest/services/whse/bcgw_pub_whse_mineral_tenure/MapServer/50) |  |
+| COL | Colombia hydrocarbon areas: contracts, reserved and available (ANH 'Mapa de tierras') (`COL-areas`) | licences | not fetched yet | [Agencia Nacional de Hidrocarburos (ANH), Geovisor ArcGIS REST](https://geovisor.anh.gov.co/server/rest/services/GEOVISOR_v32/ANH_TIERRAS_EGDB_ATTACH/MapServer/0) |  |
+| COL | Colombia wells (ANH) (`COL-wells`) | wells | not fetched yet | [Agencia Nacional de Hidrocarburos (ANH), Geovisor ArcGIS REST](https://geovisor.anh.gov.co/server/rest/services/GEOVISOR_v32/ANH_InsGDB/MapServer/1) |  |
 | EUR | Europe offshore active licences (EMODnet; other than NOR, GBR, NLD, HRV) (`EUR-licences`) | licences | 180 | [EMODnet Human Activities (EU marine data service; compiled from national authorities)](https://ows.emodnet-humanactivities.eu/wfs) | 2026-12-08 |
 | EUR | Europe offshore boreholes (EMODnet; other than NOR, GBR, NLD, HRV) (`EUR-wells`) | wells | 3,695 | [EMODnet Human Activities (EU marine data service; compiled from national authorities)](https://ows.emodnet-humanactivities.eu/wfs) | 2026-12-08 |
 | EUR | Europe offshore pipelines (EMODnet; other than NOR, GBR) (`EUR-pipelines`) | pipelines | 562 | [EMODnet Human Activities (EU marine data service; compiled from national authorities)](https://ows.emodnet-humanactivities.eu/wfs) | 2026-12-08 |
@@ -47,16 +57,65 @@ Countries with at least one layer on file: AUS, BRA, EUR, GBR, HRV, NLD, NOR, US
 | NOR | Norway pipelines (`NOR-pipelines`) | pipelines | 77 (+6 listed without a location) | [Sodir (Norwegian Offshore Directorate) FactMaps](https://factmaps.sodir.no/api/rest/services/Factmaps/FactMapsWGS84/MapServer/311) | 2026-12-08 |
 | NOR | Norway facilities (all) (`NOR-facilities`) | facilities | 886 (+343 listed without a location) | [Sodir (Norwegian Offshore Directorate) FactMaps](https://factmaps.sodir.no/api/rest/services/Factmaps/FactMapsWGS84/MapServer/307) | 2026-12-08 |
 | NOR | Norway fields (`NOR-fields`) | fields | 141 (+1 listed without a location) | [Sodir (Norwegian Offshore Directorate) FactMaps](https://factmaps.sodir.no/api/rest/services/Factmaps/FactMapsWGS84/MapServer/502) | 2026-12-08 |
+| USA | Federal oil and gas leases, Cook Inlet (BLM Alaska) (`USA-AK-BLM-CookInlet`) | licences | not fetched yet | [Bureau of Land Management, Alaska (ArcGIS REST, Energy/BLM_AK_Oil_Gas_Lease_Tracts)](https://gis.blm.gov/akarcgis/rest/services/Energy/BLM_AK_Oil_Gas_Lease_Tracts/FeatureServer/10) |  |
+| USA | Federal oil and gas leases, NPR-A (BLM Alaska) (`USA-AK-BLM-NPRA`) | licences | not fetched yet | [Bureau of Land Management, Alaska (ArcGIS REST, Energy/BLM_AK_Oil_Gas_Lease_Tracts)](https://gis.blm.gov/akarcgis/rest/services/Energy/BLM_AK_Oil_Gas_Lease_Tracts/FeatureServer/1) |  |
+| USA | Alaska state oil and gas leases (Alaska DNR) (`USA-AK-DNR-leases`) | licences | not fetched yet | [Alaska Department of Natural Resources, Division of Oil and Gas (ArcGIS Online open data)](https://services1.arcgis.com/7HDiw78fcUiM2BWn/ArcGIS/rest/services/Oil_Gas_Lease_Current/FeatureServer/0) |  |
+| USA | Alaska state exploration licences (Alaska DNR) (`USA-AK-DNR-licences`) | licences | not fetched yet | [Alaska Department of Natural Resources, Division of Oil and Gas (ArcGIS Online open data)](https://services1.arcgis.com/7HDiw78fcUiM2BWn/ArcGIS/rest/services/Exploration_License_Current/FeatureServer/0) |  |
 | USA | US federal offshore oil and gas leases (Alaska) (`USA-AK-leases`) | licences | 6 | [BOEM / BSEE ArcGIS REST services](https://gis.boem.gov/arcgis/rest/services/BOEM_BSEE/AK_Layers/MapServer/6) | 2026-12-08 |
 | USA | US federal offshore oil and gas leases (Gulf) (`USA-GOA-leases`) | licences | 1,803 | [BOEM / BSEE ArcGIS REST services](https://gis.boem.gov/arcgis/rest/services/BOEM_BSEE/GOA_Layers/MapServer/7) | 2026-12-08 |
 | USA | US federal offshore oil and gas leases (Pacific) (`USA-POC-leases`) | licences | 34 | [BOEM / BSEE ArcGIS REST services](https://gis.boem.gov/arcgis/rest/services/BOEM_BSEE/POC_Layers/MapServer/7) | 2026-12-08 |
+| USA | Alaska wells, surface locations (AOGCC data via Alaska DNR) (`USA-AK-DNR-wells`) | wells | not fetched yet | [Alaska Department of Natural Resources, Division of Oil and Gas (ArcGIS Online open data)](https://services1.arcgis.com/7HDiw78fcUiM2BWn/ArcGIS/rest/services/Well_Surface_Hole_Location/FeatureServer/0) |  |
 | USA | US federal offshore wells (Alaska) (`USA-AK-wells`) | wells | 162 | [BOEM / BSEE ArcGIS REST services](https://gis.boem.gov/arcgis/rest/services/BOEM_BSEE/AK_Layers/MapServer/1) | 2026-12-08 |
 | USA | US federal offshore wells (Gulf) (`USA-GOA-wells`) | wells | 54,600 | [BOEM / BSEE ArcGIS REST services](https://gis.boem.gov/arcgis/rest/services/BOEM_BSEE/GOA_Layers/MapServer/1) | 2026-12-08 |
 | USA | US federal offshore wells (Pacific) (`USA-POC-wells`) | wells | 1,689 | [BOEM / BSEE ArcGIS REST services](https://gis.boem.gov/arcgis/rest/services/BOEM_BSEE/POC_Layers/MapServer/1) | 2026-12-08 |
+| USA | US crude oil trunk pipelines (EIA) (`USA-EIA-crude-pipelines`) | pipelines | not fetched yet | [U.S. Energy Information Administration, via US DOT / BTS National Transportation Atlas (ArcGIS REST)](https://geo.dot.gov/server/rest/services/hosted/Crude_Oil_Pipelines_US_EIA/FeatureServer/0) |  |
+| USA | US interstate and intrastate natural gas pipelines (EIA) (`USA-EIA-gas-pipelines`) | pipelines | not fetched yet | [U.S. Energy Information Administration, via US DOT / BTS National Transportation Atlas (ArcGIS REST)](https://geo.dot.gov/server/rest/services/hosted/Natural_Gas_Pipelines_US_EIA/FeatureServer/0) |  |
+| USA | US hydrocarbon gas liquids pipelines (EIA) (`USA-EIA-hgl-pipelines`) | pipelines | not fetched yet | [U.S. Energy Information Administration data, hosted by DOE NETL (ArcGIS REST)](https://arcgis.netl.doe.gov/server/rest/services/Hosted/EIA_pipeline_data/FeatureServer/0) |  |
+| USA | US petroleum product pipelines (EIA) (`USA-EIA-products-pipelines`) | pipelines | not fetched yet | [U.S. Energy Information Administration data, hosted by DOE NETL (ArcGIS REST)](https://arcgis.netl.doe.gov/server/rest/services/Hosted/EIA_pipeline_data/FeatureServer/1) |  |
 | USA | US federal offshore pipelines (Gulf) (`USA-GOA-pipelines`) | pipelines | 17,108 (+243 listed without a location) | [BOEM / BSEE ArcGIS REST services](https://gis.boem.gov/arcgis/rest/services/BOEM_BSEE/GOA_Layers/MapServer/2) | 2026-12-08 |
 | USA | US federal offshore pipelines (Pacific) (`USA-POC-pipelines`) | pipelines | 55 | [BOEM / BSEE ArcGIS REST services](https://gis.boem.gov/arcgis/rest/services/BOEM_BSEE/POC_Layers/MapServer/2) | 2026-12-08 |
 | USA | US federal offshore platforms (Gulf) (`USA-GOA-platforms`) | facilities | 1,277 | [BOEM / BSEE ArcGIS REST services](https://gis.boem.gov/arcgis/rest/services/BOEM_BSEE/GOA_Layers/MapServer/0) | 2026-12-08 |
 | USA | US federal offshore platforms (Pacific) (`USA-POC-platforms`) | facilities | 23 | [BOEM / BSEE ArcGIS REST services](https://gis.boem.gov/arcgis/rest/services/BOEM_BSEE/POC_Layers/MapServer/0) | 2026-12-08 |
+| USA | Alaska oil and gas units (Alaska DNR) (`USA-AK-DNR-units`) | fields | not fetched yet | [Alaska Department of Natural Resources, Division of Oil and Gas (ArcGIS Online open data)](https://services1.arcgis.com/7HDiw78fcUiM2BWn/ArcGIS/rest/services/Unit_Boundary_Current_/FeatureServer/0) |  |
+
+## Coverage by region (checked 8 Dec 2026)
+
+- **Middle East.** No regulator in the region was found publishing licences, wells or pipelines as an open GIS service, so only compiled OGIM data is shown: fields for most producing countries, pipelines, and facilities (platforms, plants, LNG, refineries, terminals). OGIM has wells only for Saudi Arabia and the UAE and almost no licence blocks (5, on borders) in the region.
+- **China.** No open official layer exists: the Ministry of Natural Resources announces block auctions as notices with maps, not GIS data. OGIM has no blocks, fields or wells for China, only pipelines, LNG terminals and refineries. China blocks, fields and wells are therefore not on the map.
+- **Asia and Pacific.** Official: Australia (NOPTA, Western Australia). Compiled (OGIM): licence blocks for India, Kazakhstan, New Zealand, Bangladesh, Timor-Leste, Turkmenistan, Indonesia (few) and border areas; fields, pipelines and facilities across the region; wells for New Zealand and Papua New Guinea only. Indonesia's ESDM One Map, Malaysia, Thailand, Vietnam and the Philippines publish no open service that was found.
+- **South America and Mexico.** Official: Brazil (ANP) and Colombia (ANH: all 470 contract, reserved and available areas, and the national well register). Compiled (OGIM, which cites each country's official source): Argentina wells (Secretaría de Energía) and transport pipelines, Mexico wells, fields and pipelines (CNH), Peru wells (Perupetro), Bolivia (GeoBolivia), Venezuela, Ecuador and others. Argentina's own open-data portal (datos.energia.gob.ar) and Peru's INGEMMET map services could not be reached from the build environment this round, and no open service was found for Mexico's CNH map, so these stay compiled for now.
+- **United States and Alaska.** Official: federal offshore leases, wells, pipelines and platforms (BOEM/BSEE); Alaska state leases, exploration licences, units and wells (Alaska DNR / AOGCC); federal leases in NPR-A and Cook Inlet (BLM Alaska); interstate and intrastate gas, crude, product and HGL pipelines (EIA). Not covered: onshore wells in the lower 48 (held by each state; OGIM counts about 3.5 million) and federal onshore leases outside Alaska (the BLM national lease service refused automated access).
+- **Canada.** Official: British Columbia titles in force, wells, pipeline permits, facilities and field areas (BC Energy Regulator data); Saskatchewan licensed pipelines; Northwest Territories and Arctic discovery and production rights (GNWT); federally regulated pipeline systems (CER). Not covered yet: Alberta (AER wells and pipelines; OGIM counts about 685,000 Canadian wells, mostly Alberta), Saskatchewan wells, and offshore Newfoundland and Labrador and Nova Scotia licences.
+
+## Compiled data where no official layer exists (OGIM)
+
+Where no regulator publishes an open layer, the map fills in from the **Oil and Gas Infrastructure Mapping database (OGIM) v3.1** (O'Brien, Omara, Himmelberger, Weatherby, Gautam; Environmental Defense Fund / MethaneSAT, 2026; [doi:10.5281/zenodo.24505991](https://doi.org/10.5281/zenodo.24505991); licence CC BY 4.0). OGIM compiles public sources (government data where it exists, otherwise company, academic and other sources). **It is not an official register**: each feature keeps OGIM's source name (`ogim_source`), source type and source date (`SRC_DATE`), links to the source OGIM cites where it gives a web address, and is drawn with dashed outlines or dark-rimmed points. A country or kind with an official layer here is left out of the compiled layers (features shared with an uncovered country are kept). OGIM is a fixed release, so these layers are not refreshed weekly: to re-extract them set `OGIM_GPKG` to a local copy of the 3.8 GB GeoPackage and run `bidrounds layers fetch layers --layer OGIM-...`.
+
+Countries with compiled data on file: AFG, AGO, ARE, ARG, ARM, AUS, AZE, BEN, BGD, BHR, BOL, BRA, BRN, CAF, CHL, CHN, CIV, CMR, COD, COG, COL, CRI, CUB, DOM, DZA, ECU, EGY, ERI, ESH, ESP, ETH, GAB, GHA, GMB, GNQ, GUY, IDN, IND, IRN, IRQ, ISR, JAM, JOR, JPN, KAZ, KEN, KGZ, KHM, KOR, KWT, LBN, LBY, LKA, MAR, MDG, MDV, MEX, MMR, MOZ, MRT, MTQ, MUS, MWI, MYS, NER, NGA, NIC, NZL, OMN, PAK, PAN, PER, PHL, PNG, PRK, PRY, QAT, RUS, SAU, SDN, SEN, SGP, SLV, SOM, SSD, SUR, SYC, SYR, TCD, TGO, THA, TJK, TKM, TLS, TTO, TUN, TUR, TWN, TZA, UGA, UKR, URY, USA, UZB, VEN, VNM, YEM, ZAF, ZMB, ZWE.
+
+| Region | Layer | Kind | Features | Countries (features) |
+|---|---|---|---|---|
+| AFR | Wells, Africa (compiled: OGIM v3.1, not official) (`OGIM-wells-AFR`) | wells | 584 | LBY 437, NGA 54, SDN 42, MOZ 32, ETH 19 |
+| AFR | Pipelines, Africa (compiled: OGIM v3.1, not official) (`OGIM-pipelines-AFR`) | pipelines | 797 | LBY 216, EGY 179, NGA 150, DZA 119, TUN 29, ZAF 16, GAB 15, COG 9, AGO 8, CIV 6, DZA;TUN 4, TZA 4 ... (34 in all) |
+| AFR | Facilities (platforms, plants, LNG, refineries, terminals, compressors), Africa (compiled: OGIM v3.1, not official) (`OGIM-facilities-AFR`) | facilities | 719 | NGA 392, LBY 82, CMR 49, COD 38, DZA 30, EGY 25, SDN 18, ZAF 11, CIV 8, TUN 8, GHA 7, AGO 7 ... (29 in all) |
+| AFR | Oil and gas fields, Africa (compiled: OGIM v3.1, not official) (`OGIM-fields-AFR`) | fields | 2,684 | EGY 779, LBY 743, DZA 522, NGA 392, MOZ 43, COG 39, ZAF 28, CMR 27, SSD 19, UGA 18, CIV 17, GHA 14 ... (22 in all) |
+| ARG | Wells, Argentina (compiled: OGIM v3.1, not official) (`OGIM-wells-ARG`) | wells | 84,480 | ARG 84,480 |
+| ASIA | Licence blocks, Asia, Pacific and Eurasia (compiled: OGIM v3.1, not official) (`OGIM-licences-ASIA`) | licences | 551 | IND 226, KAZ 134, NZL 37, BGD 34, BGD;IND 28, TLS 23, TKM 20, AUS;IDN 9, IDN 7, BGD;MMR 7, AZE;TKM 6, IND;LKA 2 ... (25 in all) |
+| ASIA | Wells, Asia, Pacific and Eurasia (compiled: OGIM v3.1, not official) (`OGIM-wells-ASIA`) | wells | 1,340 | NZL 1,292, PNG 48 |
+| ASIA | Pipelines, Asia, Pacific and Eurasia (compiled: OGIM v3.1, not official) (`OGIM-pipelines-ASIA`) | pipelines | 571 | IDN 68, IND 64, PAK 64, RUS 46, AZE 45, TKM 40, MYS 28, CHN 24, BGD 24, MMR 23, THA 16, KAZ 15 ... (48 in all) |
+| ASIA | Facilities (platforms, plants, LNG, refineries, terminals, compressors), Asia, Pacific and Eurasia (compiled: OGIM v3.1, not official) (`OGIM-facilities-ASIA`) | facilities | 1,126 | AZE 398, CHN 128, AUS 101, JPN 77, THA 75, RUS 55, IND 48, TKM 42, IDN 34, PAK 28, KAZ 25, BGD 21 ... (27 in all) |
+| ASIA | Oil and gas fields, Asia, Pacific and Eurasia (compiled: OGIM v3.1, not official) (`OGIM-fields-ASIA`) | fields | 2,121 | RUS 1,049, AUS 498, TKM 164, THA 94, AZE 85, PAK 73, IND 50, BGD 33, MMR 27, AFG 15, TLS 7, IDN 5 ... (23 in all) |
+| LATAM | Licence blocks, Latin America and Mexico (compiled: OGIM v3.1, not official) (`OGIM-licences-LATAM`) | licences | 89 | BOL 82, BOL;PRY 3, ARG;BOL 2, BOL;PER 1, BOL;BRA;PER 1 |
+| LATAM | Wells, Latin America and Mexico except Argentina and Mexico (compiled: OGIM v3.1, not official) (`OGIM-wells-LATAM`) | wells | 39,659 | VEN 20,697, PER 16,917, BOL 1,994, PRY 51 |
+| LATAM | Pipelines, Latin America and Mexico (compiled: OGIM v3.1, not official) (`OGIM-pipelines-LATAM`) | pipelines | 12,596 | MEX 11,516, ARG 802, VEN 102, BOL 98, MEX;USA 32, ARG;CHL 12, ECU 11, PER 5, CHL 4, COL;VEN 3, ARG;BRA 2, BOL;BRA 2 ... (19 in all). Argentina gathering lines (about 122,000 short segments) are left out for size; they are in OGIM and in the Secretaría de Energía source. |
+| LATAM | Facilities (platforms, plants, LNG, refineries, terminals, compressors), Latin America and Mexico (compiled: OGIM v3.1, not official) (`OGIM-facilities-LATAM`) | facilities | 2,297 | ARG 1,096, MEX 775, BRA 228, VEN 89, BOL 64, PER 7, COL 6, CHL 5, CUB 4, DOM 4, TTO 4, ECU 3 ... (20 in all) |
+| LATAM | Oil and gas fields, Latin America and Mexico (compiled: OGIM v3.1, not official) (`OGIM-fields-LATAM`) | fields | 865 | MEX 852, MEX;USA 13 |
+| MEA | Licence blocks, Middle East (compiled: OGIM v3.1, not official) (`OGIM-licences-MEA`) | licences | 5 | IRN;TKM 5 |
+| MEA | Wells, Middle East (compiled: OGIM v3.1, not official) (`OGIM-wells-MEA`) | wells | 2,724 | SAU 2,033, ARE 691 |
+| MEA | Pipelines, Middle East (compiled: OGIM v3.1, not official) (`OGIM-pipelines-MEA`) | pipelines | 4,014 | SAU 2,487, ARE 860, YEM 166, QAT 165, OMN 96, IRN 86, KWT 83, IRQ 40, OMN;ARE 7, IRN;TKM 6, IRN;IRQ 5, KWT;SAU 2 ... (20 in all) |
+| MEA | Facilities (platforms, plants, LNG, refineries, terminals, compressors), Middle East (compiled: OGIM v3.1, not official) (`OGIM-facilities-MEA`) | facilities | 870 | ARE 424, SAU 134, IRN 110, QAT 98, KWT 39, YEM 24, OMN 20, IRQ 16, JOR 2, SYR 2, BHR 1 |
+| MEA | Oil and gas fields, Middle East (compiled: OGIM v3.1, not official) (`OGIM-fields-MEA`) | fields | 741 | OMN 243, IRN 126, IRQ 113, SAU 89, YEM 63, ARE 48, KWT 13, QAT 10, IRN;IRQ 10, IRN;ARE 4, QAT;ARE 4, IRN;QAT 3 ... (21 in all) |
+| MEX | Wells, Mexico (compiled: OGIM v3.1, not official) (`OGIM-wells-MEX`) | wells | 34,274 | MEX 34,274 |
 
 ## Mediterranean and Adriatic: completeness by country
 
@@ -69,21 +128,21 @@ Checked on 8 Dec 2026. Counts are features on file per country in all layers tog
 | MLT | 20 | 11 | 0 | 0 | 0 | Offshore, from EMODnet. |
 | GRC | 0 | 18 | 0 | 0 | 0 | EMODnet has wells only. Greece's active offshore leases (Ionian Sea, south and west of Crete, Peloponnese) are **not** on the map: HEREMA publishes them as maps, not as an open GIS service. |
 | CYP | 10 | 15 | 0 | 0 | 0 | Offshore licences and wells from EMODnet. |
-| ESP | 11 | 283 | 2 | 5 | 0 | From EMODnet (offshore, Mediterranean and Atlantic together). The national hydrocarbon permits and wells service of the Ministry (MITECO) was not found as an open GIS service. |
+| ESP | 11 | 283 | 4 | 5 | 0 | From EMODnet (offshore, Mediterranean and Atlantic together). The national hydrocarbon permits and wells service of the Ministry (MITECO) was not found as an open GIS service. Compiled OGIM data on file (not official): 2 features. |
 | FRA | 5 | 53 | 0 | 0 | 0 | From EMODnet (offshore, Mediterranean and Atlantic together). |
 | MNE | 0 | 4 | 0 | 0 | 0 | EMODnet has a few wells only; no licence layer. |
 | SVN | 0 | 0 | 0 | 0 | 0 | Not covered: no open layer found. |
 | ALB | 0 | 0 | 0 | 0 | 0 | Not covered: no open layer found. |
 | BIH | 0 | 0 | 0 | 0 | 0 | Not covered: no open layer found. |
-| TUR | 0 | 0 | 0 | 0 | 0 | Not covered: licences are published in the Official Gazette, not as an open GIS layer. |
-| EGY | 0 | 0 | 0 | 0 | 0 | Not covered: block maps are on the Egypt Upstream Gateway, which needs registration. |
-| ISR | 0 | 0 | 0 | 0 | 0 | Not covered here: no open layer configured. |
-| LBN | 0 | 0 | 0 | 0 | 0 | Not covered: no open layer found. |
-| LBY | 0 | 0 | 0 | 1 | 0 | EMODnet has one installation only. |
-| TUN | 0 | 0 | 0 | 0 | 0 | Not covered: no open layer found. |
-| DZA | 0 | 0 | 0 | 0 | 0 | Not covered: no open layer found. |
-| MAR | 0 | 0 | 0 | 0 | 0 | Not covered: no open layer found. |
-| SYR | 0 | 0 | 0 | 0 | 0 | Not covered: no open layer found. |
+| TUR | 0 | 0 | 2 | 0 | 0 | Not covered: licences are published in the Official Gazette, not as an open GIS layer. Compiled OGIM data on file (not official): 2 features. |
+| EGY | 0 | 0 | 182 | 25 | 779 | Not covered: block maps are on the Egypt Upstream Gateway, which needs registration. Compiled OGIM data on file (not official): 986 features. |
+| ISR | 0 | 0 | 1 | 0 | 0 | Not covered here: no open layer configured. Compiled OGIM data on file (not official): 1 features. |
+| LBN | 0 | 0 | 1 | 0 | 0 | Not covered: no open layer found. Compiled OGIM data on file (not official): 1 features. |
+| LBY | 0 | 437 | 221 | 83 | 748 | EMODnet has one installation only. Compiled OGIM data on file (not official): 1,488 features. |
+| TUN | 0 | 0 | 35 | 8 | 7 | Not covered: no open layer found. Compiled OGIM data on file (not official): 50 features. |
+| DZA | 0 | 0 | 126 | 30 | 528 | Not covered: no open layer found. Compiled OGIM data on file (not official): 684 features. |
+| MAR | 0 | 0 | 5 | 6 | 0 | Not covered: no open layer found. Compiled OGIM data on file (not official): 11 features. |
+| SYR | 0 | 0 | 2 | 2 | 1 | Not covered: no open layer found. Compiled OGIM data on file (not official): 5 features. |
 
 ## Boundary consistency between countries
 
@@ -91,6 +150,19 @@ Every outline is drawn exactly as its source publishes it (no simplification). L
 
 | Country | Licence | Layer | Country | Licence | Layer | Overlap km2 |
 |---|---|---|---|---|---|---|
+| AUS | AC/P66 | AUS-titles | AUS;IDN | AC/P66 | OGIM-licences-ASIA | 3457.16 |
+| AUS | NT/RL2 | AUS-titles | IDN;TLS | NT/RL2 | OGIM-licences-ASIA | 1770.87 |
+| AUS | AC/P69 | AUS-titles | AUS;IDN | AC/P69 | OGIM-licences-ASIA | 1421.89 |
+| AUS | AC/P71 | AUS-titles | AUS;IDN | AC/P71 | OGIM-licences-ASIA | 920.53 |
+| AUS | NT/L1 | AUS-titles | AUS;IDN | NT/L1 | OGIM-licences-ASIA | 842.58 |
+| AUS | NT/RL8 | AUS-titles | AUS;IDN | NT/RL8 | OGIM-licences-ASIA | 841.53 |
+| AUS | G-13-AP | AUS-titles | AUS;IDN | AC/P69 | OGIM-licences-ASIA | 668.86 |
+| AUS | AC/RL7 | AUS-titles | AUS;IDN | AC/RL7 | OGIM-licences-ASIA | 418.28 |
+| AUS | AC/P61 | AUS-titles | AUS;IDN | AC/P61 | OGIM-licences-ASIA | 334.86 |
+| AUS | G-13-AP | AUS-titles | AUS;IDN | AC/P66 | OGIM-licences-ASIA | 149.62 |
+| AUS | AC/L5 | AUS-titles | IDN | AC/L5 | OGIM-licences-ASIA | 126.98 |
+| AUS | NT/RL4 | AUS-titles | IDN;TLS | NT/RL4 | OGIM-licences-ASIA | 48.29 |
+| AUS | WA-18-L | AUS-titles | IDN | WA-18-L | OGIM-licences-ASIA | 9.0 |
 | ITA | A.C 16.AG | EUR-licences | HRV | Izabela | HRV-licences-exploitation | 6.75 |
 | DEU | NE3-0005-01 | EUR-licences | NLD | M03b & N01a | NLD-licences | 1.71 |
 | DEU | NE3-0005-01 | EUR-licences | NLD | N04, N05 & N08 | NLD-licences | 1.4 |

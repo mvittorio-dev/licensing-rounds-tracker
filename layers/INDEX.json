@@ -23,6 +23,7 @@
   "source": "Western Australia DMIRS via SLIP public services",
   "source_layer": "https://public-services.slip.wa.gov.au/public/rest/services/SLIP_Public_Services/Industry_and_Mining/MapServer/9",
   "licence": "",
+  "official": true,
   "without_geometry": 0,
   "retrieved": "2026-12-08"
  },
@@ -53,6 +54,7 @@
   "source": "Western Australia DMIRS via SLIP public services",
   "source_layer": "https://public-services.slip.wa.gov.au/public/rest/services/SLIP_Public_Services/Industry_and_Mining/MapServer/13",
   "licence": "",
+  "official": true,
   "without_geometry": 0,
   "retrieved": "2026-12-08"
  },
@@ -77,6 +79,7 @@
   "source": "NOPTA (Australia) ArcGIS REST services",
   "source_layer": "https://gis.spatial.nopta.gov.au/gis/rest/services/Public/Petroleum_Pipelines/MapServer/0",
   "licence": "",
+  "official": true,
   "without_geometry": 0,
   "retrieved": "2026-12-08"
  },
@@ -102,6 +105,7 @@
   "source": "NOPTA (Australia) ArcGIS REST services",
   "source_layer": "https://gis.spatial.nopta.gov.au/gis/rest/services/Public/Titles_and_Permits/MapServer/0",
   "licence": "",
+  "official": true,
   "without_geometry": 0,
   "retrieved": "2026-12-08"
  },
@@ -126,6 +130,7 @@
   "source": "NOPTA (Australia) ArcGIS REST services",
   "source_layer": "https://gis.spatial.nopta.gov.au/gis/rest/services/Public/Wells/MapServer/0",
   "licence": "",
+  "official": true,
   "without_geometry": 0,
   "retrieved": "2026-12-08"
  },
@@ -153,6 +158,7 @@
   "source": "ANP (Brazil) GISHub WFS",
   "source_layer": "https://gishub.anp.gov.br/geoserver/BD_ANP/ows",
   "licence": "",
+  "official": true,
   "without_geometry": 0,
   "retrieved": "2026-12-08"
  },
@@ -177,6 +183,7 @@
   "source": "ANP (Brazil) GISHub WFS",
   "source_layer": "https://gishub.anp.gov.br/geoserver/BD_ANP/ows",
   "licence": "",
+  "official": true,
   "without_geometry": 0,
   "retrieved": "2026-12-08"
  },
@@ -201,6 +208,7 @@
   "source": "ANP (Brazil) GISHub WFS",
   "source_layer": "https://gishub.anp.gov.br/geoserver/BD_ANP/ows",
   "licence": "",
+  "official": true,
   "without_geometry": 0,
   "retrieved": "2026-12-08"
  },
@@ -231,6 +239,7 @@
   "source": "ANP (Brazil) GISHub WFS",
   "source_layer": "https://gishub.anp.gov.br/geoserver/BD_ANP/ows",
   "licence": "",
+  "official": true,
   "without_geometry": 0,
   "retrieved": "2026-12-08"
  },
@@ -263,6 +272,7 @@
   "source": "EMODnet Human Activities (EU marine data service; compiled from national authorities)",
   "source_layer": "https://ows.emodnet-humanactivities.eu/wfs",
   "licence": "",
+  "official": true,
   "without_geometry": 0,
   "retrieved": "2026-12-08"
  },
@@ -300,6 +310,7 @@
   "source": "EMODnet Human Activities (EU marine data service; compiled from national authorities)",
   "source_layer": "https://ows.emodnet-humanactivities.eu/wfs",
   "licence": "",
+  "official": true,
   "without_geometry": 0,
   "retrieved": "2026-12-08"
  },
@@ -337,6 +348,7 @@
   "source": "EMODnet Human Activities (EU marine data service; compiled from national authorities)",
   "source_layer": "https://ows.emodnet-humanactivities.eu/wfs",
   "licence": "",
+  "official": true,
   "without_geometry": 0,
   "retrieved": "2026-12-08"
  },
@@ -377,6 +389,7 @@
   "source": "EMODnet Human Activities (EU marine data service; compiled from national authorities)",
   "source_layer": "https://ows.emodnet-humanactivities.eu/wfs",
   "licence": "",
+  "official": true,
   "without_geometry": 0,
   "retrieved": "2026-12-08"
  },
@@ -402,6 +415,7 @@
   "source": "North Sea Transition Authority (NSTA) open data, ArcGIS Online",
   "source_layer": "https://services-eu1.arcgis.com/OZMfUznmLTnWccBc/arcgis/rest/services/UKCS%20offshore%20infrastructure%20surface%20points%20WGS84/FeatureServer/1",
   "licence": "",
+  "official": true,
   "without_geometry": 0,
   "retrieved": "2026-12-08"
  },
@@ -428,6 +442,7 @@
   "source": "North Sea Transition Authority (NSTA) open data, ArcGIS Online",
   "source_layer": "https://services-eu1.arcgis.com/OZMfUznmLTnWccBc/arcgis/rest/services/Offshore_hydrocarbon_fields_(WGS84)/FeatureServer/0",
   "licence": "",
+  "official": true,
   "without_geometry": 0,
   "retrieved": "2026-12-08"
  },
@@ -452,6 +467,7 @@
   "source": "North Sea Transition Authority (NSTA) open data, ArcGIS Online",
   "source_layer": "https://services-eu1.arcgis.com/OZMfUznmLTnWccBc/arcgis/rest/services/UKCS%20offshore%20petroleum%20licences%20WGS84/FeatureServer/0",
   "licence": "",
+  "official": true,
   "without_geometry": 0,
   "retrieved": "2026-12-08"
  },
@@ -476,6 +492,7 @@
   "source": "North Sea Transition Authority (NSTA) open data, ArcGIS Online",
   "source_layer": "https://services-eu1.arcgis.com/OZMfUznmLTnWccBc/arcgis/rest/services/England%20onshore%20petroleum%20licences%20WGS84/FeatureServer/0",
   "licence": "",
+  "official": true,
   "without_geometry": 0,
   "retrieved": "2026-12-08"
  },
@@ -500,6 +517,7 @@
   "source": "North Sea Transition Authority (NSTA) open data, ArcGIS Online",
   "source_layer": "https://services-eu1.arcgis.com/OZMfUznmLTnWccBc/arcgis/rest/services/UKCS_offshore_infrastructure_pipeline_linear_removed_(WGS84)/FeatureServer/1",
   "licence": "",
+  "official": true,
   "without_geometry": 0,
   "retrieved": "2026-12-08"
  },
@@ -526,6 +544,7 @@
   "source": "North Sea Transition Authority (NSTA) open data, ArcGIS Online",
   "source_layer": "https://services-eu1.arcgis.com/OZMfUznmLTnWccBc/arcgis/rest/services/UKCS_offshore_infrastructure_pipeline_linear_(WGS84)/FeatureServer/1",
   "licence": "",
+  "official": true,
   "without_geometry": 0,
   "retrieved": "2026-12-08"
  },
@@ -553,6 +572,7 @@
   "source": "North Sea Transition Authority (NSTA) open data, ArcGIS Online",
   "source_layer": "https://services-eu1.arcgis.com/OZMfUznmLTnWccBc/arcgis/rest/services/UKCS_offshore_wellbore_top_holes_(WGS84)/FeatureServer/0",
   "licence": "",
+  "official": true,
   "without_geometry": 0,
   "retrieved": "2026-12-08"
  },
@@ -579,6 +599,7 @@
   "source": "North Sea Transition Authority (NSTA) open data, ArcGIS Online",
   "source_layer": "https://services-eu1.arcgis.com/OZMfUznmLTnWccBc/arcgis/rest/services/UKCS%20onshore%20petroleum%20wells%20top%20holes%20WGS84/FeatureServer/0",
   "licence": "",
+  "official": true,
   "without_geometry": 0,
   "retrieved": "2026-12-08"
  },
@@ -603,6 +624,7 @@
   "source": "Croatian Hydrocarbon Agency (AZU / Agencija za ugljikovodike) official ArcGIS services, gis.azu.hr",
   "source_layer": "https://gis.azu.hr/server/rest/services/Ugljikovodici/MapServer/3",
   "licence": "",
+  "official": true,
   "without_geometry": 0,
   "retrieved": "2026-12-08"
  },
@@ -627,6 +649,7 @@
   "source": "Croatian Hydrocarbon Agency (AZU / Agencija za ugljikovodike) official ArcGIS services, gis.azu.hr",
   "source_layer": "https://gis.azu.hr/server/rest/services/Ugljikovodici/MapServer/5",
   "licence": "",
+  "official": true,
   "without_geometry": 0,
   "retrieved": "2026-12-08"
  },
@@ -651,6 +674,7 @@
   "source": "Croatian Hydrocarbon Agency (AZU / Agencija za ugljikovodike) official ArcGIS services, gis.azu.hr",
   "source_layer": "https://gis.azu.hr/server/rest/services/EPU/MapServer/0",
   "licence": "",
+  "official": true,
   "without_geometry": 0,
   "retrieved": "2026-12-08"
  },
@@ -675,6 +699,7 @@
   "source": "Croatian Hydrocarbon Agency (AZU / Agencija za ugljikovodike) official ArcGIS services, gis.azu.hr",
   "source_layer": "https://gis.azu.hr/server/rest/services/IPU/MapServer/0",
   "licence": "",
+  "official": true,
   "without_geometry": 0,
   "retrieved": "2026-12-08"
  },
@@ -699,6 +724,7 @@
   "source": "Croatian Hydrocarbon Agency (AZU / Agencija za ugljikovodike) official ArcGIS services, gis.azu.hr",
   "source_layer": "https://gis.azu.hr/server/rest/services/Ugljikovodici/MapServer/7",
   "licence": "",
+  "official": true,
   "without_geometry": 0,
   "retrieved": "2026-12-08"
  },
@@ -723,6 +749,7 @@
   "source": "Croatian Hydrocarbon Agency (AZU / Agencija za ugljikovodike) official ArcGIS services, gis.azu.hr",
   "source_layer": "https://gis.azu.hr/server/rest/services/Ugljikovodici/MapServer/8",
   "licence": "",
+  "official": true,
   "without_geometry": 0,
   "retrieved": "2026-12-08"
  },
@@ -751,6 +778,7 @@
   "source": "Croatian Hydrocarbon Agency (AZU / Agencija za ugljikovodike) official ArcGIS services, gis.azu.hr",
   "source_layer": "https://gis.azu.hr/server/rest/services/Busotine_Methane/MapServer/1",
   "licence": "",
+  "official": true,
   "without_geometry": 13,
   "retrieved": "2026-12-08"
  },
@@ -777,6 +805,7 @@
   "source": "NLOG (Geological Survey of the Netherlands, TNO) WFS",
   "source_layer": "https://www.gdngeoservices.nl/geoserver/nlog/ows",
   "licence": "",
+  "official": true,
   "without_geometry": 0,
   "retrieved": "2026-12-08"
  },
@@ -801,6 +830,7 @@
   "source": "NLOG (Geological Survey of the Netherlands, TNO) WFS",
   "source_layer": "https://www.gdngeoservices.nl/geoserver/nlog/ows",
   "licence": "",
+  "official": true,
   "without_geometry": 0,
   "retrieved": "2026-12-08"
  },
@@ -826,6 +856,7 @@
   "source": "NLOG (Geological Survey of the Netherlands, TNO) WFS",
   "source_layer": "https://www.gdngeoservices.nl/geoserver/nlog/ows",
   "licence": "",
+  "official": true,
   "without_geometry": 0,
   "retrieved": "2026-12-08"
  },
@@ -855,6 +886,7 @@
   "source": "NLOG (Geological Survey of the Netherlands, TNO) WFS",
   "source_layer": "https://www.gdngeoservices.nl/geoserver/nlog/ows",
   "licence": "",
+  "official": true,
   "without_geometry": 0,
   "retrieved": "2026-12-08"
  },
@@ -882,6 +914,7 @@
   "source": "Sodir (Norwegian Offshore Directorate) FactMaps",
   "source_layer": "https://factmaps.sodir.no/api/rest/services/Factmaps/FactMapsWGS84/MapServer/307",
   "licence": "",
+  "official": true,
   "without_geometry": 343,
   "retrieved": "2026-12-08"
  },
@@ -908,6 +941,7 @@
   "source": "Sodir (Norwegian Offshore Directorate) FactMaps",
   "source_layer": "https://factmaps.sodir.no/api/rest/services/Factmaps/FactMapsWGS84/MapServer/502",
   "licence": "",
+  "official": true,
   "without_geometry": 1,
   "retrieved": "2026-12-08"
  },
@@ -932,6 +966,7 @@
   "source": "Sodir (Norwegian Offshore Directorate) FactMaps",
   "source_layer": "https://factmaps.sodir.no/api/rest/services/Factmaps/FactMapsWGS84/MapServer/616",
   "licence": "",
+  "official": true,
   "without_geometry": 0,
   "retrieved": "2026-12-08"
  },
@@ -957,6 +992,7 @@
   "source": "Sodir (Norwegian Offshore Directorate) FactMaps",
   "source_layer": "https://factmaps.sodir.no/api/rest/services/Factmaps/FactMapsWGS84/MapServer/311",
   "licence": "",
+  "official": true,
   "without_geometry": 6,
   "retrieved": "2026-12-08"
  },
@@ -987,7 +1023,866 @@
   "source": "Sodir (Norwegian Offshore Directorate) FactMaps",
   "source_layer": "https://factmaps.sodir.no/api/rest/services/Factmaps/FactMapsWGS84/MapServer/201",
   "licence": "",
+  "official": true,
   "without_geometry": 64,
+  "retrieved": "2026-12-08"
+ },
+ "OGIM-facilities-AFR": {
+  "country": "AFR",
+  "kind": "facilities",
+  "countries": {
+   "NGA": 392,
+   "LBY": 82,
+   "CMR": 49,
+   "COD": 38,
+   "DZA": 30,
+   "EGY": 25,
+   "SDN": 18,
+   "ZAF": 11,
+   "CIV": 8,
+   "TUN": 8,
+   "GHA": 7,
+   "AGO": 7,
+   "MAR": 6,
+   "MOZ": 6,
+   "MRT": 5,
+   "COG": 4,
+   "KEN": 3,
+   "TZA": 3,
+   "ERI": 2,
+   "ESH": 2,
+   "GAB": 2,
+   "SOM": 2,
+   "GNQ": 2,
+   "SEN": 2,
+   "GMB": 1,
+   "MUS": 1,
+   "MDG": 1,
+   "TGO": 1,
+   "SYC": 1
+  },
+  "title": "Facilities (platforms, plants, LNG, refineries, terminals, compressors), Africa (compiled: OGIM v3.1, not official)",
+  "n": 719,
+  "file": "OGIM-facilities-AFR.geojson.gz",
+  "status_groups": {
+   "status not given": 640,
+   "in service": 62,
+   "planned / installation": 8,
+   "removed / abandoned": 7,
+   "other (see source status)": 2
+  },
+  "bbox": [
+   -17.7458,
+   -35.2129,
+   57.4905,
+   37.2596
+  ],
+  "source": "OGIM v3.1 (O'Brien, Omara et al., EDF / MethaneSAT, 2026, doi:10.5281/zenodo.24505991), compiled from public sources; not an official regulator layer",
+  "source_layer": "https://zenodo.org/api/records/24505991/files/OGIM_v3.1.gpkg/content",
+  "licence": "CC BY 4.0",
+  "official": false,
+  "without_geometry": 0,
+  "retrieved": "2026-12-08"
+ },
+ "OGIM-facilities-ASIA": {
+  "country": "ASIA",
+  "kind": "facilities",
+  "countries": {
+   "AZE": 398,
+   "CHN": 128,
+   "AUS": 101,
+   "JPN": 77,
+   "THA": 75,
+   "RUS": 55,
+   "IND": 48,
+   "TKM": 42,
+   "IDN": 34,
+   "PAK": 28,
+   "KAZ": 25,
+   "BGD": 21,
+   "MYS": 20,
+   "KOR": 17,
+   "TWN": 10,
+   "MMR": 9,
+   "PHL": 7,
+   "BRN": 6,
+   "SGP": 6,
+   "AFG": 5,
+   "PNG": 3,
+   "UZB": 3,
+   "VNM": 3,
+   "PRK": 2,
+   "KGZ": 1,
+   "NZL": 1,
+   "LKA": 1
+  },
+  "title": "Facilities (platforms, plants, LNG, refineries, terminals, compressors), Asia, Pacific and Eurasia (compiled: OGIM v3.1, not official)",
+  "n": 1126,
+  "file": "OGIM-facilities-ASIA.geojson.gz",
+  "status_groups": {
+   "status not given": 868,
+   "in service": 191,
+   "planned / installation": 56,
+   "removed / abandoned": 11
+  },
+  "bbox": [
+   20.322,
+   -39.8369,
+   174.4936,
+   71.2733
+  ],
+  "source": "OGIM v3.1 (O'Brien, Omara et al., EDF / MethaneSAT, 2026, doi:10.5281/zenodo.24505991), compiled from public sources; not an official regulator layer",
+  "source_layer": "https://zenodo.org/api/records/24505991/files/OGIM_v3.1.gpkg/content",
+  "licence": "CC BY 4.0",
+  "official": false,
+  "without_geometry": 0,
+  "retrieved": "2026-12-08"
+ },
+ "OGIM-facilities-LATAM": {
+  "country": "LATAM",
+  "kind": "facilities",
+  "countries": {
+   "ARG": 1096,
+   "MEX": 775,
+   "BRA": 228,
+   "VEN": 89,
+   "BOL": 64,
+   "PER": 7,
+   "COL": 6,
+   "CHL": 5,
+   "CUB": 4,
+   "DOM": 4,
+   "TTO": 4,
+   "ECU": 3,
+   "JAM": 3,
+   "SLV": 2,
+   "NIC": 2,
+   "CRI": 1,
+   "MTQ": 1,
+   "PRY": 1,
+   "SUR": 1,
+   "PAN": 1
+  },
+  "title": "Facilities (platforms, plants, LNG, refineries, terminals, compressors), Latin America and Mexico (compiled: OGIM v3.1, not official)",
+  "n": 2297,
+  "file": "OGIM-facilities-LATAM.geojson.gz",
+  "status_groups": {
+   "status not given": 1891,
+   "in service": 379,
+   "removed / abandoned": 19,
+   "planned / installation": 6,
+   "other (see source status)": 2
+  },
+  "bbox": [
+   -117.07,
+   -54.8038,
+   -34.8391,
+   32.5806
+  ],
+  "source": "OGIM v3.1 (O'Brien, Omara et al., EDF / MethaneSAT, 2026, doi:10.5281/zenodo.24505991), compiled from public sources; not an official regulator layer",
+  "source_layer": "https://zenodo.org/api/records/24505991/files/OGIM_v3.1.gpkg/content",
+  "licence": "CC BY 4.0",
+  "official": false,
+  "without_geometry": 0,
+  "retrieved": "2026-12-08"
+ },
+ "OGIM-facilities-MEA": {
+  "country": "MEA",
+  "kind": "facilities",
+  "countries": {
+   "ARE": 424,
+   "SAU": 134,
+   "IRN": 110,
+   "QAT": 98,
+   "KWT": 39,
+   "YEM": 24,
+   "OMN": 20,
+   "IRQ": 16,
+   "JOR": 2,
+   "SYR": 2,
+   "BHR": 1
+  },
+  "title": "Facilities (platforms, plants, LNG, refineries, terminals, compressors), Middle East (compiled: OGIM v3.1, not official)",
+  "n": 870,
+  "file": "OGIM-facilities-MEA.geojson.gz",
+  "status_groups": {
+   "status not given": 830,
+   "in service": 31,
+   "planned / installation": 9
+  },
+  "bbox": [
+   34.9636,
+   12.7507,
+   59.4075,
+   38.0592
+  ],
+  "source": "OGIM v3.1 (O'Brien, Omara et al., EDF / MethaneSAT, 2026, doi:10.5281/zenodo.24505991), compiled from public sources; not an official regulator layer",
+  "source_layer": "https://zenodo.org/api/records/24505991/files/OGIM_v3.1.gpkg/content",
+  "licence": "CC BY 4.0",
+  "official": false,
+  "without_geometry": 0,
+  "retrieved": "2026-12-08"
+ },
+ "OGIM-fields-AFR": {
+  "country": "AFR",
+  "kind": "fields",
+  "countries": {
+   "EGY": 779,
+   "LBY": 743,
+   "DZA": 522,
+   "NGA": 392,
+   "MOZ": 43,
+   "COG": 39,
+   "ZAF": 28,
+   "CMR": 27,
+   "SSD": 19,
+   "UGA": 18,
+   "CIV": 17,
+   "GHA": 14,
+   "SDN": 10,
+   "AGO": 9,
+   "AGO;COG": 7,
+   "TUN": 4,
+   "CMR;NGA": 4,
+   "DZA;LBY": 4,
+   "DZA;TUN": 2,
+   "TZA": 1,
+   "LBY;TUN": 1,
+   "SSD;SDN": 1
+  },
+  "title": "Oil and gas fields, Africa (compiled: OGIM v3.1, not official)",
+  "n": 2684,
+  "file": "OGIM-fields-AFR.geojson.gz",
+  "status_groups": {
+   "status not given": 2684
+  },
+  "bbox": [
+   -4.8223,
+   -35.431,
+   41.2104,
+   36.4439
+  ],
+  "source": "OGIM v3.1 (O'Brien, Omara et al., EDF / MethaneSAT, 2026, doi:10.5281/zenodo.24505991), compiled from public sources; not an official regulator layer",
+  "source_layer": "https://zenodo.org/api/records/24505991/files/OGIM_v3.1.gpkg/content",
+  "licence": "CC BY 4.0",
+  "official": false,
+  "without_geometry": 0,
+  "retrieved": "2026-12-08"
+ },
+ "OGIM-fields-ASIA": {
+  "country": "ASIA",
+  "kind": "fields",
+  "countries": {
+   "RUS": 1049,
+   "AUS": 498,
+   "TKM": 164,
+   "THA": 94,
+   "AZE": 85,
+   "PAK": 73,
+   "IND": 50,
+   "BGD": 33,
+   "MMR": 27,
+   "AFG": 15,
+   "TLS": 7,
+   "IDN": 5,
+   "KHM;THA": 4,
+   "TKM;UZB": 3,
+   "KAZ;RUS": 3,
+   "KAZ": 3,
+   "IDN;TLS": 2,
+   "THA;VNM": 1,
+   "AFG;TKM": 1,
+   "AZE;TKM": 1,
+   "BGD;IND": 1,
+   "RUS;UKR": 1,
+   "KAZ;TKM": 1
+  },
+  "title": "Oil and gas fields, Asia, Pacific and Eurasia (compiled: OGIM v3.1, not official)",
+  "n": 2121,
+  "file": "OGIM-fields-ASIA.geojson.gz",
+  "status_groups": {
+   "status not given": 2121
+  },
+  "bbox": [
+   36.453,
+   -40.365,
+   176.8747,
+   74.9927
+  ],
+  "source": "OGIM v3.1 (O'Brien, Omara et al., EDF / MethaneSAT, 2026, doi:10.5281/zenodo.24505991), compiled from public sources; not an official regulator layer",
+  "source_layer": "https://zenodo.org/api/records/24505991/files/OGIM_v3.1.gpkg/content",
+  "licence": "CC BY 4.0",
+  "official": false,
+  "without_geometry": 0,
+  "retrieved": "2026-12-08"
+ },
+ "OGIM-fields-LATAM": {
+  "country": "LATAM",
+  "kind": "fields",
+  "countries": {
+   "MEX": 852,
+   "MEX;USA": 13
+  },
+  "title": "Oil and gas fields, Latin America and Mexico (compiled: OGIM v3.1, not official)",
+  "n": 865,
+  "file": "OGIM-fields-LATAM.geojson.gz",
+  "status_groups": {
+   "status not given": 865
+  },
+  "bbox": [
+   -101.8874,
+   16.3488,
+   -90.5444,
+   28.9805
+  ],
+  "source": "OGIM v3.1 (O'Brien, Omara et al., EDF / MethaneSAT, 2026, doi:10.5281/zenodo.24505991), compiled from public sources; not an official regulator layer",
+  "source_layer": "https://zenodo.org/api/records/24505991/files/OGIM_v3.1.gpkg/content",
+  "licence": "CC BY 4.0",
+  "official": false,
+  "without_geometry": 0,
+  "retrieved": "2026-12-08"
+ },
+ "OGIM-fields-MEA": {
+  "country": "MEA",
+  "kind": "fields",
+  "countries": {
+   "OMN": 243,
+   "IRN": 126,
+   "IRQ": 113,
+   "SAU": 89,
+   "YEM": 63,
+   "ARE": 48,
+   "KWT": 13,
+   "QAT": 10,
+   "IRN;IRQ": 10,
+   "IRN;ARE": 4,
+   "QAT;ARE": 4,
+   "IRN;QAT": 3,
+   "OMN;ARE": 3,
+   "IRQ;KWT": 2,
+   "SAU;ARE": 2,
+   "IRN;SAU": 2,
+   "IRN;OMN": 2,
+   "KWT;SAU": 1,
+   "IRN;KWT": 1,
+   "IRQ;SYR": 1,
+   "IRN;TKM": 1
+  },
+  "title": "Oil and gas fields, Middle East (compiled: OGIM v3.1, not official)",
+  "n": 741,
+  "file": "OGIM-fields-MEA.geojson.gz",
+  "status_groups": {
+   "status not given": 741
+  },
+  "bbox": [
+   42.0567,
+   14.9156,
+   62.0014,
+   37.1953
+  ],
+  "source": "OGIM v3.1 (O'Brien, Omara et al., EDF / MethaneSAT, 2026, doi:10.5281/zenodo.24505991), compiled from public sources; not an official regulator layer",
+  "source_layer": "https://zenodo.org/api/records/24505991/files/OGIM_v3.1.gpkg/content",
+  "licence": "CC BY 4.0",
+  "official": false,
+  "without_geometry": 0,
+  "retrieved": "2026-12-08"
+ },
+ "OGIM-licences-ASIA": {
+  "country": "ASIA",
+  "kind": "licences",
+  "countries": {
+   "IND": 226,
+   "KAZ": 134,
+   "NZL": 37,
+   "BGD": 34,
+   "BGD;IND": 28,
+   "TLS": 23,
+   "TKM": 20,
+   "AUS;IDN": 9,
+   "IDN": 7,
+   "BGD;MMR": 7,
+   "AZE;TKM": 6,
+   "IND;LKA": 2,
+   "KAZ;RUS": 2,
+   "IND;MMR": 2,
+   "AZE;KAZ": 2,
+   "IDN;TLS": 2,
+   "KAZ;TKM": 2,
+   "KAZ;UZB": 1,
+   "AZE;KAZ;TKM": 1,
+   "TKM;UZB": 1,
+   "IND;PAK": 1,
+   "IND;MDV;LKA": 1,
+   "AZE;IRN;TKM": 1,
+   "BGD;IND;MMR": 1,
+   "AUS;TLS": 1
+  },
+  "title": "Licence blocks, Asia, Pacific and Eurasia (compiled: OGIM v3.1, not official)",
+  "n": 551,
+  "file": "OGIM-licences-ASIA.geojson.gz",
+  "status_groups": {
+   "status not given": 551
+  },
+  "bbox": [
+   48.5353,
+   -42.5241,
+   174.5,
+   50.1835
+  ],
+  "source": "OGIM v3.1 (O'Brien, Omara et al., EDF / MethaneSAT, 2026, doi:10.5281/zenodo.24505991), compiled from public sources; not an official regulator layer",
+  "source_layer": "https://zenodo.org/api/records/24505991/files/OGIM_v3.1.gpkg/content",
+  "licence": "CC BY 4.0",
+  "official": false,
+  "without_geometry": 0,
+  "retrieved": "2026-12-08"
+ },
+ "OGIM-licences-LATAM": {
+  "country": "LATAM",
+  "kind": "licences",
+  "countries": {
+   "BOL": 82,
+   "BOL;PRY": 3,
+   "ARG;BOL": 2,
+   "BOL;PER": 1,
+   "BOL;BRA;PER": 1
+  },
+  "title": "Licence blocks, Latin America and Mexico (compiled: OGIM v3.1, not official)",
+  "n": 89,
+  "file": "OGIM-licences-LATAM.geojson.gz",
+  "status_groups": {
+   "status not given": 89
+  },
+  "bbox": [
+   -69.528,
+   -22.6945,
+   -57.9016,
+   -10.7201
+  ],
+  "source": "OGIM v3.1 (O'Brien, Omara et al., EDF / MethaneSAT, 2026, doi:10.5281/zenodo.24505991), compiled from public sources; not an official regulator layer",
+  "source_layer": "https://zenodo.org/api/records/24505991/files/OGIM_v3.1.gpkg/content",
+  "licence": "CC BY 4.0",
+  "official": false,
+  "without_geometry": 0,
+  "retrieved": "2026-12-08"
+ },
+ "OGIM-licences-MEA": {
+  "country": "MEA",
+  "kind": "licences",
+  "countries": {
+   "IRN;TKM": 5
+  },
+  "title": "Licence blocks, Middle East (compiled: OGIM v3.1, not official)",
+  "n": 5,
+  "file": "OGIM-licences-MEA.geojson.gz",
+  "status_groups": {
+   "status not given": 5
+  },
+  "bbox": [
+   51.4027,
+   37.6215,
+   53.5129,
+   39.0905
+  ],
+  "source": "OGIM v3.1 (O'Brien, Omara et al., EDF / MethaneSAT, 2026, doi:10.5281/zenodo.24505991), compiled from public sources; not an official regulator layer",
+  "source_layer": "https://zenodo.org/api/records/24505991/files/OGIM_v3.1.gpkg/content",
+  "licence": "CC BY 4.0",
+  "official": false,
+  "without_geometry": 0,
+  "retrieved": "2026-12-08"
+ },
+ "OGIM-pipelines-AFR": {
+  "country": "AFR",
+  "kind": "pipelines",
+  "countries": {
+   "LBY": 216,
+   "EGY": 179,
+   "NGA": 150,
+   "DZA": 119,
+   "TUN": 29,
+   "ZAF": 16,
+   "GAB": 15,
+   "COG": 9,
+   "AGO": 8,
+   "CIV": 6,
+   "DZA;TUN": 4,
+   "TZA": 4,
+   "GHA": 4,
+   "MAR": 4,
+   "SDN": 4,
+   "KEN": 4,
+   "TCD": 3,
+   "LBY;TUN": 2,
+   "EGY;LBY": 2,
+   "CMR": 2,
+   "SEN": 2,
+   "MOZ;ZWE": 2,
+   "SSD;SDN": 2,
+   "BEN;GHA;NGA;TGO": 1,
+   "EGY;ISR;JOR": 1,
+   "MOZ": 1,
+   "MOZ;ZAF": 1,
+   "DZA;LBY": 1,
+   "DZA;MAR;ESP": 1,
+   "DZA;ESP": 1,
+   "CMR;CAF;TCD": 1,
+   "MWI;TZA;ZMB": 1,
+   "NER": 1,
+   "SSD": 1
+  },
+  "title": "Pipelines, Africa (compiled: OGIM v3.1, not official)",
+  "n": 797,
+  "file": "OGIM-pipelines-AFR.geojson.gz",
+  "status_groups": {
+   "status not given": 576,
+   "in service": 195,
+   "other (see source status)": 18,
+   "planned / under construction": 8
+  },
+  "bbox": [
+   -17.3299,
+   -34.2182,
+   40.2959,
+   37.8876
+  ],
+  "source": "OGIM v3.1 (O'Brien, Omara et al., EDF / MethaneSAT, 2026, doi:10.5281/zenodo.24505991), compiled from public sources; not an official regulator layer",
+  "source_layer": "https://zenodo.org/api/records/24505991/files/OGIM_v3.1.gpkg/content",
+  "licence": "CC BY 4.0",
+  "official": false,
+  "without_geometry": 0,
+  "retrieved": "2026-12-08"
+ },
+ "OGIM-pipelines-ASIA": {
+  "country": "ASIA",
+  "kind": "pipelines",
+  "countries": {
+   "IDN": 68,
+   "IND": 64,
+   "PAK": 64,
+   "RUS": 46,
+   "AZE": 45,
+   "TKM": 40,
+   "MYS": 28,
+   "CHN": 24,
+   "BGD": 24,
+   "MMR": 23,
+   "THA": 16,
+   "KAZ": 15,
+   "TKM;UZB": 14,
+   "RUS;UKR": 12,
+   "KAZ;RUS": 9,
+   "NZL": 6,
+   "VNM": 6,
+   "AFG": 5,
+   "ARM;AZE": 5,
+   "IDN;SGP": 4,
+   "MYS;THA": 4,
+   "MMR;THA": 4,
+   "KOR": 4,
+   "KAZ;RUS;UZB": 3,
+   "TJK;UZB": 3,
+   "AFG;TKM;UZB": 2,
+   "AZE;KAZ;RUS": 2,
+   "BGD;IND": 2,
+   "BRN": 2,
+   "BRN;MYS": 2,
+   "IDN;MYS;SGP": 2,
+   "KAZ;KGZ;UZB": 2,
+   "KAZ;RUS;TKM;UZB": 2,
+   "UZB": 2,
+   "AZE;IRN": 2,
+   "KAZ;TKM;UZB": 2,
+   "AZE;RUS": 2,
+   "IRN;KAZ;TKM": 1,
+   "JPN": 1,
+   "KGZ;TJK;UZB": 1,
+   "PNG": 1,
+   "TWN": 1,
+   "AUS;TLS": 1,
+   "AZE;TKM": 1,
+   "CHN;KAZ;TKM;UZB": 1,
+   "CHN;MMR": 1,
+   "CHN;KAZ": 1,
+   "KAZ;TKM": 1
+  },
+  "title": "Pipelines, Asia, Pacific and Eurasia (compiled: OGIM v3.1, not official)",
+  "n": 571,
+  "file": "OGIM-pipelines-ASIA.geojson.gz",
+  "status_groups": {
+   "status not given": 571
+  },
+  "bbox": [
+   22.9608,
+   -41.3274,
+   177.529,
+   69.7994
+  ],
+  "source": "OGIM v3.1 (O'Brien, Omara et al., EDF / MethaneSAT, 2026, doi:10.5281/zenodo.24505991), compiled from public sources; not an official regulator layer",
+  "source_layer": "https://zenodo.org/api/records/24505991/files/OGIM_v3.1.gpkg/content",
+  "licence": "CC BY 4.0",
+  "official": false,
+  "without_geometry": 0,
+  "retrieved": "2026-12-08"
+ },
+ "OGIM-pipelines-LATAM": {
+  "country": "LATAM",
+  "kind": "pipelines",
+  "countries": {
+   "MEX": 11516,
+   "ARG": 802,
+   "VEN": 102,
+   "BOL": 98,
+   "MEX;USA": 32,
+   "ARG;CHL": 12,
+   "ECU": 11,
+   "PER": 5,
+   "CHL": 4,
+   "COL;VEN": 3,
+   "ARG;BRA": 2,
+   "BOL;BRA": 2,
+   "ARG;BOL;CHL": 1,
+   "COL;ECU": 1,
+   "ECU;PER": 1,
+   "COL": 1,
+   "GUY;SUR;VEN": 1,
+   "BOL;CHL": 1,
+   "ARG;URY": 1
+  },
+  "title": "Pipelines, Latin America and Mexico (compiled: OGIM v3.1, not official)",
+  "n": 12596,
+  "file": "OGIM-pipelines-LATAM.geojson.gz",
+  "status_groups": {
+   "in service": 11508,
+   "status not given": 1076,
+   "planned / under construction": 7,
+   "other (see source status)": 4,
+   "out of service / abandoned / removed": 1
+  },
+  "bbox": [
+   -117.07,
+   -53.365,
+   -47.4491,
+   32.7184
+  ],
+  "source": "OGIM v3.1 (O'Brien, Omara et al., EDF / MethaneSAT, 2026, doi:10.5281/zenodo.24505991), compiled from public sources; not an official regulator layer",
+  "source_layer": "https://zenodo.org/api/records/24505991/files/OGIM_v3.1.gpkg/content",
+  "licence": "CC BY 4.0",
+  "official": false,
+  "without_geometry": 0,
+  "retrieved": "2026-12-08"
+ },
+ "OGIM-pipelines-MEA": {
+  "country": "MEA",
+  "kind": "pipelines",
+  "countries": {
+   "SAU": 2487,
+   "ARE": 860,
+   "YEM": 166,
+   "QAT": 165,
+   "OMN": 96,
+   "IRN": 86,
+   "KWT": 83,
+   "IRQ": 40,
+   "OMN;ARE": 7,
+   "IRN;TKM": 6,
+   "IRN;IRQ": 5,
+   "KWT;SAU": 2,
+   "IRN;ARE": 2,
+   "IRQ;TUR": 2,
+   "QAT;ARE": 2,
+   "BHR;SAU": 1,
+   "IRQ;KWT;SAU": 1,
+   "IRQ;SAU": 1,
+   "IRQ;SYR": 1,
+   "JOR;LBN;SAU;SYR": 1
+  },
+  "title": "Pipelines, Middle East (compiled: OGIM v3.1, not official)",
+  "n": 4014,
+  "file": "OGIM-pipelines-MEA.geojson.gz",
+  "status_groups": {
+   "status not given": 4014
+  },
+  "bbox": [
+   35.3415,
+   13.9974,
+   61.9318,
+   39.2316
+  ],
+  "source": "OGIM v3.1 (O'Brien, Omara et al., EDF / MethaneSAT, 2026, doi:10.5281/zenodo.24505991), compiled from public sources; not an official regulator layer",
+  "source_layer": "https://zenodo.org/api/records/24505991/files/OGIM_v3.1.gpkg/content",
+  "licence": "CC BY 4.0",
+  "official": false,
+  "without_geometry": 0,
+  "retrieved": "2026-12-08"
+ },
+ "OGIM-wells-AFR": {
+  "country": "AFR",
+  "kind": "wells",
+  "countries": {
+   "LBY": 437,
+   "NGA": 54,
+   "SDN": 42,
+   "MOZ": 32,
+   "ETH": 19
+  },
+  "title": "Wells, Africa (compiled: OGIM v3.1, not official)",
+  "n": 584,
+  "file": "OGIM-wells-AFR.geojson.gz",
+  "status_groups": {
+   "status not given": 584
+  },
+  "bbox": [
+   4.9048,
+   -21.8825,
+   47.1063,
+   34.5341
+  ],
+  "source": "OGIM v3.1 (O'Brien, Omara et al., EDF / MethaneSAT, 2026, doi:10.5281/zenodo.24505991), compiled from public sources; not an official regulator layer",
+  "source_layer": "https://zenodo.org/api/records/24505991/files/OGIM_v3.1.gpkg/content",
+  "licence": "CC BY 4.0",
+  "official": false,
+  "without_geometry": 0,
+  "retrieved": "2026-12-08"
+ },
+ "OGIM-wells-ARG": {
+  "country": "ARG",
+  "kind": "wells",
+  "countries": {
+   "ARG": 84480
+  },
+  "title": "Wells, Argentina (compiled: OGIM v3.1, not official)",
+  "n": 84480,
+  "file": "OGIM-wells-ARG.geojson.gz",
+  "status_groups": {
+   "producing / injecting / active": 51575,
+   "plugged & abandoned": 22695,
+   "other (see source status)": 10164,
+   "status not given": 46
+  },
+  "bbox": [
+   -72.1059,
+   -54.0242,
+   -57.7604,
+   -22.0026
+  ],
+  "source": "OGIM v3.1 (O'Brien, Omara et al., EDF / MethaneSAT, 2026, doi:10.5281/zenodo.24505991), compiled from public sources; not an official regulator layer",
+  "source_layer": "https://zenodo.org/api/records/24505991/files/OGIM_v3.1.gpkg/content",
+  "licence": "CC BY 4.0",
+  "official": false,
+  "without_geometry": 0,
+  "retrieved": "2026-12-08"
+ },
+ "OGIM-wells-ASIA": {
+  "country": "ASIA",
+  "kind": "wells",
+  "countries": {
+   "NZL": 1292,
+   "PNG": 48
+  },
+  "title": "Wells, Asia, Pacific and Eurasia (compiled: OGIM v3.1, not official)",
+  "n": 1340,
+  "file": "OGIM-wells-ASIA.geojson.gz",
+  "status_groups": {
+   "plugged & abandoned": 720,
+   "status not given": 259,
+   "other (see source status)": 214,
+   "producing / injecting / active": 147
+  },
+  "bbox": [
+   141.2542,
+   -49.6136,
+   178.4619,
+   -1.8667
+  ],
+  "source": "OGIM v3.1 (O'Brien, Omara et al., EDF / MethaneSAT, 2026, doi:10.5281/zenodo.24505991), compiled from public sources; not an official regulator layer",
+  "source_layer": "https://zenodo.org/api/records/24505991/files/OGIM_v3.1.gpkg/content",
+  "licence": "CC BY 4.0",
+  "official": false,
+  "without_geometry": 0,
+  "retrieved": "2026-12-08"
+ },
+ "OGIM-wells-LATAM": {
+  "country": "LATAM",
+  "kind": "wells",
+  "countries": {
+   "VEN": 20697,
+   "PER": 16917,
+   "BOL": 1994,
+   "PRY": 51
+  },
+  "title": "Wells, Latin America and Mexico except Argentina and Mexico (compiled: OGIM v3.1, not official)",
+  "n": 39659,
+  "file": "OGIM-wells-LATAM.geojson.gz",
+  "status_groups": {
+   "producing / injecting / active": 20244,
+   "status not given": 18965,
+   "other (see source status)": 295,
+   "plugged & abandoned": 155
+  },
+  "bbox": [
+   -81.3922,
+   -25.4449,
+   -55.2645,
+   11.4708
+  ],
+  "source": "OGIM v3.1 (O'Brien, Omara et al., EDF / MethaneSAT, 2026, doi:10.5281/zenodo.24505991), compiled from public sources; not an official regulator layer",
+  "source_layer": "https://zenodo.org/api/records/24505991/files/OGIM_v3.1.gpkg/content",
+  "licence": "CC BY 4.0",
+  "official": false,
+  "without_geometry": 0,
+  "retrieved": "2026-12-08"
+ },
+ "OGIM-wells-MEA": {
+  "country": "MEA",
+  "kind": "wells",
+  "countries": {
+   "SAU": 2033,
+   "ARE": 691
+  },
+  "title": "Wells, Middle East (compiled: OGIM v3.1, not official)",
+  "n": 2724,
+  "file": "OGIM-wells-MEA.geojson.gz",
+  "status_groups": {
+   "status not given": 2724
+  },
+  "bbox": [
+   48.8313,
+   22.8385,
+   55.7246,
+   28.6184
+  ],
+  "source": "OGIM v3.1 (O'Brien, Omara et al., EDF / MethaneSAT, 2026, doi:10.5281/zenodo.24505991), compiled from public sources; not an official regulator layer",
+  "source_layer": "https://zenodo.org/api/records/24505991/files/OGIM_v3.1.gpkg/content",
+  "licence": "CC BY 4.0",
+  "official": false,
+  "without_geometry": 0,
+  "retrieved": "2026-12-08"
+ },
+ "OGIM-wells-MEX": {
+  "country": "MEX",
+  "kind": "wells",
+  "countries": {
+   "MEX": 34274
+  },
+  "title": "Wells, Mexico (compiled: OGIM v3.1, not official)",
+  "n": 34274,
+  "file": "OGIM-wells-MEX.geojson.gz",
+  "status_groups": {
+   "other (see source status)": 15330,
+   "plugged & abandoned": 11940,
+   "producing / injecting / active": 6979,
+   "status not given": 25
+  },
+  "bbox": [
+   -115.1667,
+   14.9638,
+   -87.7225,
+   32.3766
+  ],
+  "source": "OGIM v3.1 (O'Brien, Omara et al., EDF / MethaneSAT, 2026, doi:10.5281/zenodo.24505991), compiled from public sources; not an official regulator layer",
+  "source_layer": "https://zenodo.org/api/records/24505991/files/OGIM_v3.1.gpkg/content",
+  "licence": "CC BY 4.0",
+  "official": false,
+  "without_geometry": 0,
   "retrieved": "2026-12-08"
  },
  "USA-AK-leases": {
@@ -1011,6 +1906,7 @@
   "source": "BOEM / BSEE ArcGIS REST services",
   "source_layer": "https://gis.boem.gov/arcgis/rest/services/BOEM_BSEE/AK_Layers/MapServer/6",
   "licence": "",
+  "official": true,
   "without_geometry": 0,
   "retrieved": "2026-12-08"
  },
@@ -1037,6 +1933,7 @@
   "source": "BOEM / BSEE ArcGIS REST services",
   "source_layer": "https://gis.boem.gov/arcgis/rest/services/BOEM_BSEE/AK_Layers/MapServer/1",
   "licence": "",
+  "official": true,
   "without_geometry": 0,
   "retrieved": "2026-12-08"
  },
@@ -1061,6 +1958,7 @@
   "source": "BOEM / BSEE ArcGIS REST services",
   "source_layer": "https://gis.boem.gov/arcgis/rest/services/BOEM_BSEE/GOA_Layers/MapServer/7",
   "licence": "",
+  "official": true,
   "without_geometry": 0,
   "retrieved": "2026-12-08"
  },
@@ -1088,6 +1986,7 @@
   "source": "BOEM / BSEE ArcGIS REST services",
   "source_layer": "https://gis.boem.gov/arcgis/rest/services/BOEM_BSEE/GOA_Layers/MapServer/2",
   "licence": "",
+  "official": true,
   "without_geometry": 243,
   "retrieved": "2026-12-08"
  },
@@ -1112,6 +2011,7 @@
   "source": "BOEM / BSEE ArcGIS REST services",
   "source_layer": "https://gis.boem.gov/arcgis/rest/services/BOEM_BSEE/GOA_Layers/MapServer/0",
   "licence": "",
+  "official": true,
   "without_geometry": 0,
   "retrieved": "2026-12-08"
  },
@@ -1140,6 +2040,7 @@
   "source": "BOEM / BSEE ArcGIS REST services",
   "source_layer": "https://gis.boem.gov/arcgis/rest/services/BOEM_BSEE/GOA_Layers/MapServer/1",
   "licence": "",
+  "official": true,
   "without_geometry": 0,
   "retrieved": "2026-12-08"
  },
@@ -1164,6 +2065,7 @@
   "source": "BOEM / BSEE ArcGIS REST services",
   "source_layer": "https://gis.boem.gov/arcgis/rest/services/BOEM_BSEE/POC_Layers/MapServer/7",
   "licence": "",
+  "official": true,
   "without_geometry": 0,
   "retrieved": "2026-12-08"
  },
@@ -1189,6 +2091,7 @@
   "source": "BOEM / BSEE ArcGIS REST services",
   "source_layer": "https://gis.boem.gov/arcgis/rest/services/BOEM_BSEE/POC_Layers/MapServer/2",
   "licence": "",
+  "official": true,
   "without_geometry": 0,
   "retrieved": "2026-12-08"
  },
@@ -1213,6 +2116,7 @@
   "source": "BOEM / BSEE ArcGIS REST services",
   "source_layer": "https://gis.boem.gov/arcgis/rest/services/BOEM_BSEE/POC_Layers/MapServer/0",
   "licence": "",
+  "official": true,
   "without_geometry": 0,
   "retrieved": "2026-12-08"
  },
@@ -1240,6 +2144,7 @@
   "source": "BOEM / BSEE ArcGIS REST services",
   "source_layer": "https://gis.boem.gov/arcgis/rest/services/BOEM_BSEE/POC_Layers/MapServer/1",
   "licence": "",
+  "official": true,
   "without_geometry": 0,
   "retrieved": "2026-12-08"
  }
