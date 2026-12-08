@@ -31,5 +31,19 @@ jobs:
             [ "$url" != "$line" ] && fields="${line#* | }"
             args=(); IFS=',' read -ra fs <<< "$fields"; for f in "${fs[@]}"; do [ -n "$f" ] && args+=(--field "$f"); done
             echo "=================================================="
+            if [[ "$url" == raw:* ]]; then   # raw:<url> shows the HTTP answer as Python's urllib gets it
+              python - "${url#raw:}" <<'PY'
+          import sys, urllib.request
+          u = sys.argv[1]
+          for ua in ("licensing-rounds-tracker", "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"):
+              try:
+                  r = urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": ua}), timeout=60)
+                  b = r.read()
+                  print("UA", ua[:30], "->", r.status, r.geturl(), r.headers.get("Content-Type"), len(b), b[:300])
+              except Exception as e:
+                  print("UA", ua[:30], "-> error", e)
+          PY
+              continue
+            fi
             bidrounds blocks probe "$url" "${args[@]}" || echo "FAILED: $url"
           done
