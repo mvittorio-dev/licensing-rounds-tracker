@@ -314,7 +314,9 @@
    "status": "LEASE_STATUS_CD",
    "operator": "SDE_OPER_NAME"
   },
-  "simplify_deg": 0.0002
+  "simplify_deg": 0.0002,
+  "status_group_constant": "active",
+  "status_group_source": "BOEM lists these lease status codes (PRIMRY, UNIT, PROD, SOP, ...) under 'Leases: ACTIVE': https://www.data.boem.gov/Leasing/Files/lease-list-act-area-block.pdf"
  },
  {
   "layer_id": "USA-POC-leases",
@@ -328,7 +330,9 @@
    "status": "LEASE_STATUS_CD",
    "operator": "SDE_OPER_NAME"
   },
-  "simplify_deg": 0.0002
+  "simplify_deg": 0.0002,
+  "status_group_constant": "active",
+  "status_group_source": "BOEM lists these lease status codes (PRIMRY, UNIT, PROD, SOP, ...) under 'Leases: ACTIVE': https://www.data.boem.gov/Leasing/Files/lease-list-act-area-block.pdf"
  },
  {
   "layer_id": "USA-AK-leases",
@@ -342,7 +346,9 @@
    "status": "LEASE_STATUS_CD",
    "operator": "SDE_OPER_NAME"
   },
-  "simplify_deg": 0.0002
+  "simplify_deg": 0.0002,
+  "status_group_constant": "active",
+  "status_group_source": "BOEM lists these lease status codes (PRIMRY, UNIT, PROD, SOP, ...) under 'Leases: ACTIVE': https://www.data.boem.gov/Leasing/Files/lease-list-act-area-block.pdf"
  },
  {
   "layer_id": "USA-GOA-wells",

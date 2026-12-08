@@ -337,9 +337,10 @@ const KIND_LABEL = {licences: 'Awarded licences / leases', wells: 'Wells (by sta
 const KIND_MINZOOM = {licences: 3, wells: 6, pipelines: 3, facilities: 5, fields: 3};
 const GROUP_COLORS = {
   'producing / injecting': '#1a9850', 'drilling / planned': '#7b3294', 'suspended': '#fdae61', 'plugged & abandoned': '#555555',
-  'completed / other final': '#4575b4', 'in service': '#08519c', 'planned / proposed': '#c51b8a', 'removed / abandoned': '#999999',
+  'completed / other final': '#4575b4', 'in service': '#08519c', 'planned / under construction': '#c51b8a',
+  'out of service / abandoned / removed': '#999999', 'removed / abandoned': '#999999', 'producing / injecting / active': '#1a9850',
   'active': '#238b45', 'application': '#fd8d3c', 'expired / relinquished': '#bdbdbd', 'shut down / laid up': '#fdae61',
-  'planned / installation': '#c51b8a', 'producing': '#d7301f', 'development / approved': '#fc8d59', 'ceased / abandoned': '#999999',
+  'planned / installation': '#c51b8a', 'producing': '#d7301f', 'development / approved': '#fc8d59', 'ceased / suspended': '#999999',
   'discovery / other': '#fdcc8a', 'status not given': '#6baed6', 'other (see source status)': '#6baed6'};
 const ctx = {}, ctxLoaded = new Set(), ctxLoading = new Set(), ctxOn = new Set();
 Object.keys(KIND_LABEL).forEach(k => ctx[k] = L.layerGroup());
@@ -360,8 +361,8 @@ function ctxStyle(kind, p) {
   const c = GROUP_COLORS[p.status_group] || '#6baed6';
   if (kind === 'licences') return {color: c, weight: 1, fillColor: c, fillOpacity: 0.12};
   if (kind === 'fields') return {color: c, weight: 1, fillColor: c, fillOpacity: 0.35};
-  if (kind === 'pipelines') return {color: c, weight: 1.6, dashArray: p.status_group === 'planned / proposed' ? '6 4'
-    : p.status_group === 'removed / abandoned' ? '2 4' : null};
+  if (kind === 'pipelines') return {color: c, weight: 1.6, dashArray: p.status_group === 'planned / under construction' ? '6 4'
+    : p.status_group === 'out of service / abandoned / removed' ? '2 4' : null};
   return {};
 }
 async function fetchLayer(lid) {

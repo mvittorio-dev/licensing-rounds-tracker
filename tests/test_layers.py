@@ -13,12 +13,18 @@ def _fc(features):
 def test_status_groups():
     assert LY.status_group("wells", "P&A") == "plugged & abandoned"
     assert LY.status_group("wells", "ABANDONADO TEMPORARIAMENTE COM MONITORAMENTO") == "suspended"
-    assert LY.status_group("wells", "PRODUZINDO") == "producing / injecting"
+    assert LY.status_group("wells", "PRODUZINDO") == "producing / injecting / active"
     assert LY.status_group("wells", "Closed-In") == "suspended"
     assert LY.status_group("wells", None) == "status not given"
-    assert LY.status_group("pipelines", "PROP (proposed)") == "planned / proposed"
+    assert LY.status_group("pipelines", "PROP (proposed)") == "planned / under construction"
+    assert LY.status_group("pipelines", "PABN (propose abandonment)") == "out of service / abandoned / removed"
+    assert LY.status_group("pipelines", "NOT IN USE") == "out of service / abandoned / removed"
+    assert LY.status_group("pipelines", "PRECOMMISSIONED") == "planned / under construction"
+    assert LY.status_group("fields", "PRODUCTION SUSPENDED") == "ceased / suspended"
+    assert LY.status_group("fields", "Approved for production") == "development / approved"
+    assert LY.status_group("wells", "Decomissioned") == "plugged & abandoned"
     assert LY.status_group("pipelines", "IN SERVICE") == "in service"
-    assert LY.status_group("pipelines", "OUT (out of service)") == "removed / abandoned"
+    assert LY.status_group("pipelines", "OUT (out of service)") == "out of service / abandoned / removed"
     assert LY.status_group("licences", "EXTENDED") == "active"
 
 

@@ -34,24 +34,26 @@ KINDS = ("licences", "wells", "pipelines", "facilities", "fields")
 # Keyword rules for map colours only, checked in order on the lower-cased source status.
 STATUS_GROUPS = {
     "wells": [("suspended", r"suspend|shut.?in|closed.?in|temporar|fechad"),
-              ("plugged & abandoned", r"p\s*&\s*a|plugged|abandon|arrasad|decommission"),
-              ("producing / injecting", r"produc|produz|inject|injet|online|on stream|observ"),
-              ("drilling / planned", r"drilling|perfura|spud|planned|permit|approved|location|proposed|projet"),
-              ("completed / other final", r"complet|conclu|closed|drilled|junked|dry|seco|present|side.?track")],
-    "pipelines": [("planned / proposed", r"plan|propos|approved|consent|construct|develop|future|project"),
-                  ("removed / abandoned", r"remov|abandon|decommission|out of service|disused|left in place"),
-                  ("in service", r"operat|in service|active|production|installed|use|commission")],
+              ("plugged & abandoned", r"p\s*&\s*a|plugged|abandon|arrasad|decom"),
+              ("producing / injecting / active", r"produc|produz|inject|injet|online|on stream|observ|^active|operational"),
+              ("drilling / planned", r"drilling|perfura|constructing|spud|planned|permit|approved|location|proposed|projet"),
+              ("completed / other final", r"complet|conclu|constructed|closed|drilled|junked|dry|seco|present|side.?track|never be drilled")],
+    "pipelines": [("out of service / abandoned / removed",
+                   r"abandon|remov|decommission|out of service|not in use|disused|left in place|idle|cancel"),
+                  ("planned / under construction",
+                   r"plan|propos|approved|consent|construct|pre.?commission|install|develop|future|project|applic"),
+                  ("in service", r"operat|in service|active|production|commission|in use")],
     "licences": [("expired / relinquished", r"expir|relinq|surrender|terminat|inactive|revoked|cancel"),
-                 ("application", r"applic|pending|offer"),
+                 ("application", r"appl|pending|offer"),
                  ("active", r"activ|current|granted|extant|production|exploration|valid|force|effective|extended|contract|produ")],
-    "facilities": [("removed / abandoned", r"remov|abandon|decommission|disused"),
-                   ("shut down / laid up", r"shut|laid up|idle|suspend|out of service"),
+    "facilities": [("removed / abandoned", r"remov|abandon|decommission|disused|disposal"),
+                   ("shut down / laid up", r"shut|laid up|idle|suspend|out of service|closed down"),
                    ("planned / installation", r"plan|propos|install|construct|develop|future"),
                    ("in service", r"in service|operat|active|production|use|producing")],
-    "fields": [("ceased / abandoned", r"cease|shut|abandon|decommission|devolu|relinq"),
+    "fields": [("ceased / suspended", r"cease|shut|abandon|decommission|devolu|relinq|suspend|post.?cop"),
+               ("development / approved", r"develop|desenvolv|approv|pdo|fdp|planned|sanction|construct"),
                ("producing", r"produc|produ[cç]"),
-               ("development / approved", r"develop|desenvolv|approv|pdo|planned|sanction"),
-               ("discovery / other", r"discover|descob|evaluat|appraisal|.+")],
+               ("discovery / other", r".+")],
 }
 
 
@@ -187,7 +189,8 @@ def standardize_layer(g, feed: dict, retrieved: str | None = None):
         status = status.mask(status == "", feed["status_constant"])
     out["feature_status"] = status
     out["operator"] = col("operator").fillna("")
-    out["status_group"] = [status_group(feed["kind"], s) for s in out["feature_status"]]
+    out["status_group"] = feed["status_group_constant"] if feed.get("status_group_constant") else \
+        [status_group(feed["kind"], s) for s in out["feature_status"]]
     props = out.drop(columns="geometry").to_dict("records")
     urls, kinds = [], []
     links = f.get("link") or []
