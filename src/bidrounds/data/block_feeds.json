@@ -153,6 +153,29 @@
  },
  {
   "round_id": "HRV-ONSHORE2025",
+  "url": "https://gis.azu.hr/server/rest/services/IPU/MapServer/0",
+  "where": "Naziv IN ('DR-02/2','SA-10/1')",
+  "id_field": "Naziv",
+  "block_status": "awarded (exploration licence granted)",
+  "keep": {
+   "Ovlaštenik": "licence_holder",
+   "Pov": "area_km2_official"
+  },
+  "source": "Croatian Hydrocarbon Agency (AZU) official GIS, granted hydrocarbon exploration areas (IPU); outline follows the state border where the tender says so"
+ },
+ {
+  "round_id": "HRV-ONSHORE2025",
+  "url": "https://gis.azu.hr/server/rest/services/Ugljikovodici/MapServer/7",
+  "where": "Naziv_pros = 'SZH-01'",
+  "id_field": "Naziv_pros",
+  "block_status": "offered, not awarded (AZU: exploration area in preparation)",
+  "keep": {
+   "Geodb.DBO.PoljaIProstori.Area": "area_km2_official"
+  },
+  "source": "Croatian Hydrocarbon Agency (AZU) official GIS, exploration areas in preparation; outline follows the state border where the tender says so"
+ },
+ {
+  "round_id": "HRV-ONSHORE2025",
   "type": "pdf_coordinates",
   "url": "https://azu.hr/media/oryhkzuu/tender-documentation_onshore_open-door_eng_2025.pdf",
   "pages": [
@@ -169,7 +192,7 @@
   "order": "x_y",
   "crs": "EPSG:3765",
   "thousands": ".",
-  "block_pattern": "(?i)exploration\\s+block\\s+([A-ZŠČĆŽĐ]{2,3}\\s*[-–‐‑]\\s*\\d{2}(?:\\s*/\\s*\\d)?)",
+  "block_pattern": "(?i)^\\s*exploration\\s+block\\s+((?:Drava|Sava)\\s*-\\s*\\d{2}\\s*/\\s*\\d{1,2}|[A-ZŠČĆŽĐ]{2,3}\\s*[-–‐‑]\\s*\\d{2}(?:\\s*/\\s*\\d)?)\\s*$",
   "expected_area_km2": {
    "DR-02/2": 1732.91,
    "SZH-01": 1361.38,
@@ -183,7 +206,13 @@
    42,
    19.5,
    46.6
-  ]
+  ],
+  "block_aliases": {
+   "Drava-02/02": "DR-02/2",
+   "Sava-10/1": "SA-10/1"
+  },
+  "expected_total_km2": 4942.85,
+  "disabled": "replaced by AZU's official GIS outlines (the tender's corner table puts border sections as straight lines, so areas differ from those published; the GIS outlines match them)"
  },
  {
   "round_id": "BGR-HANTERVEL2024",

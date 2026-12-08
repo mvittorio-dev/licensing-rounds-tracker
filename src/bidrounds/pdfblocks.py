@@ -270,6 +270,13 @@ def quality_gate(g, feed: dict):
     return g[keep].reset_index(drop=True), why
 
 
+def _aliases(blocks: dict, feed: dict) -> dict:
+    """Rename blocks whose heading differs from their official code (``block_aliases``,
+    e.g. "Drava-02/02" -> "DR-02/2")."""
+    al = {block_name(k): v for k, v in (feed.get("block_aliases") or {}).items()}
+    return {al.get(k, k): v for k, v in blocks.items()}
+
+
 def from_pdf(feed: dict, content: bytes):
     """Build the block GeoDataFrame for one ``pdf_coordinates`` feed from the PDF bytes."""
     text = section(pdf_text(content, feed.get("pages")), feed.get("start"), feed.get("stop"))
@@ -277,6 +284,7 @@ def from_pdf(feed: dict, content: bytes):
     blocks = parse_blocks(text, feed.get("block_pattern"), feed.get("notation", "dms"), feed.get("order", "lat_lon"),
                           feed.get("thousands"), feed.get("single_block"),
                           tuple(feed["point_range"]) if feed.get("point_range") else None)
+    blocks = _aliases(blocks, feed)
     g = polygons(blocks, feed.get("crs", "EPSG:4326"))
     g, rejected = quality_gate(g, feed)
     g.attrs["rejected"] = rejected
@@ -298,6 +306,7 @@ def inspect(feed: dict, content: bytes, max_lines: int = 400) -> str:
     blocks = parse_blocks(text, feed.get("block_pattern"), feed.get("notation", "dms"), feed.get("order", "lat_lon"),
                           feed.get("thousands"), feed.get("single_block"),
                           tuple(feed["point_range"]) if feed.get("point_range") else None)
+    blocks = _aliases(blocks, feed)
     lines = text.splitlines()
     out = [f"== text ({len(lines)} lines; first {max_lines})"] + [f"{i:4d}| {l}" for i, l in enumerate(lines[:max_lines])]
     out.append("== parsed corners")
