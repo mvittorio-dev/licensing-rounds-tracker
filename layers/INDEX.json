@@ -1,0 +1,1076 @@
+{
+ "AUS-WA-titles": {
+  "country": "AUS",
+  "kind": "licences",
+  "countries": {
+   "AUS": 90
+  },
+  "title": "Western Australia petroleum titles (state)",
+  "n": 90,
+  "file": "AUS-WA-titles.geojson.gz",
+  "status_groups": {
+   "active": 69,
+   "application": 15,
+   "expired / relinquished": 4,
+   "status not given": 2
+  },
+  "bbox": [
+   114.0013,
+   -33.9155,
+   125.2513,
+   -16.9153
+  ],
+  "source": "Western Australia DMIRS via SLIP public services",
+  "source_layer": "https://public-services.slip.wa.gov.au/public/rest/services/SLIP_Public_Services/Industry_and_Mining/MapServer/9",
+  "licence": "",
+  "without_geometry": 0,
+  "retrieved": "2026-12-08"
+ },
+ "AUS-WA-wells": {
+  "country": "AUS",
+  "kind": "wells",
+  "countries": {
+   "AUS": 4375
+  },
+  "title": "Western Australia onshore petroleum wells (state)",
+  "n": 4375,
+  "file": "AUS-WA-wells.geojson.gz",
+  "status_groups": {
+   "plugged & abandoned": 2552,
+   "other (see source status)": 1168,
+   "suspended": 297,
+   "completed / other final": 207,
+   "status not given": 139,
+   "producing / injecting / active": 9,
+   "drilling / planned": 3
+  },
+  "bbox": [
+   111.5949,
+   -34.7507,
+   128.9763,
+   -10.6321
+  ],
+  "source": "Western Australia DMIRS via SLIP public services",
+  "source_layer": "https://public-services.slip.wa.gov.au/public/rest/services/SLIP_Public_Services/Industry_and_Mining/MapServer/13",
+  "licence": "",
+  "without_geometry": 0,
+  "retrieved": "2026-12-08"
+ },
+ "AUS-pipelines": {
+  "country": "AUS",
+  "kind": "pipelines",
+  "countries": {
+   "AUS": 1552
+  },
+  "title": "Australia offshore petroleum pipelines (NOPTA)",
+  "n": 1552,
+  "file": "AUS-pipelines.geojson.gz",
+  "status_groups": {
+   "status not given": 1552
+  },
+  "bbox": [
+   113.2341,
+   -42.7848,
+   153.4806,
+   -9.8208
+  ],
+  "source": "NOPTA (Australia) ArcGIS REST services",
+  "source_layer": "https://gis.spatial.nopta.gov.au/gis/rest/services/Public/Petroleum_Pipelines/MapServer/0",
+  "licence": "",
+  "without_geometry": 0,
+  "retrieved": "2026-12-08"
+ },
+ "AUS-titles": {
+  "country": "AUS",
+  "kind": "licences",
+  "countries": {
+   "AUS": 244
+  },
+  "title": "Australia offshore petroleum titles (NOPTA)",
+  "n": 244,
+  "file": "AUS-titles.geojson.gz",
+  "status_groups": {
+   "active": 223,
+   "application": 21
+  },
+  "bbox": [
+   112.168,
+   -40.4985,
+   149.2513,
+   -9.4152
+  ],
+  "source": "NOPTA (Australia) ArcGIS REST services",
+  "source_layer": "https://gis.spatial.nopta.gov.au/gis/rest/services/Public/Titles_and_Permits/MapServer/0",
+  "licence": "",
+  "without_geometry": 0,
+  "retrieved": "2026-12-08"
+ },
+ "AUS-wells": {
+  "country": "AUS",
+  "kind": "wells",
+  "countries": {
+   "AUS": 8038
+  },
+  "title": "Australia offshore petroleum wells (NOPTA)",
+  "n": 8038,
+  "file": "AUS-wells.geojson.gz",
+  "status_groups": {
+   "status not given": 8038
+  },
+  "bbox": [
+   -94.8686,
+   -42.1345,
+   174.0833,
+   32.3855
+  ],
+  "source": "NOPTA (Australia) ArcGIS REST services",
+  "source_layer": "https://gis.spatial.nopta.gov.au/gis/rest/services/Public/Wells/MapServer/0",
+  "licence": "",
+  "without_geometry": 0,
+  "retrieved": "2026-12-08"
+ },
+ "BRA-fields": {
+  "country": "BRA",
+  "kind": "fields",
+  "countries": {
+   "BRA": 427
+  },
+  "title": "Brazil production fields under contract (ANP)",
+  "n": 427,
+  "file": "BRA-fields.geojson.gz",
+  "status_groups": {
+   "producing": 304,
+   "ceased / suspended": 78,
+   "development / approved": 40,
+   "discovery / other": 5
+  },
+  "bbox": [
+   -66.5339,
+   -26.4979,
+   -35.568,
+   -2.4613
+  ],
+  "source": "ANP (Brazil) GISHub WFS",
+  "source_layer": "https://gishub.anp.gov.br/geoserver/BD_ANP/ows",
+  "licence": "",
+  "without_geometry": 0,
+  "retrieved": "2026-12-08"
+ },
+ "BRA-licences": {
+  "country": "BRA",
+  "kind": "licences",
+  "countries": {
+   "BRA": 408
+  },
+  "title": "Brazil exploration blocks under contract (ANP)",
+  "n": 408,
+  "file": "BRA-licences.geojson.gz",
+  "status_groups": {
+   "active": 408
+  },
+  "bbox": [
+   -60.0,
+   -34.75,
+   -35.25,
+   5.4997
+  ],
+  "source": "ANP (Brazil) GISHub WFS",
+  "source_layer": "https://gishub.anp.gov.br/geoserver/BD_ANP/ows",
+  "licence": "",
+  "without_geometry": 0,
+  "retrieved": "2026-12-08"
+ },
+ "BRA-pipelines": {
+  "country": "BRA",
+  "kind": "pipelines",
+  "countries": {
+   "BRA": 108
+  },
+  "title": "Brazil gas transport pipelines (ANP)",
+  "n": 108,
+  "file": "BRA-pipelines.geojson.gz",
+  "status_groups": {
+   "status not given": 108
+  },
+  "bbox": [
+   -65.2965,
+   -29.899,
+   -34.94,
+   -3.1215
+  ],
+  "source": "ANP (Brazil) GISHub WFS",
+  "source_layer": "https://gishub.anp.gov.br/geoserver/BD_ANP/ows",
+  "licence": "",
+  "without_geometry": 0,
+  "retrieved": "2026-12-08"
+ },
+ "BRA-wells": {
+  "country": "BRA",
+  "kind": "wells",
+  "countries": {
+   "BRA": 31348
+  },
+  "title": "Brazil wells (ANP)",
+  "n": 31348,
+  "file": "BRA-wells.geojson.gz",
+  "status_groups": {
+   "suspended": 11632,
+   "plugged & abandoned": 10339,
+   "producing / injecting / active": 7974,
+   "other (see source status)": 1251,
+   "status not given": 116,
+   "drilling / planned": 19,
+   "completed / other final": 17
+  },
+  "bbox": [
+   -73.3768,
+   -32.9266,
+   -34.8262,
+   5.2862
+  ],
+  "source": "ANP (Brazil) GISHub WFS",
+  "source_layer": "https://gishub.anp.gov.br/geoserver/BD_ANP/ows",
+  "licence": "",
+  "without_geometry": 0,
+  "retrieved": "2026-12-08"
+ },
+ "EUR-licences": {
+  "country": "EUR",
+  "kind": "licences",
+  "countries": {
+   "ITA": 68,
+   "IRL": 28,
+   "DNK": 22,
+   "MLT": 20,
+   "ESP": 11,
+   "CYP": 10,
+   "POL": 9,
+   "DEU": 7,
+   "FRA": 5,
+   "HRV": 3
+  },
+  "title": "Europe offshore active licences (EMODnet; other than NOR, GBR, NLD)",
+  "n": 183,
+  "file": "EUR-licences.geojson.gz",
+  "status_groups": {
+   "active": 183
+  },
+  "bbox": [
+   -13.4,
+   32.9931,
+   34.9333,
+   56.7083
+  ],
+  "source": "EMODnet Human Activities (EU marine data service; compiled from national authorities)",
+  "source_layer": "https://ows.emodnet-humanactivities.eu/wfs",
+  "licence": "",
+  "without_geometry": 0,
+  "retrieved": "2026-12-08"
+ },
+ "EUR-pipelines": {
+  "country": "EUR",
+  "kind": "pipelines",
+  "countries": {
+   "FIN": 488,
+   "DEU": 17,
+   "POL": 17,
+   "HRV": 16,
+   "IRL": 11,
+   "DNK": 5,
+   "DEU;RUS": 2,
+   "ESP": 2,
+   "SWE": 2,
+   "DNK;POL": 1,
+   "FIN;EST": 1
+  },
+  "title": "Europe offshore pipelines (EMODnet; other than NOR, GBR)",
+  "n": 562,
+  "file": "EUR-pipelines.geojson.gz",
+  "status_groups": {
+   "in service": 526,
+   "other (see source status)": 25,
+   "planned / under construction": 7,
+   "out of service / abandoned / removed": 4
+  },
+  "bbox": [
+   -11.0592,
+   35.9955,
+   28.1423,
+   65.7088
+  ],
+  "source": "EMODnet Human Activities (EU marine data service; compiled from national authorities)",
+  "source_layer": "https://ows.emodnet-humanactivities.eu/wfs",
+  "licence": "",
+  "without_geometry": 0,
+  "retrieved": "2026-12-08"
+ },
+ "EUR-platforms": {
+  "country": "EUR",
+  "kind": "facilities",
+  "countries": {
+   "ITA": 140,
+   "DNK": 67,
+   "HRV": 19,
+   "IRL": 7,
+   "ESP": 5,
+   "RUS": 5,
+   "DEU": 3,
+   "UKR": 3,
+   "LBY": 1,
+   "BGR": 1,
+   "POL": 1
+  },
+  "title": "Europe offshore installations (EMODnet; other than NOR, GBR, NLD)",
+  "n": 252,
+  "file": "EUR-platforms.geojson.gz",
+  "status_groups": {
+   "in service": 232,
+   "shut down / laid up": 17,
+   "planned / installation": 2,
+   "removed / abandoned": 1
+  },
+  "bbox": [
+   -11.0585,
+   33.7509,
+   32.7128,
+   56.6754
+  ],
+  "source": "EMODnet Human Activities (EU marine data service; compiled from national authorities)",
+  "source_layer": "https://ows.emodnet-humanactivities.eu/wfs",
+  "licence": "",
+  "without_geometry": 0,
+  "retrieved": "2026-12-08"
+ },
+ "EUR-wells": {
+  "country": "EUR",
+  "kind": "wells",
+  "countries": {
+   "ITA": 2011,
+   "DNK": 752,
+   "ESP": 283,
+   "DEU": 273,
+   "HRV": 187,
+   "IRL": 173,
+   "POL": 63,
+   "FRA": 53,
+   "PRT": 27,
+   "GRC": 18,
+   "CYP": 15,
+   "MLT": 11,
+   "FRO": 9,
+   "MNE": 4,
+   "LVA": 3
+  },
+  "title": "Europe offshore boreholes (EMODnet; other than NOR, GBR, NLD)",
+  "n": 3882,
+  "file": "EUR-wells.geojson.gz",
+  "status_groups": {
+   "plugged & abandoned": 2883,
+   "producing / injecting / active": 902,
+   "suspended": 55,
+   "other (see source status)": 42
+  },
+  "bbox": [
+   -13.4025,
+   28.5575,
+   33.7023,
+   61.279
+  ],
+  "source": "EMODnet Human Activities (EU marine data service; compiled from national authorities)",
+  "source_layer": "https://ows.emodnet-humanactivities.eu/wfs",
+  "licence": "",
+  "without_geometry": 0,
+  "retrieved": "2026-12-08"
+ },
+ "GBR-facilities": {
+  "country": "GBR",
+  "kind": "facilities",
+  "countries": {
+   "GBR": 309
+  },
+  "title": "UK offshore surface installations (NSTA)",
+  "n": 309,
+  "file": "GBR-facilities.geojson.gz",
+  "status_groups": {
+   "in service": 294,
+   "removed / abandoned": 15
+  },
+  "bbox": [
+   -6.2243,
+   52.857,
+   2.9225,
+   61.6196
+  ],
+  "source": "North Sea Transition Authority (NSTA) open data, ArcGIS Online",
+  "source_layer": "https://services-eu1.arcgis.com/OZMfUznmLTnWccBc/arcgis/rest/services/UKCS%20offshore%20infrastructure%20surface%20points%20WGS84/FeatureServer/1",
+  "licence": "",
+  "without_geometry": 0,
+  "retrieved": "2026-12-08"
+ },
+ "GBR-fields": {
+  "country": "GBR",
+  "kind": "fields",
+  "countries": {
+   "GBR": 471
+  },
+  "title": "UK offshore hydrocarbon fields",
+  "n": 471,
+  "file": "GBR-fields.geojson.gz",
+  "status_groups": {
+   "ceased / suspended": 262,
+   "producing": 207,
+   "development / approved": 2
+  },
+  "bbox": [
+   -4.4004,
+   50.6602,
+   3.2653,
+   61.7178
+  ],
+  "source": "North Sea Transition Authority (NSTA) open data, ArcGIS Online",
+  "source_layer": "https://services-eu1.arcgis.com/OZMfUznmLTnWccBc/arcgis/rest/services/Offshore_hydrocarbon_fields_(WGS84)/FeatureServer/0",
+  "licence": "",
+  "without_geometry": 0,
+  "retrieved": "2026-12-08"
+ },
+ "GBR-licences-offshore": {
+  "country": "GBR",
+  "kind": "licences",
+  "countries": {
+   "GBR": 341
+  },
+  "title": "UK offshore petroleum licences",
+  "n": 341,
+  "file": "GBR-licences-offshore.geojson.gz",
+  "status_groups": {
+   "active": 341
+  },
+  "bbox": [
+   -4.6019,
+   50.6658,
+   3.1408,
+   61.9995
+  ],
+  "source": "North Sea Transition Authority (NSTA) open data, ArcGIS Online",
+  "source_layer": "https://services-eu1.arcgis.com/OZMfUznmLTnWccBc/arcgis/rest/services/UKCS%20offshore%20petroleum%20licences%20WGS84/FeatureServer/0",
+  "licence": "",
+  "without_geometry": 0,
+  "retrieved": "2026-12-08"
+ },
+ "GBR-licences-onshore": {
+  "country": "GBR",
+  "kind": "licences",
+  "countries": {
+   "GBR": 75
+  },
+  "title": "UK (England) onshore petroleum licences",
+  "n": 75,
+  "file": "GBR-licences-onshore.geojson.gz",
+  "status_groups": {
+   "active": 75
+  },
+  "bbox": [
+   -3.0644,
+   50.5764,
+   0.2052,
+   54.6175
+  ],
+  "source": "North Sea Transition Authority (NSTA) open data, ArcGIS Online",
+  "source_layer": "https://services-eu1.arcgis.com/OZMfUznmLTnWccBc/arcgis/rest/services/England%20onshore%20petroleum%20licences%20WGS84/FeatureServer/0",
+  "licence": "",
+  "without_geometry": 0,
+  "retrieved": "2026-12-08"
+ },
+ "GBR-pipelines-removed": {
+  "country": "GBR",
+  "kind": "pipelines",
+  "countries": {
+   "GBR": 26
+  },
+  "title": "UK offshore pipelines removed (NSTA)",
+  "n": 26,
+  "file": "GBR-pipelines-removed.geojson.gz",
+  "status_groups": {
+   "out of service / abandoned / removed": 26
+  },
+  "bbox": [
+   0.7035,
+   53.5458,
+   1.3591,
+   61.2173
+  ],
+  "source": "North Sea Transition Authority (NSTA) open data, ArcGIS Online",
+  "source_layer": "https://services-eu1.arcgis.com/OZMfUznmLTnWccBc/arcgis/rest/services/UKCS_offshore_infrastructure_pipeline_linear_removed_(WGS84)/FeatureServer/1",
+  "licence": "",
+  "without_geometry": 0,
+  "retrieved": "2026-12-08"
+ },
+ "GBR-pipelines": {
+  "country": "GBR",
+  "kind": "pipelines",
+  "countries": {
+   "GBR": 9025
+  },
+  "title": "UK offshore pipelines (NSTA infrastructure)",
+  "n": 9025,
+  "file": "GBR-pipelines.geojson.gz",
+  "status_groups": {
+   "in service": 6298,
+   "out of service / abandoned / removed": 2694,
+   "planned / under construction": 33
+  },
+  "bbox": [
+   -6.2234,
+   51.3253,
+   4.7163,
+   61.6717
+  ],
+  "source": "North Sea Transition Authority (NSTA) open data, ArcGIS Online",
+  "source_layer": "https://services-eu1.arcgis.com/OZMfUznmLTnWccBc/arcgis/rest/services/UKCS_offshore_infrastructure_pipeline_linear_(WGS84)/FeatureServer/1",
+  "licence": "",
+  "without_geometry": 0,
+  "retrieved": "2026-12-08"
+ },
+ "GBR-wells-offshore": {
+  "country": "GBR",
+  "kind": "wells",
+  "countries": {
+   "GBR": 13395
+  },
+  "title": "UK offshore wellbores (top holes)",
+  "n": 13395,
+  "file": "GBR-wells-offshore.geojson.gz",
+  "status_groups": {
+   "plugged & abandoned": 6175,
+   "suspended": 5166,
+   "completed / other final": 2039,
+   "drilling / planned": 15
+  },
+  "bbox": [
+   -9.8454,
+   48.5244,
+   3.3529,
+   62.6563
+  ],
+  "source": "North Sea Transition Authority (NSTA) open data, ArcGIS Online",
+  "source_layer": "https://services-eu1.arcgis.com/OZMfUznmLTnWccBc/arcgis/rest/services/UKCS_offshore_wellbore_top_holes_(WGS84)/FeatureServer/0",
+  "licence": "",
+  "without_geometry": 0,
+  "retrieved": "2026-12-08"
+ },
+ "GBR-wells-onshore": {
+  "country": "GBR",
+  "kind": "wells",
+  "countries": {
+   "GBR": 2138
+  },
+  "title": "UK onshore wellbores (top holes)",
+  "n": 2138,
+  "file": "GBR-wells-onshore.geojson.gz",
+  "status_groups": {
+   "plugged & abandoned": 1398,
+   "completed / other final": 442,
+   "suspended": 298
+  },
+  "bbox": [
+   -7.0135,
+   50.5932,
+   1.6609,
+   58.4033
+  ],
+  "source": "North Sea Transition Authority (NSTA) open data, ArcGIS Online",
+  "source_layer": "https://services-eu1.arcgis.com/OZMfUznmLTnWccBc/arcgis/rest/services/UKCS%20onshore%20petroleum%20wells%20top%20holes%20WGS84/FeatureServer/0",
+  "licence": "",
+  "without_geometry": 0,
+  "retrieved": "2026-12-08"
+ },
+ "NLD-facilities": {
+  "country": "NLD",
+  "kind": "facilities",
+  "countries": {
+   "NLD": 655
+  },
+  "title": "Netherlands production platforms (NLOG)",
+  "n": 655,
+  "file": "NLD-facilities.geojson.gz",
+  "status_groups": {
+   "in service": 417,
+   "removed / abandoned": 223,
+   "status not given": 15
+  },
+  "bbox": [
+   2.7396,
+   50.914,
+   7.2116,
+   55.4103
+  ],
+  "source": "NLOG (Geological Survey of the Netherlands, TNO) WFS",
+  "source_layer": "https://www.gdngeoservices.nl/geoserver/nlog/ows",
+  "licence": "",
+  "without_geometry": 0,
+  "retrieved": "2026-12-08"
+ },
+ "NLD-fields": {
+  "country": "NLD",
+  "kind": "fields",
+  "countries": {
+   "NLD": 567
+  },
+  "title": "Netherlands fields (NLOG)",
+  "n": 567,
+  "file": "NLD-fields.geojson.gz",
+  "status_groups": {
+   "discovery / other": 567
+  },
+  "bbox": [
+   2.7379,
+   51.5879,
+   7.203,
+   55.4602
+  ],
+  "source": "NLOG (Geological Survey of the Netherlands, TNO) WFS",
+  "source_layer": "https://www.gdngeoservices.nl/geoserver/nlog/ows",
+  "licence": "",
+  "without_geometry": 0,
+  "retrieved": "2026-12-08"
+ },
+ "NLD-licences": {
+  "country": "NLD",
+  "kind": "licences",
+  "countries": {
+   "NLD": 435
+  },
+  "title": "Netherlands licences (NLOG)",
+  "n": 435,
+  "file": "NLD-licences.geojson.gz",
+  "status_groups": {
+   "active": 390,
+   "application": 45
+  },
+  "bbox": [
+   2.6412,
+   50.8339,
+   7.2275,
+   55.4915
+  ],
+  "source": "NLOG (Geological Survey of the Netherlands, TNO) WFS",
+  "source_layer": "https://www.gdngeoservices.nl/geoserver/nlog/ows",
+  "licence": "",
+  "without_geometry": 0,
+  "retrieved": "2026-12-08"
+ },
+ "NLD-wells": {
+  "country": "NLD",
+  "kind": "wells",
+  "countries": {
+   "NLD": 6740
+  },
+  "title": "Netherlands boreholes (NLOG)",
+  "n": 6740,
+  "file": "NLD-wells.geojson.gz",
+  "status_groups": {
+   "plugged & abandoned": 3639,
+   "suspended": 1268,
+   "producing / injecting / active": 774,
+   "completed / other final": 544,
+   "status not given": 363,
+   "other (see source status)": 152
+  },
+  "bbox": [
+   2.8168,
+   50.7587,
+   7.202,
+   55.681
+  ],
+  "source": "NLOG (Geological Survey of the Netherlands, TNO) WFS",
+  "source_layer": "https://www.gdngeoservices.nl/geoserver/nlog/ows",
+  "licence": "",
+  "without_geometry": 0,
+  "retrieved": "2026-12-08"
+ },
+ "NOR-facilities": {
+  "country": "NOR",
+  "kind": "facilities",
+  "countries": {
+   "NOR": 886
+  },
+  "title": "Norway facilities (all)",
+  "n": 886,
+  "file": "NOR-facilities.geojson.gz",
+  "status_groups": {
+   "in service": 694,
+   "removed / abandoned": 105,
+   "planned / installation": 53,
+   "shut down / laid up": 34
+  },
+  "bbox": [
+   -3.66,
+   43.0156,
+   23.7254,
+   72.5408
+  ],
+  "source": "Sodir (Norwegian Offshore Directorate) FactMaps",
+  "source_layer": "https://factmaps.sodir.no/api/rest/services/Factmaps/FactMapsWGS84/MapServer/307",
+  "licence": "",
+  "without_geometry": 343,
+  "retrieved": "2026-12-08"
+ },
+ "NOR-fields": {
+  "country": "NOR",
+  "kind": "fields",
+  "countries": {
+   "NOR": 141
+  },
+  "title": "Norway fields",
+  "n": 141,
+  "file": "NOR-fields.geojson.gz",
+  "status_groups": {
+   "producing": 102,
+   "ceased / suspended": 29,
+   "development / approved": 10
+  },
+  "bbox": [
+   1.4812,
+   56.1706,
+   22.9669,
+   72.567
+  ],
+  "source": "Sodir (Norwegian Offshore Directorate) FactMaps",
+  "source_layer": "https://factmaps.sodir.no/api/rest/services/Factmaps/FactMapsWGS84/MapServer/502",
+  "licence": "",
+  "without_geometry": 1,
+  "retrieved": "2026-12-08"
+ },
+ "NOR-licences": {
+  "country": "NOR",
+  "kind": "licences",
+  "countries": {
+   "NOR": 534
+  },
+  "title": "Norway production licences (active)",
+  "n": 534,
+  "file": "NOR-licences.geojson.gz",
+  "status_groups": {
+   "active": 534
+  },
+  "bbox": [
+   0.7774,
+   56.1446,
+   27.532,
+   73.5086
+  ],
+  "source": "Sodir (Norwegian Offshore Directorate) FactMaps",
+  "source_layer": "https://factmaps.sodir.no/api/rest/services/Factmaps/FactMapsWGS84/MapServer/616",
+  "licence": "",
+  "without_geometry": 0,
+  "retrieved": "2026-12-08"
+ },
+ "NOR-pipelines": {
+  "country": "NOR",
+  "kind": "pipelines",
+  "countries": {
+   "NOR": 77
+  },
+  "title": "Norway pipelines",
+  "n": 77,
+  "file": "NOR-pipelines.geojson.gz",
+  "status_groups": {
+   "in service": 66,
+   "out of service / abandoned / removed": 11
+  },
+  "bbox": [
+   -1.827,
+   51.0456,
+   23.6498,
+   71.6112
+  ],
+  "source": "Sodir (Norwegian Offshore Directorate) FactMaps",
+  "source_layer": "https://factmaps.sodir.no/api/rest/services/Factmaps/FactMapsWGS84/MapServer/311",
+  "licence": "",
+  "without_geometry": 6,
+  "retrieved": "2026-12-08"
+ },
+ "NOR-wells": {
+  "country": "NOR",
+  "kind": "wells",
+  "countries": {
+   "NOR": 9830
+  },
+  "title": "Norway wellbores (all)",
+  "n": 9830,
+  "file": "NOR-wells.geojson.gz",
+  "status_groups": {
+   "plugged & abandoned": 6065,
+   "producing / injecting / active": 1855,
+   "completed / other final": 1364,
+   "status not given": 362,
+   "suspended": 124,
+   "other (see source status)": 58,
+   "drilling / planned": 2
+  },
+  "bbox": [
+   -8.6995,
+   56.1249,
+   35.8373,
+   80.6832
+  ],
+  "source": "Sodir (Norwegian Offshore Directorate) FactMaps",
+  "source_layer": "https://factmaps.sodir.no/api/rest/services/Factmaps/FactMapsWGS84/MapServer/201",
+  "licence": "",
+  "without_geometry": 64,
+  "retrieved": "2026-12-08"
+ },
+ "USA-AK-leases": {
+  "country": "USA",
+  "kind": "licences",
+  "countries": {
+   "USA": 6
+  },
+  "title": "US federal offshore oil and gas leases (Alaska)",
+  "n": 6,
+  "file": "USA-AK-leases.geojson.gz",
+  "status_groups": {
+   "active": 6
+  },
+  "bbox": [
+   -148.938,
+   70.2452,
+   -147.3819,
+   70.5554
+  ],
+  "source": "BOEM / BSEE ArcGIS REST services",
+  "source_layer": "https://gis.boem.gov/arcgis/rest/services/BOEM_BSEE/AK_Layers/MapServer/6",
+  "licence": "",
+  "without_geometry": 0,
+  "retrieved": "2026-12-08"
+ },
+ "USA-AK-wells": {
+  "country": "USA",
+  "kind": "wells",
+  "countries": {
+   "USA": 162
+  },
+  "title": "US federal offshore wells (Alaska)",
+  "n": 162,
+  "file": "USA-AK-wells.geojson.gz",
+  "status_groups": {
+   "plugged & abandoned": 110,
+   "completed / other final": 51,
+   "suspended": 1
+  },
+  "bbox": [
+   -178.2924,
+   55.1714,
+   -140.3374,
+   71.8539
+  ],
+  "source": "BOEM / BSEE ArcGIS REST services",
+  "source_layer": "https://gis.boem.gov/arcgis/rest/services/BOEM_BSEE/AK_Layers/MapServer/1",
+  "licence": "",
+  "without_geometry": 0,
+  "retrieved": "2026-12-08"
+ },
+ "USA-GOA-leases": {
+  "country": "USA",
+  "kind": "licences",
+  "countries": {
+   "USA": 1803
+  },
+  "title": "US federal offshore oil and gas leases (Gulf)",
+  "n": 1803,
+  "file": "USA-GOA-leases.geojson.gz",
+  "status_groups": {
+   "active": 1803
+  },
+  "bbox": [
+   -96.1368,
+   25.9274,
+   -85.3638,
+   30.199
+  ],
+  "source": "BOEM / BSEE ArcGIS REST services",
+  "source_layer": "https://gis.boem.gov/arcgis/rest/services/BOEM_BSEE/GOA_Layers/MapServer/7",
+  "licence": "",
+  "without_geometry": 0,
+  "retrieved": "2026-12-08"
+ },
+ "USA-GOA-pipelines": {
+  "country": "USA",
+  "kind": "pipelines",
+  "countries": {
+   "USA": 17108
+  },
+  "title": "US federal offshore pipelines (Gulf)",
+  "n": 17108,
+  "file": "USA-GOA-pipelines.geojson.gz",
+  "status_groups": {
+   "out of service / abandoned / removed": 12062,
+   "in service": 3769,
+   "other (see source status)": 1246,
+   "planned / under construction": 31
+  },
+  "bbox": [
+   -97.3671,
+   26.0218,
+   -82.5747,
+   30.3758
+  ],
+  "source": "BOEM / BSEE ArcGIS REST services",
+  "source_layer": "https://gis.boem.gov/arcgis/rest/services/BOEM_BSEE/GOA_Layers/MapServer/2",
+  "licence": "",
+  "without_geometry": 243,
+  "retrieved": "2026-12-08"
+ },
+ "USA-GOA-platforms": {
+  "country": "USA",
+  "kind": "facilities",
+  "countries": {
+   "USA": 1278
+  },
+  "title": "US federal offshore platforms (Gulf)",
+  "n": 1278,
+  "file": "USA-GOA-platforms.geojson.gz",
+  "status_groups": {
+   "status not given": 1278
+  },
+  "bbox": [
+   -96.6052,
+   26.1292,
+   -87.7809,
+   30.1892
+  ],
+  "source": "BOEM / BSEE ArcGIS REST services",
+  "source_layer": "https://gis.boem.gov/arcgis/rest/services/BOEM_BSEE/GOA_Layers/MapServer/0",
+  "licence": "",
+  "without_geometry": 0,
+  "retrieved": "2026-12-08"
+ },
+ "USA-GOA-wells": {
+  "country": "USA",
+  "kind": "wells",
+  "countries": {
+   "USA": 54600
+  },
+  "title": "US federal offshore wells (Gulf)",
+  "n": 54600,
+  "file": "USA-GOA-wells.geojson.gz",
+  "status_groups": {
+   "plugged & abandoned": 30773,
+   "completed / other final": 20797,
+   "suspended": 2975,
+   "drilling / planned": 53,
+   "other (see source status)": 2
+  },
+  "bbox": [
+   -97.2032,
+   25.947,
+   -83.3981,
+   30.1961
+  ],
+  "source": "BOEM / BSEE ArcGIS REST services",
+  "source_layer": "https://gis.boem.gov/arcgis/rest/services/BOEM_BSEE/GOA_Layers/MapServer/1",
+  "licence": "",
+  "without_geometry": 0,
+  "retrieved": "2026-12-08"
+ },
+ "USA-POC-leases": {
+  "country": "USA",
+  "kind": "licences",
+  "countries": {
+   "USA": 34
+  },
+  "title": "US federal offshore oil and gas leases (Pacific)",
+  "n": 34,
+  "file": "USA-POC-leases.geojson.gz",
+  "status_groups": {
+   "active": 34
+  },
+  "bbox": [
+   -124.8116,
+   33.5022,
+   -118.0696,
+   44.589
+  ],
+  "source": "BOEM / BSEE ArcGIS REST services",
+  "source_layer": "https://gis.boem.gov/arcgis/rest/services/BOEM_BSEE/POC_Layers/MapServer/7",
+  "licence": "",
+  "without_geometry": 0,
+  "retrieved": "2026-12-08"
+ },
+ "USA-POC-pipelines": {
+  "country": "USA",
+  "kind": "pipelines",
+  "countries": {
+   "USA": 55
+  },
+  "title": "US federal offshore pipelines (Pacific)",
+  "n": 55,
+  "file": "USA-POC-pipelines.geojson.gz",
+  "status_groups": {
+   "out of service / abandoned / removed": 33,
+   "in service": 22
+  },
+  "bbox": [
+   -120.7303,
+   33.5642,
+   -118.0981,
+   34.7052
+  ],
+  "source": "BOEM / BSEE ArcGIS REST services",
+  "source_layer": "https://gis.boem.gov/arcgis/rest/services/BOEM_BSEE/POC_Layers/MapServer/2",
+  "licence": "",
+  "without_geometry": 0,
+  "retrieved": "2026-12-08"
+ },
+ "USA-POC-platforms": {
+  "country": "USA",
+  "kind": "facilities",
+  "countries": {
+   "USA": 23
+  },
+  "title": "US federal offshore platforms (Pacific)",
+  "n": 23,
+  "file": "USA-POC-platforms.geojson.gz",
+  "status_groups": {
+   "status not given": 23
+  },
+  "bbox": [
+   -120.7304,
+   33.5638,
+   -118.1174,
+   34.6104
+  ],
+  "source": "BOEM / BSEE ArcGIS REST services",
+  "source_layer": "https://gis.boem.gov/arcgis/rest/services/BOEM_BSEE/POC_Layers/MapServer/0",
+  "licence": "",
+  "without_geometry": 0,
+  "retrieved": "2026-12-08"
+ },
+ "USA-POC-wells": {
+  "country": "USA",
+  "kind": "wells",
+  "countries": {
+   "USA": 1689
+  },
+  "title": "US federal offshore wells (Pacific)",
+  "n": 1689,
+  "file": "USA-POC-wells.geojson.gz",
+  "status_groups": {
+   "completed / other final": 1173,
+   "plugged & abandoned": 413,
+   "suspended": 94,
+   "drilling / planned": 9
+  },
+  "bbox": [
+   -124.7935,
+   0.0,
+   0.0,
+   47.6611
+  ],
+  "source": "BOEM / BSEE ArcGIS REST services",
+  "source_layer": "https://gis.boem.gov/arcgis/rest/services/BOEM_BSEE/POC_Layers/MapServer/1",
+  "licence": "",
+  "without_geometry": 0,
+  "retrieved": "2026-12-08"
+ }
+}

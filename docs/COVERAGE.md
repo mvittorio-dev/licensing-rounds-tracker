@@ -1,6 +1,6 @@
 # Coverage by country
 
-Data checked up to 2026-12-06. 159 of the 177 countries on the map are verified, plus 7 too small to draw at this scale (166 verified in all, 68 from an official source); 138 rounds are recorded (76 from official sources, the rest from trade press, marked `secondary`).
+Data checked up to 2026-12-08. 159 of the 177 countries on the map are verified, plus 7 too small to draw at this scale (166 verified in all, 68 from an official source); 138 rounds are recorded (76 from official sources, the rest from trade press, marked `secondary`).
 
 The status column is a short summary; see `src/bidrounds/data/countries.csv` for the full text and notes.
 
