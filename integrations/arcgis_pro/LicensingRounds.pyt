@@ -5,6 +5,9 @@ Add it in ArcGIS Pro: Catalog pane > Toolboxes > Add Toolbox > select this .pyt 
 
 Tools
 -----
+* Load GIS Kit: copies every table of the GIS kit (``bidrounds gis-kit``, or the kit download)
+  into a file geodatabase and adds a styled map "Licensing tracker" (rounds, blocks, countries,
+  licences, wells, pipelines, facilities, fields). Same as running the kit's arcgis_pro_setup.py.
 * Add Layers From Service: downloads one or more collections from a running
   Licensing Rounds OGC API - Features service (``bidrounds serve``) into feature classes.
 * Build Layers Locally: runs the bidrounds package inside ArcGIS Pro's Python environment
@@ -78,7 +81,7 @@ class Toolbox:
     def __init__(self):
         self.label = "LicensingRounds"
         self.alias = "bidrounds"
-        self.tools = [AddLayersFromService, BuildLayersLocally]
+        self.tools = [LoadGisKit, AddLayersFromService, BuildLayersLocally]
 
 
 def _layer_param():
@@ -95,6 +98,33 @@ def _workspace_param():
                         parameterType="Required", direction="Input")
     p.value = arcpy.env.workspace
     return p
+
+
+class LoadGisKit:
+    def __init__(self):
+        self.label = "Load GIS Kit"
+        self.description = ("Copy the GIS kit's GeoPackage into a file geodatabase and add a styled map "
+                            "'Licensing tracker' to the current project.")
+
+    def getParameterInfo(self):
+        kit = arcpy.Parameter(displayName="GIS kit folder (with kit.json)", name="kit", datatype="DEFolder",
+                              parameterType="Required", direction="Input")
+        gdb = arcpy.Parameter(displayName="Output file geodatabase (default: in the kit folder)", name="gdb",
+                              datatype="DEWorkspace", parameterType="Optional", direction="Output")
+        return [kit, gdb]
+
+    def execute(self, parameters, messages):
+        import runpy
+        kit = parameters[0].valueAsText
+        script = os.path.join(kit, "arcgis_pro_setup.py")
+        if not os.path.exists(script):
+            messages.addErrorMessage("No arcgis_pro_setup.py in that folder: is it a GIS kit folder?")
+            raise arcpy.ExecuteError
+        setup = runpy.run_path(script, init_globals={"KIT_DIR": kit}, run_name="kit_setup")
+        gdb = parameters[1].valueAsText or os.path.join(kit, "licensing_tracker.gdb")
+        manifest = setup["copy_to_gdb"](kit, gdb)
+        setup["add_map"](arcpy.mp.ArcGISProject("CURRENT"), gdb, manifest)
+        messages.addMessage(f"{len(manifest['tables'])} layers in {gdb}; map 'Licensing tracker' added.")
 
 
 class AddLayersFromService:

@@ -33,7 +33,7 @@ Homepage = "https://github.com/mvittorio-dev/licensing-rounds-tracker"
 where = ["src"]
 
 [tool.setuptools.package-data]
-bidrounds = ["data/*.csv", "data/*.geojson", "data/*.json", "data/blocks/*.geojson", "data/vendor/*"]
+bidrounds = ["data/*.csv", "data/*.geojson", "data/*.json", "data/blocks/*.geojson", "data/vendor/*", "data/kit/*"]
 
 [tool.pytest.ini_options]
 pythonpath = ["src"]

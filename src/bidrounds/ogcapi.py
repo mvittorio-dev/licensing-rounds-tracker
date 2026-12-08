@@ -74,7 +74,8 @@ def create_app(collections: Dict[str, dict], title: str, description: str = ""):
     ``collections`` maps a collection id to a dict with ``title``, ``description`` and
     ``loader``: a zero-argument callable returning a GeoJSON FeatureCollection whose
     features carry an ``id``. Loaders are called on every request, so the service always
-    serves current data.
+    serves current data (a loader may cache). Optional: ``bbox`` (the collection's extent, so
+    listing collections does not load them) and ``keywords``.
     """
     try:
         from fastapi import FastAPI, HTTPException, Query, Request
@@ -85,22 +86,27 @@ def create_app(collections: Dict[str, dict], title: str, description: str = ""):
     app = FastAPI(title=title, description=description)
 
     def base(request: Request) -> str:
-        return str(request.base_url).rstrip("/")
+        # When this app is mounted (e.g. at /ogc in ``bidrounds app``), links must keep the prefix.
+        root, prefix = str(request.base_url).rstrip("/"), request.scope.get("root_path", "").rstrip("/")
+        return root if not prefix or root.endswith(prefix) else root + prefix
 
     def geo(body):
         return JSONResponse(body, media_type=GEOJSON)
 
     def describe(cid, meta, root):
-        fc = meta["loader"]()
-        return {
+        bbox = meta.get("bbox") or collection_bbox(meta["loader"]())   # a known extent avoids loading the data
+        out = {
             "id": cid, "title": meta["title"], "description": meta.get("description", ""),
             "itemType": "feature", "crs": [CRS84],
-            "extent": {"spatial": {"bbox": [collection_bbox(fc)], "crs": CRS84}},
+            "extent": {"spatial": {"bbox": [bbox], "crs": CRS84}},
             "links": [
                 {"href": f"{root}/collections/{cid}", "rel": "self", "type": "application/json"},
                 {"href": f"{root}/collections/{cid}/items", "rel": "items", "type": GEOJSON},
             ],
         }
+        if meta.get("keywords"):
+            out["keywords"] = meta["keywords"]
+        return out
 
     @app.get("/")
     def landing(request: Request):

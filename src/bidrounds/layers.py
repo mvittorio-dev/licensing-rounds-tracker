@@ -57,6 +57,32 @@ STATUS_GROUPS = {
 }
 
 
+# Map colour per status group (web map, QGIS styles, MapServer mapfile, ArcGIS symbology).
+GROUP_COLORS = {
+    'producing / injecting / active': '#1a9850',
+    'drilling / planned': '#7b3294',
+    'suspended': '#fdae61',
+    'plugged & abandoned': '#555555',
+    'completed / other final': '#4575b4',
+    'in service': '#08519c',
+    'planned / under construction': '#c51b8a',
+    'out of service / abandoned / removed': '#999999',
+    'active': '#238b45',
+    'application': '#fd8d3c',
+    'open for application': '#e7298a',
+    'expired / relinquished': '#bdbdbd',
+    'removed / abandoned': '#999999',
+    'shut down / laid up': '#fdae61',
+    'planned / installation': '#c51b8a',
+    'producing': '#d7301f',
+    'development / approved': '#fc8d59',
+    'ceased / suspended': '#999999',
+    'discovery / other': '#fdcc8a',
+    'status not given': '#6baed6',
+    'other (see source status)': '#6baed6',
+}
+
+
 def _feeds():
     from importlib import resources
     return json.loads(resources.files("bidrounds").joinpath("data/layer_feeds.json").read_text())

@@ -101,6 +101,7 @@ def build_webmap(rounds: pd.DataFrame, blocks=None, title="Oil and gas licensing
                 x0, y0, x1, y1 = (round(float(v), 4) for v in grp.total_bounds)
                 index[rid] = {"n": int(len(grp)), "bbox": [x0, y0, x1, y1]}
     from .countries import SYSTEM_COLORS, country_features, load_countries
+    from .layers import GROUP_COLORS
     if countries is None:
         try:
             countries = load_countries()
@@ -120,7 +121,8 @@ def build_webmap(rounds: pd.DataFrame, blocks=None, title="Oil and gas licensing
                  "__ROUNDS__": js(recs), "__BLOCKS__": js(block_fc), "__BLOCK_INDEX__": js(index),
                  "__COLORS__": js(COLORS), "__BLOCK_ZOOM__": str(block_zoom),
                  "__LAYER_INDEX__": js(layers_index or {}), "__LAYERS_BASE__": js(layers_base),
-                 "__STATUS__": js(country_fc), "__OUTLINES__": js(outline_summary), "__SYS_COLORS__": js(SYSTEM_COLORS)}.items():
+                 "__STATUS__": js(country_fc), "__OUTLINES__": js(outline_summary), "__SYS_COLORS__": js(SYSTEM_COLORS),
+                 "__GROUP_COLORS__": js(GROUP_COLORS)}.items():
         page = page.replace(k, v)
     return page
 
@@ -335,13 +337,7 @@ refresh();
 const KIND_LABEL = {licences: 'Awarded licences / leases', wells: 'Wells (by status)', pipelines: 'Pipelines (existing and planned)',
                     facilities: 'Facilities / platforms', fields: 'Oil and gas fields'};
 const KIND_MINZOOM = {licences: 3, wells: 6, pipelines: 3, facilities: 5, fields: 3};
-const GROUP_COLORS = {
-  'producing / injecting / active': '#1a9850', 'drilling / planned': '#7b3294', 'suspended': '#fdae61', 'plugged & abandoned': '#555555',
-  'completed / other final': '#4575b4', 'in service': '#08519c', 'planned / under construction': '#c51b8a',
-  'out of service / abandoned / removed': '#999999', 'active': '#238b45', 'application': '#fd8d3c', 'open for application': '#e7298a', 'expired / relinquished': '#bdbdbd',
-  'removed / abandoned': '#999999', 'shut down / laid up': '#fdae61', 'planned / installation': '#c51b8a', 'producing': '#d7301f',
-  'development / approved': '#fc8d59', 'ceased / suspended': '#999999', 'discovery / other': '#fdcc8a',
-  'status not given': '#6baed6', 'other (see source status)': '#6baed6'};
+const GROUP_COLORS = __GROUP_COLORS__;
 const ctx = {}, ctxLoaded = new Set(), ctxLoading = new Set(), ctxOn = new Set();
 Object.keys(KIND_LABEL).forEach(k => ctx[k] = L.layerGroup());
 function ctxPopup(p, lid) {

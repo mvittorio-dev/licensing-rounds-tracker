@@ -250,20 +250,33 @@ Many companies keep exploration data in a commercial platform (for example Kadme
 
 These have not been tested against any specific commercial product. Check the field mapping with the administrator of the target system first.
 
-## GIS: ArcGIS Pro, QGIS and GeoLibre
+## App and GIS: ArcGIS Pro, ArcGIS Enterprise / Server, QGIS, MapServer, GeoLibre
 
 ```bash
-pip install ".[server]"
-bidrounds serve                      # OGC API - Features at http://127.0.0.1:8080
+pip install ".[server,gis]"
+bidrounds gis-kit kit                # one GeoPackage + GeoParquet + MapServer mapfile + ArcGIS/QGIS scripts
+bidrounds app --kit-dir kit          # http://127.0.0.1:8080: map, dashboard, set-up page, OGC API at /ogc
+docker compose up --build            # the same app on :8080 plus MapServer (WMS/WFS) on :8081
 ```
 
-The service has two collections: `licensing_rounds` (points) and `licensing_blocks` (polygons, with the round's metadata on every block). The QGIS plugin and the ArcGIS Pro toolbox add the blocks layer with scale-dependent visibility, so the polygons appear only when you zoom in past about 1:5,000,000.
+The app puts the map, the dashboard and an **OGC API - Features** service of every layer (rounds,
+blocks, countries, and each official licences / wells / pipelines / facilities / fields layer) behind
+one address, with a `/setup` page that gives the exact steps for your server's URL. The **GIS kit**
+is the same data as files: a GeoPackage that opens styled in QGIS, a QGIS project, a MapServer
+mapfile, scripts that load it into an ArcGIS Pro geodatabase and map and publish it to ArcGIS
+Enterprise or a stand-alone ArcGIS Server, and GeoParquet for GeoLibre. The latest kit is attached
+to the release **gis-kit**, rebuilt and checked with MapServer and QGIS by
+`.github/workflows/gis-integrations.yml`.
 
-- **ArcGIS Pro:** Insert > Connections > Server > *New OGC API Server*, or use the Python toolbox `integrations/arcgis_pro/LicensingRounds.pyt` to copy the layer into a geodatabase.
-- **QGIS:** add the URL as a *WFS / OGC API - Features* connection, or install the plugin in `integrations/qgis/`.
-- **GeoLibre:** install the plugin in `integrations/geolibre/`, or open the GeoJSON / GeoParquet / FlatGeobuf export (`bidrounds export layers/ --format parquet`).
+- **ArcGIS Pro:** *New OGC API Server* with `http://<host>:8080/ogc`, or the toolbox `integrations/arcgis_pro/LicensingRounds.pyt` > *Load GIS Kit*.
+- **ArcGIS Enterprise / Server:** Map Viewer > add an *OGC API - Features* layer from the URL, or publish with the kit's `arcgis_publish.py`.
+- **QGIS:** drag the GeoPackage in (styles included), open the project, use the plugin in `integrations/qgis/`, or add the OGC API URL.
+- **MapServer:** the kit's `licensing_tracker.map`, or the `mapserver` service of `compose.yaml`.
+- **GeoLibre:** the kit's GeoParquet files, or the plugin in `integrations/geolibre/` with the OGC API URL.
 
-Each round is a point in its target area (e.g. the US Gulf, the Mannar basin) or at an approximate country centre. The `point_type` field tells which. Points are for navigation; the block outlines are the `licensing_blocks` layer. For rounds without a feed, load the regulator's file with `bidrounds.blocks.load_blocks` and save it as GeoPackage or GeoParquet, which ArcGIS Pro, QGIS, GeoLibre and geopandas all read. See [`integrations/README.md`](integrations/README.md).
+The original service (`bidrounds serve`, rounds and blocks at the root URL) still works. Each round is
+a point in its target area or at an approximate country centre (`point_type` says which); block
+outlines are the `licensing_blocks` layer. Full instructions: [`integrations/README.md`](integrations/README.md).
 
 ## Contributing a round
 

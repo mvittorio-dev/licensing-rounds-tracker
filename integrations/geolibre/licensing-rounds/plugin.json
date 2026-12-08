@@ -1,8 +1,8 @@
 {
   "id": "licensing-rounds",
   "name": "Licensing Rounds",
-  "version": "0.1.0",
-  "description": "Load Licensing Rounds layers from a bidrounds OGC API - Features service or a GeoJSON URL.",
+  "version": "0.2.0",
+  "description": "Load licensing rounds, blocks, countries, licences, wells and pipelines from a bidrounds OGC API - Features service, or GeoJSON from a URL.",
   "entry": "index.js",
   "engines": [
     "maplibre"
