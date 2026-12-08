@@ -2,7 +2,7 @@
 name=Licensing Rounds
 qgisMinimumVersion=3.22
 description=Load Licensing Rounds layers into QGIS from a running OGC API - Features service or from the local Python package.
-version=0.1.0
+version=0.2.0
 author=Michele Vittorio
 email=362507641+mvittorio-dev@users.noreply.github.com
 about=Adds a menu under Plugins > Licensing Rounds. "Connect to service" adds every collection of a bidrounds OGC API - Features service as a live layer (OAPIF provider). "Build layers locally" runs the bidrounds package in QGIS's Python and adds the results as temporary GeoJSON layers.

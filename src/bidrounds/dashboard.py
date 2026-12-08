@@ -68,7 +68,37 @@ COLUMNS = {"country": "Country", "round_name": "Round", "terrain": "Terrain", "s
            "blocks_offered": "Offered", "blocks_awarded": "Awarded", "source_url": "Source"}
 
 
-def build_html(df: pd.DataFrame, as_of=None) -> str:
+LAYERS_SECTION = """<h2 style="font-size:18px;margin-top:32px">Licences, wells and pipelines on file, by country</h2>
+<div class="sub">Features from official open data (national regulators, EMODnet). A zero means no layer is on file
+for that country, not that it has none. Open the map to see them.</div>
+<input id="lq" placeholder="Search country">
+<table><thead><tr><th>Country</th>__LHEAD__</tr></thead><tbody id="lb"></tbody></table>
+<script>
+const LROWS = __LROWS__, LKINDS = __LKINDS__;
+function lrender(){const q=document.getElementById("lq").value.toLowerCase();
+  document.getElementById("lb").innerHTML=LROWS.filter(r=>!q||r.country.toLowerCase().includes(q)).map(r=>
+    "<tr><td>"+fmt(r.country)+"</td>"+LKINDS.map(k=>"<td>"+(r[k]?r[k].toLocaleString():"")+"</td>").join("")+"</tr>").join("")}
+document.getElementById("lq").oninput=lrender; lrender();
+</script>"""
+
+
+def _layers_section(layers_index: dict) -> str:
+    from .countries import load_countries
+    from .layers import KINDS, coverage
+    cov = coverage(layers_index)
+    try:
+        names = load_countries().set_index("iso3")["country"].to_dict()
+    except Exception:  # pragma: no cover
+        names = {}
+    rows = [{"country": f"{names.get(iso, iso)} ({iso})", **{k: int(r[k]) for k in KINDS}}
+            for iso, r in cov.iterrows()]
+    rows.sort(key=lambda r: r["country"])
+    head = "".join(f"<th>{html.escape(k.capitalize())}</th>" for k in KINDS)
+    return (LAYERS_SECTION.replace("__LHEAD__", head).replace("__LKINDS__", json.dumps(list(KINDS)))
+            .replace("__LROWS__", json.dumps(rows).replace("</", "<\\/")))
+
+
+def build_html(df: pd.DataFrame, as_of=None, layers_index: dict | None = None) -> str:
     s = urgency(df, as_of)
     recs = []
     for _, r in s.iterrows():
@@ -91,5 +121,8 @@ def build_html(df: pd.DataFrame, as_of=None) -> str:
     head = "".join(f'<th data-k="{k}">{html.escape(v)}</th>' for k, v in COLUMNS.items())
     as_of_txt = pd.Timestamp(as_of or pd.Timestamp.today()).strftime("%Y-%m-%d")
     data = json.dumps(recs).replace("</", "<\\/")
-    return (TEMPLATE.replace("__DATA__", data).replace("__COLS__", json.dumps(list(COLUMNS)))
+    page = (TEMPLATE.replace("__DATA__", data).replace("__COLS__", json.dumps(list(COLUMNS)))
             .replace("__HEAD__", head).replace("__ASOF__", as_of_txt))
+    if layers_index:
+        page = page.replace("</body></html>", _layers_section(layers_index) + "</body></html>")
+    return page

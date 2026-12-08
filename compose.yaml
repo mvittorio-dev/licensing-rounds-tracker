@@ -1,0 +1,13 @@
+# docker compose up --build
+#   app:       http://localhost:8080  (map /map, dashboard /dashboard, set-up /setup, OGC API /ogc)
+#   mapserver: http://localhost:8081  (WMS and WFS of every layer; GetCapabilities:
+#              http://localhost:8081/?SERVICE=WMS&REQUEST=GetCapabilities)
+services:
+  app:
+    build: {context: ., target: app}
+    ports: ["8080:8080"]
+    restart: unless-stopped
+  mapserver:
+    build: {context: ., target: mapserver}
+    ports: ["8081:8080"]
+    restart: unless-stopped

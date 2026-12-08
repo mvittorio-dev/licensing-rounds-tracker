@@ -1,0 +1,94 @@
+name: GIS integrations
+# Checks the GIS kit with real software: MapServer renders every layer and answers WMS/WFS, QGIS
+# opens every table with its stored style and saves a project, and Docker Compose starts the app
+# and MapServer. On main (or by hand) it then publishes the kit as the release "gis-kit".
+on:
+  push:
+    branches: [main]
+    paths: ["src/bidrounds/**", "layers/INDEX.json", "integrations/**", "Dockerfile", "compose.yaml",
+            ".github/workflows/gis-integrations.yml"]
+  pull_request:
+    paths: ["src/bidrounds/gis_kit.py", "src/bidrounds/app.py", "src/bidrounds/data/kit/**", "layers/INDEX.json",
+            "Dockerfile", "compose.yaml", ".github/workflows/gis-integrations.yml"]
+  workflow_dispatch:
+    inputs:
+      release:
+        description: "publish the kit as the 'gis-kit' release"
+        type: boolean
+        default: true
+
+jobs:
+  kit:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install MapServer, QGIS and the package (system Python, which has the QGIS bindings)
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q --no-install-recommends mapserver-bin cgi-mapserver python3-qgis python3-pip
+          python3 -m pip install --break-system-packages -q ".[gis]"
+          map2img -v || mapserv -v
+      - name: Build the GIS kit
+        run: python3 -m bidrounds.cli gis-kit kit --layers-dir layers
+      - name: MapServer renders every layer
+        run: |
+          cd kit
+          for l in $(python3 -c "import json; print(' '.join(json.load(open('kit.json'))['tables']))"); do
+            map2img -m licensing_tracker.map -l "$l" -o "/tmp/$l.png" -s 600 300 -e -180 -90 180 90 || exit 1
+            test -s "/tmp/$l.png" || { echo "empty image for $l"; exit 1; }
+          done
+          ls -la /tmp/*.png | head
+      - name: MapServer answers WMS and WFS
+        run: |
+          export MS_MAPFILE="$PWD/kit/licensing_tracker.map" REQUEST_METHOD=GET
+          QUERY_STRING="SERVICE=WMS&VERSION=1.3.0&REQUEST=GetCapabilities" mapserv > /tmp/wms.xml
+          grep -q "<Name>rounds</Name>" /tmp/wms.xml || { head -50 /tmp/wms.xml; exit 1; }
+          QUERY_STRING="SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=countries,rounds&CRS=EPSG:4326&BBOX=-90,-180,90,180&WIDTH=800&HEIGHT=400&FORMAT=image/png&STYLES=" mapserv > /tmp/getmap.out
+          grep -q "image/png" /tmp/getmap.out || { head -c 600 /tmp/getmap.out; exit 1; }
+          QUERY_STRING="SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=rounds&COUNT=3&OUTPUTFORMAT=geojson" mapserv > /tmp/wfs.out
+          grep -q '"FeatureCollection"' /tmp/wfs.out || { head -c 1500 /tmp/wfs.out; exit 1; }
+          echo "WMS layers:"; grep -o "<Name>[^<]*</Name>" /tmp/wms.xml | head -70
+      - name: QGIS opens every table with its stored style and saves a project
+        env:
+          QT_QPA_PLATFORM: offscreen
+        run: python3 kit/qgis_open.py --kit kit --save kit/licensing_tracker.qgz
+      - name: Zip the kit
+        run: |
+          cp integrations/README.md kit/INTEGRATIONS.md
+          cd kit && zip -qr ../licensing_tracker_gis_kit.zip . && cd .. && ls -la licensing_tracker_gis_kit.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gis-kit
+          path: licensing_tracker_gis_kit.zip
+          retention-days: 14
+      - name: Publish the release "gis-kit"
+        if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.release)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          notes="GIS kit built $(date -u +%Y-%m-%d) from ${GITHUB_SHA::7}: GeoPackage (styled for QGIS), GeoParquet, MapServer mapfile, QGIS project, ArcGIS Pro and ArcGIS Enterprise/Server scripts. See README.md inside."
+          gh release view gis-kit >/dev/null 2>&1 || gh release create gis-kit --title "GIS kit (latest data)" --notes "$notes" --latest=false
+          gh release edit gis-kit --notes "$notes"
+          gh release upload gis-kit licensing_tracker_gis_kit.zip --clobber
+    permissions:
+      contents: write
+
+  docker:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and start the app and MapServer
+        run: docker compose up -d --build --wait --wait-timeout 300 || (docker compose ps; docker compose logs; exit 1)
+      - name: App answers
+        run: |
+          for i in $(seq 1 30); do curl -fsS http://localhost:8080/health && break; sleep 2; done
+          curl -fsS http://localhost:8080/ogc/collections | python3 -c "import json,sys; print(len(json.load(sys.stdin)['collections']), 'collections')"
+          curl -fsS -o /dev/null http://localhost:8080/map && curl -fsS -o /dev/null http://localhost:8080/setup
+      - name: MapServer answers WMS
+        run: |
+          for p in "/" "/mapserver" "/cgi-bin/mapserv"; do
+            echo "== $p"; curl -sS "http://localhost:8081$p?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetCapabilities" | head -c 400; echo
+          done
+          curl -fsS "http://localhost:8081/?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetCapabilities" | grep -q "<Name>rounds</Name>"
+      - if: always()
+        run: docker compose logs --tail 80; docker compose down

@@ -1,4 +1,4 @@
-"""Command line: ``bidrounds validate | status | ics | dashboard | export | serve``."""
+"""Command line: ``bidrounds validate | status | ics | dashboard | export | serve | app | gis-kit`` and more."""
 from __future__ import annotations
 
 import argparse
@@ -75,6 +75,18 @@ def main(argv=None):
     sv = sub.add_parser("serve", help="run the OGC API - Features service")
     sv.add_argument("--host", default="127.0.0.1")
     sv.add_argument("--port", type=int, default=8080)
+    ap_ = sub.add_parser("app", help="web app: map, dashboard, OGC API for every layer, GIS set-up page")
+    ap_.add_argument("--layers-dir", default="layers", help="folder with INDEX.json and the layer files")
+    ap_.add_argument("--kit-dir", help="GIS kit folder to offer for download (see gis-kit)")
+    ap_.add_argument("--host", default="127.0.0.1")
+    ap_.add_argument("--port", type=int, default=8080)
+    gk = sub.add_parser("gis-kit", help="GeoPackage, GeoParquet, MapServer mapfile, ArcGIS and QGIS scripts")
+    gk.add_argument("out", help="output folder")
+    gk.add_argument("--layers-dir", default="layers", help="folder with INDEX.json and the layer files")
+    gk.add_argument("--no-source-tables", action="store_true",
+                    help="leave out the per-source tables (src_*) with every original column")
+    gk.add_argument("--no-parquet", action="store_true", help="do not write GeoParquet copies")
+    gk.add_argument("--zip", help="also write the kit as this .zip file")
     a = p.parse_args(argv)
 
     df = load_rounds(a.data)
@@ -214,6 +226,19 @@ def main(argv=None):
             t.to_csv(a.csv, index=False); print(a.csv)
         else:
             print(t[["round_id", "outline_label", "n_blocks"]].to_string(index=False))
+    elif a.cmd == "gis-kit":
+        from .gis_kit import build_kit, zip_kit
+        m = build_kit(a.out, a.layers_dir, a.data, a.as_of, per_source=not a.no_source_tables,
+                      parquet=not a.no_parquet)
+        for name, t in m["tables"].items():
+            print(f"{name:32s} {t['geometry']:16s} {t['features']:>9,}")
+        print(f"kit written to {a.out}")
+        if a.zip:
+            print(zip_kit(a.out, a.zip))
+    elif a.cmd == "app":  # pragma: no cover
+        from .app import create_app, serve as serve_app
+        print(f"http://{a.host}:{a.port}/  (map /map, dashboard /dashboard, set-up /setup, OGC API /ogc)")
+        serve_app(create_app(a.layers_dir, a.kit_dir, a.data, a.as_of), a.host, a.port)
     elif a.cmd == "serve":  # pragma: no cover
         from .ogcapi import serve
         serve(create_service(a.data), a.host, a.port)
