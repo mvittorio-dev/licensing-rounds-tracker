@@ -58,6 +58,8 @@ STATUS_GROUPS = {
 }
 
 
+LINE_TOLERANCE_DEG = 1e-5   # about 1.1 m north-south, less east-west
+
 # Map colour per status group (web map, QGIS styles, MapServer mapfile, ArcGIS symbology).
 GROUP_COLORS = {
     'producing / injecting / active': '#1a9850',
@@ -262,8 +264,13 @@ def fetch_layers(out_dir, layer_ids=None, opener=None) -> pd.DataFrame:
         try:
             g = standardize_layer(_download_layer(feed, opener), feed)
             nogeo = g.attrs.get("without_geometry", 0)
-            # Geometry is kept exactly as the source publishes it: simplifying each feature on its
-            # own would open gaps and overlaps between adjoining licences.
+            # Areas are kept exactly as the source publishes them: simplifying each feature on its
+            # own would open gaps and overlaps between adjoining licences. Lines (pipelines) are
+            # only thinned of redundant vertices, deviating at most LINE_TOLERANCE_DEG (about 1 m):
+            # some sources store a vertex every metre or two, which no browser can draw.
+            lines = g.geom_type.isin(["LineString", "MultiLineString"])
+            if lines.any():
+                g.loc[lines, "geometry"] = g.loc[lines, "geometry"].simplify(LINE_TOLERANCE_DEG, preserve_topology=True)
             changed = write_layer(g, out / f"{lid}.geojson.gz")
             rows.append({"layer_id": lid, "features": len(g), "without_geometry": nogeo, "changed": changed,
                          "error": ""})
