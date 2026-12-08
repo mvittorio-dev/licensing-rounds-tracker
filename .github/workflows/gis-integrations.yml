@@ -20,38 +20,44 @@ on:
 jobs:
   kit:
     runs-on: ubuntu-24.04
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
-      - name: Install MapServer, QGIS and the package (system Python, which has the QGIS bindings)
-        run: |
-          sudo apt-get update -q
-          sudo apt-get install -y -q --no-install-recommends mapserver-bin cgi-mapserver python3-qgis python3-pip
-          python3 -m pip install --break-system-packages -q ".[gis]"
-          map2img -v || mapserv -v
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
       - name: Build the GIS kit
-        run: python3 -m bidrounds.cli gis-kit kit --layers-dir layers
+        run: |
+          pip install -q ".[gis]"
+          bidrounds gis-kit kit --layers-dir layers
+      # MapServer and QGIS run from their Docker images (faster and more reliable than apt here).
       - name: MapServer renders every layer
         run: |
-          cd kit
-          for l in $(python3 -c "import json; print(' '.join(json.load(open('kit.json'))['tables']))"); do
-            map2img -m licensing_tracker.map -l "$l" -o "/tmp/$l.png" -s 600 300 -e -180 -90 180 90 || exit 1
-            test -s "/tmp/$l.png" || { echo "empty image for $l"; exit 1; }
+          docker pull -q camptocamp/mapserver:8.0
+          ms() { docker run --rm -v "$PWD/kit:/kit" -w /kit "$@"; }
+          ms camptocamp/mapserver:8.0 sh -c "map2img -v || mapserv -v"
+          for l in $(python -c "import json; print(' '.join(json.load(open('kit/kit.json'))['tables']))"); do
+            ms camptocamp/mapserver:8.0 map2img -m licensing_tracker.map -l "$l" -o "/kit/_test_$l.png" -s 600 300 -e -180 -90 180 90 || exit 1
+            test -s "kit/_test_$l.png" || { echo "empty image for $l"; exit 1; }
           done
-          ls -la /tmp/*.png | head
+          ls -la kit/_test_*.png | head; sudo rm -f kit/_test_*.png
       - name: MapServer answers WMS and WFS
         run: |
-          export MS_MAPFILE="$PWD/kit/licensing_tracker.map" REQUEST_METHOD=GET
-          QUERY_STRING="SERVICE=WMS&VERSION=1.3.0&REQUEST=GetCapabilities" mapserv > /tmp/wms.xml
+          cgi() { docker run --rm -v "$PWD/kit:/kit" -e MS_MAPFILE=/kit/licensing_tracker.map -e REQUEST_METHOD=GET \
+                    -e QUERY_STRING="$1" camptocamp/mapserver:8.0 mapserv; }
+          cgi "SERVICE=WMS&VERSION=1.3.0&REQUEST=GetCapabilities" > /tmp/wms.xml
           grep -q "<Name>rounds</Name>" /tmp/wms.xml || { head -50 /tmp/wms.xml; exit 1; }
-          QUERY_STRING="SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=countries,rounds&CRS=EPSG:4326&BBOX=-90,-180,90,180&WIDTH=800&HEIGHT=400&FORMAT=image/png&STYLES=" mapserv > /tmp/getmap.out
-          grep -q "image/png" /tmp/getmap.out || { head -c 600 /tmp/getmap.out; exit 1; }
-          QUERY_STRING="SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=rounds&COUNT=3&OUTPUTFORMAT=geojson" mapserv > /tmp/wfs.out
+          cgi "SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=countries,rounds&CRS=EPSG:4326&BBOX=-90,-180,90,180&WIDTH=800&HEIGHT=400&FORMAT=image/png&STYLES=" > /tmp/getmap.out
+          grep -aq "image/png" /tmp/getmap.out || { head -c 600 /tmp/getmap.out; exit 1; }
+          cgi "SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=rounds&COUNT=3&OUTPUTFORMAT=geojson" > /tmp/wfs.out
           grep -q '"FeatureCollection"' /tmp/wfs.out || { head -c 1500 /tmp/wfs.out; exit 1; }
           echo "WMS layers:"; grep -o "<Name>[^<]*</Name>" /tmp/wms.xml | head -70
       - name: QGIS opens every table with its stored style and saves a project
-        env:
-          QT_QPA_PLATFORM: offscreen
-        run: python3 kit/qgis_open.py --kit kit --save kit/licensing_tracker.qgz
+        run: |
+          docker pull -q qgis/qgis:latest
+          docker run --rm -v "$PWD/kit:/kit" -e QT_QPA_PLATFORM=offscreen qgis/qgis:latest \
+            sh -c "qgis --version | head -1; python3 /kit/qgis_open.py --kit /kit --save /kit/licensing_tracker.qgz"
+          sudo chown -R "$(id -u)" kit
       - name: Zip the kit
         run: |
           cp integrations/README.md kit/INTEGRATIONS.md
@@ -75,6 +81,7 @@ jobs:
 
   docker:
     runs-on: ubuntu-24.04
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - name: Build and start the app and MapServer
