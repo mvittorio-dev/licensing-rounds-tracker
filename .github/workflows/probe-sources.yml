@@ -37,7 +37,7 @@ jobs:
           u, accept = sys.argv[1], (sys.argv[2] if len(sys.argv) > 2 else "") or "*/*"
           for ua in ("licensing-rounds-tracker", "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"):
               try:
-                  r = urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": ua, "Accept": accept}), timeout=60)
+                  r = urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": ua, "Accept": accept, "Accept-Language": "eng"}), timeout=60)
                   b = r.read()
                   print("UA", ua[:30], "->", r.status, r.geturl(), r.headers.get("Content-Type"), len(b), b[:300])
               except Exception as e:
