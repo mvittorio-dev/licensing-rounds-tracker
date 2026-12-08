@@ -243,6 +243,266 @@
   "without_geometry": 0,
   "retrieved": "2026-12-08"
  },
+ "CAN-BC-facilities": {
+  "country": "CAN",
+  "kind": "facilities",
+  "countries": {
+   "CAN": 10000
+  },
+  "title": "British Columbia oil and gas facilities (BC Energy Regulator)",
+  "n": 10000,
+  "file": "CAN-BC-facilities.geojson.gz",
+  "status_groups": {
+   "in service": 6265,
+   "removed / abandoned": 2286,
+   "shut down / laid up": 1041,
+   "other (see source status)": 337,
+   "planned / installation": 71
+  },
+  "bbox": [
+   -130.3267,
+   49.0123,
+   -114.8953,
+   59.9931
+  ],
+  "source": "Province of British Columbia, BC Geographic Warehouse (BC Energy Regulator data), Open Government Licence - British Columbia",
+  "source_layer": "https://delivery.maps.gov.bc.ca/arcgis/rest/services/whse/bcgw_pub_whse_mineral_tenure/MapServer/42",
+  "licence": "",
+  "official": true,
+  "without_geometry": 0,
+  "retrieved": "2026-12-08"
+ },
+ "CAN-BC-fields": {
+  "country": "CAN",
+  "kind": "fields",
+  "countries": {
+   "CAN": 576
+  },
+  "title": "British Columbia oil and gas field areas",
+  "n": 576,
+  "file": "CAN-BC-fields.geojson.gz",
+  "status_groups": {
+   "discovery / other": 576
+  },
+  "bbox": [
+   -124.5892,
+   54.4583,
+   -120.0012,
+   60.0001
+  ],
+  "source": "Province of British Columbia, BC Geographic Warehouse (BC Energy Regulator data), Open Government Licence - British Columbia",
+  "source_layer": "https://delivery.maps.gov.bc.ca/arcgis/rest/services/whse/bcgw_pub_whse_mineral_tenure/MapServer/50",
+  "licence": "",
+  "official": true,
+  "without_geometry": 0,
+  "retrieved": "2026-12-08"
+ },
+ "CAN-BC-pipelines": {
+  "country": "CAN",
+  "kind": "pipelines",
+  "countries": {
+   "CAN": 5426
+  },
+  "title": "British Columbia pipeline segment permits (BC Energy Regulator)",
+  "n": 5426,
+  "file": "CAN-BC-pipelines.geojson.gz",
+  "status_groups": {
+   "in service": 3880,
+   "other (see source status)": 1026,
+   "out of service / abandoned / removed": 520
+  },
+  "bbox": [
+   -130.3309,
+   48.3529,
+   -114.6565,
+   59.9662
+  ],
+  "source": "Province of British Columbia, BC Geographic Warehouse (BC Energy Regulator data), Open Government Licence - British Columbia",
+  "source_layer": "https://delivery.maps.gov.bc.ca/arcgis/rest/services/whse/bcgw_pub_whse_mineral_tenure/MapServer/73",
+  "licence": "",
+  "official": true,
+  "without_geometry": 0,
+  "retrieved": "2026-12-08"
+ },
+ "CAN-BC-titles": {
+  "country": "CAN",
+  "kind": "licences",
+  "countries": {
+   "CAN": 399
+  },
+  "title": "British Columbia petroleum and natural gas titles, not cancelled",
+  "n": 399,
+  "file": "CAN-BC-titles.geojson.gz",
+  "status_groups": {
+   "other (see source status)": 399
+  },
+  "bbox": [
+   -123.2642,
+   54.5916,
+   -120.0014,
+   59.9417
+  ],
+  "source": "Province of British Columbia, BC Geographic Warehouse (BC Energy Regulator data), Open Government Licence - British Columbia",
+  "source_layer": "https://delivery.maps.gov.bc.ca/arcgis/rest/services/whse/bcgw_pub_whse_mineral_tenure/MapServer/78",
+  "licence": "",
+  "official": true,
+  "without_geometry": 0,
+  "retrieved": "2026-12-08"
+ },
+ "CAN-BC-wells": {
+  "country": "CAN",
+  "kind": "wells",
+  "countries": {
+   "CAN": 10000
+  },
+  "title": "British Columbia wells, surface holes (BC Energy Regulator)",
+  "n": 10000,
+  "file": "CAN-BC-wells.geojson.gz",
+  "status_groups": {
+   "other (see source status)": 10000
+  },
+  "bbox": [
+   -132.9748,
+   48.622,
+   -114.191,
+   59.9962
+  ],
+  "source": "Province of British Columbia, BC Geographic Warehouse (BC Energy Regulator data), Open Government Licence - British Columbia",
+  "source_layer": "https://delivery.maps.gov.bc.ca/arcgis/rest/services/whse/bcgw_pub_whse_mineral_tenure/MapServer/49",
+  "licence": "",
+  "official": true,
+  "without_geometry": 0,
+  "retrieved": "2026-12-08"
+ },
+ "CAN-CER-pipelines": {
+  "country": "CAN",
+  "kind": "pipelines",
+  "countries": {
+   "CAN": 28
+  },
+  "title": "Canada federally regulated pipeline systems (Canada Energy Regulator)",
+  "n": 28,
+  "file": "CAN-CER-pipelines.geojson.gz",
+  "status_groups": {
+   "in service": 28
+  },
+  "bbox": [
+   -126.8871,
+   42.7196,
+   -61.3325,
+   65.2995
+  ],
+  "source": "Canada Energy Regulator (ArcGIS Online open data)",
+  "source_layer": "https://services5.arcgis.com/vNzamREXvX2WcX6d/arcgis/rest/services/CER_Pipeline_Systems_WGS84_view/FeatureServer/3",
+  "licence": "",
+  "official": true,
+  "without_geometry": 0,
+  "retrieved": "2026-12-08"
+ },
+ "CAN-NWT-rights": {
+  "country": "CAN",
+  "kind": "licences",
+  "countries": {
+   "CAN": 226
+  },
+  "title": "Northwest Territories and Arctic oil and gas rights (GNWT)",
+  "n": 226,
+  "file": "CAN-NWT-rights.geojson.gz",
+  "status_groups": {
+   "active": 226
+  },
+  "bbox": [
+   -138.0028,
+   59.8332,
+   -62.8737,
+   79.8843
+  ],
+  "source": "Government of the Northwest Territories, Centre for Geomatics (ArcGIS REST)",
+  "source_layer": "https://www.apps.geomatics.gov.nt.ca/arcgis/rest/services/GNWT/Economy_LCC/MapServer/25",
+  "licence": "",
+  "official": true,
+  "without_geometry": 0,
+  "retrieved": "2026-12-08"
+ },
+ "CAN-SK-pipelines": {
+  "country": "CAN",
+  "kind": "pipelines",
+  "countries": {
+   "CAN": 4490
+  },
+  "title": "Saskatchewan licensed pipelines (Ministry of Energy and Resources)",
+  "n": 4490,
+  "file": "CAN-SK-pipelines.geojson.gz",
+  "status_groups": {
+   "in service": 2538,
+   "out of service / abandoned / removed": 1534,
+   "other (see source status)": 401,
+   "planned / under construction": 17
+  },
+  "bbox": [
+   -110.0053,
+   48.9996,
+   -101.401,
+   55.0592
+  ],
+  "source": "Government of Saskatchewan, GeoHub ArcGIS REST (Economy/Pipelines)",
+  "source_layer": "https://gis.saskatchewan.ca/arcgis/rest/services/Economy/Pipelines/MapServer/0",
+  "licence": "",
+  "official": true,
+  "without_geometry": 0,
+  "retrieved": "2026-12-08"
+ },
+ "COL-areas": {
+  "country": "COL",
+  "kind": "licences",
+  "countries": {
+   "COL": 470
+  },
+  "title": "Colombia hydrocarbon areas: contracts, reserved and available (ANH 'Mapa de tierras')",
+  "n": 470,
+  "file": "COL-areas.geojson.gz",
+  "status_groups": {
+   "active": 390,
+   "other (see source status)": 80
+  },
+  "bbox": [
+   -84.7667,
+   -4.2259,
+   -66.8569,
+   15.0631
+  ],
+  "source": "Agencia Nacional de Hidrocarburos (ANH), Geovisor ArcGIS REST",
+  "source_layer": "https://geovisor.anh.gov.co/server/rest/services/GEOVISOR_v32/ANH_TIERRAS_EGDB_ATTACH/MapServer/0",
+  "licence": "",
+  "official": true,
+  "without_geometry": 0,
+  "retrieved": "2026-12-08"
+ },
+ "COL-wells": {
+  "country": "COL",
+  "kind": "wells",
+  "countries": {
+   "COL": 27671
+  },
+  "title": "Colombia wells (ANH)",
+  "n": 27671,
+  "file": "COL-wells.geojson.gz",
+  "status_groups": {
+   "status not given": 27671
+  },
+  "bbox": [
+   -81.6843,
+   0.2334,
+   -68.02,
+   14.8705
+  ],
+  "source": "Agencia Nacional de Hidrocarburos (ANH), Geovisor ArcGIS REST",
+  "source_layer": "https://geovisor.anh.gov.co/server/rest/services/GEOVISOR_v32/ANH_InsGDB/MapServer/1",
+  "licence": "",
+  "official": true,
+  "without_geometry": 0,
+  "retrieved": "2026-12-08"
+ },
  "EUR-licences": {
   "country": "EUR",
   "kind": "licences",
@@ -838,13 +1098,13 @@
   "country": "NLD",
   "kind": "licences",
   "countries": {
-   "NLD": 435
+   "NLD": 434
   },
   "title": "Netherlands licences (NLOG)",
-  "n": 435,
+  "n": 434,
   "file": "NLD-licences.geojson.gz",
   "status_groups": {
-   "active": 390,
+   "active": 389,
    "application": 45
   },
   "bbox": [
@@ -1885,6 +2145,162 @@
   "without_geometry": 0,
   "retrieved": "2026-12-08"
  },
+ "USA-AK-BLM-CookInlet": {
+  "country": "USA",
+  "kind": "licences",
+  "countries": {
+   "USA": 29
+  },
+  "title": "Federal oil and gas leases, Cook Inlet (BLM Alaska)",
+  "n": 29,
+  "file": "USA-AK-BLM-CookInlet.geojson.gz",
+  "status_groups": {
+   "active": 29
+  },
+  "bbox": [
+   -151.4972,
+   60.1607,
+   -150.765,
+   61.1916
+  ],
+  "source": "Bureau of Land Management, Alaska (ArcGIS REST, Energy/BLM_AK_Oil_Gas_Lease_Tracts)",
+  "source_layer": "https://gis.blm.gov/akarcgis/rest/services/Energy/BLM_AK_Oil_Gas_Lease_Tracts/FeatureServer/10",
+  "licence": "",
+  "official": true,
+  "without_geometry": 0,
+  "retrieved": "2026-12-08"
+ },
+ "USA-AK-BLM-NPRA": {
+  "country": "USA",
+  "kind": "licences",
+  "countries": {
+   "USA": 446
+  },
+  "title": "Federal oil and gas leases, NPR-A (BLM Alaska)",
+  "n": 446,
+  "file": "USA-AK-BLM-NPRA.geojson.gz",
+  "status_groups": {
+   "active": 446
+  },
+  "bbox": [
+   -156.8283,
+   69.3437,
+   -150.9368,
+   70.7327
+  ],
+  "source": "Bureau of Land Management, Alaska (ArcGIS REST, Energy/BLM_AK_Oil_Gas_Lease_Tracts)",
+  "source_layer": "https://gis.blm.gov/akarcgis/rest/services/Energy/BLM_AK_Oil_Gas_Lease_Tracts/FeatureServer/1",
+  "licence": "",
+  "official": true,
+  "without_geometry": 0,
+  "retrieved": "2026-12-08"
+ },
+ "USA-AK-DNR-leases": {
+  "country": "USA",
+  "kind": "licences",
+  "countries": {
+   "USA": 1805
+  },
+  "title": "Alaska state oil and gas leases (Alaska DNR)",
+  "n": 1805,
+  "file": "USA-AK-DNR-leases.geojson.gz",
+  "status_groups": {
+   "active": 1805
+  },
+  "bbox": [
+   -155.8537,
+   59.6929,
+   -145.488,
+   70.9923
+  ],
+  "source": "Alaska Department of Natural Resources, Division of Oil and Gas (ArcGIS Online open data)",
+  "source_layer": "https://services1.arcgis.com/7HDiw78fcUiM2BWn/ArcGIS/rest/services/Oil_Gas_Lease_Current/FeatureServer/0",
+  "licence": "",
+  "official": true,
+  "without_geometry": 0,
+  "retrieved": "2026-12-08"
+ },
+ "USA-AK-DNR-licences": {
+  "country": "USA",
+  "kind": "licences",
+  "countries": {
+   "USA": 3
+  },
+  "title": "Alaska state exploration licences (Alaska DNR)",
+  "n": 3,
+  "file": "USA-AK-DNR-licences.geojson.gz",
+  "status_groups": {
+   "other (see source status)": 3
+  },
+  "bbox": [
+   -151.1739,
+   60.0596,
+   -144.0541,
+   62.2064
+  ],
+  "source": "Alaska Department of Natural Resources, Division of Oil and Gas (ArcGIS Online open data)",
+  "source_layer": "https://services1.arcgis.com/7HDiw78fcUiM2BWn/ArcGIS/rest/services/Exploration_License_Current/FeatureServer/0",
+  "licence": "",
+  "official": true,
+  "without_geometry": 0,
+  "retrieved": "2026-12-08"
+ },
+ "USA-AK-DNR-units": {
+  "country": "USA",
+  "kind": "fields",
+  "countries": {
+   "USA": 46
+  },
+  "title": "Alaska oil and gas units (Alaska DNR)",
+  "n": 46,
+  "file": "USA-AK-DNR-units.geojson.gz",
+  "status_groups": {
+   "producing": 46
+  },
+  "bbox": [
+   -154.6151,
+   59.7328,
+   -145.6421,
+   70.9923
+  ],
+  "source": "Alaska Department of Natural Resources, Division of Oil and Gas (ArcGIS Online open data)",
+  "source_layer": "https://services1.arcgis.com/7HDiw78fcUiM2BWn/ArcGIS/rest/services/Unit_Boundary_Current_/FeatureServer/0",
+  "licence": "",
+  "official": true,
+  "without_geometry": 0,
+  "retrieved": "2026-12-08"
+ },
+ "USA-AK-DNR-wells": {
+  "country": "USA",
+  "kind": "wells",
+  "countries": {
+   "USA": 10326
+  },
+  "title": "Alaska wells, surface locations (AOGCC data via Alaska DNR)",
+  "n": 10326,
+  "file": "USA-AK-DNR-wells.geojson.gz",
+  "status_groups": {
+   "plugged & abandoned": 3851,
+   "completed / other final": 3744,
+   "producing / injecting / active": 1796,
+   "drilling / planned": 630,
+   "suspended": 208,
+   "status not given": 55,
+   "other (see source status)": 42
+  },
+  "bbox": [
+   -178.2924,
+   51.9623,
+   -138.5,
+   71.8539
+  ],
+  "source": "Alaska Department of Natural Resources, Division of Oil and Gas (ArcGIS Online open data)",
+  "source_layer": "https://services1.arcgis.com/7HDiw78fcUiM2BWn/ArcGIS/rest/services/Well_Surface_Hole_Location/FeatureServer/0",
+  "licence": "",
+  "official": true,
+  "without_geometry": 0,
+  "retrieved": "2026-12-08"
+ },
  "USA-AK-leases": {
   "country": "USA",
   "kind": "licences",
@@ -1932,6 +2348,106 @@
   ],
   "source": "BOEM / BSEE ArcGIS REST services",
   "source_layer": "https://gis.boem.gov/arcgis/rest/services/BOEM_BSEE/AK_Layers/MapServer/1",
+  "licence": "",
+  "official": true,
+  "without_geometry": 0,
+  "retrieved": "2026-12-08"
+ },
+ "USA-EIA-crude-pipelines": {
+  "country": "USA",
+  "kind": "pipelines",
+  "countries": {
+   "USA": 236
+  },
+  "title": "US crude oil trunk pipelines (EIA)",
+  "n": 236,
+  "file": "USA-EIA-crude-pipelines.geojson.gz",
+  "status_groups": {
+   "in service": 236
+  },
+  "bbox": [
+   -150.9916,
+   26.6547,
+   -70.2992,
+   70.5105
+  ],
+  "source": "U.S. Energy Information Administration, via US DOT / BTS National Transportation Atlas (ArcGIS REST)",
+  "source_layer": "https://geo.dot.gov/server/rest/services/hosted/Crude_Oil_Pipelines_US_EIA/FeatureServer/0",
+  "licence": "",
+  "official": true,
+  "without_geometry": 0,
+  "retrieved": "2026-12-08"
+ },
+ "USA-EIA-gas-pipelines": {
+  "country": "USA",
+  "kind": "pipelines",
+  "countries": {
+   "USA": 32921
+  },
+  "title": "US interstate and intrastate natural gas pipelines (EIA)",
+  "n": 32921,
+  "file": "USA-EIA-gas-pipelines.geojson.gz",
+  "status_groups": {
+   "in service": 32921
+  },
+  "bbox": [
+   -151.5589,
+   25.3863,
+   -67.4396,
+   60.5
+  ],
+  "source": "U.S. Energy Information Administration, via US DOT / BTS National Transportation Atlas (ArcGIS REST)",
+  "source_layer": "https://geo.dot.gov/server/rest/services/hosted/Natural_Gas_Pipelines_US_EIA/FeatureServer/0",
+  "licence": "",
+  "official": true,
+  "without_geometry": 40,
+  "retrieved": "2026-12-08"
+ },
+ "USA-EIA-hgl-pipelines": {
+  "country": "USA",
+  "kind": "pipelines",
+  "countries": {
+   "USA": 133
+  },
+  "title": "US hydrocarbon gas liquids pipelines (EIA)",
+  "n": 133,
+  "file": "USA-EIA-hgl-pipelines.geojson.gz",
+  "status_groups": {
+   "in service": 133
+  },
+  "bbox": [
+   -114.4887,
+   25.274,
+   -73.7883,
+   53.7694
+  ],
+  "source": "U.S. Energy Information Administration data, hosted by DOE NETL (ArcGIS REST)",
+  "source_layer": "https://arcgis.netl.doe.gov/server/rest/services/Hosted/EIA_pipeline_data/FeatureServer/0",
+  "licence": "",
+  "official": true,
+  "without_geometry": 0,
+  "retrieved": "2026-12-08"
+ },
+ "USA-EIA-products-pipelines": {
+  "country": "USA",
+  "kind": "pipelines",
+  "countries": {
+   "USA": 329
+  },
+  "title": "US petroleum product pipelines (EIA)",
+  "n": 329,
+  "file": "USA-EIA-products-pipelines.geojson.gz",
+  "status_groups": {
+   "in service": 329
+  },
+  "bbox": [
+   -123.1111,
+   25.9587,
+   -68.7804,
+   53.521
+  ],
+  "source": "U.S. Energy Information Administration data, hosted by DOE NETL (ArcGIS REST)",
+  "source_layer": "https://arcgis.netl.doe.gov/server/rest/services/Hosted/EIA_pipeline_data/FeatureServer/1",
   "licence": "",
   "official": true,
   "without_geometry": 0,
