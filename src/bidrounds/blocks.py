@@ -141,6 +141,8 @@ def _from_file(feed, opener=None):
     gpd = _gpd()
     data = _download(feed["url"], opener)
     suffix = os.path.splitext(feed["url"].split("?")[0])[1] or ".zip"
+    if "json" in feed["url"].lower() and suffix in (".zip", ""):      # WFS GetFeature as GeoJSON
+        suffix = ".geojson"
     with tempfile.TemporaryDirectory() as d:
         path = os.path.join(d, "src" + suffix)
         with open(path, "wb") as f:
@@ -156,6 +158,25 @@ def _first_page(fetch, url):
     fc = json.loads(fetch(url))
     fc["exceededTransferLimit"] = False
     return json.dumps(fc)
+
+
+def describe_portal(url: str, opener=None) -> str:
+    """List the public feature services of an ArcGIS Online organisation (e.g. a regulator
+    that moved its open data to ArcGIS Online): title | service URL | item id | last modified."""
+    fetch = opener or (lambda u: _download(u))
+    host = url.rstrip("/")
+    org = json.loads(fetch(host + "/sharing/rest/portals/self?f=json"))
+    oid = org.get("id")
+    lines, start = [f"url: {url}", f"organisation: {org.get('name')} ({oid})"], 1
+    while start and start > 0:
+        q = urllib.parse.urlencode({"q": f'orgid:{oid} type:"Feature Service"', "num": 100,
+                                    "start": start, "f": "json", "sortField": "title"})
+        res = json.loads(fetch(f"https://www.arcgis.com/sharing/rest/search?{q}"))
+        for it in res.get("results", []):
+            mod = pd.Timestamp(it.get("modified", 0), unit="ms").strftime("%Y-%m-%d")
+            lines.append(f"{it.get('title')} | {it.get('url')} | {it.get('id')} | {mod}")
+        start = res.get("nextStart", -1)
+    return "\n".join(lines)
 
 
 def describe_service(url: str, opener=None) -> str:
@@ -193,6 +214,8 @@ def probe(url: str, fields=(), opener=None) -> str:
     import re as _re
     if _re.search(r"/(MapServer|FeatureServer)/?$", url) or _re.search(r"/rest/services(/[^/]+)?/?$", url):
         return describe_service(url, opener)
+    if _re.search(r"^https://[^/]+\.maps\.arcgis\.com/?$", url):   # ArcGIS Online organisation
+        return describe_portal(url, opener)
     if "getcapabilities" in url.lower():                 # WFS: list the feature types it serves
         xml = (opener or _download)(url).decode("utf-8", "replace")
         names = _re.findall(r"<(?:wfs:)?Name>([^<]+)</(?:wfs:)?Name>\s*<(?:wfs:)?Title>([^<]*)</", xml)
