@@ -127,7 +127,8 @@ def _download_layer(feed: dict, opener=None):
     kind = feed.get("type", "arcgis_rest")
     if kind == "arcgis_rest":
         g = arcgis_rest_query(feed["url"], feed.get("where", "1=1"),
-                              page_size=feed.get("page_size", 1000), opener=opener)
+                              page_size=feed.get("page_size", 1000), opener=opener,
+                              page_by_oid=feed.get("page_by_oid"))
     elif kind == "wfs":
         # Page through the service (startIndex/count) so a server-side feature limit can
         # never truncate a layer silently.

@@ -158,3 +158,19 @@ def test_ogim_fallback_keeps_uncovered_countries_and_cites_source(tmp_path, monk
     assert list(out["ogim_source"]) == ["MINISTRY X", "MINISTRY X; AGENCY Y"]
     assert list(out["feature_url_kind"]) == ["source cited by OGIM"] * 2
     assert list(out["status_group"]) == ["producing / injecting / active", "plugged & abandoned"]
+
+
+def test_keyset_paging_gets_past_a_server_cap():
+    from bidrounds.blocks import arcgis_rest_query
+    import urllib.parse as up
+    rows = [{"type": "Feature", "id": i, "geometry": {"type": "Point", "coordinates": [0, i / 100]},
+             "properties": {"OBJECTID": i}} for i in range(1, 26)]
+
+    def opener(url):                       # a server that never returns more than 10 records
+        q = dict(up.parse_qsl(up.urlparse(url).query))
+        m = __import__("re").search(r"OBJECTID > (\d+)", q["where"])
+        last = int(m.group(1)) if m else 0
+        feats = [r for r in rows if r["id"] > last][:min(10, int(q["resultRecordCount"]))]
+        return json.dumps({"type": "FeatureCollection", "features": feats}).encode()
+    g = arcgis_rest_query("https://x/MapServer/1", page_size=1000, opener=opener, page_by_oid="OBJECTID")
+    assert sorted(g["OBJECTID"]) == list(range(1, 26))

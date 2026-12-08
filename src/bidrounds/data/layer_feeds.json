@@ -1118,7 +1118,8 @@
   "fields": {
    "name": "TITLE_NUMBER_ID",
    "status": "TITLE_STATUS_CODE"
-  }
+  },
+  "page_by_oid": "OBJECTID"
  },
  {
   "layer_id": "CAN-BC-wells",
@@ -1131,7 +1132,8 @@
    "name": "WELL_NAME",
    "status": "WELL_ACTIVITY",
    "operator": "OPERATOR_ABBREVIATION"
-  }
+  },
+  "page_by_oid": "OBJECTID"
  },
  {
   "layer_id": "CAN-BC-pipelines",
@@ -1144,7 +1146,8 @@
    "name": "PROJECT_NUMBER",
    "status": "STATUS",
    "operator": "PROPONENT"
-  }
+  },
+  "page_by_oid": "OBJECTID"
  },
  {
   "layer_id": "CAN-BC-facilities",
@@ -1157,7 +1160,8 @@
    "name": "FACILITY_NAME",
    "status": "STATUS",
    "operator": "PROPONENT"
-  }
+  },
+  "page_by_oid": "OBJECTID"
  },
  {
   "layer_id": "CAN-BC-fields",
@@ -1170,7 +1174,8 @@
    "name": "FIELD_AREA_NAME",
    "status": "FIELD_TYPE"
   },
-  "status_group_constant": "discovery / other"
+  "status_group_constant": "discovery / other",
+  "page_by_oid": "OBJECTID"
  },
  {
   "layer_id": "CAN-SK-pipelines",

@@ -51,8 +51,30 @@ def load_blocks(path, id_field: str, round_id=None, country=None, name_field=Non
     return standardize(gdf, id_field, round_id, country, name_field)
 
 
+def _arcgis_keyset(layer_url, where, out_fields, page_size, oid, fetch):
+    """Page by object id (oid > last seen, ordered), for servers that cap every query, the
+    count included, at a fixed number of records (the BC Geographic Warehouse stops at 10,000)."""
+    gpd = _gpd()
+    frames, last = [], None
+    while True:
+        w = f"({where}) AND {oid} > {last}" if last is not None else where
+        q = urllib.parse.urlencode({"where": w, "outFields": out_fields, "outSR": 4326, "f": "geojson",
+                                    "orderByFields": f"{oid} ASC", "resultRecordCount": page_size})
+        feats = json.loads(fetch(f"{layer_url.rstrip('/')}/query?{q}")).get("features", [])
+        if not feats:
+            break
+        g = gpd.GeoDataFrame.from_features(feats, crs="EPSG:4326")
+        ids = g[oid] if oid in g else pd.Series([f.get("id") for f in feats])
+        nxt = int(ids.max())
+        if last is not None and nxt <= last:
+            raise RuntimeError(f"keyset paging made no progress at {oid}={last}")
+        frames.append(g)
+        last = nxt
+    return pd.concat(frames, ignore_index=True) if frames else gpd.GeoDataFrame(geometry=[], crs="EPSG:4326")
+
+
 def arcgis_rest_query(layer_url: str, where: str = "1=1", out_fields: str = "*",
-                      page_size: int = 1000, opener=None):
+                      page_size: int = 1000, opener=None, page_by_oid: str | None = None):
     """Download features from an ArcGIS REST layer (e.g. Sodir FactMaps, BOEM) as a GeoDataFrame.
 
     ``layer_url`` ends with the layer number, e.g. ``.../MapServer/802``. Pages through the
@@ -60,6 +82,8 @@ def arcgis_rest_query(layer_url: str, where: str = "1=1", out_fields: str = "*",
     """
     gpd = _gpd()
     fetch = opener or (lambda url: urllib.request.urlopen(url, timeout=60).read())
+    if page_by_oid:
+        return _arcgis_keyset(layer_url, where, out_fields, page_size, page_by_oid, fetch)
     frames, offset = [], 0
     while True:
         q = urllib.parse.urlencode({"where": where, "outFields": out_fields, "outSR": 4326,
