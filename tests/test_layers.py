@@ -100,6 +100,7 @@ def test_multicountry_feed_maps_names_and_excludes():
     out = LY.standardize_layer(g, feed)
     assert list(out["country"]) == ["DEU;RUS"]
     assert "featureID=pipelines.1" in out.loc[0, "feature_url"]
+    assert "cql_filter=id%3D%27153%27" in LY._record_url(feed, {"id": 153})
 
 
 def test_wfs_pages_until_short_page():

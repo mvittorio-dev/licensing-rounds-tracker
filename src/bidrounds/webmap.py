@@ -336,12 +336,12 @@ const KIND_LABEL = {licences: 'Awarded licences / leases', wells: 'Wells (by sta
                     facilities: 'Facilities / platforms', fields: 'Oil and gas fields'};
 const KIND_MINZOOM = {licences: 3, wells: 6, pipelines: 3, facilities: 5, fields: 3};
 const GROUP_COLORS = {
-  'producing / injecting': '#1a9850', 'drilling / planned': '#7b3294', 'suspended': '#fdae61', 'plugged & abandoned': '#555555',
+  'producing / injecting / active': '#1a9850', 'drilling / planned': '#7b3294', 'suspended': '#fdae61', 'plugged & abandoned': '#555555',
   'completed / other final': '#4575b4', 'in service': '#08519c', 'planned / under construction': '#c51b8a',
-  'out of service / abandoned / removed': '#999999', 'removed / abandoned': '#999999', 'producing / injecting / active': '#1a9850',
-  'active': '#238b45', 'application': '#fd8d3c', 'expired / relinquished': '#bdbdbd', 'shut down / laid up': '#fdae61',
-  'planned / installation': '#c51b8a', 'producing': '#d7301f', 'development / approved': '#fc8d59', 'ceased / suspended': '#999999',
-  'discovery / other': '#fdcc8a', 'status not given': '#6baed6', 'other (see source status)': '#6baed6'};
+  'out of service / abandoned / removed': '#999999', 'active': '#238b45', 'application': '#fd8d3c', 'expired / relinquished': '#bdbdbd',
+  'removed / abandoned': '#999999', 'shut down / laid up': '#fdae61', 'planned / installation': '#c51b8a', 'producing': '#d7301f',
+  'development / approved': '#fc8d59', 'ceased / suspended': '#999999', 'discovery / other': '#fdcc8a',
+  'status not given': '#6baed6', 'other (see source status)': '#6baed6'};
 const ctx = {}, ctxLoaded = new Set(), ctxLoading = new Set(), ctxOn = new Set();
 Object.keys(KIND_LABEL).forEach(k => ctx[k] = L.layerGroup());
 function ctxPopup(p, lid) {
@@ -402,8 +402,12 @@ function ctxNote(msg) {
   const cov = {}; Object.values(LAYER_INDEX).forEach(e => (cov[e.kind] = cov[e.kind] || new Set()).add(e.country));
   document.getElementById('ctxnote').innerHTML = (msg ? `<b>${esc(msg)}</b><br>` : '') + (zoomNeed.length ? esc(zoomNeed.join('; ')) + '<br>' : '')
     + (Object.keys(LAYER_INDEX).length
-      ? 'Only countries whose regulator (or the EU EMODnet service) publishes these layers as open data are covered. Each feature links to its official record. Status colours: '
-        + Object.entries(GROUP_COLORS).map(([g, c]) => `<span class="sw" style="background:${c}"></span>${esc(g)}`).join(' ')
+      ? [...ctxOn].map(k => { const n = {};
+          Object.values(LAYER_INDEX).filter(e => e.kind === k).forEach(e => Object.entries(e.status_groups || {}).forEach(([g, v]) => n[g] = (n[g] || 0) + v));
+          return `<div style="margin-top:3px"><b>${esc(KIND_LABEL[k])}</b>: ` + Object.entries(n).sort((a, b) => b[1] - a[1]).map(([g, v]) =>
+            `<span class="sw" style="background:${GROUP_COLORS[g] || '#6baed6'}"></span>${esc(g)} (${v.toLocaleString()})`).join(' ') + '</div>'; }).join('')
+        + '<div style="margin-top:3px">Only countries whose regulator (or the EU EMODnet service) publishes these layers as open data are covered; '
+        + 'each feature links to its official record. The colour group is derived from the source status, which is shown in the popup and is authoritative.</div>'
       : 'No layer files on file yet.');
 }
 document.getElementById('ctxkinds').innerHTML = Object.entries(KIND_LABEL).map(([k, lab]) => {

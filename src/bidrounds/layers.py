@@ -81,7 +81,8 @@ def _record_url(feed: dict, props: dict) -> str:
         q = urllib.parse.urlencode({"where": f"{oid}={props[oid]}", "outFields": "*", "f": "html"})
         return f"{feed['url'].rstrip('/')}/query?{q}"
     base, _, _ = feed["url"].partition("?")
-    sel = {"featureID": props[oid]} if oid == "id" else {"cql_filter": f"{oid}='{props[oid]}'"}
+    # a WFS feature id looks like "typename.123"; a plain value is an attribute, so filter on it
+    sel = {"featureID": props[oid]} if oid == "id" and "." in str(props[oid]) else {"cql_filter": f"{oid}='{props[oid]}'"}
     q = urllib.parse.urlencode({"service": "WFS", "version": "2.0.0", "request": "GetFeature",
                                 "typeNames": feed["type_name"], "outputFormat": "application/json", **sel})
     return f"{base}?{q}"
