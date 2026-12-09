@@ -125,7 +125,7 @@ Countries with compiled data on file: AFG, AGO, ALB, ARE, ARG, ARM, ATG, AUS, AU
 | CAN | Pipelines, Canada outside Alberta, British Columbia and Saskatchewan (no distribution or flowlines) (compiled: OGIM v3.1, not official) (`OGIM-pipelines-CAN`) | pipelines | 2,180 | CAN 2,180 |
 | CAN | Oil and gas fields, Canada except British Columbia (compiled: OGIM v3.1, not official) (`OGIM-fields-CAN`) | fields | 1,062 | CAN 1,062 |
 | CHN | Oil and gas wells, China (OpenStreetMap, community-mapped, not official) (`OSM-wells-CHN`) | wells | not fetched yet |  |
-| CHN | Oil and gas pipelines, China (OpenStreetMap, community-mapped, not official) (`OSM-pipelines-CHN`) | pipelines | not fetched yet |  |
+| CHN | Oil and gas pipelines, China (OpenStreetMap, community-mapped, not official) (`OSM-pipelines-CHN`) | pipelines | 602 | CHN 602 |
 | EUR | Wells, Europe, where no official layer covers them (compiled: OGIM v3.1, not official) (`OGIM-wells-EUR`) | wells | 21,523 | DEU 20,003, ITA 1,330, DNK 177, IRL 13 |
 | EUR | Pipelines, Europe, onshore and where no official layer covers them (compiled: OGIM v3.1, not official) (`OGIM-pipelines-EUR`) | pipelines | 311 | FRA 51, ITA 43, DEU 32, ESP 28, GBR 18, AUT 7, UKR 7, AUT;DEU 6, CZE 6, DNK 5, BEL;NLD 4, ROU 4 ... (84 in all) |
 | EUR | Facilities (plants, LNG, refineries, terminals), Europe (compiled: OGIM v3.1, not official) (`OGIM-facilities-EUR`) | facilities | 341 | ITA 114, GBR 36, NOR 25, DEU 22, FRA 20, NLD 17, ESP 14, TUR 11, ROU 10, POL 7, BEL 7, SWE 7 ... (34 in all) |
@@ -139,7 +139,7 @@ Countries with compiled data on file: AFG, AGO, ALB, ARE, ARG, ARM, ATG, AUS, AU
 | MEA | Wells, Middle East (compiled: OGIM v3.1, not official) (`OGIM-wells-MEA`) | wells | 2,724 | SAU 2,033, ARE 691 |
 | MEA | Oil and gas wells, Middle East (OpenStreetMap, community-mapped, not official) (`OSM-wells-MEA`) | wells | not fetched yet |  |
 | MEA | Pipelines, Middle East (compiled: OGIM v3.1, not official) (`OGIM-pipelines-MEA`) | pipelines | 4,014 | SAU 2,487, ARE 860, YEM 166, QAT 165, OMN 96, IRN 86, KWT 83, IRQ 40, OMN;ARE 7, IRN;TKM 6, IRN;IRQ 5, KWT;SAU 2 ... (20 in all) |
-| MEA | Oil and gas pipelines, Middle East (OpenStreetMap, community-mapped, not official) (`OSM-pipelines-MEA`) | pipelines | not fetched yet |  |
+| MEA | Oil and gas pipelines, Middle East (OpenStreetMap, community-mapped, not official) (`OSM-pipelines-MEA`) | pipelines | 10,225 | IRN 5,073, BHR 2,453, SAU 1,396, QAT 357, IRQ 321, ARE 264, OMN 254, KWT 78, SYR 17, YEM 9, JOR 2, ISR 1 |
 | MEA | Facilities (platforms, plants, LNG, refineries, terminals, compressors), Middle East (compiled: OGIM v3.1, not official) (`OGIM-facilities-MEA`) | facilities | 870 | ARE 424, SAU 134, IRN 110, QAT 98, KWT 39, YEM 24, OMN 20, IRQ 16, JOR 2, SYR 2, BHR 1 |
 | MEA | Oil and gas fields, Middle East (compiled: OGIM v3.1, not official) (`OGIM-fields-MEA`) | fields | 741 | OMN 243, IRN 126, IRQ 113, SAU 89, YEM 63, ARE 48, KWT 13, QAT 10, IRN;IRQ 10, IRN;ARE 4, QAT;ARE 4, IRN;QAT 3 ... (21 in all) |
 | MEX | Wells, Mexico (compiled: OGIM v3.1, not official) (`OGIM-wells-MEX`) | wells | 34,274 | MEX 34,274 |
@@ -166,13 +166,13 @@ Checked on 8 Dec 2026. Counts are features on file per country in all layers tog
 | BIH | 0 | 0 | 1 | 0 | 0 | Not covered: no open layer found. Compiled OGIM data on file (not official): 1 features. |
 | TUR | 0 | 0 | 3 | 11 | 0 | Not covered: licences are published in the Official Gazette, not as an open GIS layer. Compiled OGIM data on file (not official): 14 features. |
 | EGY | 0 | 0 | 182 | 25 | 779 | Not covered: block maps are on the Egypt Upstream Gateway, which needs registration. Compiled OGIM data on file (not official): 986 features. |
-| ISR | 0 | 0 | 1 | 3 | 0 | Not covered here: no open layer configured. Compiled OGIM data on file (not official): 4 features. |
+| ISR | 0 | 0 | 2 | 3 | 0 | Not covered here: no open layer configured. Compiled OGIM data on file (not official): 5 features. |
 | LBN | 0 | 0 | 1 | 0 | 0 | Not covered: no open layer found. Compiled OGIM data on file (not official): 1 features. |
 | LBY | 0 | 437 | 222 | 83 | 748 | EMODnet has one installation only. Compiled OGIM data on file (not official): 1,489 features. |
 | TUN | 0 | 0 | 37 | 8 | 7 | Not covered: no open layer found. Compiled OGIM data on file (not official): 52 features. |
 | DZA | 0 | 0 | 126 | 30 | 528 | Not covered: no open layer found. Compiled OGIM data on file (not official): 684 features. |
 | MAR | 0 | 0 | 5 | 6 | 0 | Not covered: no open layer found. Compiled OGIM data on file (not official): 11 features. |
-| SYR | 0 | 0 | 2 | 2 | 1 | Not covered: no open layer found. Compiled OGIM data on file (not official): 5 features. |
+| SYR | 0 | 0 | 19 | 2 | 1 | Not covered: no open layer found. Compiled OGIM data on file (not official): 22 features. |
 
 ## Boundary consistency between countries
 

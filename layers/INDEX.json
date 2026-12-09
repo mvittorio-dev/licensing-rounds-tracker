@@ -2844,6 +2844,71 @@
   "without_geometry": 0,
   "retrieved": "2026-12-08"
  },
+ "OSM-pipelines-CHN": {
+  "country": "CHN",
+  "kind": "pipelines",
+  "countries": {
+   "CHN": 602
+  },
+  "title": "Oil and gas pipelines, China (OpenStreetMap, community-mapped, not official)",
+  "n": 602,
+  "file": "OSM-pipelines-CHN.geojson.gz",
+  "status_groups": {
+   "status not given": 470,
+   "other (see source status)": 132
+  },
+  "bbox": [
+   71.615,
+   18.8159,
+   130.9543,
+   53.9471
+  ],
+  "source": "OpenStreetMap contributors (ODbL 1.0), via the Overpass API; community-mapped, not official",
+  "source_layer": "https://www.openstreetmap.org",
+  "licence": "ODbL 1.0",
+  "official": false,
+  "summary": false,
+  "without_geometry": 0,
+  "retrieved": "2026-12-09"
+ },
+ "OSM-pipelines-MEA": {
+  "country": "MEA",
+  "kind": "pipelines",
+  "countries": {
+   "IRN": 5073,
+   "BHR": 2453,
+   "SAU": 1396,
+   "QAT": 357,
+   "IRQ": 321,
+   "ARE": 264,
+   "OMN": 254,
+   "KWT": 78,
+   "SYR": 17,
+   "YEM": 9,
+   "JOR": 2,
+   "ISR": 1
+  },
+  "title": "Oil and gas pipelines, Middle East (OpenStreetMap, community-mapped, not official)",
+  "n": 10225,
+  "file": "OSM-pipelines-MEA.geojson.gz",
+  "status_groups": {
+   "status not given": 9898,
+   "other (see source status)": 327
+  },
+  "bbox": [
+   34.5473,
+   12.7575,
+   61.9926,
+   39.5601
+  ],
+  "source": "OpenStreetMap contributors (ODbL 1.0), via the Overpass API; community-mapped, not official",
+  "source_layer": "https://www.openstreetmap.org",
+  "licence": "ODbL 1.0",
+  "official": false,
+  "summary": false,
+  "without_geometry": 0,
+  "retrieved": "2026-12-09"
+ },
  "TTO-blocks": {
   "country": "TTO",
   "kind": "licences",
