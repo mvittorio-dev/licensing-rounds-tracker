@@ -22,31 +22,31 @@ Every country is drawn. Colours show how each country awards oil and gas acreage
 | Rounds recorded (2025-2027) | 142 in 61 countries |
 | Rounds from official sources | 79 (others from trade press, marked `secondary`) |
 | Rounds open or announced | 30 open, 16 announced |
-| Licences, wells, pipelines (official open data) | licences 4,264, wells 139,602, pipelines 28,513, facilities 3,402, fields 1,613 in 28 countries: see [docs/LAYERS.md](docs/LAYERS.md) |
+| Licences, wells, pipelines (official open data) | licences 7,641, wells 187,599, pipelines 72,076, facilities 13,402, fields 2,235 in 30 countries: see [docs/LAYERS.md](docs/LAYERS.md) |
 | Compiled, not official (OGIM v3.1) | licences 645, wells 163,061, pipelines 17,978, facilities 5,012, fields 6,411 covering 110 countries, only where no official layer of that kind exists |
 | Rounds with block outlines on the map | 28 (3183 blocks); 0 more awaiting review |
 | Rounds without public outlines | 114, each with the reason and the open sources found: see [docs/BLOCK_OUTLINES.md](docs/BLOCK_OUTLINES.md) |
 <!-- coverage:end -->
 
 <!-- deadlines:start -->
-**Next deadlines (most urgent first, as of 2026-12-08)**: open rounds with a deadline, soonest first, then open rounds with no deadline on file, then announced rounds. Always confirm the date with the regulator; see [docs/BEFORE_YOU_APPLY.md](docs/BEFORE_YOU_APPLY.md).
+**Next deadlines (most urgent first, as of 2026-12-09)**: open rounds with a deadline, soonest first, then open rounds with no deadline on file, then announced rounds. Always confirm the date with the regulator; see [docs/BEFORE_YOU_APPLY.md](docs/BEFORE_YOU_APPLY.md).
 
 | # | Deadline | Days left | Country | Round | Status | Source |
 |---|---|---|---|---|---|---|
-| 1 | 2026-12-17 | 9 | India | OALP Bid Round X (`IND-OALPX`) | open | [official](https://online.dghindia.org/oalp) |
-| 2 | 2026-12-17 | 9 | India | OALP Bid Round XI (`IND-OALPXI`) | open | [secondary](https://www.business-standard.com/amp/topic/oalp) |
-| 3 | 2026-12-22 | 14 | Italy | Competing applications for exploration permit area 'd 368 C.R-.AU' (Strait of Sicily) (`ITA-D368CR-2026`) | open | [official](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ%3AC_202604934) |
-| 4 | 2026-12-31 | 23 | Slovenia | Javni razpis za izbor nosilca rudarske pravice za izkoriscanje mineralnih surovin nafta in zemeljski plin v pridobivalnem prostoru Murska depresija (`SVN-MURSKA2026`) | open | [official](https://www.gov.si/zbirke/javne-objave/javni-razpis-za-izbor-nosilca-rudarske-pravice-za-izkoriscanje-mineralnih-surovin-nafta-in-zemeljski-plin-v-pridobivalnem-prostoru-murska-depresija/) |
-| 5 | 2027-01-08 | 31 | Tunisia | Joint Oil (Libya-Tunisia) bid round: Zarat development and Joint Oil Block exploration (`TUN-JOINTOIL2026`) | open | [secondary](https://www.energy-pedia.com/news/tunisia/joint-oil-provides-update-on-launched-bid-round-for-zarat-development-and-joint-oil-block-exploration-205778) |
-| 6 | 2027-01-27 | 50 | Egypt | Egypt 2026 International Bid Round: EGPC (Gulf of Suez, Sinai, Western Desert; via EUG) (`EGY-EGPC2026`) | open | [official](https://egas.com.eg/w/minister-of-petroleum-and-mineral-resources-announces-egypt-s-launch-of-a-major-international-bid-round-for-investment-in-oil-and-gas-exploration-in-14-blocks) |
-| 7 | 2027-01-27 | 50 | Israel | Fifth Offshore Bid Round (`ISR-OBR5`) | open | [secondary](https://www.mees.com/2026/7/10/oil-gas/israel-finally-launches-fifth-offshore-bid-round/f75385e0-7c57-11f1-b0c4-215384d3a6c6) |
-| 8 | 2027-02-15 | 69 | Egypt | Egypt 2026 International Bid Round: EGAS (Mediterranean, Nile Delta, North Sinai; via EUG) (`EGY-EUG2026`) | open | [official](https://egas.com.eg/w/minister-of-petroleum-and-mineral-resources-announces-egypt-s-launch-of-a-major-international-bid-round-for-investment-in-oil-and-gas-exploration-in-14-blocks) |
-| 9 | 2027-02-19 | 73 | Australia | Western Australia Petroleum Acreage Release 1 of 2026 (`AUS-WA2026`) | open | [official](https://www.wa.gov.au/service/natural-resources/energy-resources/petroleum-acreage-release-1-of-2026) |
-| 10 | 2027-03-31 | 113 | Bangladesh | Offshore Bidding Round 2026 (`BGD-OBR2026`) | open | [official](https://www.bppa.gov.bd/advertisement-works/details-97573.html) |
-| 11 | 2027-04-07 | 120 | Argentina | Neuquén Plan Exploratorio Ronda 2/2026 (Vaca Muerta gas) (`ARG-NQN26R2`) | open | [secondary](https://www.iprofesional.com/energia/470733-vaca-muerta-neuquen-sale-al-mercado-a-licitar-diez-areas-de-gas) |
-| 12 | 2027-04-15 | 128 | Liberia | 2026 Offshore Direct Negotiation Licensing Round (`LBR-DNLR2026`) | open | [secondary](https://frontpageafricaonline.com/liberia-opens-15-offshore-blocks-to-international-oil-companies/) |
-| 13 | 2027-04-15 | 128 | Nigeria | 2026 Nigeria Upstream Licensing Round (`NGA-LR2026`) | open | [secondary](https://www.templars-law.com/app/uploads/2026/11/Nigerias-2026-Upstream-Licensing-Round.pdf) |
-| 14 | 2027-05-28 | 171 | Cameroon | 2026 Bid Round (6 blocks, launched at AEW 2026) (`CMR-BR2026B`) | open | [secondary](https://africaoilgasreport.com/2026/10/farm-in-farm-out/cameroon-returns-to-the-bid-round-market-six-months-after-with-six-blocks/) |
+| 1 | 2026-12-17 | 8 | India | OALP Bid Round X (`IND-OALPX`) | open | [official](https://online.dghindia.org/oalp) |
+| 2 | 2026-12-17 | 8 | India | OALP Bid Round XI (`IND-OALPXI`) | open | [secondary](https://www.business-standard.com/amp/topic/oalp) |
+| 3 | 2026-12-22 | 13 | Italy | Competing applications for exploration permit area 'd 368 C.R-.AU' (Strait of Sicily) (`ITA-D368CR-2026`) | open | [official](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ%3AC_202604934) |
+| 4 | 2026-12-31 | 22 | Slovenia | Javni razpis za izbor nosilca rudarske pravice za izkoriscanje mineralnih surovin nafta in zemeljski plin v pridobivalnem prostoru Murska depresija (`SVN-MURSKA2026`) | open | [official](https://www.gov.si/zbirke/javne-objave/javni-razpis-za-izbor-nosilca-rudarske-pravice-za-izkoriscanje-mineralnih-surovin-nafta-in-zemeljski-plin-v-pridobivalnem-prostoru-murska-depresija/) |
+| 5 | 2027-01-08 | 30 | Tunisia | Joint Oil (Libya-Tunisia) bid round: Zarat development and Joint Oil Block exploration (`TUN-JOINTOIL2026`) | open | [secondary](https://www.energy-pedia.com/news/tunisia/joint-oil-provides-update-on-launched-bid-round-for-zarat-development-and-joint-oil-block-exploration-205778) |
+| 6 | 2027-01-27 | 49 | Egypt | Egypt 2026 International Bid Round: EGPC (Gulf of Suez, Sinai, Western Desert; via EUG) (`EGY-EGPC2026`) | open | [official](https://egas.com.eg/w/minister-of-petroleum-and-mineral-resources-announces-egypt-s-launch-of-a-major-international-bid-round-for-investment-in-oil-and-gas-exploration-in-14-blocks) |
+| 7 | 2027-01-27 | 49 | Israel | Fifth Offshore Bid Round (`ISR-OBR5`) | open | [secondary](https://www.mees.com/2026/7/10/oil-gas/israel-finally-launches-fifth-offshore-bid-round/f75385e0-7c57-11f1-b0c4-215384d3a6c6) |
+| 8 | 2027-02-15 | 68 | Egypt | Egypt 2026 International Bid Round: EGAS (Mediterranean, Nile Delta, North Sinai; via EUG) (`EGY-EUG2026`) | open | [official](https://egas.com.eg/w/minister-of-petroleum-and-mineral-resources-announces-egypt-s-launch-of-a-major-international-bid-round-for-investment-in-oil-and-gas-exploration-in-14-blocks) |
+| 9 | 2027-02-19 | 72 | Australia | Western Australia Petroleum Acreage Release 1 of 2026 (`AUS-WA2026`) | open | [official](https://www.wa.gov.au/service/natural-resources/energy-resources/petroleum-acreage-release-1-of-2026) |
+| 10 | 2027-03-31 | 112 | Bangladesh | Offshore Bidding Round 2026 (`BGD-OBR2026`) | open | [official](https://www.bppa.gov.bd/advertisement-works/details-97573.html) |
+| 11 | 2027-04-07 | 119 | Argentina | Neuquén Plan Exploratorio Ronda 2/2026 (Vaca Muerta gas) (`ARG-NQN26R2`) | open | [secondary](https://www.iprofesional.com/energia/470733-vaca-muerta-neuquen-sale-al-mercado-a-licitar-diez-areas-de-gas) |
+| 12 | 2027-04-15 | 127 | Liberia | 2026 Offshore Direct Negotiation Licensing Round (`LBR-DNLR2026`) | open | [secondary](https://frontpageafricaonline.com/liberia-opens-15-offshore-blocks-to-international-oil-companies/) |
+| 13 | 2027-04-15 | 127 | Nigeria | 2026 Nigeria Upstream Licensing Round (`NGA-LR2026`) | open | [secondary](https://www.templars-law.com/app/uploads/2026/11/Nigerias-2026-Upstream-Licensing-Round.pdf) |
+| 14 | 2027-05-28 | 170 | Cameroon | 2026 Bid Round (6 blocks, launched at AEW 2026) (`CMR-BR2026B`) | open | [secondary](https://africaoilgasreport.com/2026/10/farm-in-farm-out/cameroon-returns-to-the-bid-round-market-six-months-after-with-six-blocks/) |
 | 15 | not on file |  | Argentina | Concurso Público Internacional - permiso de exploración offshore CAN_200 (Cuenca Argentina Norte) (`ARG-CAN200`) | open | [secondary](https://www.bakermckenzie.com/en/insight/publications/2026/07/offshore-arg-launches-new-international-tender-in-the-north-argentina-basin) |
 | 16 | not on file |  | Canada | Alberta public offerings of Crown PNG and oil sands rights, 2026 (aggregate) (`CAN-AB2026`) | open | [official](https://www.alberta.ca/petroleum-natural-gas-sales) |
 | 17 | not on file |  | Canada | British Columbia Crown PNG tenure dispositions, 2026 (aggregate) and 2027 schedule (`CAN-BC2026`) | open | [official](https://www2.gov.bc.ca/assets/gov/farming-natural-resources-and-industry/natural-gas-oil/png-crown-sale/results/results-2026-2027/nov26res.pdf) |
