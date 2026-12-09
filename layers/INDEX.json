@@ -1138,6 +1138,67 @@
   "without_geometry": 0,
   "retrieved": "2026-12-08"
  },
+ "OGIM-facilities-EUR": {
+  "country": "EUR",
+  "kind": "facilities",
+  "countries": {
+   "ITA": 114,
+   "GBR": 36,
+   "NOR": 25,
+   "DEU": 22,
+   "FRA": 20,
+   "NLD": 17,
+   "ESP": 14,
+   "TUR": 11,
+   "ROU": 10,
+   "POL": 7,
+   "BEL": 7,
+   "SWE": 7,
+   "FIN": 6,
+   "GRC": 6,
+   "UKR": 6,
+   "CZE": 4,
+   "ISR": 3,
+   "PRT": 3,
+   "ALB": 2,
+   "BLR": 2,
+   "DNK": 2,
+   "HUN": 2,
+   "LTU": 2,
+   "SRB": 2,
+   "CHE": 2,
+   "AUT": 1,
+   "BGR": 1,
+   "MKD": 1,
+   "SVK": 1,
+   "SVN": 1,
+   "CYP": 1,
+   "EST": 1,
+   "GIB": 1,
+   "MLT": 1
+  },
+  "title": "Facilities (plants, LNG, refineries, terminals), Europe (compiled: OGIM v3.1, not official)",
+  "n": 341,
+  "file": "OGIM-facilities-EUR.geojson.gz",
+  "status_groups": {
+   "status not given": 259,
+   "in service": 70,
+   "planned / installation": 10,
+   "removed / abandoned": 2
+  },
+  "bbox": [
+   -16.2655,
+   28.4537,
+   41.1425,
+   70.6874
+  ],
+  "source": "OGIM v3.1 (O'Brien, Omara et al., EDF / MethaneSAT, 2026, doi:10.5281/zenodo.24505991), compiled from public sources; not an official regulator layer",
+  "source_layer": "https://zenodo.org/api/records/24505991/files/OGIM_v3.1.gpkg/content",
+  "licence": "CC BY 4.0",
+  "official": false,
+  "without_geometry": 0,
+  "retrieved": "2026-12-09"
+ },
  "OGIM-facilities-LATAM": {
   "country": "LATAM",
   "kind": "facilities",
@@ -1222,6 +1283,39 @@
   "official": false,
   "without_geometry": 0,
   "retrieved": "2026-12-08"
+ },
+ "OGIM-facilities-NAM": {
+  "country": "NAM",
+  "kind": "facilities",
+  "countries": {
+   "CAN": 16034,
+   "USA": 7262,
+   "PRI": 1,
+   "VIR": 1,
+   "ATG": 1
+  },
+  "title": "Facilities (processing plants, compressor stations, LNG, refineries, terminals), USA and Canada (compiled: OGIM v3.1, not official)",
+  "n": 23299,
+  "file": "OGIM-facilities-NAM.geojson.gz",
+  "status_groups": {
+   "in service": 17468,
+   "status not given": 3210,
+   "removed / abandoned": 2252,
+   "other (see source status)": 351,
+   "planned / installation": 18
+  },
+  "bbox": [
+   -176.6422,
+   13.4191,
+   145.7262,
+   70.3251
+  ],
+  "source": "OGIM v3.1 (O'Brien, Omara et al., EDF / MethaneSAT, 2026, doi:10.5281/zenodo.24505991), compiled from public sources; not an official regulator layer",
+  "source_layer": "https://zenodo.org/api/records/24505991/files/OGIM_v3.1.gpkg/content",
+  "licence": "CC BY 4.0",
+  "official": false,
+  "without_geometry": 0,
+  "retrieved": "2026-12-09"
  },
  "OGIM-fields-AFR": {
   "country": "AFR",
@@ -1316,6 +1410,67 @@
   "without_geometry": 0,
   "retrieved": "2026-12-08"
  },
+ "OGIM-fields-CAN": {
+  "country": "CAN",
+  "kind": "fields",
+  "countries": {
+   "CAN": 1062
+  },
+  "title": "Oil and gas fields, Canada except British Columbia (compiled: OGIM v3.1, not official)",
+  "n": 1062,
+  "file": "OGIM-fields-CAN.geojson.gz",
+  "status_groups": {
+   "status not given": 1062
+  },
+  "bbox": [
+   -121.4141,
+   42.5959,
+   -81.869,
+   60.0001
+  ],
+  "source": "OGIM v3.1 (O'Brien, Omara et al., EDF / MethaneSAT, 2026, doi:10.5281/zenodo.24505991), compiled from public sources; not an official regulator layer",
+  "source_layer": "https://zenodo.org/api/records/24505991/files/OGIM_v3.1.gpkg/content",
+  "licence": "CC BY 4.0",
+  "official": false,
+  "without_geometry": 0,
+  "retrieved": "2026-12-09"
+ },
+ "OGIM-fields-EUR": {
+  "country": "EUR",
+  "kind": "fields",
+  "countries": {
+   "ITA": 170,
+   "GBR": 83,
+   "DNK": 27,
+   "NOR;GBR": 17,
+   "DEU;NLD": 10,
+   "NLD;GBR": 7,
+   "DNK;NOR": 6,
+   "IRL": 4,
+   "DNK;DEU": 3,
+   "HRV;ITA": 2,
+   "UKR": 1,
+   "GRC;ITA": 1
+  },
+  "title": "Oil and gas fields, Europe, where no official layer covers them (compiled: OGIM v3.1, not official)",
+  "n": 331,
+  "file": "OGIM-fields-EUR.geojson.gz",
+  "status_groups": {
+   "status not given": 331
+  },
+  "bbox": [
+   -11.0352,
+   36.5156,
+   39.5134,
+   61.4617
+  ],
+  "source": "OGIM v3.1 (O'Brien, Omara et al., EDF / MethaneSAT, 2026, doi:10.5281/zenodo.24505991), compiled from public sources; not an official regulator layer",
+  "source_layer": "https://zenodo.org/api/records/24505991/files/OGIM_v3.1.gpkg/content",
+  "licence": "CC BY 4.0",
+  "official": false,
+  "without_geometry": 0,
+  "retrieved": "2026-12-09"
+ },
  "OGIM-fields-LATAM": {
   "country": "LATAM",
   "kind": "fields",
@@ -1387,13 +1542,39 @@
   "without_geometry": 0,
   "retrieved": "2026-12-08"
  },
+ "OGIM-fields-USA": {
+  "country": "USA",
+  "kind": "fields",
+  "countries": {
+   "USA": 8150,
+   "MEX;USA": 13,
+   "CAN;USA": 6
+  },
+  "title": "Oil and gas fields, USA except Alaska (compiled: OGIM v3.1, not official)",
+  "n": 8169,
+  "file": "OGIM-fields-USA.geojson.gz",
+  "status_groups": {
+   "status not given": 8169
+  },
+  "bbox": [
+   -151.7534,
+   25.7521,
+   -75.4137,
+   70.5294
+  ],
+  "source": "OGIM v3.1 (O'Brien, Omara et al., EDF / MethaneSAT, 2026, doi:10.5281/zenodo.24505991), compiled from public sources; not an official regulator layer",
+  "source_layer": "https://zenodo.org/api/records/24505991/files/OGIM_v3.1.gpkg/content",
+  "licence": "CC BY 4.0",
+  "official": false,
+  "without_geometry": 0,
+  "retrieved": "2026-12-09"
+ },
  "OGIM-licences-ASIA": {
   "country": "ASIA",
   "kind": "licences",
   "countries": {
    "IND": 226,
    "KAZ": 134,
-   "NZL": 37,
    "BGD": 34,
    "BGD;IND": 28,
    "TLS": 23,
@@ -1418,15 +1599,15 @@
    "AUS;TLS": 1
   },
   "title": "Licence blocks, Asia, Pacific and Eurasia (compiled: OGIM v3.1, not official)",
-  "n": 551,
+  "n": 514,
   "file": "OGIM-licences-ASIA.geojson.gz",
   "status_groups": {
-   "status not given": 551
+   "status not given": 514
   },
   "bbox": [
    48.5353,
-   -42.5241,
-   174.5,
+   -12.1653,
+   133.1678,
    50.1835
   ],
   "source": "OGIM v3.1 (O'Brien, Omara et al., EDF / MethaneSAT, 2026, doi:10.5281/zenodo.24505991), compiled from public sources; not an official regulator layer",
@@ -1434,7 +1615,7 @@
   "licence": "CC BY 4.0",
   "official": false,
   "without_geometry": 0,
-  "retrieved": "2026-12-08"
+  "retrieved": "2026-12-09"
  },
  "OGIM-licences-LATAM": {
   "country": "LATAM",
@@ -1623,6 +1804,143 @@
   "without_geometry": 0,
   "retrieved": "2026-12-08"
  },
+ "OGIM-pipelines-CAN": {
+  "country": "CAN",
+  "kind": "pipelines",
+  "countries": {
+   "CAN": 2180
+  },
+  "title": "Pipelines, Canada outside Alberta, British Columbia and Saskatchewan (no distribution or flowlines) (compiled: OGIM v3.1, not official)",
+  "n": 2180,
+  "file": "OGIM-pipelines-CAN.geojson.gz",
+  "status_groups": {
+   "status not given": 2136,
+   "in service": 40,
+   "out of service / abandoned / removed": 3,
+   "other (see source status)": 1
+  },
+  "bbox": [
+   -141.0015,
+   42.1009,
+   -52.7872,
+   82.5127
+  ],
+  "source": "OGIM v3.1 (O'Brien, Omara et al., EDF / MethaneSAT, 2026, doi:10.5281/zenodo.24505991), compiled from public sources; not an official regulator layer",
+  "source_layer": "https://zenodo.org/api/records/24505991/files/OGIM_v3.1.gpkg/content",
+  "licence": "CC BY 4.0",
+  "official": false,
+  "without_geometry": 0,
+  "retrieved": "2026-12-09"
+ },
+ "OGIM-pipelines-EUR": {
+  "country": "EUR",
+  "kind": "pipelines",
+  "countries": {
+   "FRA": 51,
+   "ITA": 43,
+   "DEU": 32,
+   "ESP": 28,
+   "GBR": 18,
+   "AUT": 7,
+   "UKR": 7,
+   "AUT;DEU": 6,
+   "CZE": 6,
+   "DNK": 5,
+   "BEL;NLD": 4,
+   "ROU": 4,
+   "BEL;FRA": 3,
+   "BGR": 3,
+   "CZE;SVK": 3,
+   "FRA;DEU": 3,
+   "HUN": 3,
+   "POL": 3,
+   "PRT": 3,
+   "BLR;LVA;RUS": 2,
+   "BLR;LTU;RUS": 2,
+   "BLR;RUS": 2,
+   "HRV;HUN": 2,
+   "HRV;SRB": 2,
+   "CZE;DEU": 2,
+   "FRA;DEU;CHE": 2,
+   "FRA;ESP": 2,
+   "FRA;CHE": 2,
+   "IRL": 2,
+   "NLD": 2,
+   "PRT;ESP": 2,
+   "NLD;VEN": 2,
+   "BEL;GBR": 2,
+   "ALB": 1,
+   "AUT;HRV;HUN;SVN": 1,
+   "AUT;CZE": 1,
+   "AUT;DEU;HUN": 1,
+   "AUT;DEU;ITA;SVN": 1,
+   "AUT;DEU;ITA;CHE": 1,
+   "AUT;ITA;SVN": 1,
+   "AUT;SVK": 1,
+   "BLR;DEU;POL": 1,
+   "BLR;HUN;RUS;UKR": 1,
+   "BLR;LVA": 1,
+   "BLR;LVA;LTU": 1,
+   "BLR;POL": 1,
+   "BLR;POL;RUS": 1,
+   "BLR;POL;SVK;UKR": 1,
+   "BLR;POL;UKR": 1,
+   "BLR;RUS;UKR": 1,
+   "BLR;UKR": 1,
+   "BEL": 1,
+   "BEL;FRA;DEU;LUX": 1,
+   "BEL;FRA;NLD": 1,
+   "BEL;DEU": 1,
+   "BEL;DEU;NLD": 1,
+   "BIH;SRB": 1,
+   "BGR;HUN;ROU;TUR;UKR": 1,
+   "BGR;MDA;ROU;UKR": 1,
+   "HRV;HUN;SRB": 1,
+   "HRV;ITA": 1,
+   "HRV;SVN": 1,
+   "CZE;DEU;POL": 1,
+   "CZE;DEU;SVK": 1,
+   "CZE;POL;SVK": 1,
+   "DNK;EST;FIN;DEU;LVA;LTU;POL;RUS;SWE": 1,
+   "DEU;ITA;CHE": 1,
+   "GRC": 1,
+   "GRC;MKD": 1,
+   "HUN;POL;SVK": 1,
+   "HUN;POL;SVK;UKR": 1,
+   "HUN;ROU;UKR": 1,
+   "HUN;SRB": 1,
+   "HUN;SVK": 1,
+   "ITA;MLT;TUN": 1,
+   "ITA;CHE": 1,
+   "LVA;LTU": 1,
+   "LVA;RUS": 1,
+   "MDA;ROU;UKR": 1,
+   "MDA;UKR": 1,
+   "SVN": 1,
+   "BEL;DNK;FRA;DEU;NLD;NOR": 1,
+   "BEL;DNK;DEU;NLD;NOR": 1,
+   "ITA;LBY;MLT;TUN": 1
+  },
+  "title": "Pipelines, Europe, onshore and where no official layer covers them (compiled: OGIM v3.1, not official)",
+  "n": 311,
+  "file": "OGIM-pipelines-EUR.geojson.gz",
+  "status_groups": {
+   "status not given": 308,
+   "in service": 3
+  },
+  "bbox": [
+   -71.1613,
+   10.5793,
+   39.6959,
+   60.7429
+  ],
+  "source": "OGIM v3.1 (O'Brien, Omara et al., EDF / MethaneSAT, 2026, doi:10.5281/zenodo.24505991), compiled from public sources; not an official regulator layer",
+  "source_layer": "https://zenodo.org/api/records/24505991/files/OGIM_v3.1.gpkg/content",
+  "licence": "CC BY 4.0",
+  "official": false,
+  "without_geometry": 0,
+  "retrieved": "2026-12-09"
+ },
  "OGIM-pipelines-LATAM": {
   "country": "LATAM",
   "kind": "pipelines",
@@ -1799,6 +2117,66 @@
   "official": false,
   "without_geometry": 0,
   "retrieved": "2026-12-08"
+ },
+ "OGIM-wells-CAN": {
+  "country": "CAN",
+  "kind": "wells",
+  "countries": {
+   "CAN": 37517
+  },
+  "title": "Wells, Canada outside Alberta, Saskatchewan, British Columbia and Newfoundland (compiled: OGIM v3.1, not official)",
+  "n": 37517,
+  "file": "OGIM-wells-CAN.geojson.gz",
+  "status_groups": {
+   "plugged & abandoned": 18951,
+   "status not given": 6691,
+   "producing / injecting / active": 5483,
+   "drilling / planned": 5365,
+   "other (see source status)": 1027
+  },
+  "bbox": [
+   -136.8553,
+   41.685,
+   -64.1178,
+   76.4226
+  ],
+  "source": "OGIM v3.1 (O'Brien, Omara et al., EDF / MethaneSAT, 2026, doi:10.5281/zenodo.24505991), compiled from public sources; not an official regulator layer",
+  "source_layer": "https://zenodo.org/api/records/24505991/files/OGIM_v3.1.gpkg/content",
+  "licence": "CC BY 4.0",
+  "official": false,
+  "without_geometry": 0,
+  "retrieved": "2026-12-09"
+ },
+ "OGIM-wells-EUR": {
+  "country": "EUR",
+  "kind": "wells",
+  "countries": {
+   "DEU": 20003,
+   "ITA": 1330,
+   "DNK": 177,
+   "IRL": 13
+  },
+  "title": "Wells, Europe, where no official layer covers them (compiled: OGIM v3.1, not official)",
+  "n": 21523,
+  "file": "OGIM-wells-EUR.geojson.gz",
+  "status_groups": {
+   "plugged & abandoned": 14935,
+   "producing / injecting / active": 2947,
+   "status not given": 2607,
+   "other (see source status)": 1034
+  },
+  "bbox": [
+   -9.5347,
+   36.8239,
+   17.2032,
+   57.7389
+  ],
+  "source": "OGIM v3.1 (O'Brien, Omara et al., EDF / MethaneSAT, 2026, doi:10.5281/zenodo.24505991), compiled from public sources; not an official regulator layer",
+  "source_layer": "https://zenodo.org/api/records/24505991/files/OGIM_v3.1.gpkg/content",
+  "licence": "CC BY 4.0",
+  "official": false,
+  "without_geometry": 0,
+  "retrieved": "2026-12-09"
  },
  "OGIM-wells-LATAM": {
   "country": "LATAM",

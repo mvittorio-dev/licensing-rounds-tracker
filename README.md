@@ -23,7 +23,7 @@ Every country is drawn. Colours show how each country awards oil and gas acreage
 | Rounds from official sources | 79 (others from trade press, marked `secondary`) |
 | Rounds open or announced | 30 open, 16 announced |
 | Licences, wells, pipelines (official open data) | licences 4,264, wells 139,602, pipelines 28,513, facilities 3,402, fields 1,613 in 28 countries: see [docs/LAYERS.md](docs/LAYERS.md) |
-| Compiled, not official (OGIM v3.1) | licences 645, wells 163,061, pipelines 17,978, facilities 5,012, fields 6,411 covering 110 countries, only where no official layer of that kind exists |
+| Compiled, not official (OGIM v3.1) | licences 608, wells 222,101, pipelines 20,469, facilities 28,652, fields 15,973 covering 150 countries, only where no official layer of that kind exists |
 | Rounds with block outlines on the map | 28 (3183 blocks); 0 more awaiting review |
 | Rounds without public outlines | 114, each with the reason and the open sources found: see [docs/BLOCK_OUTLINES.md](docs/BLOCK_OUTLINES.md) |
 <!-- coverage:end -->

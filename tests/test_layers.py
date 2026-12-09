@@ -70,7 +70,7 @@ def test_feed_config_is_complete():
         assert fd["kind"] in LY.KINDS and (len(fd["country"]) == 3 or fd.get("type") == "ogim")
         if fd.get("type") == "ogim":     # compiled fallback: must say so and map countries per feature
             assert fd.get("compiled") and fd.get("ogim_layers") and fd.get("country_field") == "ISO3"
-        if fd["country"] == "EUR":
+        if fd["country"] == "EUR" and fd.get("type") != "ogim":
             assert fd.get("country_field") and fd.get("country_map")
         assert fd["url"].startswith("https://") and fd["source"]
         if fd.get("type") == "wfs":

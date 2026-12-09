@@ -1320,7 +1320,8 @@
   "exclude_countries": [
    "AUS",
    "BRA",
-   "COL"
+   "COL",
+   "NZL"
   ]
  },
  {
@@ -1350,7 +1351,8 @@
   "exclude_countries": [
    "AUS",
    "BRA",
-   "COL"
+   "COL",
+   "TTO"
   ]
  },
  {
@@ -1874,5 +1876,423 @@
    "Natural_Gas_Compressor_Stations"
   ],
   "where": "REGION = 'AFRICA'"
+ },
+ {
+  "layer_id": "CAN-NL-ELs",
+  "country": "CAN",
+  "kind": "licences",
+  "title": "Newfoundland and Labrador offshore exploration licences (C-NLOPB)",
+  "url": "https://services8.arcgis.com/jSziFsB3BeiveI9A/arcgis/rest/services/Exploration_Licence_v4/FeatureServer/1",
+  "source": "Government of Newfoundland and Labrador, energy GIS (data of the C-NLOPB), ArcGIS Online",
+  "fields": {
+   "name": "PARCEL_NO",
+   "operator": "REP"
+  },
+  "status_constant": "exploration licence"
+ },
+ {
+  "layer_id": "CAN-NL-SDLs",
+  "country": "CAN",
+  "kind": "licences",
+  "title": "Newfoundland and Labrador offshore significant discovery licences (C-NLOPB)",
+  "url": "https://services8.arcgis.com/jSziFsB3BeiveI9A/arcgis/rest/services/Significant_Discovery_Licence/FeatureServer/107",
+  "source": "Government of Newfoundland and Labrador, energy GIS (data of the C-NLOPB), ArcGIS Online",
+  "fields": {
+   "name": "parcel",
+   "operator": "Operator"
+  },
+  "status_constant": "significant discovery licence (current)"
+ },
+ {
+  "layer_id": "CAN-NL-PLs",
+  "country": "CAN",
+  "kind": "licences",
+  "title": "Newfoundland and Labrador offshore production licences (C-NLOPB)",
+  "url": "https://services8.arcgis.com/jSziFsB3BeiveI9A/arcgis/rest/services/Prod_Licence/FeatureServer/105",
+  "source": "Government of Newfoundland and Labrador, energy GIS (data of the C-NLOPB), ArcGIS Online",
+  "fields": {
+   "name": "Label",
+   "operator": "Operators"
+  },
+  "status_constant": "active production licence"
+ },
+ {
+  "layer_id": "CAN-NL-wells",
+  "country": "CAN",
+  "kind": "wells",
+  "title": "Newfoundland and Labrador petroleum wells",
+  "url": "https://services8.arcgis.com/jSziFsB3BeiveI9A/arcgis/rest/services/NL_Petro_Well/FeatureServer/114",
+  "source": "Government of Newfoundland and Labrador, energy GIS (data of the C-NLOPB), ArcGIS Online",
+  "fields": {
+   "name": "Well_Name",
+   "status": "Well_Statu",
+   "operator": "Operator"
+  }
+ },
+ {
+  "layer_id": "CAN-AB-pipelines",
+  "country": "CAN",
+  "kind": "pipelines",
+  "title": "Alberta pipeline segments (AER, via Alberta Geological Survey)",
+  "url": "https://services2.arcgis.com/jQV6VMr2Loovu7GU/arcgis/rest/services/AB_Pipeline_Segment_WebM/FeatureServer/0",
+  "source": "Alberta Energy Regulator / Alberta Geological Survey, Open Government Licence - Alberta (ArcGIS Online)",
+  "fields": {
+   "name": "licence_no",
+   "status": "status",
+   "operator": "company_name"
+  },
+  "exclude": {
+   "status": [
+    "Deleted"
+   ]
+  },
+  "note": "AGS's copy of the AER pipelines dataset, uploaded 25 Mar 2024 (69,468 segments); the full, current AER download is on the AER website."
+ },
+ {
+  "layer_id": "TTO-blocks",
+  "country": "TTO",
+  "kind": "licences",
+  "title": "Trinidad and Tobago concession blocks 2026 (MEEI)",
+  "url": "https://services9.arcgis.com/4Gq7iUQgqdKup4MU/arcgis/rest/services/Concession_Blocks_2026/FeatureServer/0",
+  "source": "Ministry of Energy and Energy Industries, Trinidad and Tobago (ArcGIS Online; 'for illustrative purposes only')",
+  "oid_field": "FID",
+  "fields": {
+   "name": "Block_Name",
+   "status": "Status",
+   "operator": "Short_Part"
+  },
+  "status_map": {
+   "Licensed": "licensed (granted)",
+   "Open": "open (available for licensing)",
+   "Unavailable": "unavailable"
+  }
+ },
+ {
+  "url": "https://zenodo.org/api/records/24505991/files/OGIM_v3.1.gpkg/content",
+  "type": "ogim",
+  "compiled": true,
+  "data_licence": "CC BY 4.0",
+  "source": "OGIM v3.1 (O'Brien, Omara et al., EDF / MethaneSAT, 2026, doi:10.5281/zenodo.24505991), compiled from public sources; not an official regulator layer",
+  "fields": {
+   "name": [
+    "FAC_NAME",
+    "NAME"
+   ],
+   "status": "status_ogim",
+   "operator": "OPERATOR",
+   "link": "ogim_source_url"
+  },
+  "country_field": "ISO3",
+  "layer_id": "OGIM-wells-EUR",
+  "country": "EUR",
+  "kind": "wells",
+  "title": "Wells, Europe, where no official layer covers them (compiled: OGIM v3.1, not official)",
+  "ogim_layers": [
+   "Oil_and_Natural_Gas_Wells"
+  ],
+  "where": "REGION = 'EUROPE'",
+  "exclude_countries": [
+   "NOR",
+   "GBR",
+   "NLD",
+   "HRV"
+  ],
+  "exclude_offshore_countries": [
+   "CYP",
+   "DEU",
+   "DNK",
+   "ESP",
+   "FRA",
+   "FRO",
+   "GRC",
+   "IRL",
+   "ITA",
+   "LVA",
+   "MLT",
+   "MNE",
+   "POL",
+   "PRT"
+  ]
+ },
+ {
+  "url": "https://zenodo.org/api/records/24505991/files/OGIM_v3.1.gpkg/content",
+  "type": "ogim",
+  "compiled": true,
+  "data_licence": "CC BY 4.0",
+  "source": "OGIM v3.1 (O'Brien, Omara et al., EDF / MethaneSAT, 2026, doi:10.5281/zenodo.24505991), compiled from public sources; not an official regulator layer",
+  "fields": {
+   "name": [
+    "FAC_NAME",
+    "NAME"
+   ],
+   "status": "status_ogim",
+   "operator": "OPERATOR",
+   "link": "ogim_source_url"
+  },
+  "country_field": "ISO3",
+  "layer_id": "OGIM-fields-EUR",
+  "country": "EUR",
+  "kind": "fields",
+  "title": "Oil and gas fields, Europe, where no official layer covers them (compiled: OGIM v3.1, not official)",
+  "ogim_layers": [
+   "Oil_and_Natural_Gas_Fields"
+  ],
+  "where": "REGION = 'EUROPE'",
+  "exclude_countries": [
+   "NOR",
+   "NLD",
+   "HRV"
+  ],
+  "exclude_offshore_countries": [
+   "GBR"
+  ]
+ },
+ {
+  "url": "https://zenodo.org/api/records/24505991/files/OGIM_v3.1.gpkg/content",
+  "type": "ogim",
+  "compiled": true,
+  "data_licence": "CC BY 4.0",
+  "source": "OGIM v3.1 (O'Brien, Omara et al., EDF / MethaneSAT, 2026, doi:10.5281/zenodo.24505991), compiled from public sources; not an official regulator layer",
+  "fields": {
+   "name": [
+    "FAC_NAME",
+    "NAME"
+   ],
+   "status": "status_ogim",
+   "operator": "OPERATOR",
+   "link": "ogim_source_url"
+  },
+  "country_field": "ISO3",
+  "layer_id": "OGIM-pipelines-EUR",
+  "country": "EUR",
+  "kind": "pipelines",
+  "title": "Pipelines, Europe, onshore and where no official layer covers them (compiled: OGIM v3.1, not official)",
+  "ogim_layers": [
+   "Oil_and_Natural_Gas_Pipelines"
+  ],
+  "where": "REGION = 'EUROPE'",
+  "exclude_countries": [
+   "HRV"
+  ],
+  "exclude_offshore_countries": [
+   "DEU",
+   "DNK",
+   "ESP",
+   "EST",
+   "FIN",
+   "GBR",
+   "IRL",
+   "NOR",
+   "POL",
+   "RUS",
+   "SWE",
+   "NLD"
+  ]
+ },
+ {
+  "url": "https://zenodo.org/api/records/24505991/files/OGIM_v3.1.gpkg/content",
+  "type": "ogim",
+  "compiled": true,
+  "data_licence": "CC BY 4.0",
+  "source": "OGIM v3.1 (O'Brien, Omara et al., EDF / MethaneSAT, 2026, doi:10.5281/zenodo.24505991), compiled from public sources; not an official regulator layer",
+  "fields": {
+   "name": [
+    "FAC_NAME",
+    "NAME"
+   ],
+   "status": "status_ogim",
+   "operator": "OPERATOR",
+   "link": "ogim_source_url"
+  },
+  "country_field": "ISO3",
+  "layer_id": "OGIM-facilities-EUR",
+  "country": "EUR",
+  "kind": "facilities",
+  "title": "Facilities (plants, LNG, refineries, terminals), Europe (compiled: OGIM v3.1, not official)",
+  "ogim_layers": [
+   "Offshore_Platforms",
+   "Gathering_and_Processing",
+   "LNG_Facilities",
+   "Crude_Oil_Refineries",
+   "Petroleum_Terminals",
+   "Natural_Gas_Compressor_Stations"
+  ],
+  "where": "REGION = 'EUROPE'",
+  "exclude_countries": [
+   "HRV"
+  ],
+  "exclude_offshore_countries": [
+   "BGR",
+   "DEU",
+   "DNK",
+   "ESP",
+   "GBR",
+   "IRL",
+   "ITA",
+   "LBY",
+   "NLD",
+   "NOR",
+   "POL",
+   "RUS",
+   "UKR"
+  ]
+ },
+ {
+  "url": "https://zenodo.org/api/records/24505991/files/OGIM_v3.1.gpkg/content",
+  "type": "ogim",
+  "compiled": true,
+  "data_licence": "CC BY 4.0",
+  "source": "OGIM v3.1 (O'Brien, Omara et al., EDF / MethaneSAT, 2026, doi:10.5281/zenodo.24505991), compiled from public sources; not an official regulator layer",
+  "fields": {
+   "name": [
+    "FAC_NAME",
+    "NAME"
+   ],
+   "status": "status_ogim",
+   "operator": "OPERATOR",
+   "link": "ogim_source_url"
+  },
+  "country_field": "ISO3",
+  "layer_id": "OGIM-facilities-NAM",
+  "country": "NAM",
+  "kind": "facilities",
+  "title": "Facilities (processing plants, compressor stations, LNG, refineries, terminals), USA and Canada (compiled: OGIM v3.1, not official)",
+  "ogim_layers": [
+   "Gathering_and_Processing",
+   "LNG_Facilities",
+   "Crude_Oil_Refineries",
+   "Petroleum_Terminals",
+   "Natural_Gas_Compressor_Stations"
+  ],
+  "where": "REGION = 'NORTH AMERICA' AND COUNTRY NOT LIKE '%MEXICO%'",
+  "exclude_where": "STATE_PROV == 'BRITISH COLUMBIA'"
+ },
+ {
+  "url": "https://zenodo.org/api/records/24505991/files/OGIM_v3.1.gpkg/content",
+  "type": "ogim",
+  "compiled": true,
+  "data_licence": "CC BY 4.0",
+  "source": "OGIM v3.1 (O'Brien, Omara et al., EDF / MethaneSAT, 2026, doi:10.5281/zenodo.24505991), compiled from public sources; not an official regulator layer",
+  "fields": {
+   "name": [
+    "FAC_NAME",
+    "NAME"
+   ],
+   "status": "status_ogim",
+   "operator": "OPERATOR",
+   "link": "ogim_source_url"
+  },
+  "country_field": "ISO3",
+  "layer_id": "OGIM-fields-USA",
+  "country": "USA",
+  "kind": "fields",
+  "title": "Oil and gas fields, USA except Alaska (compiled: OGIM v3.1, not official)",
+  "ogim_layers": [
+   "Oil_and_Natural_Gas_Fields"
+  ],
+  "where": "COUNTRY LIKE '%UNITED STATES%'",
+  "exclude_where": "STATE_PROV.isin(['BRITISH COLUMBIA', 'ALASKA'])"
+ },
+ {
+  "url": "https://zenodo.org/api/records/24505991/files/OGIM_v3.1.gpkg/content",
+  "type": "ogim",
+  "compiled": true,
+  "data_licence": "CC BY 4.0",
+  "source": "OGIM v3.1 (O'Brien, Omara et al., EDF / MethaneSAT, 2026, doi:10.5281/zenodo.24505991), compiled from public sources; not an official regulator layer",
+  "fields": {
+   "name": [
+    "FAC_NAME",
+    "NAME"
+   ],
+   "status": "status_ogim",
+   "operator": "OPERATOR",
+   "link": "ogim_source_url"
+  },
+  "country_field": "ISO3",
+  "layer_id": "OGIM-fields-CAN",
+  "country": "CAN",
+  "kind": "fields",
+  "title": "Oil and gas fields, Canada except British Columbia (compiled: OGIM v3.1, not official)",
+  "ogim_layers": [
+   "Oil_and_Natural_Gas_Fields"
+  ],
+  "where": "COUNTRY = 'CANADA'",
+  "exclude_where": "STATE_PROV.isin(['BRITISH COLUMBIA', 'ALASKA'])"
+ },
+ {
+  "url": "https://zenodo.org/api/records/24505991/files/OGIM_v3.1.gpkg/content",
+  "type": "ogim",
+  "compiled": true,
+  "data_licence": "CC BY 4.0",
+  "source": "OGIM v3.1 (O'Brien, Omara et al., EDF / MethaneSAT, 2026, doi:10.5281/zenodo.24505991), compiled from public sources; not an official regulator layer",
+  "fields": {
+   "name": [
+    "FAC_NAME",
+    "NAME"
+   ],
+   "status": "status_ogim",
+   "operator": "OPERATOR",
+   "link": "ogim_source_url"
+  },
+  "country_field": "ISO3",
+  "layer_id": "OGIM-pipelines-CAN",
+  "country": "CAN",
+  "kind": "pipelines",
+  "title": "Pipelines, Canada outside Alberta, British Columbia and Saskatchewan (no distribution or flowlines) (compiled: OGIM v3.1, not official)",
+  "ogim_layers": [
+   "Oil_and_Natural_Gas_Pipelines"
+  ],
+  "where": "COUNTRY = 'CANADA' AND STATE_PROV NOT IN ('ALBERTA', 'BRITISH COLUMBIA', 'SASKATCHEWAN', 'ALBERTA, SASKATCHEWAN') AND FAC_TYPE NOT IN ('NATURAL GAS DISTRIBUTION', 'FLOWLINE')"
+ },
+ {
+  "url": "https://zenodo.org/api/records/24505991/files/OGIM_v3.1.gpkg/content",
+  "type": "ogim",
+  "compiled": true,
+  "data_licence": "CC BY 4.0",
+  "source": "OGIM v3.1 (O'Brien, Omara et al., EDF / MethaneSAT, 2026, doi:10.5281/zenodo.24505991), compiled from public sources; not an official regulator layer",
+  "fields": {
+   "name": [
+    "FAC_NAME",
+    "NAME"
+   ],
+   "status": "status_ogim",
+   "operator": "OPERATOR",
+   "link": "ogim_source_url"
+  },
+  "country_field": "ISO3",
+  "layer_id": "OGIM-wells-CAN",
+  "country": "CAN",
+  "kind": "wells",
+  "title": "Wells, Canada outside Alberta, Saskatchewan, British Columbia and Newfoundland (compiled: OGIM v3.1, not official)",
+  "ogim_layers": [
+   "Oil_and_Natural_Gas_Wells"
+  ],
+  "where": "COUNTRY = 'CANADA' AND STATE_PROV NOT IN ('ALBERTA', 'SASKATCHEWAN', 'BRITISH COLUMBIA', 'NEWFOUNDLAND AND LABRADOR')",
+  "note": "Alberta (about 479,000) and Saskatchewan (about 136,000) wells are in OGIM but left out here for size."
+ },
+ {
+  "layer_id": "NZL-permits",
+  "country": "NZL",
+  "kind": "licences",
+  "title": "New Zealand petroleum permits in force (NZP&M)",
+  "url": "https://gis.nzpam.govt.nz/server/rest/services/Public/Permits_Petroleum_Layers/MapServer/1",
+  "source": "New Zealand Petroleum & Minerals (NZP&M, MBIE), ArcGIS REST (Public/Permits_Petroleum_Layers)",
+  "fields": {
+   "name": "Permit_Number",
+   "status": "Permit_Status"
+  }
+ },
+ {
+  "layer_id": "NZL-applications",
+  "country": "NZL",
+  "kind": "licences",
+  "title": "New Zealand petroleum permit applications (NZP&M)",
+  "url": "https://gis.nzpam.govt.nz/server/rest/services/Public/Permits_Petroleum_Layers/MapServer/2",
+  "source": "New Zealand Petroleum & Minerals (NZP&M, MBIE), ArcGIS REST (Public/Permits_Petroleum_Layers)",
+  "fields": {
+   "name": "Application_ID",
+   "status": "Change_Status"
+  },
+  "status_group_constant": "application"
  }
 ]

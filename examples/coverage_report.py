@@ -254,29 +254,40 @@ REGION_NOTES = [
     ("China", "No open official layer exists: the Ministry of Natural Resources announces block auctions as notices "
      "with maps, not GIS data. OGIM has no blocks, fields or wells for China, only pipelines, LNG terminals and "
      "refineries. China blocks, fields and wells are therefore not on the map."),
-    ("Asia and Pacific", "Official: Australia (NOPTA, Western Australia). Compiled (OGIM): licence blocks for India, "
-     "Kazakhstan, New Zealand, Bangladesh, Timor-Leste, Turkmenistan, Indonesia (few) and border areas; fields, "
-     "pipelines and facilities across the region; wells for New Zealand and Papua New Guinea only. Indonesia's "
-     "ESDM One Map, Malaysia, Thailand, Vietnam and the Philippines publish no open service that was found."),
-    ("South America and Mexico", "Official: Brazil (ANP) and Colombia (ANH: all 470 contract, reserved and "
-     "available areas, and the national well register). Compiled (OGIM, which cites each country's official "
-     "source): Argentina wells (Secretaría de Energía) and transport pipelines, Mexico wells, fields and pipelines "
-     "(CNH), Peru wells (Perupetro), Bolivia (GeoBolivia), Venezuela, Ecuador and others. Argentina's own open-data "
-     "portal (datos.energia.gob.ar) and Peru's INGEMMET map services could not be reached from the build "
-     "environment this round, and no open service was found for Mexico's CNH map, so these stay compiled for now."),
+    ("Asia and Pacific", "Official: Australia (NOPTA, Western Australia) and New Zealand (NZP&M permits in force and "
+     "applications). Compiled (OGIM): licence blocks for India, Kazakhstan, Bangladesh, Timor-Leste, Turkmenistan, "
+     "Indonesia (few) and border areas; fields, pipelines and facilities across the region; wells for New Zealand and "
+     "Papua New Guinea only. Indonesia's ESDM One Map, Malaysia, Thailand, Vietnam and the Philippines publish no "
+     "open service that was found."),
+    ("Europe", "Official: Norway, UK, Netherlands, Croatia and the EU EMODnet service (offshore licences, wells, "
+     "pipelines and platforms for most coastal states). Compiled (OGIM) fills the onshore side where no official "
+     "layer covers it: wells (mostly Germany, Italy, the UK is official), fields (Italy, Denmark, onshore UK), "
+     "onshore pipelines, and LNG terminals, refineries and plants."),
+    ("South America, Mexico and the Caribbean", "Official: Brazil (ANP), Colombia (ANH: all 470 contract, reserved "
+     "and available areas, and the national well register) and Trinidad and Tobago (136 concession blocks, open, "
+     "licensed or unavailable, from the Ministry of Energy and Energy Industries). Compiled (OGIM, which cites each "
+     "country's official source): Argentina wells (Secretaría de Energía) and transport pipelines, Mexico wells, "
+     "fields and pipelines (CNH), Peru wells (Perupetro), Bolivia (GeoBolivia), Venezuela, Ecuador and others. "
+     "Argentina's own open-data portal (datos.energia.gob.ar) and Peru's INGEMMET map services could not be reached "
+     "from the build environment, and no open service was found for Mexico's CNH map."),
     ("United States and Alaska", "Official: federal offshore leases, wells, pipelines and platforms (BOEM/BSEE); "
      "Alaska state leases, exploration licences, units and wells (Alaska DNR / AOGCC); federal leases in NPR-A and "
-     "Cook Inlet (BLM Alaska); interstate and intrastate gas, crude, product and HGL pipelines (EIA). Not covered: "
-     "onshore wells in the lower 48 (held by each state; OGIM counts about 3.5 million) and federal onshore leases "
-     "outside Alaska (the BLM national lease service refused automated access)."),
-    ("Canada", "Official: British Columbia titles in force, wells, pipeline permits, facilities and field areas "
-     "(BC Energy Regulator data); Saskatchewan licensed pipelines; Northwest Territories and Arctic discovery and "
-     "production rights (GNWT); federally regulated pipeline systems (CER). The BC wells and facilities services "
-     "each return exactly 10,000 records, which may be a limit of the public view. Not covered yet: Alberta (AER wells and "
-     "pipelines; OGIM counts about 685,000 Canadian wells, mostly Alberta), Saskatchewan wells, and offshore "
-     "Newfoundland and Labrador and Nova Scotia licences."),
+     "Cook Inlet (BLM Alaska); interstate and intrastate gas, crude, product and HGL pipelines (EIA). Compiled (OGIM): "
+     "field outlines outside Alaska and onshore facilities (processing plants, compressor stations, LNG, refineries, "
+     "terminals). Not covered: onshore wells in the lower 48 (held by each state; OGIM counts about 3.5 million) and "
+     "federal onshore leases outside Alaska (the BLM national lease service refused automated access)."),
+    ("Canada", "Official: British Columbia titles, wells, pipeline permits, facilities and field areas (BC Energy "
+     "Regulator data); Alberta pipeline segments (AER, via the Alberta Geological Survey's March 2024 copy); "
+     "Saskatchewan licensed pipelines; Northwest Territories and Arctic rights (GNWT); Newfoundland and Labrador "
+     "offshore exploration, significant discovery and production licences and wells (C-NLOPB data, NL government); "
+     "federally regulated pipeline systems (CER). Compiled (OGIM): wells outside Alberta, Saskatchewan, BC and NL; "
+     "fields outside BC; facilities; pipelines in the other provinces. The BC wells and facilities services each "
+     "return exactly 10,000 records, which may be a limit of the public view. Not covered: Alberta and Saskatchewan "
+     "wells (about 479,000 and 136,000 in OGIM, left out for size) and Nova Scotia offshore licences."),
+    ("Africa", "No open GIS service from an African regulator is configured yet; round blocks come from the "
+     "round documents (see the blocks layer). Compiled (OGIM): fields, wells, pipelines and facilities."),
 ]
-region_section = ("\n## Coverage by region (checked 8 Dec 2026)\n\n"
+region_section = ("\n## Coverage by region (checked 9 Dec 2026)\n\n"
                   + "\n".join(f"- **{r}.** {t}" for r, t in REGION_NOTES) + "\n")
 compiled_section = (
     "\n## Compiled data where no official layer exists (OGIM)\n\n"

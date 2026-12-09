@@ -46,6 +46,7 @@ STATUS_GROUPS = {
                   ("in service", r"operat|in service|active|production|commission|in use")],
     "licences": [("expired / relinquished", r"expir|relinq|surrender|terminat|inactive|revoked|cancel"),
                  ("application", r"appl|pending|offer"),
+                 ("open for application", r"^open\b|available for"),
                  ("active", r"activ|current|granted|extant|production|exploration|valid|force|effective|extended|contract|produ")],
     "facilities": [("removed / abandoned", r"remov|abandon|decommission|disused|disposal"),
                    ("shut down / laid up", r"shut|laid up|idle|suspend|out of service|closed down"),
@@ -203,7 +204,8 @@ def _read_ogim(feed: dict, path: str | None = None):
 
     Feed keys: ogim_layers (tables of the GeoPackage), where (OGR SQL on the table),
     exclude_countries (ISO3 codes with an official layer of this kind: a feature is dropped
-    when all its countries are listed), exclude_where (pandas query on the table, optional)."""
+    when all its countries are listed), exclude_offshore_countries (the same, for official layers
+    that cover only the offshore), exclude_where (pandas query on the table, optional)."""
     import os
     import pyogrio
     import shapely
@@ -230,6 +232,10 @@ def _read_ogim(feed: dict, path: str | None = None):
     excl = set(feed.get("exclude_countries") or [])
     if excl:
         g = g[[not set(x.split(", ")) <= excl for x in g["ISO3"]]]
+    off = set(feed.get("exclude_offshore_countries") or [])
+    if off:                                   # official layer covers these countries offshore only
+        is_off = g["ON_OFFSHORE"].fillna("").str.upper().str.contains("OFFSHORE")
+        g = g[~(is_off & pd.Series([set(x.split(", ")) <= off for x in g["ISO3"]], index=g.index))]
     if feed.get("exclude_where"):
         g = g.drop(g.query(feed["exclude_where"], engine="python").index)
     for c in ("OGIM_STATUS", "FAC_STATUS"):                  # "N/A" means the source gave none
