@@ -182,7 +182,7 @@ TEMPLATE = r"""<!DOCTYPE html>
   <details id="outl"><summary>Block outlines: which rounds have them, and why some do not</summary><div id="outlbody"></div></details></header>
  <details id="ctxbox"><summary>Licences, wells and pipelines (official open data; compiled where none)</summary>
   <div id="ctxkinds"></div><label style="display:block;margin:4px 0 2px"><input type="checkbox" id="ctxcompiled" checked>
-  Fill gaps with compiled and community data (OGIM, OpenStreetMap; not official)</label><div id="ctxnote"></div></details>
+  Fill gaps with compiled and community data (OGIM, Global Energy Monitor, OpenStreetMap; not official)</label><div id="ctxnote"></div></details>
  <details id="nextbox" open><summary>Next deadlines (most urgent first)</summary><ol id="nextlist"></ol></details>
  <div id="controls">
   <select id="roundSel"><option value="">All rounds</option></select>
@@ -440,10 +440,13 @@ function ctxPopup(p, lid) {
   const btn = p.feature_url ? `<a class="btn" href="${esc(p.feature_url)}" target="_blank" rel="noopener">${
       p.feature_url_kind === 'regulator page' ? 'Open regulator page' : p.feature_url_kind === 'source cited by OGIM'
       ? 'Open the source OGIM cites' : p.feature_url_kind === 'OpenStreetMap feature' ? 'Open in OpenStreetMap'
+      : p.feature_url_kind === 'GEM wiki page' ? 'Open the GEM wiki page'
       : 'Open official service record'}</a>` : '';
   const note = s => `<p style="background:#fff3cd;padding:3px 5px;margin:2px 0 4px">${s}</p>`;
   const compiled = e.official !== false ? '' : p.osm_id ? note(`<b>Community-mapped, not official.</b> From OpenStreetMap
       (&copy; OpenStreetMap contributors, ODbL 1.0); position and attributes are as mapped by volunteers. Check before relying on it.`)
+    : p.gem_release ? note(`<b>Compiled, not official.</b> From Global Energy Monitor, ${esc(p.gem_release)} release
+      (CC BY 4.0), researched from company, government and press sources and documented on the GEM wiki. Check before relying on it.`)
     : p.well_count ? note(`<b>Summary, not official.</b> Count of wells in this ${esc(p.cell_deg)}&deg; cell, from OGIM v3.1
       (EDF / MethaneSAT, CC BY 4.0); individual wells are left out for size. Sources: ${esc(p.ogim_source || 'not given')}.`)
     : note(`<b>Compiled, not official.</b> From OGIM v3.1 (EDF / MethaneSAT, CC BY 4.0), which compiles public sources;

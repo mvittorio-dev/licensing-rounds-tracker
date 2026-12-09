@@ -251,11 +251,13 @@ REGION_NOTES = [
      "service, so only compiled OGIM data is shown: fields for most producing countries, pipelines, and facilities "
      "(platforms, plants, LNG, refineries, terminals). OGIM has wells only for Saudi Arabia and the UAE and almost no "
      "licence blocks (5, on borders) in the region. OpenStreetMap adds community-mapped pipelines and wells "
-     "for every country of the region; no open source for licence blocks was found."),
+     "for every country of the region, and Global Energy Monitor adds fields (374), oil and gas trunk pipelines and "
+     "LNG terminals with status and owners; no open source for licence blocks was found."),
     ("China", "No open official layer exists: the Ministry of Natural Resources announces block auctions as notices "
      "with maps, not GIS data. OGIM has no blocks, fields or wells for China, only pipelines, LNG terminals and "
-     "refineries. OpenStreetMap adds community-mapped pipelines and wells. China licence blocks and field outlines "
-     "are not on the map: no open source for them was found."),
+     "refineries. Global Energy Monitor adds 261 fields (mostly as points), about 1,160 oil and gas pipeline "
+     "segments and 134 LNG terminal units, and OpenStreetMap adds community-mapped pipelines and wells. China "
+     "licence blocks are not on the map: no open source for them was found."),
     ("Asia and Pacific", "Official: Australia (NOPTA, Western Australia) and New Zealand (NZP&M permits in force and "
      "applications). Compiled (OGIM): licence blocks for India, Kazakhstan, Bangladesh, Timor-Leste, Turkmenistan, "
      "Indonesia (few) and border areas; fields, pipelines and facilities across the region; wells for New Zealand and "
@@ -295,7 +297,7 @@ region_section = ("\n## Coverage by region (checked 9 Dec 2026)\n\n"
                   + "\n".join(f"- **{r}.** {t}" for r, t in REGION_NOTES) + "\n")
 compiled_section = (
     "\n## Compiled and community data where no official layer exists\n\n"
-    "Where no regulator publishes an open layer, the map fills in from two open sources, neither of them an "
+    "Where no regulator publishes an open layer, the map fills in from three open sources, none of them an "
     "official register:\n\n"
     "- **OGIM v3.1**, the Oil and Gas Infrastructure Mapping database (O'Brien, Omara, Himmelberger, Weatherby, "
     "Gautam; Environmental Defense Fund / MethaneSAT, 2026; [doi:10.5281/zenodo.24505991](https://doi.org/10.5281/zenodo.24505991); "
@@ -305,6 +307,14 @@ compiled_section = (
     "to a local copy of the 3.8 GB GeoPackage and run `bidrounds layers fetch layers --layer OGIM-...`. Well sets too "
     "large to ship one by one (US lower 48, about 3.5 million; Alberta and Saskatchewan, about 615,000) are given as "
     "counts per 0.1° cell, split by status.\n"
+    "- **Global Energy Monitor** trackers (CC BY 4.0): Global Oil and Gas Extraction Tracker (fields, March 2026 "
+    "release), Global Gas Infrastructure Tracker (gas pipelines and LNG terminals, October 2026) and Global Oil "
+    "Infrastructure Tracker (oil and NGL pipelines, June 2026). Researched from company, government and press "
+    "sources, with a GEM wiki page per project; cancelled projects are left out, and so are countries with an "
+    "official layer of the same kind. GEM's files come through a download form, so these layers are refreshed on "
+    "request: set `GEM_DIR` to the folder with the downloads and run `bidrounds layers fetch layers --layer GEM-...`. "
+    "Citation: Global Energy Monitor, Global Oil and Gas Extraction Tracker (March 2026), Global Gas Infrastructure "
+    "Tracker (October 2026), Global Oil Infrastructure Tracker (June 2026).\n"
     "- **OpenStreetMap** (© OpenStreetMap contributors, [ODbL 1.0](https://opendatacommons.org/licenses/odbl/)), "
     "through the Overpass API, for pipelines and wells in China and the Middle East, where neither official data nor "
     "OGIM has much. These are mapped by volunteers; completeness and attributes vary. Each feature links to its "
@@ -348,7 +358,7 @@ block = (f"<!-- coverage:start -->\n"
          + (", ".join(f"{k} {sum(e['n'] for e in lidx.values() if e['kind'] == k and e.get('official', True)):,}" for k in KINDS
                       if any(e['kind'] == k and e.get('official', True) for e in lidx.values())) + f" in {len(lcountries)} countries"
             if lidx else "not fetched yet") + ": see [docs/LAYERS.md](docs/LAYERS.md) |\n"
-         f"| Compiled or community-mapped, not official (OGIM v3.1, OpenStreetMap) | "
+         f"| Compiled or community-mapped, not official (OGIM v3.1, Global Energy Monitor, OpenStreetMap) | "
          + (", ".join(f"{k} {sum(e['n'] for e in lidx.values() if e['kind'] == k and not e.get('official', True) and not e.get('summary')):,}" for k in KINDS
                       if any(e['kind'] == k and not e.get('official', True) for e in lidx.values())) + f" covering {len(ccountries)} countries, only where no official layer of that kind exists"
             if ccountries else "none") + "; plus well-density summaries for the US lower 48, Alberta and Saskatchewan |\n"

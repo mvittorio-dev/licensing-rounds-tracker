@@ -40,7 +40,7 @@ STATUS_GROUPS = {
               ("drilling / planned", r"drilling|perfura|constructing|spud|planned|permit|approved|location|proposed|projet"),
               ("completed / other final", r"complet|conclu|constructed|closed|drilled|junked|dry|seco|present|side.?track|never be drilled")],
     "pipelines": [("out of service / abandoned / removed",
-                   r"abandon|remov|decommission|out of service|not in use|disused|left in place|idle|cancel"),
+                   r"abandon|remov|decommission|out of service|not in use|disused|left in place|idle|cancel|retired|mothball"),
                   ("planned / under construction",
                    r"plan|propos|approved|consent|construct|pre.?commission|install|develop|future|project|applic"),
                   ("in service", r"operat|in service|active|production|commission|in use")],
@@ -49,12 +49,12 @@ STATUS_GROUPS = {
                  ("open for application", r"^open\b|available for"),
                  ("active", r"activ|current|granted|extant|production|exploration|valid|force|effective|extended|contract|produ")],
     "facilities": [("removed / abandoned", r"remov|abandon|decommission|disused|disposal"),
-                   ("shut down / laid up", r"shut|laid up|idle|suspend|out of service|closed down"),
+                   ("shut down / laid up", r"shut|laid up|idle|suspend|out of service|closed down|mothball|retired"),
                    ("planned / installation", r"plan|propos|install|construct|develop|future"),
                    ("in service", r"in service|operat|active|production|use|producing")],
-    "fields": [("ceased / suspended", r"cease|shut|abandon|decommission|devolu|relinq|suspend|post.?cop"),
+    "fields": [("ceased / suspended", r"cease|shut|abandon|decommission|devolu|relinq|suspend|post.?cop|mothball"),
                ("development / approved", r"develop|desenvolv|approv|pdo|fdp|planned|sanction|construct"),
-               ("producing", r"produc|produ[cç]"),
+               ("producing", r"produc|produ[cç]|^operating$"),
                ("discovery / other", r".+")],
 }
 
@@ -105,7 +105,7 @@ def status_group(kind: str, status) -> str:
 def _record_url(feed: dict, props: dict) -> str:
     """Link asking the official service for this one feature (HTML page for ArcGIS REST)."""
     oid = feed.get("oid_field", "OBJECTID")
-    if props.get(oid) is None or feed.get("type") in ("ogim", "overpass"):
+    if props.get(oid) is None or feed.get("type") in ("ogim", "overpass", "gem"):
         return ""
     if feed.get("type", "arcgis_rest") == "arcgis_rest":
         q = urllib.parse.urlencode({"where": f"{oid}={props[oid]}", "outFields": "*", "f": "html"})
@@ -173,6 +173,8 @@ def _download_layer(feed: dict, opener=None):
             raise RuntimeError(f"incomplete download: {len(g)} of {expected} features")
     elif kind == "ogim":
         g = _read_ogim(feed)
+    elif kind == "gem":
+        g = _read_gem(feed)
     elif kind == "overpass":
         g = _read_overpass(feed, opener=opener)
     else:
@@ -282,6 +284,65 @@ def _grid_summary(g, d: float, cat: dict):
                      "ogim_source": "; ".join(dict.fromkeys(cat.get(r, (r,))[0] for r in refs))})
         rows[-1]["geometry"] = box(ix * d, iy * d, (ix + 1) * d, (iy + 1) * d)
     return gpd.GeoDataFrame(rows, geometry="geometry", crs="EPSG:4326")
+
+
+GEM_ENV = "GEM_DIR"   # folder holding the Global Energy Monitor downloads (see _read_gem)
+
+
+def _read_gem(feed: dict, folder: str | None = None):
+    """Features from Global Energy Monitor trackers (CC BY 4.0), downloaded through GEM's form
+    (name and email), so read from a local folder named by GEM_DIR. Feed keys: gem_file (glob
+    under the folder), gem_sheet (for the extraction tracker's .xlsx: points from Latitude and
+    Longitude, outlines from 'Field outline (WKT)'), country_column, exclude_status, and
+    exclude_countries / exclude_offshore_countries as for OGIM."""
+    import os
+    import pathlib
+    import pyogrio
+    import shapely
+    from shapely import wkt
+    from shapely.geometry import Point
+    gpd = __import__("geopandas")
+    folder = folder or os.environ.get(GEM_ENV)
+    files = sorted(pathlib.Path(folder).rglob(feed["gem_file"])) if folder else []
+    files = [f for f in files if "__MACOSX" not in f.parts]
+    if not files:
+        raise SourceUnavailable(f"downloaded through a form; set {GEM_ENV} to a folder with {feed['gem_file']} ({feed['url']})")
+    path = files[-1]
+    if path.suffix == ".xlsx":
+        d = pd.read_excel(path, sheet_name=feed["gem_sheet"])
+        def geom(r):
+            w = r.get("Field outline (WKT)")
+            if isinstance(w, str) and w.strip():
+                try:
+                    return wkt.loads(w)
+                except Exception:
+                    pass
+            if pd.notna(r.get("Latitude")) and pd.notna(r.get("Longitude")):
+                return Point(float(r["Longitude"]), float(r["Latitude"]))
+            return None
+        g = gpd.GeoDataFrame(d, geometry=[geom(r) for r in d.to_dict("records")], crs="EPSG:4326")
+    else:
+        g = pyogrio.read_dataframe(path).to_crs("EPSG:4326")
+        g["geometry"] = shapely.force_2d(g.geometry.values)
+    g.columns = [str(c) for c in g.columns]
+    iso = json.loads(__import__("importlib").resources.files("bidrounds").joinpath("data/gem_countries.json").read_text())
+    col = feed.get("country_column", "CountriesOrAreas")
+    g["ISO3"] = [", ".join(dict.fromkeys(iso.get(x.strip(), x.strip()) for x in str(v).replace(";", ",").split(",")
+                                         if x.strip() and x.strip() != "nan")) for v in g[col]]
+    g["ISO3"] = [", ".join(dict.fromkeys(y for x in v.split(", ") for y in x.split(", "))) for v in g["ISO3"]]
+    if feed.get("exclude_status"):
+        g = g[~g["Status"].astype(str).str.lower().isin(feed["exclude_status"])]
+    excl, off = set(feed.get("exclude_countries") or []), set(feed.get("exclude_offshore_countries") or [])
+    sets = pd.Series([set(x.split(", ")) for x in g["ISO3"]], index=g.index)
+    keep = ~sets.map(lambda s: bool(excl) and s <= excl)
+    if off:
+        oc = next((c for c in ("Onshore/Offshore", "RouteType") if c in g), None)
+        if oc:
+            is_off = g[oc].astype(str).str.lower().str.contains("offshore")
+            keep &= ~(is_off & sets.map(lambda s: s <= off))
+    g = g[keep]
+    g["gem_release"] = feed.get("gem_release", "")
+    return g.reset_index(drop=True)
 
 
 OVERPASS_URL = "https://overpass-api.de/api/interpreter"
@@ -407,7 +468,8 @@ def standardize_layer(g, feed: dict, retrieved: str | None = None):
                 u = ""
         if u.startswith("http"):
             urls.append(u); kinds.append("source cited by OGIM" if feed.get("type") == "ogim" else
-                                         "OpenStreetMap feature" if feed.get("type") == "overpass" else "regulator page")
+                                         "OpenStreetMap feature" if feed.get("type") == "overpass" else
+                                         "GEM wiki page" if feed.get("type") == "gem" else "regulator page")
         else:
             urls.append(_record_url(feed, p)); kinds.append("official service record")
     out["feature_url"], out["feature_url_kind"] = urls, kinds
@@ -416,6 +478,7 @@ def standardize_layer(g, feed: dict, retrieved: str | None = None):
     out["source_layer"] = feed["url"] if t == "arcgis_rest" else \
         f"{feed['url']} ({', '.join(feed['ogim_layers'])})" if t == "ogim" else \
         f"{feed['url']} ({feed['selector']})" if t == "overpass" else \
+        f"{feed['url']} ({feed['gem_file']})" if t == "gem" else \
         f"{feed['url'].partition('?')[0]} ({feed['type_name']})"
     out["retrieved"] = retrieved or pd.Timestamp.now(tz="UTC").strftime("%Y-%m-%d")
     keep = ~out.geometry.isna() & ~out.geometry.is_empty

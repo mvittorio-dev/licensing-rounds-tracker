@@ -195,3 +195,26 @@ def test_overpass_feed_builds_features_and_drops_tags():
     assert list(out["feature_name"]) == ["West-East"] and list(out["country"]) == ["CHN"]
     assert list(out["feature_url"]) == ["https://www.openstreetmap.org/way/1"]
     assert list(out["feature_url_kind"]) == ["OpenStreetMap feature"]
+
+
+def test_gem_feed_reads_download_and_applies_country_rules(tmp_path, monkeypatch):
+    import geopandas as gpd
+    import pyogrio
+    from shapely.geometry import LineString
+    d = tmp_path / "gem"; d.mkdir()
+    g = gpd.GeoDataFrame({"PipelineName": ["A", "B", "C", "D"], "Status": ["operating", "proposed", "cancelled", "operating"],
+                          "CountriesOrAreas": ["China", "Norway", "China", "Russia, China"], "Owner": ["x", "y", "z", "w"],
+                          "Wiki": ["https://www.gem.wiki/A", "", "", ""], "RouteType": ["onshore"] * 4},
+                         geometry=[LineString([(0, 0), (1, 1)])] * 4, crs="EPSG:4326")
+    pyogrio.write_dataframe(g, d / "GEM-GGIT-Gas-Pipelines-2026-10.gpkg")
+    feed = {"layer_id": "GEM-t", "country": "WLD", "kind": "pipelines", "type": "gem", "compiled": True,
+            "url": "https://globalenergymonitor.org", "source": "GEM", "gem_file": "GEM-GGIT-Gas-Pipelines-*.gpkg",
+            "gem_release": "GGIT test", "exclude_status": ["cancelled"], "exclude_countries": ["NOR"], "country_field": "ISO3",
+            "fields": {"name": "PipelineName", "status": "Status", "operator": "Owner", "link": "Wiki"}}
+    with pytest.raises(LY.SourceUnavailable):
+        LY._download_layer(feed)
+    monkeypatch.setenv(LY.GEM_ENV, str(d))
+    out = LY.standardize_layer(LY._download_layer(feed), feed)
+    assert list(out["feature_name"]) == ["A", "D"]
+    assert list(out["country"]) == ["CHN", "RUS;CHN"]
+    assert out["feature_url_kind"].iloc[0] == "GEM wiki page" and out["gem_release"].iloc[0] == "GGIT test"

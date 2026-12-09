@@ -2480,5 +2480,171 @@
    "link": "osm_url"
   },
   "refresh": "manual"
+ },
+ {
+  "type": "gem",
+  "compiled": true,
+  "data_licence": "CC BY 4.0",
+  "country_field": "ISO3",
+  "refresh": "manual",
+  "layer_id": "GEM-gas-pipelines",
+  "country": "WLD",
+  "kind": "pipelines",
+  "title": "Gas pipelines, existing and planned (Global Energy Monitor GGIT, Oct 2026; compiled, not official)",
+  "url": "https://globalenergymonitor.org/projects/global-gas-infrastructure-tracker",
+  "source": "Global Gas Infrastructure Tracker, Global Energy Monitor, October 2026 release (CC BY 4.0); compiled research, not an official register",
+  "gem_file": "GEM-GGIT-Gas-Pipelines-*.gpkg",
+  "gem_release": "GGIT October 2026",
+  "exclude_status": [
+   "cancelled"
+  ],
+  "exclude_countries": [
+   "USA",
+   "CAN",
+   "GBR",
+   "NOR",
+   "BRA",
+   "AUS",
+   "HRV"
+  ],
+  "exclude_offshore_countries": [
+   "DEU",
+   "DNK",
+   "ESP",
+   "EST",
+   "FIN",
+   "IRL",
+   "POL",
+   "RUS",
+   "SWE",
+   "NLD"
+  ],
+  "fields": {
+   "name": [
+    "PipelineName",
+    "SegmentName"
+   ],
+   "status": "Status",
+   "operator": "Owner",
+   "link": "Wiki"
+  },
+  "note": "Cancelled projects left out. Segments lying wholly in countries with an official pipeline layer here (USA, Canada, UK, Norway, Brazil, Australia, Croatia) are left out, as are offshore segments of countries covered offshore by EMODnet."
+ },
+ {
+  "type": "gem",
+  "compiled": true,
+  "data_licence": "CC BY 4.0",
+  "country_field": "ISO3",
+  "refresh": "manual",
+  "layer_id": "GEM-oil-pipelines",
+  "country": "WLD",
+  "kind": "pipelines",
+  "title": "Oil and NGL pipelines, existing and planned (Global Energy Monitor GOIT, Jun 2026; compiled, not official)",
+  "url": "https://globalenergymonitor.org/projects/global-oil-infrastructure-tracker",
+  "source": "Global Oil Infrastructure Tracker, Global Energy Monitor, June 2026 release (GIS file of 21 July 2026, CC BY 4.0); compiled research, not an official register",
+  "gem_file": "GEM-GOIT-Oil-NGL-Pipelines-*.gpkg",
+  "gem_release": "GOIT June 2026",
+  "exclude_status": [
+   "cancelled"
+  ],
+  "exclude_countries": [
+   "USA",
+   "CAN",
+   "GBR",
+   "NOR",
+   "BRA",
+   "AUS",
+   "HRV"
+  ],
+  "exclude_offshore_countries": [
+   "DEU",
+   "DNK",
+   "ESP",
+   "EST",
+   "FIN",
+   "IRL",
+   "POL",
+   "RUS",
+   "SWE",
+   "NLD"
+  ],
+  "fields": {
+   "name": [
+    "PipelineName",
+    "SegmentName"
+   ],
+   "status": "Status",
+   "operator": "Owner",
+   "link": "Wiki"
+  },
+  "note": "Cancelled projects left out; same country rules as the gas pipelines."
+ },
+ {
+  "type": "gem",
+  "compiled": true,
+  "data_licence": "CC BY 4.0",
+  "country_field": "ISO3",
+  "refresh": "manual",
+  "layer_id": "GEM-lng-terminals",
+  "country": "WLD",
+  "kind": "facilities",
+  "title": "LNG import and export terminals (Global Energy Monitor GGIT, Oct 2026; compiled, not official)",
+  "url": "https://globalenergymonitor.org/projects/global-gas-infrastructure-tracker",
+  "source": "Global Gas Infrastructure Tracker (LNG terminals), Global Energy Monitor, October 2026 release (CC BY 4.0); compiled research, not an official register",
+  "gem_file": "GEM-GGIT-LNG-Terminals-*.gpkg",
+  "gem_release": "GGIT LNG October 2026",
+  "country_column": "Country/Area",
+  "exclude_status": [
+   "cancelled"
+  ],
+  "fields": {
+   "name": [
+    "TerminalName",
+    "UnitName"
+   ],
+   "status": "Status",
+   "operator": "Operator",
+   "link": "Wiki"
+  },
+  "note": "Cancelled projects left out."
+ },
+ {
+  "type": "gem",
+  "compiled": true,
+  "data_licence": "CC BY 4.0",
+  "country_field": "ISO3",
+  "refresh": "manual",
+  "layer_id": "GEM-fields",
+  "country": "WLD",
+  "kind": "fields",
+  "title": "Oil and gas fields (Global Energy Monitor GOGET, Mar 2026; outlines where published, else points; compiled, not official)",
+  "url": "https://globalenergymonitor.org/projects/global-oil-gas-extraction-tracker",
+  "source": "Global Oil and Gas Extraction Tracker, Global Energy Monitor, March 2026 release (CC BY 4.0); compiled research, not an official register",
+  "gem_file": "*Global-Oil-and-Gas-Extraction-Tracker-*.xlsx",
+  "gem_sheet": "Field-level main data",
+  "gem_release": "GOGET March 2026",
+  "country_column": "Country/Area",
+  "exclude_status": [
+   "cancelled"
+  ],
+  "exclude_countries": [
+   "NOR",
+   "NLD",
+   "HRV",
+   "BRA"
+  ],
+  "exclude_offshore_countries": [
+   "GBR"
+  ],
+  "fields": {
+   "name": "Unit Name",
+   "status": "Status",
+   "operator": "Operator",
+   "link": [
+    "Wiki URL (field)",
+    "Wiki URL (project)"
+   ]
+  },
+  "note": "Fields in countries with an official field layer (Norway, Netherlands, Croatia, Brazil, UK offshore) are left out. Fields without a published location are listed without geometry."
  }
 ]
