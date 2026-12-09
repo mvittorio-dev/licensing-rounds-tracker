@@ -111,7 +111,7 @@
   "official": true,
   "summary": false,
   "without_geometry": 0,
-  "retrieved": "2026-12-08"
+  "retrieved": "2026-12-09"
  },
  "AUS-wells": {
   "country": "AUS",
@@ -137,7 +137,7 @@
   "official": true,
   "summary": false,
   "without_geometry": 0,
-  "retrieved": "2026-12-08"
+  "retrieved": "2026-12-09"
  },
  "BRA-fields": {
   "country": "BRA",
@@ -583,13 +583,13 @@
   "country": "CAN",
   "kind": "pipelines",
   "countries": {
-   "CAN": 4490
+   "CAN": 4489
   },
   "title": "Saskatchewan licensed pipelines (Ministry of Energy and Resources)",
-  "n": 4490,
+  "n": 4489,
   "file": "CAN-SK-pipelines.geojson.gz",
   "status_groups": {
-   "in service": 2538,
+   "in service": 2537,
    "out of service / abandoned / removed": 1534,
    "other (see source status)": 401,
    "planned / under construction": 17
@@ -1003,27 +1003,27 @@
   "official": true,
   "summary": false,
   "without_geometry": 0,
-  "retrieved": "2026-12-08"
+  "retrieved": "2026-12-09"
  },
  "GBR-wells-onshore": {
   "country": "GBR",
   "kind": "wells",
   "countries": {
-   "GBR": 2135
+   "GBR": 2138
   },
   "title": "UK onshore wellbores (top holes)",
-  "n": 2135,
+  "n": 2138,
   "file": "GBR-wells-onshore.geojson.gz",
   "status_groups": {
-   "plugged & abandoned": 1395,
-   "completed / other final": 442,
-   "suspended": 298
+   "plugged & abandoned": 1398,
+   "completed / other final": 441,
+   "suspended": 299
   },
   "bbox": [
-   -3.3684,
+   -7.0135,
    50.5932,
    1.6609,
-   55.2269
+   58.4033
   ],
   "source": "North Sea Transition Authority (NSTA) open data, ArcGIS Online",
   "source_layer": "https://services-eu1.arcgis.com/OZMfUznmLTnWccBc/arcgis/rest/services/UKCS%20onshore%20petroleum%20wells%20top%20holes%20WGS84/FeatureServer/0",
@@ -1031,7 +1031,7 @@
   "official": true,
   "summary": false,
   "without_geometry": 0,
-  "retrieved": "2026-12-08"
+  "retrieved": "2026-12-09"
  },
  "GEM-fields": {
   "country": "WLD",
@@ -1802,7 +1802,7 @@
   "official": true,
   "summary": false,
   "without_geometry": 0,
-  "retrieved": "2026-12-08"
+  "retrieved": "2026-12-09"
  },
  "HRV-licences-exploration": {
   "country": "HRV",
@@ -2003,9 +2003,9 @@
   "n": 6740,
   "file": "NLD-wells.geojson.gz",
   "status_groups": {
-   "plugged & abandoned": 3639,
-   "suspended": 1268,
-   "producing / injecting / active": 774,
+   "plugged & abandoned": 3643,
+   "suspended": 1267,
+   "producing / injecting / active": 771,
    "completed / other final": 544,
    "status not given": 363,
    "other (see source status)": 152
@@ -2022,7 +2022,7 @@
   "official": true,
   "summary": false,
   "without_geometry": 0,
-  "retrieved": "2026-12-08"
+  "retrieved": "2026-12-09"
  },
  "NOR-facilities": {
   "country": "NOR",
@@ -2213,6 +2213,36 @@
   ],
   "source": "New Zealand Petroleum & Minerals (NZP&M, MBIE), ArcGIS REST (Public/Permits_Petroleum_Layers)",
   "source_layer": "https://gis.nzpam.govt.nz/server/rest/services/Public/Permits_Petroleum_Layers/MapServer/1",
+  "licence": "",
+  "official": true,
+  "summary": false,
+  "without_geometry": 0,
+  "retrieved": "2026-12-09"
+ },
+ "NZL-wells": {
+  "country": "NZL",
+  "kind": "wells",
+  "countries": {
+   "NZL": 1301
+  },
+  "title": "New Zealand petroleum wells (NZP&M)",
+  "n": 1301,
+  "file": "NZL-wells.geojson.gz",
+  "status_groups": {
+   "plugged & abandoned": 732,
+   "suspended": 204,
+   "producing / injecting / active": 162,
+   "other (see source status)": 154,
+   "status not given": 49
+  },
+  "bbox": [
+   167.1532,
+   -49.6136,
+   178.4619,
+   -35.1051
+  ],
+  "source": "New Zealand Petroleum & Minerals (NZP&M, MBIE), ArcGIS REST (Public/GeodataCatalogue_Layers)",
+  "source_layer": "https://gis.nzpam.govt.nz/server/rest/services/Public/GeodataCatalogue_Layers/MapServer/4",
   "licence": "",
   "official": true,
   "summary": false,
@@ -3965,7 +3995,7 @@
   "official": true,
   "summary": false,
   "without_geometry": 0,
-  "retrieved": "2026-12-08"
+  "retrieved": "2026-12-09"
  },
  "USA-AK-wells": {
   "country": "USA",
@@ -3993,7 +4023,7 @@
   "official": true,
   "summary": false,
   "without_geometry": 0,
-  "retrieved": "2026-12-08"
+  "retrieved": "2026-12-09"
  },
  "USA-EIA-crude-pipelines": {
   "country": "USA",
@@ -4123,7 +4153,7 @@
   "official": true,
   "summary": false,
   "without_geometry": 0,
-  "retrieved": "2026-12-08"
+  "retrieved": "2026-12-09"
  },
  "USA-GOA-pipelines": {
   "country": "USA",
@@ -4135,9 +4165,9 @@
   "n": 17108,
   "file": "USA-GOA-pipelines.geojson.gz",
   "status_groups": {
-   "out of service / abandoned / removed": 12058,
+   "out of service / abandoned / removed": 12057,
    "in service": 3772,
-   "other (see source status)": 1247,
+   "other (see source status)": 1248,
    "planned / under construction": 31
   },
   "bbox": [
@@ -4152,7 +4182,7 @@
   "official": true,
   "summary": false,
   "without_geometry": 243,
-  "retrieved": "2026-12-08"
+  "retrieved": "2026-12-09"
  },
  "USA-GOA-platforms": {
   "country": "USA",
@@ -4178,7 +4208,7 @@
   "official": true,
   "summary": false,
   "without_geometry": 0,
-  "retrieved": "2026-12-08"
+  "retrieved": "2026-12-09"
  },
  "USA-GOA-wells": {
   "country": "USA",
@@ -4190,9 +4220,9 @@
   "n": 54600,
   "file": "USA-GOA-wells.geojson.gz",
   "status_groups": {
-   "plugged & abandoned": 30773,
-   "completed / other final": 20797,
-   "suspended": 2975,
+   "plugged & abandoned": 30774,
+   "completed / other final": 20795,
+   "suspended": 2976,
    "drilling / planned": 53,
    "other (see source status)": 2
   },
@@ -4208,7 +4238,7 @@
   "official": true,
   "summary": false,
   "without_geometry": 0,
-  "retrieved": "2026-12-08"
+  "retrieved": "2026-12-09"
  },
  "USA-POC-leases": {
   "country": "USA",
@@ -4234,7 +4264,7 @@
   "official": true,
   "summary": false,
   "without_geometry": 0,
-  "retrieved": "2026-12-08"
+  "retrieved": "2026-12-09"
  },
  "USA-POC-pipelines": {
   "country": "USA",
@@ -4261,7 +4291,7 @@
   "official": true,
   "summary": false,
   "without_geometry": 0,
-  "retrieved": "2026-12-08"
+  "retrieved": "2026-12-09"
  },
  "USA-POC-platforms": {
   "country": "USA",
@@ -4287,7 +4317,7 @@
   "official": true,
   "summary": false,
   "without_geometry": 0,
-  "retrieved": "2026-12-08"
+  "retrieved": "2026-12-09"
  },
  "USA-POC-wells": {
   "country": "USA",
@@ -4299,9 +4329,9 @@
   "n": 1689,
   "file": "USA-POC-wells.geojson.gz",
   "status_groups": {
-   "completed / other final": 1173,
+   "completed / other final": 1172,
    "plugged & abandoned": 413,
-   "suspended": 94,
+   "suspended": 95,
    "drilling / planned": 9
   },
   "bbox": [
@@ -4316,6 +4346,6 @@
   "official": true,
   "summary": false,
   "without_geometry": 0,
-  "retrieved": "2026-12-08"
+  "retrieved": "2026-12-09"
  }
 }
