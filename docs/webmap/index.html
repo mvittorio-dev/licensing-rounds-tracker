@@ -1269,7 +1269,8 @@ function tocRender() {
       on && !none && z < KIND_MINZOOM[k] ? `<span class="z">zoom in to level ${KIND_MINZOOM[k]} to draw (now ${z})</span>` : ''}</div>`;
     if (on) h += cand.map(([lid, n]) => { const e = LAYER_INDEX[lid];
       return `<label class="tl"><input type="checkbox" data-l="${esc(lid)}" ${ctxLayerOff.has(lid) ? '' : 'checked'} ${on ? '' : 'disabled'}> ${
-        esc(e.title.replace(/\s*\((compiled|summary|OpenStreetMap|Global Energy Monitor)[^)]*\)\s*$/i, ''))} <span class="cnt">(${
+        esc(e.title.replace(/\s*\(compiled: OGIM v3\.1, not official\)/, ' (OGIM)').replace(/\(OpenStreetMap, community-mapped, not official\)/, '(OpenStreetMap)')
+          .replace(/\s*\(summary of OGIM v3\.1, not official\)/, ' (OGIM)').replace(/;?\s*(compiled, )?not official\)/, ')').replace(/Global Energy Monitor /, 'GEM '))} <span class="cnt">(${
         e.summary ? n.toLocaleString() + ' cells' : '~' + n.toLocaleString()})</span>${e.official === false ? '<span class="tag">not official</span>' : ''}</label>`; }).join('');
     parts.push(h);
   });
