@@ -1206,7 +1206,7 @@ async function fetchLayer(lid) {
 // What is in the current view, per layer, from EXTENT_INDEX.json (feature counts per 1-degree cell)
 let EXT = null;
 const ctxLayerOff = new Set();
-function inView(lid) {
+function layerInView(lid) {
   const e = LAYER_INDEX[lid]; if (!e || !e.bbox) return 0;
   const v = map.getBounds();
   if (!v.intersects(L.latLngBounds([e.bbox[1], e.bbox[0]], [e.bbox[3], e.bbox[2]]))) return 0;
@@ -1221,7 +1221,7 @@ function inView(lid) {
 function ctxCandidates(kind) {
   const compiledOn = document.getElementById('ctxcompiled').checked;
   return Object.entries(LAYER_INDEX).filter(([lid, e]) => e.kind === kind && (e.official !== false || compiledOn))
-    .map(([lid, e]) => [lid, inView(lid)]).filter(([lid, n]) => n > 0).sort((a, b) => b[1] - a[1]);
+    .map(([lid, e]) => [lid, layerInView(lid)]).filter(([lid, n]) => n > 0).sort((a, b) => b[1] - a[1]);
 }
 function ctxWanted(kind) {
   if (!ctxOn.has(kind) || map.getZoom() < KIND_MINZOOM[kind]) return [];
