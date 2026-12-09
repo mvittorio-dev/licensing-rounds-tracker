@@ -1524,7 +1524,8 @@
   "exclude_countries": [
    "AUS",
    "BRA",
-   "COL"
+   "COL",
+   "NZL"
   ]
  },
  {
@@ -2296,6 +2297,19 @@
   "status_group_constant": "application"
  },
  {
+  "layer_id": "NZL-wells",
+  "country": "NZL",
+  "kind": "wells",
+  "title": "New Zealand petroleum wells (NZP&M)",
+  "url": "https://gis.nzpam.govt.nz/server/rest/services/Public/GeodataCatalogue_Layers/MapServer/4",
+  "source": "New Zealand Petroleum & Minerals (NZP&M, MBIE), ArcGIS REST (Public/GeodataCatalogue_Layers)",
+  "fields": {
+   "name": "Title",
+   "status": "Status_Public",
+   "operator": "Operator"
+  }
+ },
+ {
   "url": "https://zenodo.org/api/records/24505991/files/OGIM_v3.1.gpkg/content",
   "type": "ogim",
   "compiled": true,
@@ -2646,5 +2660,54 @@
    ]
   },
   "note": "Fields in countries with an official field layer (Norway, Netherlands, Croatia, Brazil, UK offshore) are left out. Fields without a published location are listed without geometry."
+ },
+ {
+  "url": "https://zenodo.org/api/records/24505991/files/OGIM_v3.1.gpkg/content",
+  "type": "ogim",
+  "compiled": true,
+  "data_licence": "CC BY 4.0",
+  "country_field": "ISO3",
+  "layer_id": "OGIM-flares",
+  "country": "WLD",
+  "kind": "facilities",
+  "title": "Gas flare sites seen by satellite, 2012-2025 (World Bank / Colorado School of Mines VIIRS data via OGIM v3.1; not official)",
+  "source": "Global Gas Flaring Data (World Bank GFMR, Earth Observation Group, Colorado School of Mines; VIIRS satellite), as compiled in OGIM v3.1 (EDF / MethaneSAT, CC BY 4.0); satellite estimates, not an official register",
+  "ogim_layers": [
+   "Natural_Gas_Flaring_Detections"
+  ],
+  "ogim_columns": [
+   "OGIM_ID",
+   "COUNTRY",
+   "ON_OFFSHORE",
+   "FAC_NAME",
+   "FAC_ID",
+   "FAC_TYPE",
+   "OPERATOR",
+   "SRC_REF_ID",
+   "SRC_DATE",
+   "MMCF_2012",
+   "MMCF_2013",
+   "MMCF_2014",
+   "MMCF_2015",
+   "MMCF_2016",
+   "MMCF_2017",
+   "MMCF_2018",
+   "MMCF_2019",
+   "MMCF_2020",
+   "MMCF_2021",
+   "MMCF_2022",
+   "MMCF_2023",
+   "MMCF_2024",
+   "MMCF_2025"
+  ],
+  "flare_years": true,
+  "status_group_column": "flare_group",
+  "fields": {
+   "name": "flare_name",
+   "status": "status_ogim",
+   "operator": "OPERATOR",
+   "link": "ogim_source_url"
+  },
+  "note": "Upstream flare sites detected by the VIIRS satellite instrument, with annual flared volume estimates in million cubic feet. A flare marks an active oil or gas field, plant or terminal; volumes are satellite estimates."
  }
 ]

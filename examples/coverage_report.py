@@ -258,10 +258,10 @@ REGION_NOTES = [
      "refineries. Global Energy Monitor adds 261 fields (mostly as points), about 1,160 oil and gas pipeline "
      "segments and 134 LNG terminal units, and OpenStreetMap adds community-mapped pipelines and wells. China "
      "licence blocks are not on the map: no open source for them was found."),
-    ("Asia and Pacific", "Official: Australia (NOPTA, Western Australia) and New Zealand (NZP&M permits in force and "
-     "applications). Compiled (OGIM): licence blocks for India, Kazakhstan, Bangladesh, Timor-Leste, Turkmenistan, "
-     "Indonesia (few) and border areas; fields, pipelines and facilities across the region; wells for New Zealand and "
-     "Papua New Guinea only. Indonesia's ESDM One Map, Malaysia, Thailand, Vietnam and the Philippines publish no "
+    ("Asia and Pacific", "Official: Australia (NOPTA, Western Australia) and New Zealand (NZP&M permits in force, "
+     "applications and the national well register). Compiled (OGIM): licence blocks for India, Kazakhstan, Bangladesh, Timor-Leste, Turkmenistan, "
+     "Indonesia (few) and border areas; fields, pipelines and facilities across the region; wells for Papua New "
+     "Guinea only. Indonesia's ESDM One Map, Malaysia, Thailand, Vietnam and the Philippines publish no "
      "open service that was found."),
     ("Europe", "Official: Norway, UK, Netherlands, Croatia and the EU EMODnet service (offshore licences, wells, "
      "pipelines and platforms for most coastal states). Compiled (OGIM) fills the onshore side where no official "
@@ -273,7 +273,8 @@ REGION_NOTES = [
      "country's official source): Argentina wells (Secretaría de Energía) and transport pipelines, Mexico wells, "
      "fields and pipelines (CNH), Peru wells (Perupetro), Bolivia (GeoBolivia), Venezuela, Ecuador and others. "
      "Argentina's own open-data portal (datos.energia.gob.ar) and Peru's INGEMMET map services could not be reached "
-     "from the build environment, and no open service was found for Mexico's CNH map."),
+     "from the build environment. Mexico's licence areas are published in the Energy Ministry's five-year plan as "
+     "PDF maps; the hydrocarbons map site (mapa.hidrocarburos.gob.mx) did not respond in December 2026."),
     ("United States and Alaska", "Official: federal offshore leases, wells, pipelines and platforms (BOEM/BSEE); "
      "Alaska state leases, exploration licences, units and wells (Alaska DNR / AOGCC); federal leases in NPR-A and "
      "Cook Inlet (BLM Alaska); interstate and intrastate gas, crude, product and HGL pipelines (EIA). Compiled (OGIM): "
@@ -315,6 +316,11 @@ compiled_section = (
     "request: set `GEM_DIR` to the folder with the downloads and run `bidrounds layers fetch layers --layer GEM-...`. "
     "Citation: Global Energy Monitor, Global Oil and Gas Extraction Tracker (March 2026), Global Gas Infrastructure "
     "Tracker (October 2026), Global Oil Infrastructure Tracker (June 2026).\n"
+    "- **Gas flare sites seen by satellite** (27,364 upstream sites, 2012-2025): the World Bank's Global Gas "
+    "Flaring Data, produced by the Earth Observation Group at the Colorado School of Mines from VIIRS satellite "
+    "observations, as compiled in OGIM. Every site has its estimated flared volume per year; a flare marks an "
+    "active field, plant or terminal, so this is the best open indicator of activity where wells are not published "
+    "(Middle East, Russia, Central Asia, Africa, China).\n"
     "- **OpenStreetMap** (© OpenStreetMap contributors, [ODbL 1.0](https://opendatacommons.org/licenses/odbl/)), "
     "through the Overpass API, for pipelines and wells in China and the Middle East, where neither official data nor "
     "OGIM has much. These are mapped by volunteers; completeness and attributes vary. Each feature links to its "

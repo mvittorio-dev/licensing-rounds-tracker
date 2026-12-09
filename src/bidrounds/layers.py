@@ -251,6 +251,21 @@ def _read_ogim(feed: dict, path: str | None = None):
         g.get("FAC_STATUS", pd.Series(None, index=g.index)))
     if feed.get("grid_deg"):
         return _grid_summary(g, float(feed["grid_deg"]), cat)
+    if feed.get("flare_years"):                # satellite flare sites: status from the latest year
+        years = [c for c in g.columns if re.fullmatch(r"MMCF_\d{4}", c)]
+        last = max(years)
+        def flare_status(r):
+            seen = [y for y in years if pd.notna(r[y]) and r[y] > 0]
+            if pd.notna(r[last]) and r[last] > 0:
+                v = r[last]
+                return f"flaring detected in {last[5:]} ({v:,.0f} million cubic feet)" if v >= 10 else \
+                    f"flaring detected in {last[5:]} ({v:.2g} million cubic feet)"
+            return f"no flaring detected in {last[5:]}" + (f" (last seen {seen[-1][5:]})" if seen else "")
+        g["status_ogim"] = [flare_status(r) for r in g.to_dict("records")]
+        g["flare_group"] = ["in service" if t.startswith("flaring") else "other (see source status)" for t in g["status_ogim"]]
+        for c in ("FAC_NAME", "FAC_TYPE", "OPERATOR"):
+            g[c] = g[c].mask(g[c] == "N/A")
+        g["flare_name"] = g["FAC_NAME"].fillna("Flare site " + g["FAC_ID"].astype(str))
     refs = [[x.strip() for x in str(v).split(",") if x.strip()] for v in g["SRC_REF_ID"]]
     g["ogim_source"] = ["; ".join(cat.get(r, (r,))[0] for r in rs) for rs in refs]
     g["ogim_source_type"] = ["; ".join(sorted({str(cat.get(r, ("", "", ""))[2]) for r in rs})) for rs in refs]
@@ -454,6 +469,7 @@ def standardize_layer(g, feed: dict, retrieved: str | None = None):
     out["feature_status"] = status
     out["operator"] = col("operator").fillna("")
     out["status_group"] = feed["status_group_constant"] if feed.get("status_group_constant") else \
+        g[feed["status_group_column"]].fillna("").astype(str).values if feed.get("status_group_column") in g else \
         [status_group(feed["kind"], s) for s in out["feature_status"]]
     props = out.drop(columns="geometry").to_dict("records")
     urls, kinds = [], []
