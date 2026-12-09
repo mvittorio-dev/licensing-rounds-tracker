@@ -285,6 +285,10 @@ def _grid_summary(g, d: float, cat: dict):
 
 
 OVERPASS_URL = "https://overpass-api.de/api/interpreter"
+# Other public Overpass instances listed on the OSM wiki, tried in turn when the main one is
+# overloaded (HTTP 429/502/504)
+OVERPASS_MIRRORS = [OVERPASS_URL, "https://overpass.kumi.systems/api/interpreter",
+                    "https://overpass.private.coffee/api/interpreter"]
 OSM_KEEP = ["name", "name:en", "operator", "substance", "type", "usage", "diameter", "pressure", "ref",
             "start_date", "location", "man_made", "product", "status", "disused", "abandoned"]
 
@@ -307,15 +311,16 @@ def _read_overpass(feed: dict, opener=None):
     def post(q):
         if opener:
             return opener(q)
-        for attempt in range(5):
+        tries = [u for _ in range(3) for u in OVERPASS_MIRRORS]
+        for attempt, url in enumerate(tries):
             try:
-                req = urllib.request.Request(OVERPASS_URL, data=urllib.parse.urlencode({"data": q}).encode(),
+                req = urllib.request.Request(url, data=urllib.parse.urlencode({"data": q}).encode(),
                                              headers={"User-Agent": "licensing-rounds-tracker (GitHub)"})
                 return urllib.request.urlopen(req, timeout=1000).read()
-            except Exception:                         # 429/504 when busy: wait and retry
-                if attempt == 4:
+            except Exception:                         # busy (429/502/504): next instance, then wait
+                if attempt == len(tries) - 1:
                     raise
-                time.sleep(30 * (attempt + 1))
+                time.sleep(20 * (attempt // len(OVERPASS_MIRRORS) + 1))
     rows, geoms = [], []
     drop = feed.get("drop_tags") or {}
     for iso2, iso3 in feed["countries"].items():
