@@ -612,7 +612,46 @@ def write_index(out_dir) -> dict:
                       if (p.parent / f"{lid}.meta.json").exists() else 0,
                       "retrieved": str(g["retrieved"].iloc[0]) if len(g) and "retrieved" in g else ""}
     (pathlib.Path(out_dir) / "INDEX.json").write_text(json.dumps(index, indent=1))
+    write_extent_index(out_dir)
     return index
+
+
+EXTENT_CELL_DEG = 1
+
+
+def extent_cells(g, d: float = EXTENT_CELL_DEG, max_cells: int = 64) -> list:
+    """Features per d-degree cell, as [[ix, iy, n], ...]: a point counts in its cell; a line or
+    area counts in every cell its extent touches (up to max_cells, else in the cell of a point on
+    it). The map uses this to tell what is in the current view without loading the layer."""
+    import math
+    from collections import Counter
+    c = Counter()
+    for geom in g.geometry:
+        if geom is None or geom.is_empty:
+            continue
+        x0, y0, x1, y1 = geom.bounds
+        ix0, iy0, ix1, iy1 = (math.floor(v / d) for v in (x0, y0, x1, y1))
+        if (ix1 - ix0 + 1) * (iy1 - iy0 + 1) <= max_cells:
+            for ix in range(ix0, ix1 + 1):
+                for iy in range(iy0, iy1 + 1):
+                    c[(ix, iy)] += 1
+        else:
+            pt = geom.representative_point()
+            c[(math.floor(pt.x / d), math.floor(pt.y / d))] += 1
+    return [[ix, iy, n] for (ix, iy), n in sorted(c.items())]
+
+
+def write_extent_index(out_dir) -> dict:
+    """EXTENT_INDEX.json: {"cell_deg": d, "layers": {layer_id: [[ix, iy, n], ...]}}."""
+    import pathlib
+    out = {"cell_deg": EXTENT_CELL_DEG, "layers": {}}
+    feeds = {f["layer_id"] for f in _feeds()}
+    for p in sorted(pathlib.Path(out_dir).glob("*.geojson.gz")):
+        lid = p.name[:-len(".geojson.gz")]
+        if lid in feeds:
+            out["layers"][lid] = extent_cells(read_layer(p))
+    (pathlib.Path(out_dir) / "EXTENT_INDEX.json").write_text(json.dumps(out, separators=(",", ":")))
+    return out
 
 
 def coverage(index: dict | None = None, out_dir=None, official: bool | None = None) -> pd.DataFrame:

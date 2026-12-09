@@ -218,3 +218,10 @@ def test_gem_feed_reads_download_and_applies_country_rules(tmp_path, monkeypatch
     assert list(out["feature_name"]) == ["A", "D"]
     assert list(out["country"]) == ["CHN", "RUS;CHN"]
     assert out["feature_url_kind"].iloc[0] == "GEM wiki page" and out["gem_release"].iloc[0] == "GGIT test"
+
+
+def test_extent_cells_count_points_and_spread_lines():
+    import geopandas as gpd
+    from shapely.geometry import LineString, Point
+    g = gpd.GeoDataFrame(geometry=[Point(10.5, 45.5), Point(10.2, 45.9), LineString([(11.5, 45.5), (12.5, 46.5)]), None], crs="EPSG:4326")
+    assert LY.extent_cells(g) == [[10, 45, 2], [11, 45, 1], [11, 46, 1], [12, 45, 1], [12, 46, 1]]

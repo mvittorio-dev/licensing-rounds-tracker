@@ -146,7 +146,8 @@ TEMPLATE = r"""<!DOCTYPE html>
  #dtable tr.sel td{background:#ffe08a} #dtable td.soon{color:#b00020;font-weight:600}
  .st{display:inline-block;padding:0 6px;border-radius:8px;color:#fff;font-size:11px}
  #map{flex:1;background:#dfe9f2}
- #side{width:380px;display:flex;flex-direction:column;border-left:1px solid #ccc;background:#fafafa}
+ #side{width:380px;display:flex;flex-direction:column;border-left:1px solid #ccc;background:#fafafa;overflow-y:auto;min-height:0}
+ #side>*{flex-shrink:0}
  #side header{padding:10px 12px;border-bottom:1px solid #ddd}
  #side h1{font-size:15px;margin:0 0 4px}
  #hint{color:#555;font-size:12px}
@@ -157,7 +158,7 @@ TEMPLATE = r"""<!DOCTYPE html>
  #nextlist .d{font-weight:600} #nextlist .soon{color:#b00020}
  #controls{padding:8px 12px;border-bottom:1px solid #ddd;display:flex;gap:6px;flex-wrap:wrap}
  #controls select,#controls button{font:inherit;padding:2px 6px}
- #tablewrap{flex:1;overflow:auto}
+ #tablewrap{flex:1 0 180px;overflow:auto;min-height:180px}
  table{border-collapse:collapse;width:100%}
  th,td{padding:4px 6px;border-bottom:1px solid #e3e3e3;text-align:left;font-size:12px}
  th{position:sticky;top:0;background:#eee}
@@ -168,8 +169,12 @@ TEMPLATE = r"""<!DOCTYPE html>
  .legend{background:#fff;padding:6px 8px;border-radius:4px;box-shadow:0 0 4px #0003;font-size:12px}
  .sw{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;border:1px solid #999;box-sizing:border-box}
  .gen{color:#b5179e}
- #ctxbox{padding:6px 12px;border-bottom:1px solid #ddd;font-size:12px}
+ #ctxbox{padding:6px 12px;border-bottom:1px solid #ddd;font-size:12px;max-height:55vh;overflow:auto}
  #ctxbox summary{cursor:pointer;font-weight:600} #ctxkinds label{display:block;margin:2px 0}
+ #ctxview{background:#eef4fb;border:1px solid #cfdcec;border-radius:3px;padding:3px 6px;margin:4px 0}
+ .tk{margin:5px 0 2px} .tk.none{color:#999} .tk .cnt{color:#555} .tk.none .cnt{color:#999}
+ .tl{display:block;margin:1px 0 1px 18px;color:#333} .tl .cnt{color:#666} .tag{font-size:10px;padding:0 4px;border-radius:3px;background:#fff3cd;color:#7a5b00;margin-left:3px}
+ .tk .z{color:#b05a00;margin-left:4px}
  #ctxnote{color:#555;margin-top:4px} .pop details summary{cursor:pointer;color:#1b4f8a}
  .pop .btn{display:inline-block;margin:3px 0;padding:2px 8px;background:#1b4f8a;color:#fff;border-radius:3px;text-decoration:none}
  footer{padding:6px 12px;font-size:11px;color:#666;border-top:1px solid #ddd}
@@ -180,8 +185,8 @@ TEMPLATE = r"""<!DOCTYPE html>
 <aside id="side">
  <header><h1>__TITLE__</h1><div id="hint"></div>
   <details id="outl"><summary>Block outlines: which rounds have them, and why some do not</summary><div id="outlbody"></div></details></header>
- <details id="ctxbox"><summary>Licences, wells and pipelines (official open data; compiled where none)</summary>
-  <div id="ctxkinds"></div><label style="display:block;margin:4px 0 2px"><input type="checkbox" id="ctxcompiled" checked>
+ <details id="ctxbox" open><summary>Licences, wells and pipelines in this view</summary>
+  <div id="ctxview">Loading what is in view...</div><div id="ctxkinds"></div><label style="display:block;margin:4px 0 2px"><input type="checkbox" id="ctxcompiled" checked>
   Fill gaps with compiled and community data (OGIM, Global Energy Monitor, OpenStreetMap; not official)</label><div id="ctxnote"></div></details>
  <details id="nextbox" open><summary>Next deadlines (most urgent first)</summary><ol id="nextlist"></ol></details>
  <div id="controls">
@@ -477,12 +482,29 @@ async function fetchLayer(lid) {
     ? await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).text() : await r.text();
   return JSON.parse(txt);
 }
+// What is in the current view, per layer, from EXTENT_INDEX.json (feature counts per 1-degree cell)
+let EXT = null;
+const ctxLayerOff = new Set();
+function inView(lid) {
+  const e = LAYER_INDEX[lid]; if (!e || !e.bbox) return 0;
+  const v = map.getBounds();
+  if (!v.intersects(L.latLngBounds([e.bbox[1], e.bbox[0]], [e.bbox[3], e.bbox[2]]))) return 0;
+  if (!EXT) return e.n;                                   // no extent index: the layer extent overlaps the view
+  const cells = EXT.layers[lid]; if (!cells) return 0;
+  const d = EXT.cell_deg, w = Math.floor(v.getWest() / d), east = Math.floor(v.getEast() / d),
+        s = Math.floor(v.getSouth() / d), n = Math.floor(v.getNorth() / d);
+  let t = 0;
+  for (const [ix, iy, c] of cells) if (iy >= s && iy <= n && ((ix >= w && ix <= east) || (ix + 360 / d >= w && ix + 360 / d <= east) || (ix - 360 / d >= w && ix - 360 / d <= east))) t += c;
+  return t;
+}
+function ctxCandidates(kind) {
+  const compiledOn = document.getElementById('ctxcompiled').checked;
+  return Object.entries(LAYER_INDEX).filter(([lid, e]) => e.kind === kind && (e.official !== false || compiledOn))
+    .map(([lid, e]) => [lid, inView(lid)]).filter(([lid, n]) => n > 0).sort((a, b) => b[1] - a[1]);
+}
 function ctxWanted(kind) {
   if (!ctxOn.has(kind) || map.getZoom() < KIND_MINZOOM[kind]) return [];
-  const v = map.getBounds();
-  const compiledOn = document.getElementById('ctxcompiled').checked;
-  return Object.entries(LAYER_INDEX).filter(([lid, e]) => e.kind === kind && e.bbox && (e.official !== false || compiledOn) &&
-    v.intersects(L.latLngBounds([e.bbox[1], e.bbox[0]], [e.bbox[3], e.bbox[2]]))).map(([lid]) => lid);
+  return ctxCandidates(kind).map(([lid]) => lid).filter(lid => !ctxLayerOff.has(lid));
 }
 function ctxRefresh() {
   Object.keys(KIND_LABEL).forEach(kind => {
@@ -497,39 +519,62 @@ function ctxRefresh() {
             color: kind === 'facilities' ? '#000' : off ? '#fff' : '#333', fillColor: GROUP_COLORS[f.properties.status_group] || '#6baed6', fillOpacity: 0.9}),
           onEachFeature: (f, l) => { l.bindPopup(() => ctxPopup(f.properties, lid), {maxWidth: 440});
             l.bindTooltip(`${esc(f.properties.feature_name)} (${esc(f.properties.feature_status || 'no status')})${off ? '' : ' - compiled, not official'}`); }});
-        grp.lid = lid; ctx[kind].addLayer(grp);
+        grp.lid = lid; if (ctxLayerOff.has(lid)) grp.remove(); else ctx[kind].addLayer(grp);
         ctxLoaded.add(lid); ctxNote();
       }).catch(err => { ctxLoaded.add(lid); ctxNote(`Could not load ${lid} (${err}). Open the page from the project website or check your connection.`); })
         .finally(() => ctxLoading.delete(lid));
     });
   });
+  tocRender();
+}
+function setLayerOn(lid, on) {
+  on ? ctxLayerOff.delete(lid) : ctxLayerOff.add(lid);
+  const kind = LAYER_INDEX[lid].kind;
+  Object.values(ctx).forEach(g => g.eachLayer(l => { if (l.lid === lid && !on) { g.removeLayer(l); ctxLoaded.delete(lid); } }));
+  ctxRefresh();
+}
+// Table of contents for the current view: each kind with what it has here, and each layer with features here
+function tocRender() {
+  const z = map.getZoom(), parts = [], summary = [];
+  Object.entries(KIND_LABEL).forEach(([k, lab]) => {
+    const cand = ctxCandidates(k);
+    const real = cand.filter(([lid]) => !LAYER_INDEX[lid].summary), feat = real.reduce((s, [, n]) => s + n, 0);
+    const cells = cand.filter(([lid]) => LAYER_INDEX[lid].summary).reduce((s, [, n]) => s + n, 0);
+    if (feat || cells) summary.push(`${lab.split(' (')[0]} ${feat ? '~' + feat.toLocaleString() : ''}${cells ? (feat ? ' + ' : '') + 'density cells' : ''}`);
+    const on = ctxOn.has(k), none = !cand.length;
+    let h = `<div class="tk${none ? ' none' : ''}"><label><input type="checkbox" data-k="${k}" ${on ? 'checked' : ''} ${none && !on ? 'disabled' : ''}> <b>${esc(lab)}</b>
+      <span class="cnt">${none ? '- nothing in this view' : '- about ' + feat.toLocaleString() + ' here' + (cells ? ', plus well-density cells' : '')}</span></label>${
+      on && !none && z < KIND_MINZOOM[k] ? `<span class="z">zoom in to level ${KIND_MINZOOM[k]} to draw (now ${z})</span>` : ''}</div>`;
+    h += cand.map(([lid, n]) => { const e = LAYER_INDEX[lid];
+      return `<label class="tl"><input type="checkbox" data-l="${esc(lid)}" ${ctxLayerOff.has(lid) ? '' : 'checked'} ${on ? '' : 'disabled'}> ${
+        esc(e.title.replace(/\s*\((compiled|summary|OpenStreetMap|Global Energy Monitor)[^)]*\)\s*$/i, ''))} <span class="cnt">(${
+        e.summary ? n.toLocaleString() + ' cells' : '~' + n.toLocaleString()})</span>${e.official === false ? '<span class="tag">not official</span>' : ''}</label>`; }).join('');
+    parts.push(h);
+  });
+  document.getElementById('ctxkinds').innerHTML = parts.join('');
+  document.getElementById('ctxview').innerHTML = summary.length
+    ? '<b>In this view:</b> ' + esc(summary.join(' · ')) + '. Tick a kind to draw it; untick a source to hide it.'
+    : '<b>Nothing on file in this view.</b> Zoom out or pan to see what is available.';
+  [...document.querySelectorAll('#ctxkinds input[data-k]')].forEach(cb => cb.onchange = () => {
+    cb.checked ? ctxOn.add(cb.dataset.k) : ctxOn.delete(cb.dataset.k); ctxRefresh(); ctxNote(); });
+  [...document.querySelectorAll('#ctxkinds input[data-l]')].forEach(cb => cb.onchange = () => setLayerOn(cb.dataset.l, cb.checked));
 }
 function ctxNote(msg) {
-  const zoomNeed = [...ctxOn].filter(k => map.getZoom() < KIND_MINZOOM[k]).map(k => `${KIND_LABEL[k]}: zoom to level ${KIND_MINZOOM[k]}+`);
-  const cov = {}; Object.values(LAYER_INDEX).forEach(e => (cov[e.kind] = cov[e.kind] || new Set()).add(e.country));
-  document.getElementById('ctxnote').innerHTML = (msg ? `<b>${esc(msg)}</b><br>` : '') + (zoomNeed.length ? esc(zoomNeed.join('; ')) + '<br>' : '')
-    + (Object.keys(LAYER_INDEX).length
-      ? [...ctxOn].map(k => { const n = {};
-          Object.values(LAYER_INDEX).filter(e => e.kind === k).forEach(e => Object.entries(e.status_groups || {}).forEach(([g, v]) => n[g] = (n[g] || 0) + v));
-          return `<div style="margin-top:3px"><b>${esc(KIND_LABEL[k])}</b>: ` + Object.entries(n).sort((a, b) => b[1] - a[1]).map(([g, v]) =>
-            `<span class="sw" style="background:${GROUP_COLORS[g] || '#6baed6'}"></span>${esc(g)} (${v.toLocaleString()})`).join(' ') + '</div>'; }).join('')
-        + '<div style="margin-top:3px">Official layers come from each regulator (or the EU EMODnet service) and link to the official record. '
-        + 'Where no official open layer exists, the compiled OGIM v3.1 dataset (EDF / MethaneSAT, CC BY 4.0) fills in, drawn with dashed outlines or dark-rimmed points '
-        + 'and marked in every popup; it can be switched off above. The colour group is derived from the source status, which is shown in the popup and is authoritative.</div>'
-      : 'No layer files on file yet.');
+  document.getElementById('ctxnote').innerHTML = (msg ? `<b>${esc(msg)}</b><br>` : '')
+    + [...ctxOn].map(k => { const n = {};
+        ctxWanted(k).forEach(lid => Object.entries(LAYER_INDEX[lid].status_groups || {}).forEach(([g, v]) => n[g] = (n[g] || 0) + v));
+        return Object.keys(n).length ? `<div style="margin-top:3px"><b>${esc(KIND_LABEL[k])}</b> colours: ` + Object.entries(n).sort((a, b) => b[1] - a[1]).map(([g]) =>
+          `<span class="sw" style="background:${GROUP_COLORS[g] || '#6baed6'}"></span>${esc(g)}`).join(' ') + '</div>' : ''; }).join('')
+    + '<div style="margin-top:3px;color:#666">Counts are approximate (per 1° cell). Official layers come from each regulator or EMODnet and link to the official record; '
+    + 'sources marked "not official" (OGIM, Global Energy Monitor, OpenStreetMap) fill gaps and are marked in every popup. '
+    + 'The colour group is derived from the source status, which the popup shows and which is authoritative.</div>';
 }
-document.getElementById('ctxkinds').innerHTML = Object.entries(KIND_LABEL).map(([k, lab]) => {
-  const es = Object.values(LAYER_INDEX).filter(e => e.kind === k), n = es.reduce((s, e) => s + e.n, 0);
-  const cc = [...new Set(es.flatMap(e => Object.keys(e.countries || {[e.country]: 1}).flatMap(c => c.split(';'))))].sort().join(', ');
-  return `<label><input type="checkbox" data-k="${k}" ${es.length ? '' : 'disabled'}> ${esc(lab)} <span style="color:#666">(${
-    n.toLocaleString()}${cc ? ': ' + esc(cc) : ''})</span></label>`; }).join('');
-[...document.querySelectorAll('#ctxkinds input')].forEach(cb => cb.onchange = () => {
-  cb.checked ? ctxOn.add(cb.dataset.k) : ctxOn.delete(cb.dataset.k); ctxRefresh(); ctxNote(); });
 document.getElementById('ctxcompiled').onchange = ev => {
   if (!ev.target.checked) Object.values(ctx).forEach(g => g.eachLayer(l => { if (l.lid && LAYER_INDEX[l.lid].official === false) {
     g.removeLayer(l); ctxLoaded.delete(l.lid); } }));
   ctxRefresh(); ctxNote(); };
-ctxNote();
+fetch(LAYERS_BASE + 'EXTENT_INDEX.json').then(r => r.ok ? r.json() : null).then(j => { EXT = j; ctxRefresh(); }).catch(() => ctxRefresh());
+ctxNote(); tocRender();
 map.on('zoomend moveend', ctxRefresh);
 </script></body></html>
 """
