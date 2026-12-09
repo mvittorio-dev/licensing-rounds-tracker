@@ -39,7 +39,7 @@ jobs:
               try:
                   r = urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": ua, "Accept": accept, "Accept-Language": "eng"}), timeout=60)
                   b = r.read()
-                  print("UA", ua[:30], "->", r.status, r.geturl(), r.headers.get("Content-Type"), len(b), b[:300])
+                  print("UA", ua[:30], "->", r.status, r.geturl(), r.headers.get("Content-Type"), len(b), b[:4000])
               except Exception as e:
                   print("UA", ua[:30], "-> error", e)
           PY
