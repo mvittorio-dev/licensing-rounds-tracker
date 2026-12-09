@@ -182,7 +182,7 @@ TEMPLATE = r"""<!DOCTYPE html>
   <details id="outl"><summary>Block outlines: which rounds have them, and why some do not</summary><div id="outlbody"></div></details></header>
  <details id="ctxbox"><summary>Licences, wells and pipelines (official open data; compiled where none)</summary>
   <div id="ctxkinds"></div><label style="display:block;margin:4px 0 2px"><input type="checkbox" id="ctxcompiled" checked>
-  Fill gaps with compiled data (OGIM, not official)</label><div id="ctxnote"></div></details>
+  Fill gaps with compiled and community data (OGIM, OpenStreetMap; not official)</label><div id="ctxnote"></div></details>
  <details id="nextbox" open><summary>Next deadlines (most urgent first)</summary><ol id="nextlist"></ol></details>
  <div id="controls">
   <select id="roundSel"><option value="">All rounds</option></select>
@@ -439,10 +439,15 @@ function ctxPopup(p, lid) {
   const rest = Object.fromEntries(Object.entries(p).filter(([k]) => !main.includes(k)));
   const btn = p.feature_url ? `<a class="btn" href="${esc(p.feature_url)}" target="_blank" rel="noopener">${
       p.feature_url_kind === 'regulator page' ? 'Open regulator page' : p.feature_url_kind === 'source cited by OGIM'
-      ? 'Open the source OGIM cites' : 'Open official service record'}</a>` : '';
-  const compiled = e.official === false ? `<p style="background:#fff3cd;padding:3px 5px;margin:2px 0 4px"><b>Compiled, not official.</b> From OGIM v3.1
-      (EDF / MethaneSAT, CC BY 4.0), which compiles public sources; original source: ${esc(p.ogim_source || 'not given')}${
-      p.SRC_DATE ? ' (' + esc(p.SRC_DATE) + ')' : ''}. Check the original before relying on it.</p>` : '';
+      ? 'Open the source OGIM cites' : p.feature_url_kind === 'OpenStreetMap feature' ? 'Open in OpenStreetMap'
+      : 'Open official service record'}</a>` : '';
+  const note = s => `<p style="background:#fff3cd;padding:3px 5px;margin:2px 0 4px">${s}</p>`;
+  const compiled = e.official !== false ? '' : p.osm_id ? note(`<b>Community-mapped, not official.</b> From OpenStreetMap
+      (&copy; OpenStreetMap contributors, ODbL 1.0); position and attributes are as mapped by volunteers. Check before relying on it.`)
+    : p.well_count ? note(`<b>Summary, not official.</b> Count of wells in this ${esc(p.cell_deg)}&deg; cell, from OGIM v3.1
+      (EDF / MethaneSAT, CC BY 4.0); individual wells are left out for size. Sources: ${esc(p.ogim_source || 'not given')}.`)
+    : note(`<b>Compiled, not official.</b> From OGIM v3.1 (EDF / MethaneSAT, CC BY 4.0), which compiles public sources;
+      original source: ${esc(p.ogim_source || 'not given')}${p.SRC_DATE ? ' (' + esc(p.SRC_DATE) + ')' : ''}. Check the original before relying on it.`);
   return `<div class="pop"><h3>${esc(p.feature_name || '(no name in source)')}</h3>${compiled}${btn}<table>${rows({
       status: p.feature_status, status_group: p.status_group, operator: p.operator, country: p.country,
       layer: e.title || lid, source: p.source, retrieved: p.retrieved})}</table>
@@ -454,6 +459,10 @@ function ctxStyle(kind, p, official) {
   // compiled (non-official) areas are drawn with a dashed outline
   if (kind === 'licences') return {color: c, weight: 1, fillColor: c, fillOpacity: 0.12, dashArray: official ? null : '5 3'};
   if (kind === 'fields') return {color: c, weight: 1, fillColor: c, fillOpacity: official ? 0.35 : 0.2, dashArray: official ? null : '5 3'};
+  if (p.well_count) {                 // well-density summary cell
+    const t = Math.min(1, Math.log10(p.well_count) / 4);
+    return {color: '#555', weight: 0.3, fillColor: '#4a1486', fillOpacity: 0.08 + 0.6 * t};
+  }
   if (kind === 'pipelines') return {color: c, weight: 1.6, dashArray: p.status_group === 'planned / under construction' ? '6 4'
     : p.status_group === 'out of service / abandoned / removed' ? '2 4' : null};
   return {};

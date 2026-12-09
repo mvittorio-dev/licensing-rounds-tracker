@@ -24,6 +24,7 @@
   "source_layer": "https://public-services.slip.wa.gov.au/public/rest/services/SLIP_Public_Services/Industry_and_Mining/MapServer/9",
   "licence": "",
   "official": true,
+  "summary": false,
   "without_geometry": 0,
   "retrieved": "2026-12-09"
  },
@@ -55,6 +56,7 @@
   "source_layer": "https://public-services.slip.wa.gov.au/public/rest/services/SLIP_Public_Services/Industry_and_Mining/MapServer/13",
   "licence": "",
   "official": true,
+  "summary": false,
   "without_geometry": 0,
   "retrieved": "2026-12-09"
  },
@@ -80,6 +82,7 @@
   "source_layer": "https://gis.spatial.nopta.gov.au/gis/rest/services/Public/Petroleum_Pipelines/MapServer/0",
   "licence": "",
   "official": true,
+  "summary": false,
   "without_geometry": 0,
   "retrieved": "2026-12-08"
  },
@@ -106,6 +109,7 @@
   "source_layer": "https://gis.spatial.nopta.gov.au/gis/rest/services/Public/Titles_and_Permits/MapServer/0",
   "licence": "",
   "official": true,
+  "summary": false,
   "without_geometry": 0,
   "retrieved": "2026-12-08"
  },
@@ -131,6 +135,7 @@
   "source_layer": "https://gis.spatial.nopta.gov.au/gis/rest/services/Public/Wells/MapServer/0",
   "licence": "",
   "official": true,
+  "summary": false,
   "without_geometry": 0,
   "retrieved": "2026-12-08"
  },
@@ -159,6 +164,7 @@
   "source_layer": "https://gishub.anp.gov.br/geoserver/BD_ANP/ows",
   "licence": "",
   "official": true,
+  "summary": false,
   "without_geometry": 0,
   "retrieved": "2026-12-09"
  },
@@ -184,6 +190,7 @@
   "source_layer": "https://gishub.anp.gov.br/geoserver/BD_ANP/ows",
   "licence": "",
   "official": true,
+  "summary": false,
   "without_geometry": 0,
   "retrieved": "2026-12-08"
  },
@@ -209,6 +216,7 @@
   "source_layer": "https://gishub.anp.gov.br/geoserver/BD_ANP/ows",
   "licence": "",
   "official": true,
+  "summary": false,
   "without_geometry": 0,
   "retrieved": "2026-12-08"
  },
@@ -240,6 +248,7 @@
   "source_layer": "https://gishub.anp.gov.br/geoserver/BD_ANP/ows",
   "licence": "",
   "official": true,
+  "summary": false,
   "without_geometry": 0,
   "retrieved": "2026-12-09"
  },
@@ -268,6 +277,7 @@
   "source_layer": "https://services2.arcgis.com/jQV6VMr2Loovu7GU/arcgis/rest/services/AB_Pipeline_Segment_WebM/FeatureServer/0",
   "licence": "",
   "official": true,
+  "summary": false,
   "without_geometry": 0,
   "retrieved": "2026-12-09"
  },
@@ -297,6 +307,7 @@
   "source_layer": "https://delivery.maps.gov.bc.ca/arcgis/rest/services/whse/bcgw_pub_whse_mineral_tenure/MapServer/42",
   "licence": "",
   "official": true,
+  "summary": false,
   "without_geometry": 0,
   "retrieved": "2026-12-09"
  },
@@ -322,6 +333,7 @@
   "source_layer": "https://delivery.maps.gov.bc.ca/arcgis/rest/services/whse/bcgw_pub_whse_mineral_tenure/MapServer/50",
   "licence": "",
   "official": true,
+  "summary": false,
   "without_geometry": 0,
   "retrieved": "2026-12-09"
  },
@@ -349,6 +361,7 @@
   "source_layer": "https://delivery.maps.gov.bc.ca/arcgis/rest/services/whse/bcgw_pub_whse_mineral_tenure/MapServer/73",
   "licence": "",
   "official": true,
+  "summary": false,
   "without_geometry": 0,
   "retrieved": "2026-12-09"
  },
@@ -374,6 +387,7 @@
   "source_layer": "https://delivery.maps.gov.bc.ca/arcgis/rest/services/whse/bcgw_pub_whse_mineral_tenure/MapServer/78",
   "licence": "",
   "official": true,
+  "summary": false,
   "without_geometry": 0,
   "retrieved": "2026-12-09"
  },
@@ -399,6 +413,7 @@
   "source_layer": "https://delivery.maps.gov.bc.ca/arcgis/rest/services/whse/bcgw_pub_whse_mineral_tenure/MapServer/49",
   "licence": "",
   "official": true,
+  "summary": false,
   "without_geometry": 0,
   "retrieved": "2026-12-09"
  },
@@ -424,6 +439,7 @@
   "source_layer": "https://services5.arcgis.com/vNzamREXvX2WcX6d/arcgis/rest/services/CER_Pipeline_Systems_WGS84_view/FeatureServer/3",
   "licence": "",
   "official": true,
+  "summary": false,
   "without_geometry": 0,
   "retrieved": "2026-12-09"
  },
@@ -449,6 +465,7 @@
   "source_layer": "https://services8.arcgis.com/jSziFsB3BeiveI9A/arcgis/rest/services/Exploration_Licence_v4/FeatureServer/1",
   "licence": "",
   "official": true,
+  "summary": false,
   "without_geometry": 0,
   "retrieved": "2026-12-09"
  },
@@ -474,6 +491,7 @@
   "source_layer": "https://services8.arcgis.com/jSziFsB3BeiveI9A/arcgis/rest/services/Prod_Licence/FeatureServer/105",
   "licence": "",
   "official": true,
+  "summary": false,
   "without_geometry": 0,
   "retrieved": "2026-12-09"
  },
@@ -499,6 +517,7 @@
   "source_layer": "https://services8.arcgis.com/jSziFsB3BeiveI9A/arcgis/rest/services/Significant_Discovery_Licence/FeatureServer/107",
   "licence": "",
   "official": true,
+  "summary": false,
   "without_geometry": 0,
   "retrieved": "2026-12-09"
  },
@@ -530,6 +549,7 @@
   "source_layer": "https://services8.arcgis.com/jSziFsB3BeiveI9A/arcgis/rest/services/NL_Petro_Well/FeatureServer/114",
   "licence": "",
   "official": true,
+  "summary": false,
   "without_geometry": 0,
   "retrieved": "2026-12-09"
  },
@@ -555,6 +575,7 @@
   "source_layer": "https://www.apps.geomatics.gov.nt.ca/arcgis/rest/services/GNWT/Economy_LCC/MapServer/25",
   "licence": "",
   "official": true,
+  "summary": false,
   "without_geometry": 0,
   "retrieved": "2026-12-09"
  },
@@ -583,6 +604,7 @@
   "source_layer": "https://gis.saskatchewan.ca/arcgis/rest/services/Economy/Pipelines/MapServer/0",
   "licence": "",
   "official": true,
+  "summary": false,
   "without_geometry": 0,
   "retrieved": "2026-12-09"
  },
@@ -609,6 +631,7 @@
   "source_layer": "https://geovisor.anh.gov.co/server/rest/services/GEOVISOR_v32/ANH_TIERRAS_EGDB_ATTACH/MapServer/0",
   "licence": "",
   "official": true,
+  "summary": false,
   "without_geometry": 0,
   "retrieved": "2026-12-09"
  },
@@ -634,6 +657,7 @@
   "source_layer": "https://geovisor.anh.gov.co/server/rest/services/GEOVISOR_v32/ANH_InsGDB/MapServer/1",
   "licence": "",
   "official": true,
+  "summary": false,
   "without_geometry": 0,
   "retrieved": "2026-12-09"
  },
@@ -667,6 +691,7 @@
   "source_layer": "https://ows.emodnet-humanactivities.eu/wfs",
   "licence": "",
   "official": true,
+  "summary": false,
   "without_geometry": 0,
   "retrieved": "2026-12-08"
  },
@@ -705,6 +730,7 @@
   "source_layer": "https://ows.emodnet-humanactivities.eu/wfs",
   "licence": "",
   "official": true,
+  "summary": false,
   "without_geometry": 0,
   "retrieved": "2026-12-08"
  },
@@ -743,6 +769,7 @@
   "source_layer": "https://ows.emodnet-humanactivities.eu/wfs",
   "licence": "",
   "official": true,
+  "summary": false,
   "without_geometry": 0,
   "retrieved": "2026-12-08"
  },
@@ -784,6 +811,7 @@
   "source_layer": "https://ows.emodnet-humanactivities.eu/wfs",
   "licence": "",
   "official": true,
+  "summary": false,
   "without_geometry": 0,
   "retrieved": "2026-12-08"
  },
@@ -810,6 +838,7 @@
   "source_layer": "https://services-eu1.arcgis.com/OZMfUznmLTnWccBc/arcgis/rest/services/UKCS%20offshore%20infrastructure%20surface%20points%20WGS84/FeatureServer/1",
   "licence": "",
   "official": true,
+  "summary": false,
   "without_geometry": 0,
   "retrieved": "2026-12-08"
  },
@@ -837,6 +866,7 @@
   "source_layer": "https://services-eu1.arcgis.com/OZMfUznmLTnWccBc/arcgis/rest/services/Offshore_hydrocarbon_fields_(WGS84)/FeatureServer/0",
   "licence": "",
   "official": true,
+  "summary": false,
   "without_geometry": 0,
   "retrieved": "2026-12-08"
  },
@@ -862,6 +892,7 @@
   "source_layer": "https://services-eu1.arcgis.com/OZMfUznmLTnWccBc/arcgis/rest/services/UKCS%20offshore%20petroleum%20licences%20WGS84/FeatureServer/0",
   "licence": "",
   "official": true,
+  "summary": false,
   "without_geometry": 0,
   "retrieved": "2026-12-08"
  },
@@ -887,6 +918,7 @@
   "source_layer": "https://services-eu1.arcgis.com/OZMfUznmLTnWccBc/arcgis/rest/services/England%20onshore%20petroleum%20licences%20WGS84/FeatureServer/0",
   "licence": "",
   "official": true,
+  "summary": false,
   "without_geometry": 0,
   "retrieved": "2026-12-08"
  },
@@ -912,6 +944,7 @@
   "source_layer": "https://services-eu1.arcgis.com/OZMfUznmLTnWccBc/arcgis/rest/services/UKCS_offshore_infrastructure_pipeline_linear_removed_(WGS84)/FeatureServer/1",
   "licence": "",
   "official": true,
+  "summary": false,
   "without_geometry": 0,
   "retrieved": "2026-12-08"
  },
@@ -939,6 +972,7 @@
   "source_layer": "https://services-eu1.arcgis.com/OZMfUznmLTnWccBc/arcgis/rest/services/UKCS_offshore_infrastructure_pipeline_linear_(WGS84)/FeatureServer/1",
   "licence": "",
   "official": true,
+  "summary": false,
   "without_geometry": 0,
   "retrieved": "2026-12-08"
  },
@@ -967,6 +1001,7 @@
   "source_layer": "https://services-eu1.arcgis.com/OZMfUznmLTnWccBc/arcgis/rest/services/UKCS_offshore_wellbore_top_holes_(WGS84)/FeatureServer/0",
   "licence": "",
   "official": true,
+  "summary": false,
   "without_geometry": 0,
   "retrieved": "2026-12-08"
  },
@@ -994,6 +1029,7 @@
   "source_layer": "https://services-eu1.arcgis.com/OZMfUznmLTnWccBc/arcgis/rest/services/UKCS%20onshore%20petroleum%20wells%20top%20holes%20WGS84/FeatureServer/0",
   "licence": "",
   "official": true,
+  "summary": false,
   "without_geometry": 0,
   "retrieved": "2026-12-08"
  },
@@ -1019,6 +1055,7 @@
   "source_layer": "https://gis.azu.hr/server/rest/services/Ugljikovodici/MapServer/3",
   "licence": "",
   "official": true,
+  "summary": false,
   "without_geometry": 0,
   "retrieved": "2026-12-08"
  },
@@ -1044,6 +1081,7 @@
   "source_layer": "https://gis.azu.hr/server/rest/services/Ugljikovodici/MapServer/5",
   "licence": "",
   "official": true,
+  "summary": false,
   "without_geometry": 0,
   "retrieved": "2026-12-08"
  },
@@ -1069,6 +1107,7 @@
   "source_layer": "https://gis.azu.hr/server/rest/services/EPU/MapServer/0",
   "licence": "",
   "official": true,
+  "summary": false,
   "without_geometry": 0,
   "retrieved": "2026-12-08"
  },
@@ -1094,6 +1133,7 @@
   "source_layer": "https://gis.azu.hr/server/rest/services/IPU/MapServer/0",
   "licence": "",
   "official": true,
+  "summary": false,
   "without_geometry": 0,
   "retrieved": "2026-12-08"
  },
@@ -1119,6 +1159,7 @@
   "source_layer": "https://gis.azu.hr/server/rest/services/Ugljikovodici/MapServer/7",
   "licence": "",
   "official": true,
+  "summary": false,
   "without_geometry": 0,
   "retrieved": "2026-12-08"
  },
@@ -1144,6 +1185,7 @@
   "source_layer": "https://gis.azu.hr/server/rest/services/Ugljikovodici/MapServer/8",
   "licence": "",
   "official": true,
+  "summary": false,
   "without_geometry": 0,
   "retrieved": "2026-12-08"
  },
@@ -1173,6 +1215,7 @@
   "source_layer": "https://gis.azu.hr/server/rest/services/Busotine_Methane/MapServer/1",
   "licence": "",
   "official": true,
+  "summary": false,
   "without_geometry": 13,
   "retrieved": "2026-12-08"
  },
@@ -1200,6 +1243,7 @@
   "source_layer": "https://www.gdngeoservices.nl/geoserver/nlog/ows",
   "licence": "",
   "official": true,
+  "summary": false,
   "without_geometry": 0,
   "retrieved": "2026-12-08"
  },
@@ -1225,6 +1269,7 @@
   "source_layer": "https://www.gdngeoservices.nl/geoserver/nlog/ows",
   "licence": "",
   "official": true,
+  "summary": false,
   "without_geometry": 0,
   "retrieved": "2026-12-08"
  },
@@ -1251,6 +1296,7 @@
   "source_layer": "https://www.gdngeoservices.nl/geoserver/nlog/ows",
   "licence": "",
   "official": true,
+  "summary": false,
   "without_geometry": 0,
   "retrieved": "2026-12-09"
  },
@@ -1281,6 +1327,7 @@
   "source_layer": "https://www.gdngeoservices.nl/geoserver/nlog/ows",
   "licence": "",
   "official": true,
+  "summary": false,
   "without_geometry": 0,
   "retrieved": "2026-12-08"
  },
@@ -1309,6 +1356,7 @@
   "source_layer": "https://factmaps.sodir.no/api/rest/services/Factmaps/FactMapsWGS84/MapServer/307",
   "licence": "",
   "official": true,
+  "summary": false,
   "without_geometry": 343,
   "retrieved": "2026-12-08"
  },
@@ -1336,6 +1384,7 @@
   "source_layer": "https://factmaps.sodir.no/api/rest/services/Factmaps/FactMapsWGS84/MapServer/502",
   "licence": "",
   "official": true,
+  "summary": false,
   "without_geometry": 1,
   "retrieved": "2026-12-09"
  },
@@ -1361,6 +1410,7 @@
   "source_layer": "https://factmaps.sodir.no/api/rest/services/Factmaps/FactMapsWGS84/MapServer/616",
   "licence": "",
   "official": true,
+  "summary": false,
   "without_geometry": 0,
   "retrieved": "2026-12-09"
  },
@@ -1387,6 +1437,7 @@
   "source_layer": "https://factmaps.sodir.no/api/rest/services/Factmaps/FactMapsWGS84/MapServer/311",
   "licence": "",
   "official": true,
+  "summary": false,
   "without_geometry": 6,
   "retrieved": "2026-12-08"
  },
@@ -1418,6 +1469,7 @@
   "source_layer": "https://factmaps.sodir.no/api/rest/services/Factmaps/FactMapsWGS84/MapServer/201",
   "licence": "",
   "official": true,
+  "summary": false,
   "without_geometry": 64,
   "retrieved": "2026-12-09"
  },
@@ -1443,6 +1495,7 @@
   "source_layer": "https://gis.nzpam.govt.nz/server/rest/services/Public/Permits_Petroleum_Layers/MapServer/2",
   "licence": "",
   "official": true,
+  "summary": false,
   "without_geometry": 0,
   "retrieved": "2026-12-09"
  },
@@ -1469,6 +1522,7 @@
   "source_layer": "https://gis.nzpam.govt.nz/server/rest/services/Public/Permits_Petroleum_Layers/MapServer/1",
   "licence": "",
   "official": true,
+  "summary": false,
   "without_geometry": 0,
   "retrieved": "2026-12-09"
  },
@@ -1526,6 +1580,7 @@
   "source_layer": "https://zenodo.org/api/records/24505991/files/OGIM_v3.1.gpkg/content",
   "licence": "CC BY 4.0",
   "official": false,
+  "summary": false,
   "without_geometry": 0,
   "retrieved": "2026-12-08"
  },
@@ -1580,6 +1635,7 @@
   "source_layer": "https://zenodo.org/api/records/24505991/files/OGIM_v3.1.gpkg/content",
   "licence": "CC BY 4.0",
   "official": false,
+  "summary": false,
   "without_geometry": 0,
   "retrieved": "2026-12-08"
  },
@@ -1641,6 +1697,7 @@
   "source_layer": "https://zenodo.org/api/records/24505991/files/OGIM_v3.1.gpkg/content",
   "licence": "CC BY 4.0",
   "official": false,
+  "summary": false,
   "without_geometry": 0,
   "retrieved": "2026-12-09"
  },
@@ -1689,6 +1746,7 @@
   "source_layer": "https://zenodo.org/api/records/24505991/files/OGIM_v3.1.gpkg/content",
   "licence": "CC BY 4.0",
   "official": false,
+  "summary": false,
   "without_geometry": 0,
   "retrieved": "2026-12-08"
  },
@@ -1726,6 +1784,7 @@
   "source_layer": "https://zenodo.org/api/records/24505991/files/OGIM_v3.1.gpkg/content",
   "licence": "CC BY 4.0",
   "official": false,
+  "summary": false,
   "without_geometry": 0,
   "retrieved": "2026-12-08"
  },
@@ -1759,6 +1818,7 @@
   "source_layer": "https://zenodo.org/api/records/24505991/files/OGIM_v3.1.gpkg/content",
   "licence": "CC BY 4.0",
   "official": false,
+  "summary": false,
   "without_geometry": 0,
   "retrieved": "2026-12-09"
  },
@@ -1805,6 +1865,7 @@
   "source_layer": "https://zenodo.org/api/records/24505991/files/OGIM_v3.1.gpkg/content",
   "licence": "CC BY 4.0",
   "official": false,
+  "summary": false,
   "without_geometry": 0,
   "retrieved": "2026-12-08"
  },
@@ -1852,6 +1913,7 @@
   "source_layer": "https://zenodo.org/api/records/24505991/files/OGIM_v3.1.gpkg/content",
   "licence": "CC BY 4.0",
   "official": false,
+  "summary": false,
   "without_geometry": 0,
   "retrieved": "2026-12-08"
  },
@@ -1877,6 +1939,7 @@
   "source_layer": "https://zenodo.org/api/records/24505991/files/OGIM_v3.1.gpkg/content",
   "licence": "CC BY 4.0",
   "official": false,
+  "summary": false,
   "without_geometry": 0,
   "retrieved": "2026-12-09"
  },
@@ -1913,6 +1976,7 @@
   "source_layer": "https://zenodo.org/api/records/24505991/files/OGIM_v3.1.gpkg/content",
   "licence": "CC BY 4.0",
   "official": false,
+  "summary": false,
   "without_geometry": 0,
   "retrieved": "2026-12-09"
  },
@@ -1939,6 +2003,7 @@
   "source_layer": "https://zenodo.org/api/records/24505991/files/OGIM_v3.1.gpkg/content",
   "licence": "CC BY 4.0",
   "official": false,
+  "summary": false,
   "without_geometry": 0,
   "retrieved": "2026-12-08"
  },
@@ -1984,6 +2049,7 @@
   "source_layer": "https://zenodo.org/api/records/24505991/files/OGIM_v3.1.gpkg/content",
   "licence": "CC BY 4.0",
   "official": false,
+  "summary": false,
   "without_geometry": 0,
   "retrieved": "2026-12-08"
  },
@@ -2011,6 +2077,7 @@
   "source_layer": "https://zenodo.org/api/records/24505991/files/OGIM_v3.1.gpkg/content",
   "licence": "CC BY 4.0",
   "official": false,
+  "summary": false,
   "without_geometry": 0,
   "retrieved": "2026-12-09"
  },
@@ -2059,6 +2126,7 @@
   "source_layer": "https://zenodo.org/api/records/24505991/files/OGIM_v3.1.gpkg/content",
   "licence": "CC BY 4.0",
   "official": false,
+  "summary": false,
   "without_geometry": 0,
   "retrieved": "2026-12-09"
  },
@@ -2088,6 +2156,7 @@
   "source_layer": "https://zenodo.org/api/records/24505991/files/OGIM_v3.1.gpkg/content",
   "licence": "CC BY 4.0",
   "official": false,
+  "summary": false,
   "without_geometry": 0,
   "retrieved": "2026-12-08"
  },
@@ -2113,6 +2182,7 @@
   "source_layer": "https://zenodo.org/api/records/24505991/files/OGIM_v3.1.gpkg/content",
   "licence": "CC BY 4.0",
   "official": false,
+  "summary": false,
   "without_geometry": 0,
   "retrieved": "2026-12-08"
  },
@@ -2174,6 +2244,7 @@
   "source_layer": "https://zenodo.org/api/records/24505991/files/OGIM_v3.1.gpkg/content",
   "licence": "CC BY 4.0",
   "official": false,
+  "summary": false,
   "without_geometry": 0,
   "retrieved": "2026-12-08"
  },
@@ -2246,6 +2317,7 @@
   "source_layer": "https://zenodo.org/api/records/24505991/files/OGIM_v3.1.gpkg/content",
   "licence": "CC BY 4.0",
   "official": false,
+  "summary": false,
   "without_geometry": 0,
   "retrieved": "2026-12-08"
  },
@@ -2274,6 +2346,7 @@
   "source_layer": "https://zenodo.org/api/records/24505991/files/OGIM_v3.1.gpkg/content",
   "licence": "CC BY 4.0",
   "official": false,
+  "summary": false,
   "without_geometry": 0,
   "retrieved": "2026-12-09"
  },
@@ -2383,6 +2456,7 @@
   "source_layer": "https://zenodo.org/api/records/24505991/files/OGIM_v3.1.gpkg/content",
   "licence": "CC BY 4.0",
   "official": false,
+  "summary": false,
   "without_geometry": 0,
   "retrieved": "2026-12-09"
  },
@@ -2430,6 +2504,7 @@
   "source_layer": "https://zenodo.org/api/records/24505991/files/OGIM_v3.1.gpkg/content",
   "licence": "CC BY 4.0",
   "official": false,
+  "summary": false,
   "without_geometry": 0,
   "retrieved": "2026-12-08"
  },
@@ -2474,8 +2549,61 @@
   "source_layer": "https://zenodo.org/api/records/24505991/files/OGIM_v3.1.gpkg/content",
   "licence": "CC BY 4.0",
   "official": false,
+  "summary": false,
   "without_geometry": 0,
   "retrieved": "2026-12-08"
+ },
+ "OGIM-welldensity-CAN": {
+  "country": "CAN",
+  "kind": "wells",
+  "countries": {
+   "CAN": 9462
+  },
+  "title": "Well density, Alberta and Saskatchewan, wells per 0.1\u00b0 cell (summary of OGIM v3.1, not official)",
+  "n": 9462,
+  "file": "OGIM-welldensity-CAN.geojson.gz",
+  "status_groups": {
+   "well count (summary)": 9462
+  },
+  "bbox": [
+   -120.1,
+   48.9,
+   -101.3,
+   60.0
+  ],
+  "source": "OGIM v3.1 (O'Brien, Omara et al., EDF / MethaneSAT, 2026, doi:10.5281/zenodo.24505991), compiled from public sources; not an official regulator layer",
+  "source_layer": "https://zenodo.org/api/records/24505991/files/OGIM_v3.1.gpkg/content",
+  "licence": "CC BY 4.0",
+  "official": false,
+  "summary": true,
+  "without_geometry": 0,
+  "retrieved": "2026-12-09"
+ },
+ "OGIM-welldensity-USA": {
+  "country": "USA",
+  "kind": "wells",
+  "countries": {
+   "USA": 30516
+  },
+  "title": "Well density, US lower 48 onshore, wells per 0.1\u00b0 cell (summary of OGIM v3.1, not official)",
+  "n": 30516,
+  "file": "OGIM-welldensity-USA.geojson.gz",
+  "status_groups": {
+   "well count (summary)": 30516
+  },
+  "bbox": [
+   -124.4,
+   25.8,
+   -73.3,
+   49.0
+  ],
+  "source": "OGIM v3.1 (O'Brien, Omara et al., EDF / MethaneSAT, 2026, doi:10.5281/zenodo.24505991), compiled from public sources; not an official regulator layer",
+  "source_layer": "https://zenodo.org/api/records/24505991/files/OGIM_v3.1.gpkg/content",
+  "licence": "CC BY 4.0",
+  "official": false,
+  "summary": true,
+  "without_geometry": 0,
+  "retrieved": "2026-12-09"
  },
  "OGIM-wells-AFR": {
   "country": "AFR",
@@ -2503,6 +2631,7 @@
   "source_layer": "https://zenodo.org/api/records/24505991/files/OGIM_v3.1.gpkg/content",
   "licence": "CC BY 4.0",
   "official": false,
+  "summary": false,
   "without_geometry": 0,
   "retrieved": "2026-12-08"
  },
@@ -2531,6 +2660,7 @@
   "source_layer": "https://zenodo.org/api/records/24505991/files/OGIM_v3.1.gpkg/content",
   "licence": "CC BY 4.0",
   "official": false,
+  "summary": false,
   "without_geometry": 0,
   "retrieved": "2026-12-08"
  },
@@ -2560,6 +2690,7 @@
   "source_layer": "https://zenodo.org/api/records/24505991/files/OGIM_v3.1.gpkg/content",
   "licence": "CC BY 4.0",
   "official": false,
+  "summary": false,
   "without_geometry": 0,
   "retrieved": "2026-12-08"
  },
@@ -2589,6 +2720,7 @@
   "source_layer": "https://zenodo.org/api/records/24505991/files/OGIM_v3.1.gpkg/content",
   "licence": "CC BY 4.0",
   "official": false,
+  "summary": false,
   "without_geometry": 0,
   "retrieved": "2026-12-09"
  },
@@ -2620,6 +2752,7 @@
   "source_layer": "https://zenodo.org/api/records/24505991/files/OGIM_v3.1.gpkg/content",
   "licence": "CC BY 4.0",
   "official": false,
+  "summary": false,
   "without_geometry": 0,
   "retrieved": "2026-12-09"
  },
@@ -2651,6 +2784,7 @@
   "source_layer": "https://zenodo.org/api/records/24505991/files/OGIM_v3.1.gpkg/content",
   "licence": "CC BY 4.0",
   "official": false,
+  "summary": false,
   "without_geometry": 0,
   "retrieved": "2026-12-08"
  },
@@ -2677,6 +2811,7 @@
   "source_layer": "https://zenodo.org/api/records/24505991/files/OGIM_v3.1.gpkg/content",
   "licence": "CC BY 4.0",
   "official": false,
+  "summary": false,
   "without_geometry": 0,
   "retrieved": "2026-12-08"
  },
@@ -2705,6 +2840,7 @@
   "source_layer": "https://zenodo.org/api/records/24505991/files/OGIM_v3.1.gpkg/content",
   "licence": "CC BY 4.0",
   "official": false,
+  "summary": false,
   "without_geometry": 0,
   "retrieved": "2026-12-08"
  },
@@ -2732,6 +2868,7 @@
   "source_layer": "https://services9.arcgis.com/4Gq7iUQgqdKup4MU/arcgis/rest/services/Concession_Blocks_2026/FeatureServer/0",
   "licence": "",
   "official": true,
+  "summary": false,
   "without_geometry": 0,
   "retrieved": "2026-12-09"
  },
@@ -2757,6 +2894,7 @@
   "source_layer": "https://gis.blm.gov/akarcgis/rest/services/Energy/BLM_AK_Oil_Gas_Lease_Tracts/FeatureServer/10",
   "licence": "",
   "official": true,
+  "summary": false,
   "without_geometry": 0,
   "retrieved": "2026-12-09"
  },
@@ -2782,6 +2920,7 @@
   "source_layer": "https://gis.blm.gov/akarcgis/rest/services/Energy/BLM_AK_Oil_Gas_Lease_Tracts/FeatureServer/1",
   "licence": "",
   "official": true,
+  "summary": false,
   "without_geometry": 0,
   "retrieved": "2026-12-09"
  },
@@ -2807,6 +2946,7 @@
   "source_layer": "https://services1.arcgis.com/7HDiw78fcUiM2BWn/ArcGIS/rest/services/Oil_Gas_Lease_Current/FeatureServer/0",
   "licence": "",
   "official": true,
+  "summary": false,
   "without_geometry": 0,
   "retrieved": "2026-12-09"
  },
@@ -2832,6 +2972,7 @@
   "source_layer": "https://services1.arcgis.com/7HDiw78fcUiM2BWn/ArcGIS/rest/services/Exploration_License_Current/FeatureServer/0",
   "licence": "",
   "official": true,
+  "summary": false,
   "without_geometry": 0,
   "retrieved": "2026-12-09"
  },
@@ -2857,6 +2998,7 @@
   "source_layer": "https://services1.arcgis.com/7HDiw78fcUiM2BWn/ArcGIS/rest/services/Unit_Boundary_Current_/FeatureServer/0",
   "licence": "",
   "official": true,
+  "summary": false,
   "without_geometry": 0,
   "retrieved": "2026-12-09"
  },
@@ -2888,6 +3030,7 @@
   "source_layer": "https://services1.arcgis.com/7HDiw78fcUiM2BWn/ArcGIS/rest/services/Well_Surface_Hole_Location/FeatureServer/0",
   "licence": "",
   "official": true,
+  "summary": false,
   "without_geometry": 0,
   "retrieved": "2026-12-09"
  },
@@ -2913,6 +3056,7 @@
   "source_layer": "https://gis.boem.gov/arcgis/rest/services/BOEM_BSEE/AK_Layers/MapServer/6",
   "licence": "",
   "official": true,
+  "summary": false,
   "without_geometry": 0,
   "retrieved": "2026-12-08"
  },
@@ -2940,6 +3084,7 @@
   "source_layer": "https://gis.boem.gov/arcgis/rest/services/BOEM_BSEE/AK_Layers/MapServer/1",
   "licence": "",
   "official": true,
+  "summary": false,
   "without_geometry": 0,
   "retrieved": "2026-12-08"
  },
@@ -2965,6 +3110,7 @@
   "source_layer": "https://geo.dot.gov/server/rest/services/hosted/Crude_Oil_Pipelines_US_EIA/FeatureServer/0",
   "licence": "",
   "official": true,
+  "summary": false,
   "without_geometry": 0,
   "retrieved": "2026-12-09"
  },
@@ -2990,6 +3136,7 @@
   "source_layer": "https://geo.dot.gov/server/rest/services/hosted/Natural_Gas_Pipelines_US_EIA/FeatureServer/0",
   "licence": "",
   "official": true,
+  "summary": false,
   "without_geometry": 40,
   "retrieved": "2026-12-09"
  },
@@ -3015,6 +3162,7 @@
   "source_layer": "https://arcgis.netl.doe.gov/server/rest/services/Hosted/EIA_pipeline_data/FeatureServer/0",
   "licence": "",
   "official": true,
+  "summary": false,
   "without_geometry": 0,
   "retrieved": "2026-12-09"
  },
@@ -3040,6 +3188,7 @@
   "source_layer": "https://arcgis.netl.doe.gov/server/rest/services/Hosted/EIA_pipeline_data/FeatureServer/1",
   "licence": "",
   "official": true,
+  "summary": false,
   "without_geometry": 0,
   "retrieved": "2026-12-09"
  },
@@ -3065,6 +3214,7 @@
   "source_layer": "https://gis.boem.gov/arcgis/rest/services/BOEM_BSEE/GOA_Layers/MapServer/7",
   "licence": "",
   "official": true,
+  "summary": false,
   "without_geometry": 0,
   "retrieved": "2026-12-08"
  },
@@ -3093,6 +3243,7 @@
   "source_layer": "https://gis.boem.gov/arcgis/rest/services/BOEM_BSEE/GOA_Layers/MapServer/2",
   "licence": "",
   "official": true,
+  "summary": false,
   "without_geometry": 243,
   "retrieved": "2026-12-08"
  },
@@ -3118,6 +3269,7 @@
   "source_layer": "https://gis.boem.gov/arcgis/rest/services/BOEM_BSEE/GOA_Layers/MapServer/0",
   "licence": "",
   "official": true,
+  "summary": false,
   "without_geometry": 0,
   "retrieved": "2026-12-08"
  },
@@ -3147,6 +3299,7 @@
   "source_layer": "https://gis.boem.gov/arcgis/rest/services/BOEM_BSEE/GOA_Layers/MapServer/1",
   "licence": "",
   "official": true,
+  "summary": false,
   "without_geometry": 0,
   "retrieved": "2026-12-08"
  },
@@ -3172,6 +3325,7 @@
   "source_layer": "https://gis.boem.gov/arcgis/rest/services/BOEM_BSEE/POC_Layers/MapServer/7",
   "licence": "",
   "official": true,
+  "summary": false,
   "without_geometry": 0,
   "retrieved": "2026-12-08"
  },
@@ -3198,6 +3352,7 @@
   "source_layer": "https://gis.boem.gov/arcgis/rest/services/BOEM_BSEE/POC_Layers/MapServer/2",
   "licence": "",
   "official": true,
+  "summary": false,
   "without_geometry": 0,
   "retrieved": "2026-12-08"
  },
@@ -3223,6 +3378,7 @@
   "source_layer": "https://gis.boem.gov/arcgis/rest/services/BOEM_BSEE/POC_Layers/MapServer/0",
   "licence": "",
   "official": true,
+  "summary": false,
   "without_geometry": 0,
   "retrieved": "2026-12-08"
  },
@@ -3251,6 +3407,7 @@
   "source_layer": "https://gis.boem.gov/arcgis/rest/services/BOEM_BSEE/POC_Layers/MapServer/1",
   "licence": "",
   "official": true,
+  "summary": false,
   "without_geometry": 0,
   "retrieved": "2026-12-08"
  }

@@ -67,10 +67,12 @@ def test_feed_config_is_complete():
     ids = set()
     for fd in LY._feeds():
         assert fd["layer_id"] not in ids; ids.add(fd["layer_id"])
-        assert fd["kind"] in LY.KINDS and (len(fd["country"]) == 3 or fd.get("type") == "ogim")
+        assert fd["kind"] in LY.KINDS and (len(fd["country"]) == 3 or fd.get("type") in ("ogim", "overpass"))
         if fd.get("type") == "ogim":     # compiled fallback: must say so and map countries per feature
             assert fd.get("compiled") and fd.get("ogim_layers") and fd.get("country_field") == "ISO3"
-        if fd["country"] == "EUR" and fd.get("type") != "ogim":
+        if fd.get("type") == "overpass":
+            assert fd.get("compiled") and fd.get("selector") and fd.get("countries") and fd.get("country_field") == "ISO3"
+        if fd["country"] == "EUR" and fd.get("type") not in ("ogim", "overpass"):
             assert fd.get("country_field") and fd.get("country_map")
         assert fd["url"].startswith("https://") and fd["source"]
         if fd.get("type") == "wfs":
@@ -174,3 +176,22 @@ def test_keyset_paging_gets_past_a_server_cap():
         return json.dumps({"type": "FeatureCollection", "features": feats}).encode()
     g = arcgis_rest_query("https://x/MapServer/1", page_size=1000, opener=opener, page_by_oid="OBJECTID")
     assert sorted(g["OBJECTID"]) == list(range(1, 26))
+
+
+def test_overpass_feed_builds_features_and_drops_tags():
+    feed = {"layer_id": "OSM-pipelines-T", "kind": "pipelines", "type": "overpass", "compiled": True,
+            "selector": 'way["man_made"="pipeline"](area);', "countries": {"CN": "CHN"},
+            "drop_tags": {"usage": ["distribution"]}, "country_field": "ISO3", "url": "https://www.openstreetmap.org",
+            "source": "OSM", "fields": {"name": "osm_name", "status": "usage", "operator": "operator", "link": "osm_url"}}
+    seen = []
+    def opener(q):
+        seen.append(q)
+        return json.dumps({"elements": [
+            {"type": "way", "id": 1, "tags": {"name": "West-East", "usage": "transmission", "operator": "PipeChina"},
+             "geometry": [{"lat": 30, "lon": 100}, {"lat": 31, "lon": 101}]},
+            {"type": "way", "id": 2, "tags": {"usage": "distribution"}, "geometry": [{"lat": 0, "lon": 0}, {"lat": 1, "lon": 1}]}]}).encode()
+    out = LY.standardize_layer(LY._download_layer(feed, opener=opener), feed)
+    assert '"ISO3166-1"="CN"' in seen[0] and "(area.a)" in seen[0]
+    assert list(out["feature_name"]) == ["West-East"] and list(out["country"]) == ["CHN"]
+    assert list(out["feature_url"]) == ["https://www.openstreetmap.org/way/1"]
+    assert list(out["feature_url_kind"]) == ["OpenStreetMap feature"]

@@ -105,7 +105,7 @@ def status_group(kind: str, status) -> str:
 def _record_url(feed: dict, props: dict) -> str:
     """Link asking the official service for this one feature (HTML page for ArcGIS REST)."""
     oid = feed.get("oid_field", "OBJECTID")
-    if props.get(oid) is None or feed.get("type") == "ogim":
+    if props.get(oid) is None or feed.get("type") in ("ogim", "overpass"):
         return ""
     if feed.get("type", "arcgis_rest") == "arcgis_rest":
         q = urllib.parse.urlencode({"where": f"{oid}={props[oid]}", "outFields": "*", "f": "html"})
@@ -173,6 +173,8 @@ def _download_layer(feed: dict, opener=None):
             raise RuntimeError(f"incomplete download: {len(g)} of {expected} features")
     elif kind == "ogim":
         g = _read_ogim(feed)
+    elif kind == "overpass":
+        g = _read_overpass(feed, opener=opener)
     else:
         raise ValueError(f"unknown layer feed type {kind!r}")
     for col, values in (feed.get("exclude") or {}).items():     # e.g. countries covered by a national feed
@@ -217,8 +219,9 @@ def _read_ogim(feed: dict, path: str | None = None):
     cat = pyogrio.read_dataframe(path, layer="Data_Catalog", read_geometry=False)
     cat = {str(r.SRC_ID): (r.SRC_NAME, r.SRC_URL, r.SRC_TYPE) for r in cat.itertuples()}
     frames = []
+    keep = feed.get("ogim_columns") or OGIM_KEEP
     for table in feed["ogim_layers"]:
-        cols = [c for c in OGIM_KEEP if c in pyogrio.read_info(path, layer=table)["fields"]]
+        cols = [c for c in keep if c in pyogrio.read_info(path, layer=table)["fields"]]
         g = pyogrio.read_dataframe(path, layer=table, columns=cols, where=feed.get("where"))
         if not len(g):
             continue
@@ -244,11 +247,102 @@ def _read_ogim(feed: dict, path: str | None = None):
     # OGIM's harmonised status where it has one, else the status as the source gave it
     g["status_ogim"] = g.get("OGIM_STATUS", pd.Series(None, index=g.index)).fillna(
         g.get("FAC_STATUS", pd.Series(None, index=g.index)))
+    if feed.get("grid_deg"):
+        return _grid_summary(g, float(feed["grid_deg"]), cat)
     refs = [[x.strip() for x in str(v).split(",") if x.strip()] for v in g["SRC_REF_ID"]]
     g["ogim_source"] = ["; ".join(cat.get(r, (r,))[0] for r in rs) for rs in refs]
     g["ogim_source_type"] = ["; ".join(sorted({str(cat.get(r, ("", "", ""))[2]) for r in rs})) for rs in refs]
     g["ogim_source_url"] = [next((cat[r][1] for r in rs if r in cat and str(cat[r][1]).startswith("http")), "") for rs in refs]
     return g.reset_index(drop=True)
+
+
+def _grid_summary(g, d: float, cat: dict):
+    """Wells counted per d-degree cell (for well sets too large to ship one by one)."""
+    import numpy as np
+    from shapely.geometry import box
+    gpd = __import__("geopandas")
+    x, y = g.geometry.x.to_numpy(), g.geometry.y.to_numpy()
+    g = g.assign(ix=np.floor(x / d).astype(int), iy=np.floor(y / d).astype(int))
+    st = g["status_ogim"].fillna("STATUS NOT GIVEN").str.upper()
+    g["st"] = np.select([st.str.contains("PRODUC|INJECT|ACTIVE|OPERAT"), st.str.contains("ABANDON|PLUG"),
+                         st.str.contains("SHUT|INACTIVE|IDLE|SUSPEND|TEMPORAR")],
+                        ["active", "abandoned", "inactive"], "other")
+    rows = []
+    for (ix, iy), c in g.groupby(["ix", "iy"]):
+        n = c["st"].value_counts()
+        refs = c["SRC_REF_ID"].astype(str).str.split(",").explode().str.strip().value_counts().index[:3]
+        rows.append({"well_count": len(c), "cell_deg": d, "ISO3": c["ISO3"].mode().iat[0],
+                     "STATE_PROV": "; ".join(c["STATE_PROV"].dropna().astype(str).value_counts().index[:3]),
+                     "wells_active": int(n.get("active", 0)), "wells_inactive": int(n.get("inactive", 0)),
+                     "wells_abandoned": int(n.get("abandoned", 0)), "wells_other": int(n.get("other", 0)),
+                     "grid_name": f"{len(c):,} wells",
+                     "grid_status": (f"{int(n.get('active', 0)):,} producing or injecting, "
+                                     f"{int(n.get('inactive', 0)):,} shut in or inactive, "
+                                     f"{int(n.get('abandoned', 0)):,} plugged or abandoned, {int(n.get('other', 0)):,} other"),
+                     "ogim_source": "; ".join(dict.fromkeys(cat.get(r, (r,))[0] for r in refs))})
+        rows[-1]["geometry"] = box(ix * d, iy * d, (ix + 1) * d, (iy + 1) * d)
+    return gpd.GeoDataFrame(rows, geometry="geometry", crs="EPSG:4326")
+
+
+OVERPASS_URL = "https://overpass-api.de/api/interpreter"
+OSM_KEEP = ["name", "name:en", "operator", "substance", "type", "usage", "diameter", "pressure", "ref",
+            "start_date", "location", "man_made", "product", "status", "disused", "abandoned"]
+
+
+def overpass_query(selector: str, iso2: str) -> str:
+    return (f'[out:json][timeout:900];area["ISO3166-1"="{iso2}"][admin_level=2]->.a;'
+            f'({selector.replace("(area)", "(area.a)")});out tags geom;')
+
+
+def _read_overpass(feed: dict, opener=None):
+    """Community-mapped features from OpenStreetMap (ODbL 1.0) through the Overpass API, one
+    query per country. Feed keys: selector (Overpass statements, with (area) where the country
+    area goes, e.g. way["man_made"="pipeline"](area);), countries ({ISO2: ISO3}), drop_tags
+    ({tag: [values]} to leave out, e.g. distribution gas mains)."""
+    import time
+    import urllib.request
+    from shapely.geometry import LineString, Point, Polygon
+    gpd = __import__("geopandas")
+
+    def post(q):
+        if opener:
+            return opener(q)
+        for attempt in range(5):
+            try:
+                req = urllib.request.Request(OVERPASS_URL, data=urllib.parse.urlencode({"data": q}).encode(),
+                                             headers={"User-Agent": "licensing-rounds-tracker (GitHub)"})
+                return urllib.request.urlopen(req, timeout=1000).read()
+            except Exception:                         # 429/504 when busy: wait and retry
+                if attempt == 4:
+                    raise
+                time.sleep(30 * (attempt + 1))
+    rows, geoms = [], []
+    drop = feed.get("drop_tags") or {}
+    for iso2, iso3 in feed["countries"].items():
+        data = json.loads(post(overpass_query(feed["selector"], iso2)))
+        for el in data.get("elements", []):
+            tags = el.get("tags") or {}
+            if any(tags.get(k) in v for k, v in drop.items()):
+                continue
+            if el["type"] == "node":
+                geom = Point(el["lon"], el["lat"])
+            elif el["type"] == "way" and len(el.get("geometry") or []) >= 2:
+                pts = [(p["lon"], p["lat"]) for p in el["geometry"]]
+                closed = pts[0] == pts[-1] and len(pts) >= 4 and feed["kind"] in ("fields", "licences")
+                geom = Polygon(pts) if closed else LineString(pts)
+            else:
+                continue
+            rows.append({"osm_id": f"{el['type']}/{el['id']}", "ISO3": iso3,
+                         "osm_url": f"https://www.openstreetmap.org/{el['type']}/{el['id']}",
+                         **{k: tags.get(k) for k in OSM_KEEP if k in tags}})
+            geoms.append(geom)
+        time.sleep(0 if opener else 5)
+    g = gpd.GeoDataFrame(rows, geometry=geoms, crs="EPSG:4326")
+    for c in OSM_KEEP:
+        if c not in g:
+            g[c] = None
+    g["osm_name"] = g["name:en"].fillna(g["name"])
+    return g
 
 
 def _countries(feed: dict, g) -> list:
@@ -307,7 +401,8 @@ def standardize_layer(g, feed: dict, retrieved: str | None = None):
             except (KeyError, IndexError):
                 u = ""
         if u.startswith("http"):
-            urls.append(u); kinds.append("source cited by OGIM" if feed.get("type") == "ogim" else "regulator page")
+            urls.append(u); kinds.append("source cited by OGIM" if feed.get("type") == "ogim" else
+                                         "OpenStreetMap feature" if feed.get("type") == "overpass" else "regulator page")
         else:
             urls.append(_record_url(feed, p)); kinds.append("official service record")
     out["feature_url"], out["feature_url_kind"] = urls, kinds
@@ -315,6 +410,7 @@ def standardize_layer(g, feed: dict, retrieved: str | None = None):
     t = feed.get("type", "arcgis_rest")
     out["source_layer"] = feed["url"] if t == "arcgis_rest" else \
         f"{feed['url']} ({', '.join(feed['ogim_layers'])})" if t == "ogim" else \
+        f"{feed['url']} ({feed['selector']})" if t == "overpass" else \
         f"{feed['url'].partition('?')[0]} ({feed['type_name']})"
     out["retrieved"] = retrieved or pd.Timestamp.now(tz="UTC").strftime("%Y-%m-%d")
     keep = ~out.geometry.isna() & ~out.geometry.is_empty
@@ -423,6 +519,7 @@ def write_index(out_dir) -> dict:
                       "source": fd.get("source", ""), "source_layer": fd["url"],
                       "licence": fd.get("data_licence", ""),
                       "official": not fd.get("compiled"),
+                      "summary": bool(fd.get("grid_deg")),
                       "without_geometry": json.loads((p.parent / f"{lid}.meta.json").read_text())["without_geometry"]
                       if (p.parent / f"{lid}.meta.json").exists() else 0,
                       "retrieved": str(g["retrieved"].iloc[0]) if len(g) and "retrieved" in g else ""}
@@ -438,8 +535,8 @@ def coverage(index: dict | None = None, out_dir=None, official: bool | None = No
         index = json.loads((pathlib.Path(out_dir) / "INDEX.json").read_text())
     rows = {}
     for lid, e in index.items():
-        if official is not None and e.get("official", True) != official:
-            continue
+        if (official is not None and e.get("official", True) != official) or e.get("summary"):
+            continue                          # summary cells are counts, not features
         for cc, n in (e.get("countries") or {e["country"]: e["n"]}).items():
             for c in str(cc).split(";"):              # a cross-border feature counts for each country
                 rows.setdefault(c, {k: 0 for k in KINDS})[e["kind"]] += n

@@ -2294,5 +2294,187 @@
    "status": "Change_Status"
   },
   "status_group_constant": "application"
+ },
+ {
+  "url": "https://zenodo.org/api/records/24505991/files/OGIM_v3.1.gpkg/content",
+  "type": "ogim",
+  "compiled": true,
+  "data_licence": "CC BY 4.0",
+  "source": "OGIM v3.1 (O'Brien, Omara et al., EDF / MethaneSAT, 2026, doi:10.5281/zenodo.24505991), compiled from public sources; not an official regulator layer",
+  "country_field": "ISO3",
+  "ogim_layers": [
+   "Oil_and_Natural_Gas_Wells"
+  ],
+  "ogim_columns": [
+   "COUNTRY",
+   "STATE_PROV",
+   "OGIM_STATUS",
+   "FAC_STATUS",
+   "SRC_REF_ID"
+  ],
+  "grid_deg": 0.1,
+  "fields": {
+   "name": "grid_name",
+   "status": "grid_status"
+  },
+  "status_group_constant": "well count (summary)",
+  "layer_id": "OGIM-welldensity-USA",
+  "country": "USA",
+  "kind": "wells",
+  "title": "Well density, US lower 48 onshore, wells per 0.1° cell (summary of OGIM v3.1, not official)",
+  "where": "COUNTRY = 'UNITED STATES OF AMERICA' AND STATE_PROV <> 'ALASKA' AND (ON_OFFSHORE IS NULL OR ON_OFFSHORE <> 'OFFSHORE')",
+  "note": "About 3.5 million wells are too many to ship one by one; each cell gives the count and the split by status. Individual well records are held by each state's oil and gas agency."
+ },
+ {
+  "url": "https://zenodo.org/api/records/24505991/files/OGIM_v3.1.gpkg/content",
+  "type": "ogim",
+  "compiled": true,
+  "data_licence": "CC BY 4.0",
+  "source": "OGIM v3.1 (O'Brien, Omara et al., EDF / MethaneSAT, 2026, doi:10.5281/zenodo.24505991), compiled from public sources; not an official regulator layer",
+  "country_field": "ISO3",
+  "ogim_layers": [
+   "Oil_and_Natural_Gas_Wells"
+  ],
+  "ogim_columns": [
+   "COUNTRY",
+   "STATE_PROV",
+   "OGIM_STATUS",
+   "FAC_STATUS",
+   "SRC_REF_ID"
+  ],
+  "grid_deg": 0.1,
+  "fields": {
+   "name": "grid_name",
+   "status": "grid_status"
+  },
+  "status_group_constant": "well count (summary)",
+  "layer_id": "OGIM-welldensity-CAN",
+  "country": "CAN",
+  "kind": "wells",
+  "title": "Well density, Alberta and Saskatchewan, wells per 0.1° cell (summary of OGIM v3.1, not official)",
+  "where": "COUNTRY = 'CANADA' AND STATE_PROV IN ('ALBERTA', 'SASKATCHEWAN')",
+  "note": "About 615,000 wells summarised per cell; individual records are published by the AER (Alberta) and the Saskatchewan Ministry of Energy and Resources."
+ },
+ {
+  "type": "overpass",
+  "compiled": true,
+  "data_licence": "ODbL 1.0",
+  "url": "https://www.openstreetmap.org",
+  "source": "OpenStreetMap contributors (ODbL 1.0), via the Overpass API; community-mapped, not official",
+  "country_field": "ISO3",
+  "layer_id": "OSM-pipelines-CHN",
+  "country": "CHN",
+  "kind": "pipelines",
+  "title": "Oil and gas pipelines, China (OpenStreetMap, community-mapped, not official)",
+  "selector": "way[\"man_made\"=\"pipeline\"][\"substance\"~\"gas|oil|fuel|lpg|condensate|petroleum|hydrocarbon\",i](area);way[\"man_made\"=\"pipeline\"][\"type\"~\"^(gas|oil|fuel)$\"](area);",
+  "countries": {
+   "CN": "CHN"
+  },
+  "drop_tags": {
+   "usage": [
+    "distribution"
+   ]
+  },
+  "fields": {
+   "name": "osm_name",
+   "status": "usage",
+   "operator": "operator",
+   "link": "osm_url"
+  }
+ },
+ {
+  "type": "overpass",
+  "compiled": true,
+  "data_licence": "ODbL 1.0",
+  "url": "https://www.openstreetmap.org",
+  "source": "OpenStreetMap contributors (ODbL 1.0), via the Overpass API; community-mapped, not official",
+  "country_field": "ISO3",
+  "layer_id": "OSM-wells-CHN",
+  "country": "CHN",
+  "kind": "wells",
+  "title": "Oil and gas wells, China (OpenStreetMap, community-mapped, not official)",
+  "selector": "node[\"man_made\"=\"petroleum_well\"](area);",
+  "countries": {
+   "CN": "CHN"
+  },
+  "fields": {
+   "name": "osm_name",
+   "operator": "operator",
+   "link": "osm_url"
+  }
+ },
+ {
+  "type": "overpass",
+  "compiled": true,
+  "data_licence": "ODbL 1.0",
+  "url": "https://www.openstreetmap.org",
+  "source": "OpenStreetMap contributors (ODbL 1.0), via the Overpass API; community-mapped, not official",
+  "country_field": "ISO3",
+  "layer_id": "OSM-pipelines-MEA",
+  "country": "MEA",
+  "kind": "pipelines",
+  "title": "Oil and gas pipelines, Middle East (OpenStreetMap, community-mapped, not official)",
+  "selector": "way[\"man_made\"=\"pipeline\"][\"substance\"~\"gas|oil|fuel|lpg|condensate|petroleum|hydrocarbon\",i](area);way[\"man_made\"=\"pipeline\"][\"type\"~\"^(gas|oil|fuel)$\"](area);",
+  "countries": {
+   "IR": "IRN",
+   "IQ": "IRQ",
+   "SY": "SYR",
+   "YE": "YEM",
+   "JO": "JOR",
+   "LB": "LBN",
+   "IL": "ISR",
+   "PS": "PSE",
+   "KW": "KWT",
+   "BH": "BHR",
+   "QA": "QAT",
+   "OM": "OMN",
+   "AE": "ARE",
+   "SA": "SAU"
+  },
+  "drop_tags": {
+   "usage": [
+    "distribution"
+   ]
+  },
+  "fields": {
+   "name": "osm_name",
+   "status": "usage",
+   "operator": "operator",
+   "link": "osm_url"
+  }
+ },
+ {
+  "type": "overpass",
+  "compiled": true,
+  "data_licence": "ODbL 1.0",
+  "url": "https://www.openstreetmap.org",
+  "source": "OpenStreetMap contributors (ODbL 1.0), via the Overpass API; community-mapped, not official",
+  "country_field": "ISO3",
+  "layer_id": "OSM-wells-MEA",
+  "country": "MEA",
+  "kind": "wells",
+  "title": "Oil and gas wells, Middle East (OpenStreetMap, community-mapped, not official)",
+  "selector": "node[\"man_made\"=\"petroleum_well\"](area);",
+  "countries": {
+   "IR": "IRN",
+   "IQ": "IRQ",
+   "SY": "SYR",
+   "YE": "YEM",
+   "JO": "JOR",
+   "LB": "LBN",
+   "IL": "ISR",
+   "PS": "PSE",
+   "KW": "KWT",
+   "BH": "BHR",
+   "QA": "QAT",
+   "OM": "OMN",
+   "AE": "ARE",
+   "SA": "SAU"
+  },
+  "fields": {
+   "name": "osm_name",
+   "operator": "operator",
+   "link": "osm_url"
+  }
  }
 ]

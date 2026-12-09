@@ -181,7 +181,7 @@ def _iso_set(official):
 lcountries, ccountries = _iso_set(True), _iso_set(False)
 _compiled_n = {}
 for e in lidx.values():
-    if e.get("official", True) is False:
+    if e.get("official", True) is False and not e.get("summary"):
         for k, v in e.get("countries", {}).items():
             for c in k.split(";"):
                 _compiled_n[c] = _compiled_n.get(c, 0) + v
@@ -250,10 +250,12 @@ REGION_NOTES = [
     ("Middle East", "No regulator in the region was found publishing licences, wells or pipelines as an open GIS "
      "service, so only compiled OGIM data is shown: fields for most producing countries, pipelines, and facilities "
      "(platforms, plants, LNG, refineries, terminals). OGIM has wells only for Saudi Arabia and the UAE and almost no "
-     "licence blocks (5, on borders) in the region."),
+     "licence blocks (5, on borders) in the region. OpenStreetMap adds community-mapped pipelines and wells "
+     "for every country of the region; no open source for licence blocks was found."),
     ("China", "No open official layer exists: the Ministry of Natural Resources announces block auctions as notices "
      "with maps, not GIS data. OGIM has no blocks, fields or wells for China, only pipelines, LNG terminals and "
-     "refineries. China blocks, fields and wells are therefore not on the map."),
+     "refineries. OpenStreetMap adds community-mapped pipelines and wells. China licence blocks and field outlines "
+     "are not on the map: no open source for them was found."),
     ("Asia and Pacific", "Official: Australia (NOPTA, Western Australia) and New Zealand (NZP&M permits in force and "
      "applications). Compiled (OGIM): licence blocks for India, Kazakhstan, Bangladesh, Timor-Leste, Turkmenistan, "
      "Indonesia (few) and border areas; fields, pipelines and facilities across the region; wells for New Zealand and "
@@ -274,33 +276,42 @@ REGION_NOTES = [
      "Alaska state leases, exploration licences, units and wells (Alaska DNR / AOGCC); federal leases in NPR-A and "
      "Cook Inlet (BLM Alaska); interstate and intrastate gas, crude, product and HGL pipelines (EIA). Compiled (OGIM): "
      "field outlines outside Alaska and onshore facilities (processing plants, compressor stations, LNG, refineries, "
-     "terminals). Not covered: onshore wells in the lower 48 (held by each state; OGIM counts about 3.5 million) and "
-     "federal onshore leases outside Alaska (the BLM national lease service refused automated access)."),
+     "terminals), and onshore wells in the lower 48 as counts per 0.1° cell (about 3.5 million wells, held one by "
+     "one by each state's agency). Not covered: federal onshore leases outside Alaska (BLM's national lease service "
+     "refuses automated access from the build environment)."),
     ("Canada", "Official: British Columbia titles, wells, pipeline permits, facilities and field areas (BC Energy "
      "Regulator data); Alberta pipeline segments (AER, via the Alberta Geological Survey's March 2024 copy); "
      "Saskatchewan licensed pipelines; Northwest Territories and Arctic rights (GNWT); Newfoundland and Labrador "
      "offshore exploration, significant discovery and production licences and wells (C-NLOPB data, NL government); "
      "federally regulated pipeline systems (CER). Compiled (OGIM): wells outside Alberta, Saskatchewan, BC and NL; "
      "fields outside BC; facilities; pipelines in the other provinces. The BC wells and facilities services each "
-     "return exactly 10,000 records, which may be a limit of the public view. Not covered: Alberta and Saskatchewan "
-     "wells (about 479,000 and 136,000 in OGIM, left out for size) and Nova Scotia offshore licences."),
+     "return exactly 10,000 records, which may be a limit of the public view. Alberta and Saskatchewan wells (about "
+     "615,000) are given as counts per 0.1° cell. Not covered: Nova Scotia offshore licences (no open official "
+     "service found)."),
     ("Africa", "No open GIS service from an African regulator is configured yet; round blocks come from the "
      "round documents (see the blocks layer). Compiled (OGIM): fields, wells, pipelines and facilities."),
 ]
 region_section = ("\n## Coverage by region (checked 9 Dec 2026)\n\n"
                   + "\n".join(f"- **{r}.** {t}" for r, t in REGION_NOTES) + "\n")
 compiled_section = (
-    "\n## Compiled data where no official layer exists (OGIM)\n\n"
-    "Where no regulator publishes an open layer, the map fills in from the **Oil and Gas Infrastructure Mapping "
-    "database (OGIM) v3.1** (O'Brien, Omara, Himmelberger, Weatherby, Gautam; Environmental Defense Fund / "
-    "MethaneSAT, 2026; [doi:10.5281/zenodo.24505991](https://doi.org/10.5281/zenodo.24505991); licence CC BY 4.0). "
-    "OGIM compiles public sources (government data where it exists, otherwise company, academic and other sources). "
-    "**It is not an official register**: each feature keeps OGIM's source name (`ogim_source`), source type and "
-    "source date (`SRC_DATE`), links to the source OGIM cites where it gives a web address, and is drawn with dashed "
-    "outlines or dark-rimmed points. A country or kind with an official layer here is left out of the compiled layers "
-    "(features shared with an uncovered country are kept). OGIM is a fixed release, so these layers are not "
-    "refreshed weekly: to re-extract them set `OGIM_GPKG` to a local copy of the 3.8 GB GeoPackage and run "
-    "`bidrounds layers fetch layers --layer OGIM-...`.\n\n"
+    "\n## Compiled and community data where no official layer exists\n\n"
+    "Where no regulator publishes an open layer, the map fills in from two open sources, neither of them an "
+    "official register:\n\n"
+    "- **OGIM v3.1**, the Oil and Gas Infrastructure Mapping database (O'Brien, Omara, Himmelberger, Weatherby, "
+    "Gautam; Environmental Defense Fund / MethaneSAT, 2026; [doi:10.5281/zenodo.24505991](https://doi.org/10.5281/zenodo.24505991); "
+    "CC BY 4.0). It compiles public sources (government data where it exists, otherwise company, academic and other "
+    "sources). Each feature keeps OGIM's source name (`ogim_source`), source type and date (`SRC_DATE`) and links "
+    "to the source OGIM cites where it gives a web address. OGIM is a fixed release: to re-extract set `OGIM_GPKG` "
+    "to a local copy of the 3.8 GB GeoPackage and run `bidrounds layers fetch layers --layer OGIM-...`. Well sets too "
+    "large to ship one by one (US lower 48, about 3.5 million; Alberta and Saskatchewan, about 615,000) are given as "
+    "counts per 0.1° cell, split by status.\n"
+    "- **OpenStreetMap** (© OpenStreetMap contributors, [ODbL 1.0](https://opendatacommons.org/licenses/odbl/)), "
+    "through the Overpass API, for pipelines and wells in China and the Middle East, where neither official data nor "
+    "OGIM has much. These are mapped by volunteers; completeness and attributes vary. Each feature links to its "
+    "OpenStreetMap record. The OSM-derived layer files are available under the ODbL.\n\n"
+    "Both are drawn with dashed outlines or dark-rimmed points, marked in every popup, and can be switched off. A "
+    "country or kind with an official layer here is left out of the OGIM layers (features shared with an uncovered "
+    "country are kept).\n\n"
     f"Countries with compiled data on file: {', '.join(ccountries) or 'none'}.\n\n" + "\n".join(orows) + "\n")
 (DOCS / "LAYERS.md").write_text(
     "# Awarded licences, wells and pipelines\n\n"
@@ -337,10 +348,10 @@ block = (f"<!-- coverage:start -->\n"
          + (", ".join(f"{k} {sum(e['n'] for e in lidx.values() if e['kind'] == k and e.get('official', True)):,}" for k in KINDS
                       if any(e['kind'] == k and e.get('official', True) for e in lidx.values())) + f" in {len(lcountries)} countries"
             if lidx else "not fetched yet") + ": see [docs/LAYERS.md](docs/LAYERS.md) |\n"
-         f"| Compiled, not official (OGIM v3.1) | "
-         + (", ".join(f"{k} {sum(e['n'] for e in lidx.values() if e['kind'] == k and not e.get('official', True)):,}" for k in KINDS
+         f"| Compiled or community-mapped, not official (OGIM v3.1, OpenStreetMap) | "
+         + (", ".join(f"{k} {sum(e['n'] for e in lidx.values() if e['kind'] == k and not e.get('official', True) and not e.get('summary')):,}" for k in KINDS
                       if any(e['kind'] == k and not e.get('official', True) for e in lidx.values())) + f" covering {len(ccountries)} countries, only where no official layer of that kind exists"
-            if ccountries else "none") + " |\n"
+            if ccountries else "none") + "; plus well-density summaries for the US lower 48, Alberta and Saskatchewan |\n"
          f"| Rounds with block outlines on the map | {int(shown.sum())} ({int(av.loc[shown, 'n_blocks'].sum())} blocks); "
          f"{int((av.outline_status == 'pending_review').sum())} more awaiting review |\n"
          f"| Rounds without public outlines | {int((~shown & (av.outline_status != 'pending_review')).sum())}, each with the reason and the open "
