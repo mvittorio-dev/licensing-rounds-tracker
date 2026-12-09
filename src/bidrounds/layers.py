@@ -438,6 +438,10 @@ def fetch_layers(out_dir, layer_ids=None, opener=None) -> pd.DataFrame:
         if feed.get("disabled"):
             rows.append({"layer_id": lid, "features": None, "error": f"disabled: {feed['disabled']}"})
             continue
+        if feed.get("refresh") == "manual" and not layer_ids and (out / f"{lid}.geojson.gz").exists():
+            rows.append({"layer_id": lid, "features": None,
+                         "error": "kept previous file: refreshed only on request (name it with --layer)"})
+            continue
         try:
             g = standardize_layer(_download_layer(feed, opener), feed)
             nogeo = g.attrs.get("without_geometry", 0)

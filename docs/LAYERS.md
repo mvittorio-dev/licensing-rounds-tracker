@@ -124,7 +124,7 @@ Countries with compiled data on file: AFG, AGO, ALB, ARE, ARG, ARM, ATG, AUS, AU
 | CAN | Wells, Canada outside Alberta, Saskatchewan, British Columbia and Newfoundland (compiled: OGIM v3.1, not official) (`OGIM-wells-CAN`) | wells | 37,517 | CAN 37,517. Alberta (about 479,000) and Saskatchewan (about 136,000) wells are in OGIM but left out here for size. |
 | CAN | Pipelines, Canada outside Alberta, British Columbia and Saskatchewan (no distribution or flowlines) (compiled: OGIM v3.1, not official) (`OGIM-pipelines-CAN`) | pipelines | 2,180 | CAN 2,180 |
 | CAN | Oil and gas fields, Canada except British Columbia (compiled: OGIM v3.1, not official) (`OGIM-fields-CAN`) | fields | 1,062 | CAN 1,062 |
-| CHN | Oil and gas wells, China (OpenStreetMap, community-mapped, not official) (`OSM-wells-CHN`) | wells | not fetched yet |  |
+| CHN | Oil and gas wells, China (OpenStreetMap, community-mapped, not official) (`OSM-wells-CHN`) | wells | 13,614 | CHN 13,614 |
 | CHN | Oil and gas pipelines, China (OpenStreetMap, community-mapped, not official) (`OSM-pipelines-CHN`) | pipelines | 602 | CHN 602 |
 | EUR | Wells, Europe, where no official layer covers them (compiled: OGIM v3.1, not official) (`OGIM-wells-EUR`) | wells | 21,523 | DEU 20,003, ITA 1,330, DNK 177, IRL 13 |
 | EUR | Pipelines, Europe, onshore and where no official layer covers them (compiled: OGIM v3.1, not official) (`OGIM-pipelines-EUR`) | pipelines | 311 | FRA 51, ITA 43, DEU 32, ESP 28, GBR 18, AUT 7, UKR 7, AUT;DEU 6, CZE 6, DNK 5, BEL;NLD 4, ROU 4 ... (84 in all) |

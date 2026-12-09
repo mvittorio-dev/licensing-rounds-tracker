@@ -2909,6 +2909,32 @@
   "without_geometry": 0,
   "retrieved": "2026-12-09"
  },
+ "OSM-wells-CHN": {
+  "country": "CHN",
+  "kind": "wells",
+  "countries": {
+   "CHN": 13614
+  },
+  "title": "Oil and gas wells, China (OpenStreetMap, community-mapped, not official)",
+  "n": 13614,
+  "file": "OSM-wells-CHN.geojson.gz",
+  "status_groups": {
+   "status not given": 13614
+  },
+  "bbox": [
+   79.1123,
+   21.5697,
+   125.2231,
+   48.0522
+  ],
+  "source": "OpenStreetMap contributors (ODbL 1.0), via the Overpass API; community-mapped, not official",
+  "source_layer": "https://www.openstreetmap.org",
+  "licence": "ODbL 1.0",
+  "official": false,
+  "summary": false,
+  "without_geometry": 0,
+  "retrieved": "2026-12-09"
+ },
  "TTO-blocks": {
   "country": "TTO",
   "kind": "licences",

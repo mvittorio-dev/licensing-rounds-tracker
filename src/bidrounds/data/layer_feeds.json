@@ -2380,7 +2380,8 @@
    "status": "usage",
    "operator": "operator",
    "link": "osm_url"
-  }
+  },
+  "refresh": "manual"
  },
  {
   "type": "overpass",
@@ -2401,7 +2402,8 @@
    "name": "osm_name",
    "operator": "operator",
    "link": "osm_url"
-  }
+  },
+  "refresh": "manual"
  },
  {
   "type": "overpass",
@@ -2441,7 +2443,8 @@
    "status": "usage",
    "operator": "operator",
    "link": "osm_url"
-  }
+  },
+  "refresh": "manual"
  },
  {
   "type": "overpass",
@@ -2475,6 +2478,7 @@
    "name": "osm_name",
    "operator": "operator",
    "link": "osm_url"
-  }
+  },
+  "refresh": "manual"
  }
 ]
