@@ -678,7 +678,8 @@ svg.leaflet-image-layer.leaflet-interactive path {
  #dtable tr.sel td{background:#ffe08a} #dtable td.soon{color:#b00020;font-weight:600}
  .st{display:inline-block;padding:0 6px;border-radius:8px;color:#fff;font-size:11px}
  #map{flex:1;background:#dfe9f2}
- #side{width:380px;display:flex;flex-direction:column;border-left:1px solid #ccc;background:#fafafa;overflow-y:auto;min-height:0}
+ #side{width:380px;display:flex;flex-direction:column;border-left:1px solid #ccc;background:#fafafa;overflow-y:auto;overflow-x:hidden;min-height:0}
+ #side label,#side li{overflow-wrap:anywhere}
  #side>*{flex-shrink:0}
  #side header{padding:10px 12px;border-bottom:1px solid #ddd}
  #side h1{font-size:15px;margin:0 0 4px}
@@ -1264,9 +1265,9 @@ function tocRender() {
     if (feat || cells) summary.push(`${lab.split(' (')[0]} ${feat ? '~' + feat.toLocaleString() : ''}${cells ? (feat ? ' + ' : '') + 'density cells' : ''}`);
     const on = ctxOn.has(k), none = !cand.length;
     let h = `<div class="tk${none ? ' none' : ''}"><label><input type="checkbox" data-k="${k}" ${on ? 'checked' : ''} ${none && !on ? 'disabled' : ''}> <b>${esc(lab)}</b>
-      <span class="cnt">${none ? '- nothing in this view' : '- about ' + feat.toLocaleString() + ' here' + (cells ? ', plus well-density cells' : '')}</span></label>${
+      <span class="cnt">${none ? '- nothing in this view' : '- about ' + feat.toLocaleString() + ' here' + (cells ? ', plus well-density cells' : '') + ' from ' + cand.length + (cand.length > 1 ? ' sources' : ' source')}</span></label>${
       on && !none && z < KIND_MINZOOM[k] ? `<span class="z">zoom in to level ${KIND_MINZOOM[k]} to draw (now ${z})</span>` : ''}</div>`;
-    h += cand.map(([lid, n]) => { const e = LAYER_INDEX[lid];
+    if (on) h += cand.map(([lid, n]) => { const e = LAYER_INDEX[lid];
       return `<label class="tl"><input type="checkbox" data-l="${esc(lid)}" ${ctxLayerOff.has(lid) ? '' : 'checked'} ${on ? '' : 'disabled'}> ${
         esc(e.title.replace(/\s*\((compiled|summary|OpenStreetMap|Global Energy Monitor)[^)]*\)\s*$/i, ''))} <span class="cnt">(${
         e.summary ? n.toLocaleString() + ' cells' : '~' + n.toLocaleString()})</span>${e.official === false ? '<span class="tag">not official</span>' : ''}</label>`; }).join('');
@@ -1274,7 +1275,7 @@ function tocRender() {
   });
   document.getElementById('ctxkinds').innerHTML = parts.join('');
   document.getElementById('ctxview').innerHTML = summary.length
-    ? '<b>In this view:</b> ' + esc(summary.join(' · ')) + '. Tick a kind to draw it; untick a source to hide it.'
+    ? '<b>In this view:</b> ' + esc(summary.join(' · ')) + '. Tick a kind to draw it and list its sources; untick a source to hide it.'
     : '<b>Nothing on file in this view.</b> Zoom out or pan to see what is available.';
   [...document.querySelectorAll('#ctxkinds input[data-k]')].forEach(cb => cb.onchange = () => {
     cb.checked ? ctxOn.add(cb.dataset.k) : ctxOn.delete(cb.dataset.k); ctxRefresh(); ctxNote(); });
