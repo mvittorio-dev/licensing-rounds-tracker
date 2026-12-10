@@ -242,7 +242,7 @@ def create_app(layers_dir="layers", kit_dir=None, data=None, as_of=None):
     @app.get("/layers/{name}")
     def layer_file(name: str):
         index = layers.index()
-        allowed = {e.get("file", f"{k}.geojson.gz") for k, e in index.items()} | {"INDEX.json", "EXTENT_INDEX.json"}
+        allowed = {e.get("file", f"{k}.geojson.gz") for k, e in index.items()} | {"INDEX.json", "EXTENT_INDEX.json", "OPERATORS.json"}
         path = layers.dir / name
         if name not in allowed or not path.exists():
             raise HTTPException(404, "no such layer file")

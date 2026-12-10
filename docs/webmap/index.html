@@ -710,15 +710,21 @@ svg.leaflet-image-layer.leaflet-interactive path {
  .tk .z{color:#b05a00;margin-left:4px}
  #ctxnote{color:#555;margin-top:4px} .pop details summary{cursor:pointer;color:#1b4f8a}
  .pop .btn{display:inline-block;margin:3px 0;padding:2px 8px;background:#1b4f8a;color:#fff;border-radius:3px;text-decoration:none}
+ #opq{width:100%;box-sizing:border-box;padding:3px 5px;margin:2px 0 3px;font-size:12px}
+ #opres button{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid #eee;background:#fff;padding:2px 3px;font-size:12px;cursor:pointer}
+ #opres button:hover{background:#eef4fb} #opres .cnt{color:#666}
+ #updated{font-size:11px;color:#666;margin:-2px 0 4px}
  footer{padding:6px 12px;font-size:11px;color:#666;border-top:1px solid #ddd}
  .leaflet-control-layers-toggle{background-image:none!important;width:auto!important;height:auto!important;padding:4px 8px;font-size:12px;color:#333;text-decoration:none}
  .leaflet-control-layers-toggle:after{content:'Basemap'}
 </style></head><body>
 <div id="wrap"><div id="map"></div>
 <aside id="side">
- <header><h1>Oil and gas licensing rounds</h1><div id="hint"></div>
+ <header><h1>Oil and gas licensing rounds</h1><div id="updated">Rounds checked up to 08 Dec 2026 &middot; licences, wells and pipelines updated 09 Dec 2026</div><div id="hint"></div>
   <details id="outl"><summary>Block outlines: which rounds have them, and why some do not</summary><div id="outlbody"></div></details></header>
  <details id="ctxbox" open><summary>Licences, wells and pipelines in this view</summary>
+  <div id="opsearch"><input id="opq" type="search" placeholder="Find an operator or licence holder, e.g. Equinor" autocomplete="off">
+   <div id="opres"></div></div>
   <div id="ctxview">Loading what is in view...</div><div id="ctxkinds"></div><label style="display:block;margin:4px 0 2px"><input type="checkbox" id="ctxcompiled" checked>
   Fill gaps with compiled and community data (OGIM, Global Energy Monitor, OpenStreetMap; not official)</label><div id="ctxnote"></div></details>
  <details id="nextbox" open><summary>Next deadlines (most urgent first)</summary><ol id="nextlist"></ol></details>
@@ -1241,7 +1247,7 @@ function ctxRefresh() {
             color: kind === 'facilities' ? '#000' : off ? '#fff' : '#333', fillColor: GROUP_COLORS[f.properties.status_group] || '#6baed6', fillOpacity: 0.9}),
           onEachFeature: (f, l) => { l.bindPopup(() => ctxPopup(f.properties, lid), {maxWidth: 440});
             l.bindTooltip(`${esc(f.properties.feature_name)} (${esc(f.properties.feature_status || 'no status')})${off ? '' : ' - compiled, not official'}`); }});
-        grp.lid = lid; if (ctxLayerOff.has(lid)) grp.remove(); else ctx[kind].addLayer(grp);
+        grp.lid = lid; opApply(grp); if (ctxLayerOff.has(lid)) grp.remove(); else ctx[kind].addLayer(grp);
         ctxLoaded.add(lid); ctxNote();
       }).catch(err => { ctxLoaded.add(lid); ctxNote(`Could not load ${lid} (${err}). Open the page from the project website or check your connection.`); })
         .finally(() => ctxLoading.delete(lid));
@@ -1296,6 +1302,46 @@ document.getElementById('ctxcompiled').onchange = ev => {
   if (!ev.target.checked) Object.values(ctx).forEach(g => g.eachLayer(l => { if (l.lid && LAYER_INDEX[l.lid].official === false) {
     g.removeLayer(l); ctxLoaded.delete(l.lid); } }));
   ctxRefresh(); ctxNote(); };
+// Operator search: OPERATORS.json lists, per operator or licence holder, the layers naming it with counts and extent
+let OPS = null, OPSEL = null, OPLAB = '';
+function opApply(grp) {
+  const one = g => g.eachLayer(l => { if (!l.feature) return;
+    if (OPSEL && OPSEL.has(String(l.feature.properties.operator || '').trim())) {
+      l.setStyle({color: '#e7298a', weight: l.feature.geometry.type.includes('Point') ? 2.5 : 3, opacity: 1}); if (l.bringToFront) l.bringToFront(); }
+    else g.resetStyle(l); });
+  if (grp) return one(grp);
+  Object.values(ctx).forEach(k => k.eachLayer(g => g.eachLayer && g.resetStyle && one(g)));
+}
+function opShow(q) {
+  const box = document.getElementById('opres');
+  if (!OPS) { box.innerHTML = 'Loading the list of operators...'; return; }
+  q = q.trim().toLowerCase();
+  if (q.length < 2) { box.innerHTML = OPSEL ? `Highlighted: <b>${esc(OPLAB)}</b> <a href="#" id="opclear">clear</a>` : ''; 
+    const c = document.getElementById('opclear'); if (c) c.onclick = ev => { ev.preventDefault(); OPSEL = null; opApply(); opShow(''); }; return; }
+  const all = Object.entries(OPS).filter(([n]) => n.toLowerCase().includes(q))
+    .map(([n, a]) => [n, a, a.reduce((s, x) => s + x[1], 0)]).sort((a, b) => b[2] - a[2]), hits = all.slice(0, 12);
+  const allBtn = all.length > 1 ? `<button data-all="1"><b>All ${all.length} names containing "${esc(q)}"</b> <span class="cnt">(${
+    all.reduce((s, x) => s + x[2], 0).toLocaleString()} features)</span></button>` : '';
+  box.innerHTML = hits.length ? allBtn + hits.map(([n, a, t], i) => `<button data-i="${i}">${esc(n)} <span class="cnt">(${t.toLocaleString()} in ${a.length} ${a.length > 1 ? 'layers' : 'layer'})</span></button>`).join('')
+    : 'No operator or licence holder by that name in the layers. Names are as each source writes them; try part of the name.';
+  [...box.querySelectorAll('button')].forEach(b => b.onclick = () => b.dataset.all
+    ? opSelect(all.map(x => x[0]), `all names containing "${q}"`) : opSelect([hits[+b.dataset.i][0]]));
+}
+function opSelect(names, label) {
+  OPSEL = new Set(names); OPLAB = label || names[0]; const a = names.flatMap(n => OPS[n]); let bb = null;
+  a.forEach(([lid, n, b]) => { const e = LAYER_INDEX[lid]; if (!e) return;
+    if (e.official === false) document.getElementById('ctxcompiled').checked = true;
+    ctxOn.add(e.kind); ctxLayerOff.delete(lid);
+    const lb = L.latLngBounds([b[1], b[0]], [b[3], b[2]]); bb = bb ? bb.extend(lb) : lb; });
+  if (bb) map.fitBounds(bb.pad(0.1), {maxZoom: 9});
+  document.getElementById('opq').value = '';
+  opApply(); ctxRefresh(); ctxNote(`Highlighted in pink: ${OPLAB}. Wells draw from zoom 6; zoom in if they are not shown.`); opShow('');
+}
+document.getElementById('opq').addEventListener('focus', () => { if (OPS) return;
+  fetch(LAYERS_BASE + 'OPERATORS.json').then(r => r.ok ? r.json() : Promise.reject(r.status))
+    .then(j => { OPS = j; opShow(document.getElementById('opq').value); })
+    .catch(err => document.getElementById('opres').innerHTML = `Could not load the list of operators (${esc(String(err))}).`); });
+document.getElementById('opq').addEventListener('input', ev => opShow(ev.target.value));
 fetch(LAYERS_BASE + 'EXTENT_INDEX.json').then(r => r.ok ? r.json() : null).then(j => { EXT = j; ctxRefresh(); }).catch(() => ctxRefresh());
 ctxNote(); tocRender();
 map.on('zoomend moveend', ctxRefresh);

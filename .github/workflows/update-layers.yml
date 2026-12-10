@@ -1,6 +1,7 @@
 # Downloads the context layers (awarded licences, wells, pipelines, facilities, fields) from the
 # official open-data services listed in src/bidrounds/data/layer_feeds.json into layers/, and
-# opens a pull request with the changes for review. Nothing is written to main without a merge.
+# opens a pull request with the changes. It is merged automatically when the tests and the
+# safety checks (src/bidrounds/update_checks.py) pass, and left open for review otherwise.
 # Runs every Monday and whenever layer_feeds.json changes; opens a pull request only if data changed.
 name: Update licences, wells and pipelines (pull request)
 
@@ -19,6 +20,7 @@ on:
 permissions:
   contents: write
   pull-requests: write
+  pages: write
 
 jobs:
   update:
@@ -29,6 +31,8 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -e ".[gis]"
+      - name: Record feature counts before the update
+        run: python -m bidrounds.update_checks layers --old /tmp/before.json --snapshot
       - name: Fetch layers (a failed layer keeps its previous file)
         env:
           ONLY: ${{ inputs.layers }}
@@ -45,6 +49,9 @@ jobs:
           pip install -e ".[dev]" > /dev/null
           if pytest -q > test_report.txt 2>&1; then echo "TESTS=passed" >> "$GITHUB_ENV"; else echo "TESTS=FAILED" >> "$GITHUB_ENV"; fi
           tail -5 test_report.txt
+      - name: Safety checks (no layer emptied, none shrinks by more than 20 %)
+        run: |
+          if python -m bidrounds.update_checks layers --old /tmp/before.json; then echo "CHECKS=passed" >> "$GITHUB_ENV"; else echo "CHECKS=FAILED" >> "$GITHUB_ENV"; fi
       - name: Open a pull request if any layer changed
         env:
           GH_TOKEN: ${{ github.token }}
@@ -53,15 +60,17 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add layers
           if git diff --cached --quiet; then echo "No layer changes"; exit 0; fi
-          git add docs/webmap/index.html docs/LAYERS.md README.md docs/COVERAGE.md docs/APPLYING.md
+          git add docs/CHANGELOG-data.md docs/webmap/index.html docs/LAYERS.md README.md docs/COVERAGE.md docs/APPLYING.md
           branch="layers-update-${{ github.run_id }}"
           git checkout -b "$branch"
           git commit -m "Update licences, wells and pipelines from official open data"
           git push origin "$branch"
           {
-            echo "Automated fetch of licences, wells, pipelines, facilities and fields from official open-data services. Review before merging."
+            echo "Automated fetch of licences, wells, pipelines, facilities and fields from official open-data services. Merged automatically if tests and safety checks pass."
             echo
             echo "Tests: **$TESTS** ($(tail -1 test_report.txt))"
+            echo
+            cat check_report.md
             echo
             echo '```'
             cat fetch_report.txt
@@ -73,3 +82,17 @@ jobs:
             -q ".[] | select(.headRefName != \"$branch\") | .number" | while read -r n; do
               gh pr close "$n" --delete-branch --comment "Superseded by $new, which has a newer fetch."
             done
+          # Goes live by itself when the tests and the safety checks pass; otherwise waits for review.
+          if [ "$TESTS" = passed ] && [ "$CHECKS" = passed ]; then
+            gh pr merge "$new" --squash --delete-branch
+            # A merge made with the workflow token starts no other workflow, so rebuild the site here.
+            gh api -X POST "repos/${{ github.repository }}/pages/builds" || echo "Pages rebuild request failed; the next push will rebuild it"
+            # A dated release with this week's changelog, so followers of the repository are notified.
+            git checkout -q main && git pull -q origin main
+            python -c "from bidrounds.update_checks import today_notes as t; print(t('docs/CHANGELOG-data.md') or 'Data refreshed; no feature counts changed.')" > notes.md
+            tag="data-$(date +%F)"
+            if gh release view "$tag" > /dev/null 2>&1; then gh release edit "$tag" --notes-file notes.md
+            else gh release create "$tag" --target main --title "Data update $(date +%F)" --notes-file notes.md; fi
+          else
+            gh pr comment "$new" --body "Not merged automatically: tests **$TESTS**, safety checks **$CHECKS**. See the description; merge by hand if the changes are real."
+          fi

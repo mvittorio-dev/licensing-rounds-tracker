@@ -14,7 +14,7 @@ Every country is drawn. Colours show how each country awards oil and gas acreage
 <!-- coverage:start -->
 | | |
 |---|---|
-| Data checked up to | **2026-12-08** |
+| Data checked up to | **2026-12-08** (rounds); licences, wells and pipelines updated **2026-12-09**; weekly updates are listed in [docs/CHANGELOG-data.md](docs/CHANGELOG-data.md) and as [releases](https://github.com/mvittorio-dev/licensing-rounds-tracker/releases) |
 | Countries on the map | 177 (all of them are drawn) |
 | Countries verified | 166 (68 from an official source); 7 of them are too small to be drawn as outlines at the map scale |
 | Countries not yet verified | 18 (hatched on the maps) |

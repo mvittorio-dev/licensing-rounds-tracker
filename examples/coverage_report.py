@@ -31,6 +31,10 @@ AS_OF = (sys.argv[sys.argv.index("--as-of") + 1] if "--as-of" in sys.argv
          else datetime.date.today().isoformat())
 
 rounds = with_status(load_rounds(), AS_OF)
+
+# Subscribable feeds served by GitHub Pages: docs/feed.xml (RSS) and docs/deadlines.ics (calendar)
+from bidrounds.feeds import write_feeds
+write_feeds(rounds, AS_OF, ROOT / "docs" if "ROOT" in globals() else pathlib.Path(__file__).resolve().parents[1] / "docs")
 countries = load_countries()
 cov = coverage(countries, rounds)
 stamp = f"Data checked up to {cov['last_verified']}"
@@ -344,13 +348,15 @@ compiled_section = (
     "from the source's own status, which is always shown and is authoritative. Codes are decoded only where the "
     "regulator documents them (BOEM pipeline status codes, see `status_map_source` in `layer_feeds.json`).\n\n"
     f"Countries with at least one official layer on file: {', '.join(lcountries) or 'none yet'}. The official layers "
-    "are refreshed weekly by `.github/workflows/update-layers.yml`, which opens a pull request for review.\n\n"
+    "are refreshed weekly by `.github/workflows/update-layers.yml`, which opens a pull request and merges it automatically when the tests and the safety checks pass (no layer emptied, none shrinking by more than 20 %); changes are logged in [CHANGELOG-data.md](CHANGELOG-data.md).\n\n"
     + "\n".join(lrows) + "\n" + region_section + compiled_section + med_section + conflict_section, encoding="utf-8")
 
 # README summary block between markers
 block = (f"<!-- coverage:start -->\n"
          f"| | |\n|---|---|\n"
-         f"| Data checked up to | **{cov['last_verified']}** |\n"
+         f"| Data checked up to | **{cov['last_verified']}** (rounds); licences, wells and pipelines updated "
+         f"**{max((e.get('retrieved') or '' for e in lidx.values()), default='') or 'not yet'}**; weekly updates are listed in "
+         f"[docs/CHANGELOG-data.md](docs/CHANGELOG-data.md) and as [releases](https://github.com/mvittorio-dev/licensing-rounds-tracker/releases) |\n"
          f"| Countries on the map | {cov['countries_on_map']} (all of them are drawn) |\n"
          f"| Countries verified | {cov['countries_verified']} ({cov['countries_official_source']} from an official source); "
          f"{cov['countries_verified_not_drawn']} of them are too small to be drawn as outlines at the map scale |\n"

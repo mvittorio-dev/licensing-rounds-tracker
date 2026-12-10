@@ -613,7 +613,38 @@ def write_index(out_dir) -> dict:
                       "retrieved": str(g["retrieved"].iloc[0]) if len(g) and "retrieved" in g else ""}
     (pathlib.Path(out_dir) / "INDEX.json").write_text(json.dumps(index, indent=1))
     write_extent_index(out_dir)
+    write_operator_index(out_dir)
     return index
+
+
+_NOT_A_NAME = {"N/A", "NA", "UNKNOWN", "NONE", "NULL", "OTHER", "VARIOUS", "NOT AVAILABLE"}
+
+
+def write_operator_index(out_dir) -> dict:
+    """OPERATORS.json: every operator or licence holder named in the layers, with, for each
+    layer, how many features name it and their extent: {name: [[layer_id, n, [x0, y0, x1, y1]], ...]}.
+    The map's operator search reads it, so it can find a company without loading every layer."""
+    import pathlib
+    import re
+    out = {}
+    feeds = {f["layer_id"] for f in _feeds()}
+    for p in sorted(pathlib.Path(out_dir).glob("*.geojson.gz")):
+        lid = p.name[:-len(".geojson.gz")]
+        if lid not in feeds:
+            continue
+        g = read_layer(p)
+        if "operator" not in g or not len(g):
+            continue
+        g = g[g["operator"].notna()]
+        g = g[g["operator"].astype(str).str.strip().map(
+            lambda v: len(v) >= 3 and v.upper() not in _NOT_A_NAME and bool(re.search(r"[A-Za-z]", v)))]
+        for name, grp in g.groupby(g["operator"].astype(str).str.strip()):
+            b = grp.total_bounds
+            if any(v != v for v in b):          # features without geometry only
+                continue
+            out.setdefault(name, []).append([lid, len(grp), [round(float(v), 3) for v in b]])
+    (pathlib.Path(out_dir) / "OPERATORS.json").write_text(json.dumps(out, separators=(",", ":"), ensure_ascii=False))
+    return out
 
 
 EXTENT_CELL_DEG = 1

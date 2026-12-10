@@ -6,7 +6,7 @@ The web map can show, as switchable layers, the licences and leases already awar
 
 The *status group* is a colour key derived by keyword rules (`STATUS_GROUPS` in `src/bidrounds/layers.py`) from the source's own status, which is always shown and is authoritative. Codes are decoded only where the regulator documents them (BOEM pipeline status codes, see `status_map_source` in `layer_feeds.json`).
 
-Countries with at least one official layer on file: AUS, BGR, BRA, CAN, COL, CYP, DEU, DNK, ESP, EST, FIN, FRA, FRO, GBR, GRC, HRV, IRL, ITA, LBY, LVA, MLT, MNE, NLD, NOR, NZL, POL, PRT, RUS, SWE, TTO, UKR, USA. The official layers are refreshed weekly by `.github/workflows/update-layers.yml`, which opens a pull request for review.
+Countries with at least one official layer on file: AUS, BGR, BRA, CAN, COL, CYP, DEU, DNK, ESP, EST, FIN, FRA, FRO, GBR, GRC, HRV, IRL, ITA, LBY, LVA, MLT, MNE, NLD, NOR, NZL, POL, PRT, RUS, SWE, TTO, UKR, USA. The official layers are refreshed weekly by `.github/workflows/update-layers.yml`, which opens a pull request and merges it automatically when the tests and the safety checks pass (no layer emptied, none shrinking by more than 20 %); changes are logged in [CHANGELOG-data.md](CHANGELOG-data.md).
 
 | Country | Layer | Kind | Features | Source (official service) | Retrieved |
 |---|---|---|---|---|---|
