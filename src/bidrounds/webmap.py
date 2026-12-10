@@ -617,9 +617,13 @@ function opSelect(names, label) {
     if (e.official === false) document.getElementById('ctxcompiled').checked = true;
     ctxOn.add(e.kind); ctxLayerOff.delete(lid);
     const lb = L.latLngBounds([b[1], b[0]], [b[3], b[2]]); bb = bb ? bb.extend(lb) : lb; });
+  // Show only the sources that name this operator, for the kinds it appears in; the others can be ticked back on.
+  const mine = new Set(a.map(x => x[0])), kinds = new Set([...mine].map(l => (LAYER_INDEX[l] || {}).kind));
+  Object.entries(LAYER_INDEX).forEach(([lid, e]) => { if (kinds.has(e.kind) && !mine.has(lid) && !ctxLayerOff.has(lid)) {
+    ctxLayerOff.add(lid); Object.values(ctx).forEach(g => g.eachLayer(l => { if (l.lid === lid) { g.removeLayer(l); ctxLoaded.delete(lid); } })); } });
   if (bb) map.fitBounds(bb.pad(0.1), {maxZoom: 9});
   document.getElementById('opq').value = '';
-  opApply(); ctxRefresh(); ctxNote(`Highlighted in pink: ${OPLAB}. Wells draw from zoom 6; zoom in if they are not shown.`); opShow('');
+  opApply(); ctxRefresh(); ctxNote(`Highlighted in pink: ${OPLAB}. Only the sources naming it are shown; tick others to add them. Wells draw from zoom 6.`); opShow('');
 }
 document.getElementById('opq').addEventListener('focus', () => { if (OPS) return;
   fetch(LAYERS_BASE + 'OPERATORS.json').then(r => r.ok ? r.json() : Promise.reject(r.status))
