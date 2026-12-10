@@ -1,0 +1,15 @@
+{
+  "title": "licensing-rounds-tracker: an open, source-linked tracker and map of oil and gas licensing rounds, lease sales, licences, wells and pipelines worldwide",
+  "upload_type": "software",
+  "description": "Open dataset, Python package and web map of oil and gas licensing rounds and lease sales worldwide (deadlines, awards, competition metrics and the official source of every record), with awarded licences, wells, pipelines, facilities and fields from official open-data services, gaps filled with clearly marked compiled and community-mapped data (OGIM, Global Energy Monitor, OpenStreetMap), weekly automatic updates, an OGC API, a GIS kit, and calendar and RSS feeds. Live map: https://mvittorio-dev.github.io/licensing-rounds-tracker/",
+  "creators": [
+    {"name": "Vittorio, Michele", "orcid": "0000-0002-4980-8452"}
+  ],
+  "license": "MIT",
+  "keywords": ["oil and gas", "licensing rounds", "lease sales", "upstream exploration", "energy policy", "open data", "GIS", "web map", "wells", "pipelines"],
+  "related_identifiers": [
+    {"identifier": "https://mvittorio-dev.github.io/licensing-rounds-tracker/", "relation": "isDocumentedBy", "resource_type": "other"},
+    {"identifier": "10.5194/essd-15-3761-2023", "relation": "references", "resource_type": "publication-article"},
+    {"identifier": "10.5281/zenodo.24505991", "relation": "references", "resource_type": "dataset"}
+  ]
+}

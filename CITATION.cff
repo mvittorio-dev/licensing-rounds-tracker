@@ -1,12 +1,67 @@
 cff-version: 1.2.0
-message: "If you use this software, please cite it as below."
-title: "licensing-rounds-tracker: Open, source-linked tracker of oil and gas licensing rounds and lease sales worldwide (onshore and offshore): deadlines, awards, competition metrics, calendar export and an offline dashboard"
+message: "If you use this software or its data, please cite it as below. Please also cite the sources of the layers you use (see references)."
+title: "licensing-rounds-tracker: an open, source-linked tracker and map of oil and gas licensing rounds, lease sales, licences, wells and pipelines worldwide"
+abstract: >-
+  Open dataset, Python package and web map of oil and gas licensing rounds and lease sales
+  worldwide (deadlines, awards, competition metrics, the official source of every record),
+  with awarded licences, wells, pipelines, facilities and fields from official open-data
+  services, gaps filled with clearly marked compiled and community-mapped data, weekly
+  automatic updates, an OGC API, GIS kit, calendar and RSS feeds.
+type: software
 authors:
   - family-names: Vittorio
     given-names: Michele
     orcid: "https://orcid.org/0000-0002-4980-8452"
-version: 0.1.0
-date-released: "2026-12-05"
+version: 0.2.0
+date-released: "2026-12-09"
 license: MIT
 repository-code: "https://github.com/mvittorio-dev/licensing-rounds-tracker"
-keywords: ["oil-and-gas", "licensing-rounds", "lease-sales", "upstream", "exploration", "energy-policy", "open-data", "dashboard"]
+url: "https://mvittorio-dev.github.io/licensing-rounds-tracker/"
+keywords: ["oil-and-gas", "licensing-rounds", "lease-sales", "upstream", "exploration", "energy-policy", "open-data", "gis", "web-map", "wells", "pipelines"]
+references:
+  - type: article
+    title: "Developing a spatially explicit global oil and gas infrastructure database for characterizing methane emission sources at high resolution"
+    authors:
+      - {family-names: Omara, given-names: Mark}
+      - {family-names: Gautam, given-names: Ritesh}
+      - {family-names: O'Brien, given-names: Madeleine A.}
+      - {family-names: Himmelberger, given-names: Anthony}
+      - {family-names: Franco, given-names: Alex}
+      - {family-names: Meisenhelder, given-names: Kelsey}
+      - {family-names: Hauser, given-names: Grace}
+      - {family-names: Lyon, given-names: David R.}
+      - {family-names: Chulakadabba, given-names: Apisada}
+      - {family-names: Chan Miller, given-names: Christopher}
+      - {family-names: Franklin, given-names: Jonathan}
+      - {family-names: Wofsy, given-names: Steven C.}
+      - {family-names: Hamburg, given-names: Steven P.}
+    journal: "Earth System Science Data"
+    volume: 15
+    start: 3761
+    end: 3790
+    year: 2023
+    doi: "10.5194/essd-15-3761-2023"
+  - type: data
+    title: "Oil and Gas Infrastructure Mapping (OGIM) database v3.1"
+    authors:
+      - {family-names: O'Brien, given-names: Madeleine}
+      - {family-names: Omara, given-names: Mark}
+      - {family-names: Himmelberger, given-names: Anthony}
+      - {family-names: Weatherby, given-names: Kaiya}
+      - {family-names: Gautam, given-names: Ritesh}
+    year: 2026
+    version: "3.1"
+    doi: "10.5281/zenodo.24505991"
+    license: CC-BY-4.0
+  - type: database
+    title: "Global Oil and Gas Extraction Tracker, Global Gas Infrastructure Tracker, Global Oil Infrastructure Tracker"
+    authors:
+      - name: "Global Energy Monitor"
+    url: "https://globalenergymonitor.org/"
+    license: CC-BY-4.0
+  - type: database
+    title: "OpenStreetMap"
+    authors:
+      - name: "OpenStreetMap contributors"
+    url: "https://www.openstreetmap.org"
+    license: ODbL-1.0

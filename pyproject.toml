@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "licensing-rounds-tracker"
-version = "0.1.0"
+version = "0.2.0"
 description = "Oil and gas licensing rounds and lease sales worldwide, onshore and offshore, with source links, deadlines, awards, a calendar, a dashboard and GIS layers"
 readme = "README.md"
 license = {text = "MIT"}

@@ -5,4 +5,4 @@ from .status import to_ics, upcoming_deadlines, with_status
 
 __all__ = ["load_rounds", "validate", "with_status", "upcoming_deadlines", "to_ics",
            "indicators", "country_summary", "series_trend"]
-__version__ = "0.1.0"
+__version__ = "0.2.0"
