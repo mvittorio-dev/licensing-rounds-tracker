@@ -1,9 +1,34 @@
 # licensing-rounds-tracker
 
+**The open map of where oil and gas acreage is on offer, who holds the licences around it, and what is already drilled and piped there, with every record linked to its source.**
+
+**[Open the live map](https://mvittorio-dev.github.io/licensing-rounds-tracker/webmap/)** ·
+[Dashboard](https://mvittorio-dev.github.io/licensing-rounds-tracker/) ·
+[Deadline calendar (subscribe)](https://mvittorio-dev.github.io/licensing-rounds-tracker/deadlines.ics) ·
+[RSS feed](https://mvittorio-dev.github.io/licensing-rounds-tracker/feed.xml) ·
+[Data changelog](docs/CHANGELOG-data.md) ·
+[Cite](CITATION.cff)
+
+[![CI](https://github.com/mvittorio-dev/licensing-rounds-tracker/actions/workflows/ci.yml/badge.svg)](https://github.com/mvittorio-dev/licensing-rounds-tracker/actions/workflows/ci.yml)
+[![Weekly data update](https://github.com/mvittorio-dev/licensing-rounds-tracker/actions/workflows/update-layers.yml/badge.svg)](https://github.com/mvittorio-dev/licensing-rounds-tracker/actions/workflows/update-layers.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Release](https://img.shields.io/github/v/release/mvittorio-dev/licensing-rounds-tracker?include_prereleases&label=data)](https://github.com/mvittorio-dev/licensing-rounds-tracker/releases)
+
+[![The web map: Equinor Energy AS licences highlighted on the Norwegian shelf, the list of what is on file in view, and the rounds dashboard](docs/img/webmap.png)](https://mvittorio-dev.github.io/licensing-rounds-tracker/webmap/)
+
+**What you get**
+
+- **Every licensing round, lease sale and acreage release for 2025-2027** that could be verified, with deadlines, blocks offered and awarded, bids and the official source of each record (numbers in the coverage table below), plus how every country awards acreage.
+- **Licences, wells, pipelines, facilities and fields** from the regulators' own open-data services (Norway, UK, Netherlands, US, Canada, Brazil, Australia, New Zealand, EMODnet for other European seas and more), each feature linked to its official record. Where no official layer exists, gaps are filled with OGIM, Global Energy Monitor and OpenStreetMap data, marked "not official" everywhere they appear.
+- **A map that tells you what is in view**: for any area it lists which licences, wells and pipelines are on file and from which sources, and an **operator search** highlights everything a company holds or operates.
+- **Updated every week, automatically**: new data go live only when the tests pass and no layer has shrunk suspiciously; every change is logged and released.
+- **Use it anywhere**: calendar and RSS feeds, CSV/Excel, GeoPackage, GeoParquet, an OGC API - Features service, and ready-made set-ups for ArcGIS Pro, QGIS and MapServer.
+
+<details><summary>More detail</summary>
+
 A tracker of oil and gas licensing rounds and lease sales around the world, onshore and offshore: what is open, what closes soon, who won and how much competition there was. Every entry links to its source. It comes with a checked starter dataset, a deadline calendar, an offline dashboard and map layers for ArcGIS Pro, QGIS and GeoLibre. Where the regulator publishes them, the official block outlines are included and appear on the map when you zoom in, each with its own attributes and the round's details. The web map can also show, as switchable layers, the licences already awarded, wells by status, existing and planned pipelines, facilities and fields, from the regulators' own open-data services (Norway, UK, Netherlands, US federal offshore, Brazil, Australia, and other European seas through the EU's EMODnet service), each feature with its full attribute table and a link to its official record: see [docs/LAYERS.md](docs/LAYERS.md). For exploration teams it adds block screening, a bid plan with internal milestones, a change log, Excel reports and generic connectors to external software.
 
-![CI](https://github.com/mvittorio-dev/licensing-rounds-tracker/actions/workflows/ci.yml/badge.svg)
-![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)
+</details>
 
 ## Coverage at a glance
 
@@ -293,7 +318,9 @@ The data rules, how round status is computed from dates, four things to watch wh
 
 ## Citation and license
 
-See [`CITATION.cff`](CITATION.cff). Code under MIT; the dataset compiles facts from public sources, each attributed by URL.
+See [`CITATION.cff`](CITATION.cff) (GitHub's "Cite this repository" button uses it). Releases are archived with a DOI on Zenodo once that integration is enabled ([`.zenodo.json`](.zenodo.json)). A short software paper is drafted in [`paper/`](paper/).
+
+Code under MIT; the dataset compiles facts from public sources, each attributed by URL. Layers keep their sources' licences: OGIM and Global Energy Monitor data are CC BY 4.0, OpenStreetMap data are ODbL 1.0, and official layers follow each regulator's open-data terms (listed in [docs/LAYERS.md](docs/LAYERS.md)).
 
 ---
 Maintained by Michele Vittorio.
