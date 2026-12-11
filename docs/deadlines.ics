@@ -7,7 +7,7 @@ X-PUBLISHED-TTL:P1D
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:BRA-OPC6-bid_deadline@licensing-rounds-tracker
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261211T000000Z
 DTSTART;VALUE=DATE:20261007
 DTEND;VALUE=DATE:20261008
 SUMMARY:Bid deadline: Open Acreage of Concession - 6th Cycle (Brazil)
@@ -18,7 +18,7 @@ URL:https://www.gov.br/anp/en/rounds-anp/open-acreage/oac/6th-cycle-of-the-
 END:VEVENT
 BEGIN:VEVENT
 UID:BRA-OPC6-award_date@licensing-rounds-tracker
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261211T000000Z
 DTSTART;VALUE=DATE:20261007
 DTEND;VALUE=DATE:20261008
 SUMMARY:Results: Open Acreage of Concession - 6th Cycle (Brazil)
@@ -29,7 +29,7 @@ URL:https://www.gov.br/anp/en/rounds-anp/open-acreage/oac/6th-cycle-of-the-
 END:VEVENT
 BEGIN:VEVENT
 UID:BRA-OPP4-bid_deadline@licensing-rounds-tracker
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261211T000000Z
 DTSTART;VALUE=DATE:20261007
 DTEND;VALUE=DATE:20261008
 SUMMARY:Bid deadline: Open Acreage of Production Sharing - 4th Cycle (Brazi
@@ -41,7 +41,7 @@ URL:https://www.gov.br/anp/en/rounds-anp/open-acreage/oaps/fourth-cycle-of-
 END:VEVENT
 BEGIN:VEVENT
 UID:BRA-OPP4-award_date@licensing-rounds-tracker
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261211T000000Z
 DTSTART;VALUE=DATE:20261007
 DTEND;VALUE=DATE:20261008
 SUMMARY:Results: Open Acreage of Production Sharing - 4th Cycle (Brazil)
@@ -52,7 +52,7 @@ URL:https://www.gov.br/anp/en/rounds-anp/open-acreage/oaps/fourth-cycle-of-
 END:VEVENT
 BEGIN:VEVENT
 UID:DZA-BR2026-bid_deadline@licensing-rounds-tracker
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261211T000000Z
 DTSTART;VALUE=DATE:20261126
 DTEND;VALUE=DATE:20261127
 SUMMARY:Bid deadline: Algeria Bid Round 2026 (Algeria)
@@ -63,7 +63,7 @@ URL:https://www.kslaw.com/insights/articles/algeria-bid-round-2026-a-strate
 END:VEVENT
 BEGIN:VEVENT
 UID:IND-OALPX-bid_deadline@licensing-rounds-tracker
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261211T000000Z
 DTSTART;VALUE=DATE:20261217
 DTEND;VALUE=DATE:20261218
 SUMMARY:Bid deadline: OALP Bid Round X (India)
@@ -72,7 +72,7 @@ URL:https://online.dghindia.org/oalp
 END:VEVENT
 BEGIN:VEVENT
 UID:IND-OALPXI-bid_deadline@licensing-rounds-tracker
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261211T000000Z
 DTSTART;VALUE=DATE:20261217
 DTEND;VALUE=DATE:20261218
 SUMMARY:Bid deadline: OALP Bid Round XI (India)
@@ -81,7 +81,7 @@ URL:https://www.business-standard.com/amp/topic/oalp
 END:VEVENT
 BEGIN:VEVENT
 UID:BGD-OBR2026-bid_deadline@licensing-rounds-tracker
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261211T000000Z
 DTSTART;VALUE=DATE:20270331
 DTEND;VALUE=DATE:20270401
 SUMMARY:Bid deadline: Offshore Bidding Round 2026 (Bangladesh)
@@ -90,7 +90,7 @@ URL:https://www.bppa.gov.bd/advertisement-works/details-97573.html
 END:VEVENT
 BEGIN:VEVENT
 UID:IDN-2026-I-bid_deadline@licensing-rounds-tracker
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261211T000000Z
 DTSTART;VALUE=DATE:20260917
 DTEND;VALUE=DATE:20260918
 SUMMARY:Bid deadline: Oil and Gas Working Area Offering 2026 - Phase I (Ind
@@ -102,7 +102,7 @@ URL:https://migas.esdm.go.id/post/Genjot-Investasi-Hulu-Migas-Pemerintah-Um
 END:VEVENT
 BEGIN:VEVENT
 UID:IDN-2026-II-bid_deadline@licensing-rounds-tracker
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261211T000000Z
 DTSTART;VALUE=DATE:20261102
 DTEND;VALUE=DATE:20261103
 SUMMARY:Bid deadline: Oil and Gas Working Area Offering 2026 - Phase II (In
@@ -116,7 +116,7 @@ URL:https://migas.esdm.go.id/post/Dorong-Peningkatan-Investasi-dan-Eksplora
 END:VEVENT
 BEGIN:VEVENT
 UID:AUS-WA2026-bid_deadline@licensing-rounds-tracker
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261211T000000Z
 DTSTART;VALUE=DATE:20270219
 DTEND;VALUE=DATE:20270220
 SUMMARY:Bid deadline: Western Australia Petroleum Acreage Release 1 of 2026
@@ -128,7 +128,7 @@ URL:https://www.wa.gov.au/service/natural-resources/energy-resources/petrol
 END:VEVENT
 BEGIN:VEVENT
 UID:LBR-DNLR2026-bid_deadline@licensing-rounds-tracker
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261211T000000Z
 DTSTART;VALUE=DATE:20270415
 DTEND;VALUE=DATE:20270416
 SUMMARY:Bid deadline: 2026 Offshore Direct Negotiation Licensing Round (Lib
@@ -140,7 +140,7 @@ URL:https://frontpageafricaonline.com/liberia-opens-15-offshore-blocks-to-i
 END:VEVENT
 BEGIN:VEVENT
 UID:CMR-BR2026B-bid_deadline@licensing-rounds-tracker
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261211T000000Z
 DTSTART;VALUE=DATE:20270528
 DTEND;VALUE=DATE:20270529
 SUMMARY:Bid deadline: 2026 Bid Round (6 blocks\, launched at AEW 2026) (Cam
@@ -152,7 +152,7 @@ URL:https://africaoilgasreport.com/2026/10/farm-in-farm-out/cameroon-return
 END:VEVENT
 BEGIN:VEVENT
 UID:NGA-LR2026-bid_deadline@licensing-rounds-tracker
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261211T000000Z
 DTSTART;VALUE=DATE:20270415
 DTEND;VALUE=DATE:20270416
 SUMMARY:Bid deadline: 2026 Nigeria Upstream Licensing Round (Nigeria)
@@ -163,7 +163,7 @@ URL:https://www.templars-law.com/app/uploads/2026/11/Nigerias-2026-Upstream
 END:VEVENT
 BEGIN:VEVENT
 UID:CAN-NL2026-bid_deadline@licensing-rounds-tracker
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261211T000000Z
 DTSTART;VALUE=DATE:20261104
 DTEND;VALUE=DATE:20261105
 SUMMARY:Bid deadline: C-NLOER 2026 Calls for Bids NL26-CFB01 (Eastern Newfo
@@ -173,7 +173,7 @@ URL:https://www.gov.nl.ca/releases/2026/exec/1104n09/
 END:VEVENT
 BEGIN:VEVENT
 UID:USA-AKNS2026-award_date@licensing-rounds-tracker
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261211T000000Z
 DTSTART;VALUE=DATE:20261118
 DTEND;VALUE=DATE:20261119
 SUMMARY:Results: State of Alaska North Slope\, Beaufort Sea and Brooks Rang
@@ -185,7 +185,7 @@ URL:https://www.adn.com/business-economy/energy/2026/11/23/brisk-bidding-in
 END:VEVENT
 BEGIN:VEVENT
 UID:VNM-PVN2026B17-bid_deadline@licensing-rounds-tracker
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261211T000000Z
 DTSTART;VALUE=DATE:20260916
 DTEND;VALUE=DATE:20260917
 SUMMARY:Bid deadline: Open bidding round for Block 17\, offshore Vietnam (V
@@ -197,7 +197,7 @@ URL:https://petrovietnam.vn/invitation-to-bid-open-bidding-round-for-block-
 END:VEVENT
 BEGIN:VEVENT
 UID:KAZ-EAUC2026-11-bid_deadline@licensing-rounds-tracker
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261211T000000Z
 DTSTART;VALUE=DATE:20261005
 DTEND;VALUE=DATE:20261006
 SUMMARY:Bid deadline: Hydrocarbon subsoil e-auction 18 November 2026 (Kazak
@@ -209,7 +209,7 @@ URL:https://www.gov.kz/memleket/entities/energo/press/press-releases/detail
 END:VEVENT
 BEGIN:VEVENT
 UID:KAZ-EAUC2026-12-bid_deadline@licensing-rounds-tracker
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261211T000000Z
 DTSTART;VALUE=DATE:20261118
 DTEND;VALUE=DATE:20261119
 SUMMARY:Bid deadline: Hydrocarbon subsoil e-auction 25 December 2026 (56 pl
@@ -219,7 +219,7 @@ URL:https://www.trend.az/casia/kazakhstan/4226911.html
 END:VEVENT
 BEGIN:VEVENT
 UID:EGY-EUG2026-bid_deadline@licensing-rounds-tracker
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261211T000000Z
 DTSTART;VALUE=DATE:20270215
 DTEND;VALUE=DATE:20270216
 SUMMARY:Bid deadline: Egypt 2026 International Bid Round: EGAS (Mediterrane
@@ -233,7 +233,7 @@ URL:https://egas.com.eg/w/minister-of-petroleum-and-mineral-resources-annou
 END:VEVENT
 BEGIN:VEVENT
 UID:EGY-EGPC2026-bid_deadline@licensing-rounds-tracker
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261211T000000Z
 DTSTART;VALUE=DATE:20270127
 DTEND;VALUE=DATE:20270128
 SUMMARY:Bid deadline: Egypt 2026 International Bid Round: EGPC (Gulf of Sue
@@ -247,7 +247,7 @@ URL:https://egas.com.eg/w/minister-of-petroleum-and-mineral-resources-annou
 END:VEVENT
 BEGIN:VEVENT
 UID:TUN-JOINTOIL2026-bid_deadline@licensing-rounds-tracker
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261211T000000Z
 DTSTART;VALUE=DATE:20270108
 DTEND;VALUE=DATE:20270109
 SUMMARY:Bid deadline: Joint Oil (Libya-Tunisia) bid round: Zarat developmen
@@ -261,7 +261,7 @@ URL:https://www.energy-pedia.com/news/tunisia/joint-oil-provides-update-on-
 END:VEVENT
 BEGIN:VEVENT
 UID:ISR-OBR5-bid_deadline@licensing-rounds-tracker
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261211T000000Z
 DTSTART;VALUE=DATE:20270127
 DTEND;VALUE=DATE:20270128
 SUMMARY:Bid deadline: Fifth Offshore Bid Round (Israel)
@@ -272,7 +272,7 @@ URL:https://www.mees.com/2026/7/10/oil-gas/israel-finally-launches-fifth-of
 END:VEVENT
 BEGIN:VEVENT
 UID:OMN-BR2026-bid_deadline@licensing-rounds-tracker
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261211T000000Z
 DTSTART;VALUE=DATE:20260930
 DTEND;VALUE=DATE:20261001
 SUMMARY:Bid deadline: 2026 Oman Licensing Round (Oman)
@@ -281,7 +281,7 @@ URL:https://www.omanobserver.om/ampArticle/1188227
 END:VEVENT
 BEGIN:VEVENT
 UID:ARG-NQN26R1-bid_deadline@licensing-rounds-tracker
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261211T000000Z
 DTSTART;VALUE=DATE:20260819
 DTEND;VALUE=DATE:20260820
 SUMMARY:Bid deadline: Neuquén Plan Exploratorio Ronda 1/2026 (Vaca Muerta)
@@ -295,7 +295,7 @@ URL:https://eleconomista.com.ar/energia/lluvia-dolares-vaca-muerta-neuquen-
 END:VEVENT
 BEGIN:VEVENT
 UID:ARG-NQN26R2-bid_deadline@licensing-rounds-tracker
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261211T000000Z
 DTSTART;VALUE=DATE:20270407
 DTEND;VALUE=DATE:20270408
 SUMMARY:Bid deadline: Neuquén Plan Exploratorio Ronda 2/2026 (Vaca Muerta 
@@ -307,7 +307,7 @@ URL:https://www.iprofesional.com/energia/470733-vaca-muerta-neuquen-sale-al
 END:VEVENT
 BEGIN:VEVENT
 UID:PER-L206-bid_deadline@licensing-rounds-tracker
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261211T000000Z
 DTSTART;VALUE=DATE:20251104
 DTEND;VALUE=DATE:20251105
 SUMMARY:Bid deadline: Perupetro Convocatoria - Lote 206 (ex Lotes II and XV
@@ -319,7 +319,7 @@ URL:https://gestion.pe/economia/lote-206-perupetro-suscribe-contrato-de-lic
 END:VEVENT
 BEGIN:VEVENT
 UID:PER-L206-award_date@licensing-rounds-tracker
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261211T000000Z
 DTSTART;VALUE=DATE:20261029
 DTEND;VALUE=DATE:20261030
 SUMMARY:Results: Perupetro Convocatoria - Lote 206 (ex Lotes II and XV\, Ta
@@ -331,7 +331,7 @@ URL:https://gestion.pe/economia/lote-206-perupetro-suscribe-contrato-de-lic
 END:VEVENT
 BEGIN:VEVENT
 UID:PER-L207-award_date@licensing-rounds-tracker
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261211T000000Z
 DTSTART;VALUE=DATE:20261026
 DTEND;VALUE=DATE:20261027
 SUMMARY:Results: Perupetro Convocatoria de inversionistas - Lote 207 (ex Lo
@@ -343,7 +343,7 @@ URL:https://energiminas.com/2026/10/26/perupetro-otorga-buena-pro-del-lote-
 END:VEVENT
 BEGIN:VEVENT
 UID:SVN-MURSKA2026-bid_deadline@licensing-rounds-tracker
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261211T000000Z
 DTSTART;VALUE=DATE:20261231
 DTEND;VALUE=DATE:20270101
 SUMMARY:Bid deadline: Javni razpis za izbor nosilca rudarske pravice za izk
@@ -358,7 +358,7 @@ URL:https://www.gov.si/zbirke/javne-objave/javni-razpis-za-izbor-nosilca-ru
 END:VEVENT
 BEGIN:VEVENT
 UID:ITA-D368CR-2026-bid_deadline@licensing-rounds-tracker
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261211T000000Z
 DTSTART;VALUE=DATE:20261222
 DTEND;VALUE=DATE:20261223
 SUMMARY:Bid deadline: Competing applications for exploration permit area 'd

@@ -85,12 +85,9 @@ jobs:
             gh pr merge "$new" --squash --delete-branch
             # A merge made with the workflow token starts no other workflow, so rebuild the site here.
             gh api -X POST "repos/${{ github.repository }}/pages/builds" || echo "Pages rebuild request failed; the next push will rebuild it"
-            # A dated release with this week's changelog, so followers of the repository are notified.
-            git checkout -q main && git pull -q origin main
-            python -c "from bidrounds.update_checks import today_notes as t; print(t('docs/CHANGELOG-data.md') or 'Data refreshed; no feature counts changed.')" > notes.md
-            tag="data-$(date +%F)"
-            if gh release view "$tag" > /dev/null 2>&1; then gh release edit "$tag" --notes-file notes.md
-            else gh release create "$tag" --target main --title "Data update $(date +%F)" --notes-file notes.md; fi
+            # No GitHub release here: Zenodo archives every release (pre-releases too), so weekly
+            # releases would mint a DOI version each week. Changes are logged in docs/CHANGELOG-data.md;
+            # code releases (v0.x.y) are made by hand and get the DOI.
           else
             gh pr comment "$new" --body "Not merged automatically: tests **$TESTS**, safety checks **$CHECKS**. See the description; merge by hand if the changes are real."
           fi

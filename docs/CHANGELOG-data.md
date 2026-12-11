@@ -1,6 +1,6 @@
 # Data changelog
 
-What each automatic update changed. Releases carry the same notes.
+What each automatic update changed.
 
 ### 2026-12-09: log started
 

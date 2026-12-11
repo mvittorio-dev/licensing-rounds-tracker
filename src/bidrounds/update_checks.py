@@ -63,7 +63,7 @@ def changelog_section(what: str, changes: list, day: str | None = None) -> str:
 def add_to_changelog(path, section: str) -> None:
     """Newest first, under the file's heading."""
     p = pathlib.Path(path)
-    head = "# Data changelog\n\nWhat each automatic update changed. Releases carry the same notes.\n\n"
+    head = "# Data changelog\n\nWhat each automatic update changed.\n\n"
     old = p.read_text(encoding="utf-8") if p.exists() else head
     rest = old[len(head):] if old.startswith(head) else old
     p.write_text(head + section + "\n" + rest, encoding="utf-8")
