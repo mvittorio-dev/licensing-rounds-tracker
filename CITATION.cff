@@ -13,7 +13,15 @@ authors:
     given-names: Michele
     orcid: "https://orcid.org/0000-0002-4980-8452"
 version: 0.2.0
-date-released: "2026-12-09"
+date-released: "2026-12-11"
+doi: "10.5281/zenodo.25098329"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25098329"
+    description: "Concept DOI: all versions, resolves to the latest"
+  - type: doi
+    value: "10.5281/zenodo.25098330"
+    description: "Version 0.2.0"
 license: MIT
 repository-code: "https://github.com/mvittorio-dev/licensing-rounds-tracker"
 url: "https://mvittorio-dev.github.io/licensing-rounds-tracker/"

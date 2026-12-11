@@ -11,6 +11,7 @@
 
 [![CI](https://github.com/mvittorio-dev/licensing-rounds-tracker/actions/workflows/ci.yml/badge.svg)](https://github.com/mvittorio-dev/licensing-rounds-tracker/actions/workflows/ci.yml)
 [![Weekly data update](https://github.com/mvittorio-dev/licensing-rounds-tracker/actions/workflows/update-layers.yml/badge.svg)](https://github.com/mvittorio-dev/licensing-rounds-tracker/actions/workflows/update-layers.yml)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25098329.svg)](https://doi.org/10.5281/zenodo.25098329)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![Release](https://img.shields.io/github/v/release/mvittorio-dev/licensing-rounds-tracker?label=release)](https://github.com/mvittorio-dev/licensing-rounds-tracker/releases)
 
@@ -318,7 +319,7 @@ The data rules, how round status is computed from dates, four things to watch wh
 
 ## Citation and license
 
-See [`CITATION.cff`](CITATION.cff) (GitHub's "Cite this repository" button uses it). Releases are archived with a DOI on Zenodo once that integration is enabled ([`.zenodo.json`](.zenodo.json)). A short software paper is drafted in [`paper/`](paper/).
+See [`CITATION.cff`](CITATION.cff) (GitHub's "Cite this repository" button uses it). Every release is archived on Zenodo: cite [doi:10.5281/zenodo.25098329](https://doi.org/10.5281/zenodo.25098329) for the project (always resolves to the latest version), or the version DOI shown on the Zenodo page for a specific release (v0.2.0: [10.5281/zenodo.25098330](https://doi.org/10.5281/zenodo.25098330)). A short software paper is drafted in [`paper/`](paper/).
 
 Code under MIT; the dataset compiles facts from public sources, each attributed by URL. Layers keep their sources' licences: OGIM and Global Energy Monitor data are CC BY 4.0, OpenStreetMap data are ODbL 1.0, and official layers follow each regulator's open-data terms (listed in [docs/LAYERS.md](docs/LAYERS.md)).
 
