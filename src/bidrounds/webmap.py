@@ -190,6 +190,7 @@ TEMPLATE = r"""<!DOCTYPE html>
  #share{font:inherit;font-size:11px;padding:1px 6px;margin:2px 0 4px;cursor:pointer}
  .legend details>summary{cursor:pointer;font-weight:600} .legend{max-height:60vh;overflow:auto}
  @media (max-width: 820px) {
+  body{overflow-x:hidden} #dash{max-width:100vw}
   #wrap{flex-direction:column;height:auto}
   #map{flex:none;height:62vh;height:62svh}
   #side{width:auto;border-left:0;border-top:2px solid #1b4f8a;overflow:visible}
