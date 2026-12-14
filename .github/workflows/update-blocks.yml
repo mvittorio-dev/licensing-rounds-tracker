@@ -17,6 +17,7 @@ permissions:
   contents: write
   pull-requests: write
   pages: write
+  actions: write   # to start CI and the GIS kit build after an automatic merge
 
 jobs:
   update:
@@ -85,6 +86,10 @@ jobs:
             gh pr merge "$new" --squash --delete-branch
             # A merge made with the workflow token starts no other workflow, so rebuild the site here.
             gh api -X POST "repos/${{ github.repository }}/pages/builds" || echo "Pages rebuild request failed; the next push will rebuild it"
+            # Nor does it start CI or the GIS kit build, so start them here (workflow_dispatch is allowed),
+            # so that main is tested and the "gis-kit" release carries the new data.
+            gh workflow run ci.yml --ref main || echo "Could not start CI"
+            gh workflow run gis-integrations.yml --ref main -f release=true || echo "Could not start the GIS kit build"
             # No GitHub release here: Zenodo archives every release (pre-releases too), so weekly
             # releases would mint a DOI version each week. Changes are logged in docs/CHANGELOG-data.md;
             # code releases (v0.x.y) are made by hand and get the DOI.
