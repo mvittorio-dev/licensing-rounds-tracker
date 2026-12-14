@@ -714,13 +714,25 @@ svg.leaflet-image-layer.leaflet-interactive path {
  #opres button{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid #eee;background:#fff;padding:2px 3px;font-size:12px;cursor:pointer}
  #opres button:hover{background:#eef4fb} #opres .cnt{color:#666}
  #updated{font-size:11px;color:#666;margin:-2px 0 4px}
+ #share{font:inherit;font-size:11px;padding:1px 6px;margin:2px 0 4px;cursor:pointer}
+ .legend details>summary{cursor:pointer;font-weight:600} .legend{max-height:60vh;overflow:auto}
+ @media (max-width: 820px) {
+  #wrap{flex-direction:column;height:auto}
+  #map{flex:none;height:62vh;height:62svh}
+  #side{width:auto;border-left:0;border-top:2px solid #1b4f8a;overflow:visible}
+  #ctxbox,#nextbox{max-height:none}
+  #tablewrap{flex:none;max-height:50vh}
+  #dash{height:auto} #dtable{flex:none;max-height:65vh}
+  #dashbar input[type=search]{width:100%;box-sizing:border-box}
+  .legend{max-height:40vh}
+ }
  footer{padding:6px 12px;font-size:11px;color:#666;border-top:1px solid #ddd}
  .leaflet-control-layers-toggle{background-image:none!important;width:auto!important;height:auto!important;padding:4px 8px;font-size:12px;color:#333;text-decoration:none}
  .leaflet-control-layers-toggle:after{content:'Basemap'}
 </style></head><body>
 <div id="wrap"><div id="map"></div>
 <aside id="side">
- <header><h1>Oil and gas licensing rounds</h1><div id="updated">Rounds checked up to 08 Dec 2026 &middot; licences, wells and pipelines updated 14 Dec 2026</div><div id="hint"></div>
+ <header><h1>Oil and gas licensing rounds</h1><div id="updated">Rounds checked up to 08 Dec 2026 &middot; licences, wells and pipelines updated 14 Dec 2026</div><button id="share" type="button" title="Copy a link that opens the map at this view, with the same layers and operator">Copy link to this view</button><div id="hint"></div>
   <details id="outl"><summary>Block outlines: which rounds have them, and why some do not</summary><div id="outlbody"></div></details></header>
  <details id="ctxbox" open><summary>Licences, wells and pipelines in this view</summary>
   <div id="opsearch"><input id="opq" type="search" placeholder="Find an operator or licence holder, e.g. Equinor" autocomplete="off">
@@ -1025,10 +1037,10 @@ const blocks = L.geoJSON(BLOCKS, {
   onEachFeature: (f, l) => { l.bindPopup(blockPopup(f.properties), {maxWidth: 420}); l.bindTooltip(String(f.properties.block_id)); }
 });
 const legend = L.control({position: 'bottomleft'});
-legend.onAdd = () => { const d = L.DomUtil.create('div', 'legend');
-  d.innerHTML = '<b>Round status</b><br>' + Object.entries(COLORS).map(([k, c]) => `<span class="sw" style="background:${c}"></span>${k}`).join('<br>')
+legend.onAdd = () => { const d = L.DomUtil.create('div', 'legend'); L.DomEvent.disableClickPropagation(d); L.DomEvent.disableScrollPropagation(d);
+  d.innerHTML = `<details${window.innerWidth > 820 ? ' open' : ''}><summary>Legend</summary>` + '<b>Round status</b><br>' + Object.entries(COLORS).map(([k, c]) => `<span class="sw" style="background:${c}"></span>${k}`).join('<br>')
     + (STATUS.features.length ? '<br><b>Country: how acreage is awarded</b><br>' + Object.entries(SYS_COLORS).map(([k, c]) =>
-      `<span class="sw" style="background:${c};border-radius:2px"></span>${k}`).join('<br>') : ''); return d; };
+      `<span class="sw" style="background:${c};border-radius:2px"></span>${k}`).join('<br>') : '') + '</details>'; return d; };
 legend.addTo(map);
 document.getElementById('outlbody').innerHTML = Object.entries(OUTLINES).map(([k, n]) =>
   `<div>${esc(k)}: <b>${n}</b> round${n > 1 ? 's' : ''}</div>`).join('')
@@ -1303,7 +1315,7 @@ document.getElementById('ctxcompiled').onchange = ev => {
     g.removeLayer(l); ctxLoaded.delete(l.lid); } }));
   ctxRefresh(); ctxNote(); };
 // Operator search: OPERATORS.json lists, per operator or licence holder, the layers naming it with counts and extent
-let OPS = null, OPSEL = null, OPLAB = '';
+let OPS = null, OPSEL = null, OPLAB = '', OPKEY = '';
 function opApply(grp) {
   const one = g => g.eachLayer(l => { if (!l.feature) return;
     if (OPSEL && OPSEL.has(String(l.feature.properties.operator || '').trim())) {
@@ -1317,7 +1329,7 @@ function opShow(q) {
   if (!OPS) { box.innerHTML = 'Loading the list of operators...'; return; }
   q = q.trim().toLowerCase();
   if (q.length < 2) { box.innerHTML = OPSEL ? `Highlighted: <b>${esc(OPLAB)}</b> <a href="#" id="opclear">clear</a>` : ''; 
-    const c = document.getElementById('opclear'); if (c) c.onclick = ev => { ev.preventDefault(); OPSEL = null; opApply(); opShow(''); }; return; }
+    const c = document.getElementById('opclear'); if (c) c.onclick = ev => { ev.preventDefault(); OPSEL = null; OPKEY = ''; opApply(); opShow(''); saveHash(); }; return; }
   const all = Object.entries(OPS).filter(([n]) => n.toLowerCase().includes(q))
     .map(([n, a]) => [n, a, a.reduce((s, x) => s + x[1], 0)]).sort((a, b) => b[2] - a[2]), hits = all.slice(0, 12);
   const allBtn = all.length > 1 ? `<button data-all="1"><b>All ${all.length} names containing "${esc(q)}"</b> <span class="cnt">(${
@@ -1325,10 +1337,10 @@ function opShow(q) {
   box.innerHTML = hits.length ? allBtn + hits.map(([n, a, t], i) => `<button data-i="${i}">${esc(n)} <span class="cnt">(${t.toLocaleString()} in ${a.length} ${a.length > 1 ? 'layers' : 'layer'})</span></button>`).join('')
     : 'No operator or licence holder by that name in the layers. Names are as each source writes them; try part of the name.';
   [...box.querySelectorAll('button')].forEach(b => b.onclick = () => b.dataset.all
-    ? opSelect(all.map(x => x[0]), `all names containing "${q}"`) : opSelect([hits[+b.dataset.i][0]]));
+    ? opSelect(all.map(x => x[0]), `all names containing "${q}"`, 'q:' + q) : opSelect([hits[+b.dataset.i][0]], null, hits[+b.dataset.i][0]));
 }
-function opSelect(names, label) {
-  OPSEL = new Set(names); OPLAB = label || names[0]; const a = names.flatMap(n => OPS[n]); let bb = null;
+function opSelect(names, label, key, fit = true) {
+  OPSEL = new Set(names); OPLAB = label || names[0]; OPKEY = key || names[0]; const a = names.flatMap(n => OPS[n]); let bb = null;
   a.forEach(([lid, n, b]) => { const e = LAYER_INDEX[lid]; if (!e) return;
     if (e.official === false) document.getElementById('ctxcompiled').checked = true;
     ctxOn.add(e.kind); ctxLayerOff.delete(lid);
@@ -1337,9 +1349,9 @@ function opSelect(names, label) {
   const mine = new Set(a.map(x => x[0])), kinds = new Set([...mine].map(l => (LAYER_INDEX[l] || {}).kind));
   Object.entries(LAYER_INDEX).forEach(([lid, e]) => { if (kinds.has(e.kind) && !mine.has(lid) && !ctxLayerOff.has(lid)) {
     ctxLayerOff.add(lid); Object.values(ctx).forEach(g => g.eachLayer(l => { if (l.lid === lid) { g.removeLayer(l); ctxLoaded.delete(lid); } })); } });
-  if (bb) map.fitBounds(bb.pad(0.1), {maxZoom: 9});
+  if (bb && fit) map.fitBounds(bb.pad(0.1), {maxZoom: 9});
   document.getElementById('opq').value = '';
-  opApply(); ctxRefresh(); ctxNote(`Highlighted in pink: ${OPLAB}. Only the sources naming it are shown; tick others to add them. Wells draw from zoom 6.`); opShow('');
+  opApply(); ctxRefresh(); ctxNote(`Highlighted in pink: ${OPLAB}. Only the sources naming it are shown; tick others to add them. Wells draw from zoom 6.`); opShow(''); saveHash();
 }
 document.getElementById('opq').addEventListener('focus', () => { if (OPS) return;
   fetch(LAYERS_BASE + 'OPERATORS.json').then(r => r.ok ? r.json() : Promise.reject(r.status))
@@ -1349,4 +1361,39 @@ document.getElementById('opq').addEventListener('input', ev => opShow(ev.target.
 fetch(LAYERS_BASE + 'EXTENT_INDEX.json').then(r => r.ok ? r.json() : null).then(j => { EXT = j; ctxRefresh(); }).catch(() => ctxRefresh());
 ctxNote(); tocRender();
 map.on('zoomend moveend', ctxRefresh);
+// Shareable links: the address keeps the view, the kinds drawn, the compiled-data switch and the operator
+// highlighted, e.g. #map=6/58.500/3.000&show=licences,pipelines&op=Equinor%20Energy%20AS
+function stateHash() {
+  const c = map.getCenter(), p = new URLSearchParams();
+  p.set('map', [map.getZoom(), c.lat.toFixed(3), c.lng.toFixed(3)].join('/'));
+  if (ctxOn.size) p.set('show', [...ctxOn].join(','));
+  if (!document.getElementById('ctxcompiled').checked) p.set('compiled', '0');
+  if (OPSEL && OPKEY) p.set('op', OPKEY);
+  return '#' + p.toString().replace(/%2F/g, '/').replace(/%2C/g, ',');
+}
+let hashT = null, hashReady = false;
+function saveHash() { if (!hashReady) return; clearTimeout(hashT);
+  hashT = setTimeout(() => { try { history.replaceState(null, '', stateHash()); } catch (e) {} }, 300); }
+map.on('moveend', saveHash);
+document.getElementById('ctxbox').addEventListener('change', saveHash);
+document.getElementById('share').onclick = () => { saveHash(); const btn = document.getElementById('share');
+  const url = location.href.split('#')[0] + stateHash(), done = () => { btn.textContent = 'Link copied'; setTimeout(() => btn.textContent = 'Copy link to this view', 2000); };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(done, () => window.prompt('Copy this link:', url));
+  else window.prompt('Copy this link:', url); };
+(function restoreHash() {
+  const h = location.hash.slice(1);
+  if (!h.includes('=')) { hashReady = true; return; }          // '#ROUND-ID' links are handled above
+  const p = new URLSearchParams(h), m = (p.get('map') || '').split('/').map(Number);
+  const hasView = m.length === 3 && m.every(Number.isFinite);
+  if (hasView) map.setView([m[1], m[2]], m[0]);
+  (p.get('show') || '').split(',').filter(k => k in KIND_MINZOOM).forEach(k => ctxOn.add(k));
+  if (p.get('compiled') === '0') document.getElementById('ctxcompiled').checked = false;
+  ctxRefresh(); hashReady = true;
+  const op = p.get('op'); if (!op) return;
+  fetch(LAYERS_BASE + 'OPERATORS.json').then(r => r.ok ? r.json() : Promise.reject(r.status)).then(j => { OPS = j;
+    const q = op.startsWith('q:') ? op.slice(2).toLowerCase() : null;
+    const names = q ? Object.keys(OPS).filter(n => n.toLowerCase().includes(q)) : (OPS[op] ? [op] : []);
+    if (names.length) opSelect(names, q ? `all names containing "${op.slice(2)}"` : op, op, !hasView);
+  }).catch(() => {});
+})();
 </script></body></html>
