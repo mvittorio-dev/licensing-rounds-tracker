@@ -778,6 +778,7 @@
    -54,
    16
   ],
-  "min_vertices": 4
+  "min_vertices": 4,
+  "disabled": "read on 15 Dec 2026 (GitHub runner): 18 of 19 blocks match the published areas within 0.4%, but the table's 44 Steel Donkey points form a single line (0.7 km2 vs 1,687 km2), so the round is not complete"
  }
 ]
