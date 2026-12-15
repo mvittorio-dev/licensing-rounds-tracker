@@ -732,5 +732,52 @@
    }
   },
   "source": "Northern Territory Government Gazette S11: Acreage Release Area EPNT26-1 (46 full and 4 part blocks)"
+ },
+ {
+  "round_id": "BRB-DN2026",
+  "type": "pdf_coordinates",
+  "url": "https://energy.gov.bb/wp-content/uploads/Barbados-Offshore-Block-Coordinates-UTM21N.pdf",
+  "notation": "decimal",
+  "order": "lon_lat",
+  "crs": "EPSG:4326",
+  "vertex_regex": "(?im)^[ \\t]*(?:Black Belly|Flying Fish|Steel Donkey|Holetown|Manjak|Mullins Bay|Oistins|Paynes Bay|Pelican|Six Mens|Sugar Cane|Bathsheba|Chattel House|Crane Bay|CULPEPPER|Kensington|LANDSHIP|Tuk Band|WINDMILL)[ \\t]+\\d+[ \\t]+-?\\d+\\.\\d+[ \\t]+-?\\d+\\.\\d+",
+  "block_pattern": "(?i)^\\s*(Black Belly|Flying Fish|Steel Donkey|Holetown|Manjak|Mullins Bay|Oistins|Paynes Bay|Pelican|Six Mens|Sugar Cane|Bathsheba|Chattel House|Crane Bay|CULPEPPER|Kensington|LANDSHIP|Tuk Band|WINDMILL)\\s+(?=\\d)",
+  "block_aliases": {
+   "CULPEPPER": "Culpepper",
+   "LANDSHIP": "Landship",
+   "WINDMILL": "Windmill"
+  },
+  "expected_area_km2": {
+   "Black Belly": 2475,
+   "Flying Fish": 2763,
+   "Steel Donkey": 1687,
+   "Holetown": 2484,
+   "Manjak": 1336,
+   "Mullins Bay": 1242,
+   "Oistins": 2491,
+   "Paynes Bay": 2493,
+   "Pelican": 1167,
+   "Six Mens": 2088,
+   "Sugar Cane": 5004,
+   "Bathsheba": 4958,
+   "Chattel House": 4993,
+   "Crane Bay": 4984,
+   "Culpepper": 4973,
+   "Kensington": 4976,
+   "Landship": 5007,
+   "Tuk Band": 2531,
+   "Windmill": 4991
+  },
+  "expected_total_km2": 62643,
+  "accuracy_extra": "The table lists every Barbados offshore block; only the 19 blocks named in the ministry's Available Blocks list are kept. Longitude/latitude columns used (the datum is not stated; the UTM 21N columns are not used).",
+  "block_status": "offered",
+  "source": "Barbados Ministry of Energy, Offshore Block Coordinates (UTM21N) table, filtered to the 19 blocks in 'Available Blocks' (2026 Offshore Direct Negotiations)",
+  "bbox": [
+   -62,
+   9.5,
+   -54,
+   16
+  ],
+  "min_vertices": 4
  }
 ]
