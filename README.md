@@ -21,7 +21,7 @@
 
 - **Every licensing round, lease sale and acreage release for 2025-2027** that could be verified, with deadlines, blocks offered and awarded, bids and the official source of each record (numbers in the coverage table below), plus how every country awards acreage.
 - **Licences, wells, pipelines, facilities and fields** from the regulators' own open-data services (Norway, UK, Netherlands, US, Canada, Brazil, Australia, New Zealand, EMODnet for other European seas and more), each feature linked to its official record. Where no official layer exists, gaps are filled with OGIM, Global Energy Monitor and OpenStreetMap data, marked "not official" everywhere they appear.
-- **A map that tells you what is in view**: for any area it lists which licences, wells and pipelines are on file and from which sources, and an **operator search** highlights everything a company holds or operates.
+- **A map that tells you what is in view**: for any area it lists which licences, wells and pipelines are on file and from which sources, and an **operator search** highlights everything a company holds or operates. Every view has its own link (**Copy link to this view**), for example [Equinor's acreage on the Norwegian shelf](https://mvittorio-dev.github.io/licensing-rounds-tracker/webmap/#map=6/58.500/3.000&show=licences,pipelines&op=Equinor%20Energy%20AS). The map also works on phones.
 - **Updated every week, automatically**: new data go live only when the tests pass and no layer has shrunk suspiciously; every change is logged in the [data changelog](docs/CHANGELOG-data.md).
 - **Use it anywhere**: calendar and RSS feeds, CSV/Excel, GeoPackage, GeoParquet, an OGC API - Features service, and ready-made set-ups for ArcGIS Pro, QGIS and MapServer.
 

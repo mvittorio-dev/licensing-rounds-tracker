@@ -42,11 +42,12 @@ def _jsonable(df: pd.DataFrame) -> list[dict]:
 
 
 LAYERS_BASE = "https://raw.githubusercontent.com/mvittorio-dev/licensing-rounds-tracker/main/layers/"
+SITE_URL = "https://mvittorio-dev.github.io/licensing-rounds-tracker/"   # for link previews; None to leave them out
 
 
 def build_webmap(rounds: pd.DataFrame, blocks=None, title="Oil and gas licensing rounds",
                  block_zoom: int = 5, countries: pd.DataFrame | None = None, split_dir=None,
-                 layers_index: dict | None = None, layers_base: str = LAYERS_BASE) -> str:
+                 layers_index: dict | None = None, layers_base: str = LAYERS_BASE, site_url: str | None = SITE_URL) -> str:
     """Return the page's HTML.
 
     By default the block outlines are embedded, so the single file works offline. With
@@ -120,7 +121,21 @@ def build_webmap(rounds: pd.DataFrame, blocks=None, title="Oil and gas licensing
         f"Rounds checked up to {lv:%d %b %Y}" if lv is not None and lv == lv else "",
         f"licences, wells and pipelines updated {pd.Timestamp(ly):%d %b %Y}" if ly else ""] if x)
     page = TEMPLATE
-    for k, v in {"__TITLE__": _html.escape(title), "__UPDATED__": updated, "__LEAFLET_CSS__": _read("data/vendor/leaflet.css"),
+    desc = (f"Open map of {len(rounds)} oil and gas licensing rounds and lease sales worldwide, with licences, wells, "
+            "pipelines, facilities and fields from official open data. Every record links to its source; updated weekly.")
+    og = ""
+    if site_url:
+        e = _html.escape
+        og = "\n".join([
+            f'<meta name="description" content="{e(desc)}">',
+            f'<meta property="og:type" content="website"><meta property="og:title" content="{e(title)}">',
+            f'<meta property="og:description" content="{e(desc)}">',
+            f'<meta property="og:url" content="{e(site_url)}webmap/">',
+            f'<meta property="og:image" content="{e(site_url)}img/webmap.png">',
+            '<meta property="og:image:alt" content="Web map of oil and gas licences, wells and pipelines with the rounds dashboard">',
+            '<meta name="twitter:card" content="summary_large_image">',
+            f'<link rel="canonical" href="{e(site_url)}webmap/">'])
+    for k, v in {"__TITLE__": _html.escape(title), "__OGMETA__": og, "__UPDATED__": updated, "__LEAFLET_CSS__": _read("data/vendor/leaflet.css"),
                  "__LEAFLET_JS__": _read("data/vendor/leaflet.js"),
                  "__COUNTRIES__": _read("data/countries_110m.geojson"),
                  "__ROUNDS__": js(recs), "__BLOCKS__": js(block_fc), "__BLOCK_INDEX__": js(index),
@@ -136,6 +151,7 @@ TEMPLATE = r"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>__TITLE__</title>
+__OGMETA__
 <style>__LEAFLET_CSS__</style>
 <style>
  body{margin:0;font:13px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#222}
@@ -432,7 +448,7 @@ function drender() {
     if (on && !points.hasLayer(m)) points.addLayer(m); if (!on && points.hasLayer(m)) points.removeLayer(m); });
 }
 function dselect(id, fromMap) {
-  dsel = id;
+  dsel = id; if (typeof saveHash === 'function') saveHash();
   document.querySelectorAll('#drows tr.sel').forEach(tr => tr.classList.remove('sel'));
   const tr = document.querySelector(`#drows tr[data-id="${CSS.escape(id)}"]`);
   if (tr) { tr.classList.add('sel'); if (fromMap) tr.scrollIntoView({block: 'nearest'}); }
@@ -654,9 +670,10 @@ function stateHash() {
   if (ctxOn.size) p.set('show', [...ctxOn].join(','));
   if (!document.getElementById('ctxcompiled').checked) p.set('compiled', '0');
   if (OPSEL && OPKEY) p.set('op', OPKEY);
+  if (dsel) p.set('round', dsel);
   return '#' + p.toString().replace(/%2F/g, '/').replace(/%2C/g, ',');
 }
-let hashT = null, hashReady = false;
+var hashT = null, hashReady = false;
 function saveHash() { if (!hashReady) return; clearTimeout(hashT);
   hashT = setTimeout(() => { try { history.replaceState(null, '', stateHash()); } catch (e) {} }, 300); }
 map.on('moveend', saveHash);
@@ -674,6 +691,9 @@ document.getElementById('share').onclick = () => { saveHash(); const btn = docum
   (p.get('show') || '').split(',').filter(k => k in KIND_MINZOOM).forEach(k => ctxOn.add(k));
   if (p.get('compiled') === '0') document.getElementById('ctxcompiled').checked = false;
   ctxRefresh(); hashReady = true;
+  const rid = p.get('round');
+  if (rid && markers[rid]) setTimeout(() => { if (hasView) { dselect(rid, true); const mk = markers[rid];
+    if (!points.hasLayer(mk)) points.addLayer(mk); mk.openPopup(); } else dselect(rid, false); }, 300);
   const op = p.get('op'); if (!op) return;
   fetch(LAYERS_BASE + 'OPERATORS.json').then(r => r.ok ? r.json() : Promise.reject(r.status)).then(j => { OPS = j;
     const q = op.startsWith('q:') ? op.slice(2).toLowerCase() : null;
