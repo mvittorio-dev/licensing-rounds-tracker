@@ -31,7 +31,7 @@ A tracker of oil and gas licensing rounds and lease sales around the world, onsh
 
 </details>
 
-## Coverage at a glance
+## Coverage
 
 ![coverage: world](docs/figures/coverage_world.png)
 
