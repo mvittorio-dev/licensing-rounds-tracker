@@ -2,6 +2,21 @@
 
 What each automatic update changed.
 
+### 2026-12-21: licences, wells, pipelines, facilities and fields
+
+- Saskatchewan licensed pipelines (Ministry of Energy and Resources) (`CAN-SK-pipelines`): 4,489 to 4,490 (+1)
+- UK offshore wellbores (top holes) (`GBR-wells-offshore`): 13,395 to 13,396 (+1)
+- UK onshore wellbores (top holes) (`GBR-wells-onshore`): 2,138 to 2,135 (-3)
+- Netherlands licences (NLOG) (`NLD-licences`): 434 to 431 (-3)
+- Norway facilities (all) (`NOR-facilities`): 886 to 892 (+6)
+- Norway production licences (active) (`NOR-licences`): 534 to 532 (-2)
+- Norway wellbores (all) (`NOR-wells`): 9,830 to 9,831 (+1)
+- New Zealand petroleum permit applications (NZP&M) (`NZL-applications`): 7 to 8 (+1)
+- Alaska state oil and gas leases (Alaska DNR) (`USA-AK-DNR-leases`): 1,805 to 1,803 (-2)
+- US federal offshore oil and gas leases (Gulf) (`USA-GOA-leases`): 1,801 to 1,797 (-4)
+- US federal offshore pipelines (Gulf) (`USA-GOA-pipelines`): 17,110 to 17,126 (+16)
+- US federal offshore wells (Gulf) (`USA-GOA-wells`): 54,601 to 54,605 (+4)
+
 ### 2026-12-14: licences, wells, pipelines, facilities and fields
 
 - Western Australia petroleum titles (state) (`AUS-WA-titles`): 90 to 93 (+3)
