@@ -40,13 +40,13 @@ Every country is drawn. Colours show how each country awards oil and gas acreage
 <!-- coverage:start -->
 | | |
 |---|---|
-| Data checked up to | **2026-12-08** (rounds); licences, wells and pipelines updated **2026-12-21**; weekly updates are listed in [docs/CHANGELOG-data.md](docs/CHANGELOG-data.md) |
+| Data checked up to | **2026-12-15** (rounds); licences, wells and pipelines updated **2026-12-21**; weekly updates are listed in [docs/CHANGELOG-data.md](docs/CHANGELOG-data.md) |
 | Countries on the map | 177 (all of them are drawn) |
 | Countries verified | 166 (68 from an official source); 7 of them are too small to be drawn as outlines at the map scale |
 | Countries not yet verified | 18 (hatched on the maps) |
 | How to apply | official procedure link for 103 countries: see [docs/APPLYING.md](docs/APPLYING.md) and [docs/BEFORE_YOU_APPLY.md](docs/BEFORE_YOU_APPLY.md) |
 | Rounds recorded (2025-2027) | 142 in 61 countries |
-| Rounds from official sources | 79 (others from trade press, marked `secondary`) |
+| Rounds from official sources | 81 (others from trade press, marked `secondary`) |
 | Rounds open or announced | 28 open, 16 announced |
 | Licences, wells, pipelines (official open data) | licences 7,896, wells 189,773, pipelines 141,491, facilities 13,407, fields 2,235 in 32 countries: see [docs/LAYERS.md](docs/LAYERS.md) |
 | Compiled or community-mapped, not official (OGIM v3.1, Global Energy Monitor, OpenStreetMap) | licences 608, wells 234,423, pipelines 35,338, facilities 56,949, fields 22,285 covering 169 countries, only where no official layer of that kind exists; plus well-density summaries for the US lower 48, Alberta and Saskatchewan |
@@ -69,7 +69,7 @@ Every country is drawn. Colours show how each country awards oil and gas acreage
 | 8 | 2027-03-31 | 100 | Bangladesh | Offshore Bidding Round 2026 (`BGD-OBR2026`) | open | [official](https://www.bppa.gov.bd/advertisement-works/details-97573.html) |
 | 9 | 2027-04-07 | 107 | Argentina | Neuquén Plan Exploratorio Ronda 2/2026 (Vaca Muerta gas) (`ARG-NQN26R2`) | open | [secondary](https://www.iprofesional.com/energia/470733-vaca-muerta-neuquen-sale-al-mercado-a-licitar-diez-areas-de-gas) |
 | 10 | 2027-04-15 | 115 | Liberia | 2026 Offshore Direct Negotiation Licensing Round (`LBR-DNLR2026`) | open | [secondary](https://frontpageafricaonline.com/liberia-opens-15-offshore-blocks-to-international-oil-companies/) |
-| 11 | 2027-04-15 | 115 | Nigeria | 2026 Nigeria Upstream Licensing Round (`NGA-LR2026`) | open | [secondary](https://www.templars-law.com/app/uploads/2026/11/Nigerias-2026-Upstream-Licensing-Round.pdf) |
+| 11 | 2027-04-15 | 115 | Nigeria | 2026 Nigeria Upstream Licensing Round (`NGA-LR2026`) | open | [official](https://br2026.nuprc.gov.ng/media/i5fdecf3/2026-guidelines-review-2111206-upload-pdf_final.pdf) |
 | 12 | 2027-05-28 | 158 | Cameroon | 2026 Bid Round (6 blocks, launched at AEW 2026) (`CMR-BR2026B`) | open | [secondary](https://africaoilgasreport.com/2026/10/farm-in-farm-out/cameroon-returns-to-the-bid-round-market-six-months-after-with-six-blocks/) |
 | 13 | not on file |  | Argentina | Concurso Público Internacional - permiso de exploración offshore CAN_200 (Cuenca Argentina Norte) (`ARG-CAN200`) | open | [secondary](https://www.bakermckenzie.com/en/insight/publications/2026/07/offshore-arg-launches-new-international-tender-in-the-north-argentina-basin) |
 | 14 | not on file |  | Canada | Alberta public offerings of Crown PNG and oil sands rights, 2026 (aggregate) (`CAN-AB2026`) | open | [official](https://www.alberta.ca/petroleum-natural-gas-sales) |
