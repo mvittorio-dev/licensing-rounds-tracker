@@ -187,6 +187,7 @@ __OGMETA__
  tr:hover td{background:#fff4cc;cursor:pointer}
  .pop table td{border:none;padding:1px 4px;vertical-align:top}
  .pop h3{margin:0 0 4px;font-size:13px}
+ .leaflet-popup-scrolled{overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;border:0;padding-right:4px}
  .pop .k{color:#666;white-space:nowrap}
  .legend{background:#fff;padding:6px 8px;border-radius:4px;box-shadow:0 0 4px #0003;font-size:12px}
  .sw{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;border:1px solid #999;box-sizing:border-box}
@@ -211,6 +212,7 @@ __OGMETA__
   #map{flex:none;height:62vh;height:62svh}
   #side{width:auto;border-left:0;border-top:2px solid #1b4f8a;overflow:visible}
   #ctxbox,#nextbox{max-height:none}
+  body.popopen #map .leaflet-left{display:none}
   #tablewrap{flex:none;max-height:50vh}
   #dash{height:auto} #dtable{flex:none;max-height:65vh}
   #dashbar input[type=search]{width:100%;box-sizing:border-box}
@@ -257,6 +259,19 @@ const INDEX = __BLOCK_INDEX__, SPLIT = Object.keys(INDEX).length > 0, loaded = n
 const totalBlocks = () => SPLIT ? Object.values(INDEX).reduce((s, v) => s + v.n, 0) : BLOCKS.features.length;
 const byRound = Object.fromEntries(ROUNDS.map(r => [r.round_id, r]));
 const map = L.map('map', {worldCopyJump: true, preferCanvas: true}).setView([20, 10], 2);
+// Popups never grow taller (or wider) than the map: long ones get a scroll bar, so the bottom
+// of the box is always reachable, also on phones and when the dashboard is open.
+function fitPopup(p) {
+  const s = map.getSize();
+  p.options.maxHeight = Math.max(140, s.y - 90);
+  p.options.maxWidth = Math.min(p.options.maxWidth || 300, Math.max(200, s.x - 60));
+  p.options.autoPanPadding = L.point(10, 10);
+  p.update();
+}
+let openPopup = null;
+map.on('popupopen', e => { openPopup = e.popup; document.body.classList.add('popopen'); fitPopup(e.popup); });
+map.on('popupclose', e => { if (openPopup === e.popup) { openPopup = null; document.body.classList.remove('popopen'); } });
+map.on('resize', () => { if (openPopup) fitPopup(openPopup); });
 // Basemap: OpenStreetMap (accurate coastlines and borders) by default; the generalised Natural Earth
 // outline (1:110m) is only an offline fallback and is not accurate at close zoom.
 const outline = L.geoJSON(COUNTRIES, {style: {color: '#b9b5aa', weight: 0.6, fillColor: '#eceae4', fillOpacity: 1}, interactive: false});
