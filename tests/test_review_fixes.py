@@ -218,3 +218,15 @@ def test_probe_lists_service_layers_and_wfs_types():
     xml = b"<wfs:FeatureType><wfs:Name>BD_ANP:POCOS</wfs:Name><wfs:Title>Pocos</wfs:Title></wfs:FeatureType>"
     out = probe("https://g/ows?service=WFS&request=GetCapabilities", opener=lambda u: xml)
     assert "BD_ANP:POCOS | Pocos" in out
+
+
+def test_visit_counter_only_when_configured(monkeypatch):
+    import bidrounds.webmap as W
+    from bidrounds import load_rounds
+    df = load_rounds()
+    monkeypatch.setattr(W, "visit_counter", lambda: "")
+    assert "goatcounter" not in W.build_webmap(df)
+    monkeypatch.setattr(W, "visit_counter", lambda: "lrt-test")
+    page = W.build_webmap(df)
+    assert 'data-goatcounter="https://lrt-test.goatcounter.com/count"' in page
+    assert "goatcounter" not in W.build_webmap(df, site_url=None)      # offline copies never count
