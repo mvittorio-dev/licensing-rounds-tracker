@@ -2,6 +2,13 @@
 
 What each automatic update changed.
 
+### 2026-12-27: round block outlines
+
+- USA-BLM2025 (`USA-BLM2025`): 47 to 48 (+1)
+- USA-BLM26Q2 (`USA-BLM26Q2`): 74 to 75 (+1)
+- USA-BLM26Q3 (`USA-BLM26Q3`): 26 to 32 (+6)
+- USA-BLM26Q4 (`USA-BLM26Q4`): 30 to 53 (+23)
+
 ### 2026-12-21: licences, wells, pipelines, facilities and fields
 
 - Saskatchewan licensed pipelines (Ministry of Energy and Resources) (`CAN-SK-pipelines`): 4,489 to 4,490 (+1)
