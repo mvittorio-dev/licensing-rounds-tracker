@@ -413,7 +413,7 @@
  },
  {
   "round_id": "USA-BLM2025",
-  "url": "https://gis.blm.gov/nmarcgis/rest/services/Fluid_Minerals/BLM_NM_OilGas_Lease_Sale_Parcels/MapServer/1",
+  "url": "https://gis.blm.gov/nmarcgis/rest/services/Fluid_Minerals/BLM_NM_OilGas_Lease_Sale_Parcels/MapServer/0",
   "where": "SALE_YEAR = '2025'",
   "id_field": "PARCELNUMB",
   "keep": {
@@ -427,7 +427,7 @@
  },
  {
   "round_id": "USA-BLM26Q1",
-  "url": "https://gis.blm.gov/nmarcgis/rest/services/Fluid_Minerals/BLM_NM_OilGas_Lease_Sale_Parcels/MapServer/1",
+  "url": "https://gis.blm.gov/nmarcgis/rest/services/Fluid_Minerals/BLM_NM_OilGas_Lease_Sale_Parcels/MapServer/0",
   "where": "SALE_YEAR = '2026' AND SALE_MONTH IN ('01','02','03')",
   "id_field": "PARCELNUMB",
   "keep": {
@@ -441,7 +441,7 @@
  },
  {
   "round_id": "USA-BLM26Q2",
-  "url": "https://gis.blm.gov/nmarcgis/rest/services/Fluid_Minerals/BLM_NM_OilGas_Lease_Sale_Parcels/MapServer/1",
+  "url": "https://gis.blm.gov/nmarcgis/rest/services/Fluid_Minerals/BLM_NM_OilGas_Lease_Sale_Parcels/MapServer/0",
   "where": "SALE_YEAR = '2026' AND SALE_MONTH IN ('04','05','06')",
   "id_field": "PARCELNUMB",
   "keep": {
@@ -455,7 +455,7 @@
  },
  {
   "round_id": "USA-BLM26Q3",
-  "url": "https://gis.blm.gov/nmarcgis/rest/services/Fluid_Minerals/BLM_NM_OilGas_Lease_Sale_Parcels/MapServer/1",
+  "url": "https://gis.blm.gov/nmarcgis/rest/services/Fluid_Minerals/BLM_NM_OilGas_Lease_Sale_Parcels/MapServer/0",
   "where": "SALE_YEAR = '2026' AND SALE_MONTH IN ('07','08','09')",
   "id_field": "PARCELNUMB",
   "keep": {
@@ -469,7 +469,7 @@
  },
  {
   "round_id": "USA-BLM26Q4",
-  "url": "https://gis.blm.gov/nmarcgis/rest/services/Fluid_Minerals/BLM_NM_OilGas_Lease_Sale_Parcels/MapServer/1",
+  "url": "https://gis.blm.gov/nmarcgis/rest/services/Fluid_Minerals/BLM_NM_OilGas_Lease_Sale_Parcels/MapServer/0",
   "where": "SALE_YEAR = '2026' AND SALE_MONTH IN ('10','11','12')",
   "id_field": "PARCELNUMB",
   "keep": {
