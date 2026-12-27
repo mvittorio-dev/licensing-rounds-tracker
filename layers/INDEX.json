@@ -1,4 +1,241 @@
 {
+ "AUS-QLD-ATPs": {
+  "country": "AUS",
+  "kind": "licences",
+  "countries": {
+   "AUS": 106
+  },
+  "title": "Queensland petroleum exploration permits (authorities to prospect)",
+  "n": 106,
+  "file": "AUS-QLD-ATPs.geojson.gz",
+  "status_groups": {
+   "active": 97,
+   "application": 9
+  },
+  "bbox": [
+   138.0012,
+   -28.8318,
+   151.1844,
+   -18.6652
+  ],
+  "source": "Queensland Government, ArcGIS REST (Economy/CurrentQldResourceAuthorities)",
+  "source_layer": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/Economy/CurrentQldResourceAuthorities/MapServer/50",
+  "licence": "",
+  "official": true,
+  "summary": false,
+  "without_geometry": 0,
+  "retrieved": "2026-12-27"
+ },
+ "AUS-QLD-PLs": {
+  "country": "AUS",
+  "kind": "licences",
+  "countries": {
+   "AUS": 400
+  },
+  "title": "Queensland petroleum leases",
+  "n": 400,
+  "file": "AUS-QLD-PLs.geojson.gz",
+  "status_groups": {
+   "active": 326,
+   "application": 74
+  },
+  "bbox": [
+   140.9994,
+   -28.5485,
+   151.4178,
+   -21.6151
+  ],
+  "source": "Queensland Government, ArcGIS REST (Economy/CurrentQldResourceAuthorities)",
+  "source_layer": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/Economy/CurrentQldResourceAuthorities/MapServer/170",
+  "licence": "",
+  "official": true,
+  "summary": false,
+  "without_geometry": 0,
+  "retrieved": "2026-12-27"
+ },
+ "AUS-QLD-pipelines": {
+  "country": "AUS",
+  "kind": "pipelines",
+  "countries": {
+   "AUS": 208
+  },
+  "title": "Queensland petroleum pipeline licences",
+  "n": 208,
+  "file": "AUS-QLD-pipelines.geojson.gz",
+  "status_groups": {
+   "other (see source status)": 203,
+   "planned / under construction": 5
+  },
+  "bbox": [
+   137.9968,
+   -28.9991,
+   153.1648,
+   -19.2027
+  ],
+  "source": "Queensland Government, ArcGIS REST (Economy/CurrentQldResourceAuthorities)",
+  "source_layer": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/Economy/CurrentQldResourceAuthorities/MapServer/180",
+  "licence": "",
+  "official": true,
+  "summary": false,
+  "without_geometry": 0,
+  "retrieved": "2026-12-27"
+ },
+ "AUS-SA-PELs": {
+  "country": "AUS",
+  "kind": "licences",
+  "countries": {
+   "AUS": 24
+  },
+  "title": "South Australia petroleum exploration licences",
+  "n": 24,
+  "file": "AUS-SA-PELs.geojson.gz",
+  "status_groups": {
+   "other (see source status)": 24
+  },
+  "bbox": [
+   129.0014,
+   -37.7583,
+   141.0029,
+   -25.9964
+  ],
+  "source": "Government of South Australia, Department for Energy and Mining (SARIG) WFS (petroleum_tenements); CC BY 3.0 AU",
+  "source_layer": "https://services.sarig.sa.gov.au/vector/petroleum_tenements/wfs",
+  "licence": "",
+  "official": true,
+  "summary": false,
+  "without_geometry": 0,
+  "retrieved": "2026-12-27"
+ },
+ "AUS-SA-PPLs": {
+  "country": "AUS",
+  "kind": "licences",
+  "countries": {
+   "AUS": 231
+  },
+  "title": "South Australia petroleum production licences",
+  "n": 231,
+  "file": "AUS-SA-PPLs.geojson.gz",
+  "status_groups": {
+   "other (see source status)": 231
+  },
+  "bbox": [
+   138.3789,
+   -37.4763,
+   140.9996,
+   -26.8069
+  ],
+  "source": "Government of South Australia, Department for Energy and Mining (SARIG) WFS (petroleum_tenements); CC BY 3.0 AU",
+  "source_layer": "https://services.sarig.sa.gov.au/vector/petroleum_tenements/wfs",
+  "licence": "",
+  "official": true,
+  "summary": false,
+  "without_geometry": 0,
+  "retrieved": "2026-12-27"
+ },
+ "AUS-SA-PRLs": {
+  "country": "AUS",
+  "kind": "licences",
+  "countries": {
+   "AUS": 203
+  },
+  "title": "South Australia petroleum retention licences",
+  "n": 203,
+  "file": "AUS-SA-PRLs.geojson.gz",
+  "status_groups": {
+   "other (see source status)": 203
+  },
+  "bbox": [
+   138.4046,
+   -37.5415,
+   140.9996,
+   -26.4333
+  ],
+  "source": "Government of South Australia, Department for Energy and Mining (SARIG) WFS (petroleum_tenements); CC BY 3.0 AU",
+  "source_layer": "https://services.sarig.sa.gov.au/vector/petroleum_tenements/wfs",
+  "licence": "",
+  "official": true,
+  "summary": false,
+  "without_geometry": 0,
+  "retrieved": "2026-12-27"
+ },
+ "AUS-SA-pipelines-gas-liquids": {
+  "country": "AUS",
+  "kind": "pipelines",
+  "countries": {
+   "AUS": 3
+  },
+  "title": "South Australia gas and liquids pipeline licences",
+  "n": 3,
+  "file": "AUS-SA-pipelines-gas-liquids.geojson.gz",
+  "status_groups": {
+   "other (see source status)": 3
+  },
+  "bbox": [
+   140.2066,
+   -28.3456,
+   140.9996,
+   -27.7035
+  ],
+  "source": "Government of South Australia, Department for Energy and Mining (SARIG) WFS (petroleum_tenements); CC BY 3.0 AU",
+  "source_layer": "https://services.sarig.sa.gov.au/vector/petroleum_tenements/wfs",
+  "licence": "",
+  "official": true,
+  "summary": false,
+  "without_geometry": 0,
+  "retrieved": "2026-12-27"
+ },
+ "AUS-SA-pipelines-gas": {
+  "country": "AUS",
+  "kind": "pipelines",
+  "countries": {
+   "AUS": 58
+  },
+  "title": "South Australia gas pipeline licences",
+  "n": 58,
+  "file": "AUS-SA-pipelines-gas.geojson.gz",
+  "status_groups": {
+   "other (see source status)": 58
+  },
+  "bbox": [
+   137.5772,
+   -37.7936,
+   140.9997,
+   -27.704
+  ],
+  "source": "Government of South Australia, Department for Energy and Mining (SARIG) WFS (petroleum_tenements); CC BY 3.0 AU",
+  "source_layer": "https://services.sarig.sa.gov.au/vector/petroleum_tenements/wfs",
+  "licence": "",
+  "official": true,
+  "summary": false,
+  "without_geometry": 0,
+  "retrieved": "2026-12-27"
+ },
+ "AUS-SA-pipelines-liquids": {
+  "country": "AUS",
+  "kind": "pipelines",
+  "countries": {
+   "AUS": 10
+  },
+  "title": "South Australia liquids pipeline licences",
+  "n": 10,
+  "file": "AUS-SA-pipelines-liquids.geojson.gz",
+  "status_groups": {
+   "other (see source status)": 10
+  },
+  "bbox": [
+   137.5354,
+   -32.9924,
+   141.0,
+   -26.9275
+  ],
+  "source": "Government of South Australia, Department for Energy and Mining (SARIG) WFS (petroleum_tenements); CC BY 3.0 AU",
+  "source_layer": "https://services.sarig.sa.gov.au/vector/petroleum_tenements/wfs",
+  "licence": "",
+  "official": true,
+  "summary": false,
+  "without_geometry": 0,
+  "retrieved": "2026-12-27"
+ },
  "AUS-WA-titles": {
   "country": "AUS",
   "kind": "licences",
@@ -26,7 +263,7 @@
   "official": true,
   "summary": false,
   "without_geometry": 0,
-  "retrieved": "2026-12-21"
+  "retrieved": "2026-12-27"
  },
  "AUS-WA-wells": {
   "country": "AUS",
@@ -58,7 +295,7 @@
   "official": true,
   "summary": false,
   "without_geometry": 0,
-  "retrieved": "2026-12-21"
+  "retrieved": "2026-12-27"
  },
  "AUS-pipelines": {
   "country": "AUS",
@@ -166,7 +403,7 @@
   "official": true,
   "summary": false,
   "without_geometry": 0,
-  "retrieved": "2026-12-14"
+  "retrieved": "2026-12-27"
  },
  "BRA-licences": {
   "country": "BRA",
@@ -230,9 +467,9 @@
   "n": 31363,
   "file": "BRA-wells.geojson.gz",
   "status_groups": {
-   "suspended": 11762,
+   "suspended": 11764,
    "plugged & abandoned": 10349,
-   "producing / injecting / active": 7839,
+   "producing / injecting / active": 7837,
    "other (see source status)": 1268,
    "status not given": 110,
    "drilling / planned": 21,
@@ -250,7 +487,7 @@
   "official": true,
   "summary": false,
   "without_geometry": 0,
-  "retrieved": "2026-12-14"
+  "retrieved": "2026-12-27"
  },
  "CAN-AB-pipelines": {
   "country": "CAN",
@@ -590,9 +827,9 @@
   "file": "CAN-SK-pipelines.geojson.gz",
   "status_groups": {
    "in service": 2534,
-   "out of service / abandoned / removed": 1536,
+   "out of service / abandoned / removed": 1538,
    "other (see source status)": 403,
-   "planned / under construction": 17
+   "planned / under construction": 15
   },
   "bbox": [
    -110.0053,
@@ -606,7 +843,7 @@
   "official": true,
   "summary": false,
   "without_geometry": 0,
-  "retrieved": "2026-12-21"
+  "retrieved": "2026-12-27"
  },
  "COL-areas": {
   "country": "COL",
@@ -894,7 +1131,7 @@
   "official": true,
   "summary": false,
   "without_geometry": 0,
-  "retrieved": "2026-12-21"
+  "retrieved": "2026-12-27"
  },
  "GBR-licences-onshore": {
   "country": "GBR",
@@ -920,7 +1157,7 @@
   "official": true,
   "summary": false,
   "without_geometry": 0,
-  "retrieved": "2026-12-21"
+  "retrieved": "2026-12-27"
  },
  "GBR-pipelines-removed": {
   "country": "GBR",
@@ -986,10 +1223,10 @@
   "n": 13396,
   "file": "GBR-wells-offshore.geojson.gz",
   "status_groups": {
-   "plugged & abandoned": 6186,
-   "suspended": 5160,
-   "completed / other final": 2035,
-   "drilling / planned": 15
+   "plugged & abandoned": 6190,
+   "suspended": 5158,
+   "completed / other final": 2038,
+   "drilling / planned": 10
   },
   "bbox": [
    -9.8454,
@@ -1003,7 +1240,7 @@
   "official": true,
   "summary": false,
   "without_geometry": 0,
-  "retrieved": "2026-12-21"
+  "retrieved": "2026-12-27"
  },
  "GBR-wells-onshore": {
   "country": "GBR",
@@ -1828,7 +2065,7 @@
   "official": true,
   "summary": false,
   "without_geometry": 0,
-  "retrieved": "2026-12-08"
+  "retrieved": "2026-12-27"
  },
  "HRV-licences-in-preparation": {
   "country": "HRV",
@@ -1910,7 +2147,7 @@
   "official": true,
   "summary": false,
   "without_geometry": 13,
-  "retrieved": "2026-12-08"
+  "retrieved": "2026-12-27"
  },
  "NLD-facilities": {
   "country": "NLD",
@@ -1970,13 +2207,13 @@
   "country": "NLD",
   "kind": "licences",
   "countries": {
-   "NLD": 431
+   "NLD": 429
   },
   "title": "Netherlands licences (NLOG)",
-  "n": 431,
+  "n": 429,
   "file": "NLD-licences.geojson.gz",
   "status_groups": {
-   "active": 386,
+   "active": 384,
    "application": 45
   },
   "bbox": [
@@ -1991,7 +2228,7 @@
   "official": true,
   "summary": false,
   "without_geometry": 0,
-  "retrieved": "2026-12-21"
+  "retrieved": "2026-12-27"
  },
  "NLD-wells": {
   "country": "NLD",
@@ -2004,8 +2241,8 @@
   "file": "NLD-wells.geojson.gz",
   "status_groups": {
    "plugged & abandoned": 3645,
-   "suspended": 1263,
-   "producing / injecting / active": 770,
+   "suspended": 1264,
+   "producing / injecting / active": 769,
    "completed / other final": 547,
    "status not given": 363,
    "other (see source status)": 152
@@ -2022,7 +2259,7 @@
   "official": true,
   "summary": false,
   "without_geometry": 0,
-  "retrieved": "2026-12-21"
+  "retrieved": "2026-12-27"
  },
  "NOR-facilities": {
   "country": "NOR",
@@ -2079,19 +2316,19 @@
   "official": true,
   "summary": false,
   "without_geometry": 1,
-  "retrieved": "2026-12-21"
+  "retrieved": "2026-12-27"
  },
  "NOR-licences": {
   "country": "NOR",
   "kind": "licences",
   "countries": {
-   "NOR": 532
+   "NOR": 531
   },
   "title": "Norway production licences (active)",
-  "n": 532,
+  "n": 531,
   "file": "NOR-licences.geojson.gz",
   "status_groups": {
-   "active": 532
+   "active": 531
   },
   "bbox": [
    0.7774,
@@ -2105,7 +2342,7 @@
   "official": true,
   "summary": false,
   "without_geometry": 0,
-  "retrieved": "2026-12-21"
+  "retrieved": "2026-12-27"
  },
  "NOR-pipelines": {
   "country": "NOR",
@@ -2138,15 +2375,15 @@
   "country": "NOR",
   "kind": "wells",
   "countries": {
-   "NOR": 9831
+   "NOR": 9834
   },
   "title": "Norway wellbores (all)",
-  "n": 9831,
+  "n": 9834,
   "file": "NOR-wells.geojson.gz",
   "status_groups": {
    "plugged & abandoned": 6066,
-   "producing / injecting / active": 1858,
-   "completed / other final": 1368,
+   "producing / injecting / active": 1852,
+   "completed / other final": 1377,
    "status not given": 355,
    "suspended": 124,
    "other (see source status)": 58,
@@ -2164,7 +2401,7 @@
   "official": true,
   "summary": false,
   "without_geometry": 64,
-  "retrieved": "2026-12-21"
+  "retrieved": "2026-12-27"
  },
  "NZL-applications": {
   "country": "NZL",
@@ -3865,13 +4102,13 @@
   "country": "USA",
   "kind": "licences",
   "countries": {
-   "USA": 1803
+   "USA": 1800
   },
   "title": "Alaska state oil and gas leases (Alaska DNR)",
-  "n": 1803,
+  "n": 1800,
   "file": "USA-AK-DNR-leases.geojson.gz",
   "status_groups": {
-   "active": 1803
+   "active": 1800
   },
   "bbox": [
    -155.8537,
@@ -3885,7 +4122,7 @@
   "official": true,
   "summary": false,
   "without_geometry": 0,
-  "retrieved": "2026-12-21"
+  "retrieved": "2026-12-27"
  },
  "USA-AK-DNR-licences": {
   "country": "USA",
@@ -3911,7 +4148,7 @@
   "official": true,
   "summary": false,
   "without_geometry": 0,
-  "retrieved": "2026-12-21"
+  "retrieved": "2026-12-27"
  },
  "USA-AK-DNR-units": {
   "country": "USA",
@@ -3937,7 +4174,7 @@
   "official": true,
   "summary": false,
   "without_geometry": 0,
-  "retrieved": "2026-12-21"
+  "retrieved": "2026-12-27"
  },
  "USA-AK-DNR-wells": {
   "country": "USA",
@@ -3995,7 +4232,7 @@
   "official": true,
   "summary": false,
   "without_geometry": 0,
-  "retrieved": "2026-12-21"
+  "retrieved": "2026-12-27"
  },
  "USA-AK-wells": {
   "country": "USA",
@@ -4023,7 +4260,7 @@
   "official": true,
   "summary": false,
   "without_geometry": 0,
-  "retrieved": "2026-12-21"
+  "retrieved": "2026-12-27"
  },
  "USA-EIA-crude-pipelines": {
   "country": "USA",
@@ -4133,13 +4370,13 @@
   "country": "USA",
   "kind": "licences",
   "countries": {
-   "USA": 1797
+   "USA": 1791
   },
   "title": "US federal offshore oil and gas leases (Gulf)",
-  "n": 1797,
+  "n": 1791,
   "file": "USA-GOA-leases.geojson.gz",
   "status_groups": {
-   "active": 1797
+   "active": 1791
   },
   "bbox": [
    -96.1368,
@@ -4153,20 +4390,20 @@
   "official": true,
   "summary": false,
   "without_geometry": 0,
-  "retrieved": "2026-12-21"
+  "retrieved": "2026-12-27"
  },
  "USA-GOA-pipelines": {
   "country": "USA",
   "kind": "pipelines",
   "countries": {
-   "USA": 17126
+   "USA": 17134
   },
   "title": "US federal offshore pipelines (Gulf)",
-  "n": 17126,
+  "n": 17134,
   "file": "USA-GOA-pipelines.geojson.gz",
   "status_groups": {
-   "out of service / abandoned / removed": 12062,
-   "in service": 3786,
+   "out of service / abandoned / removed": 12068,
+   "in service": 3788,
    "other (see source status)": 1250,
    "planned / under construction": 28
   },
@@ -4182,7 +4419,7 @@
   "official": true,
   "summary": false,
   "without_geometry": 243,
-  "retrieved": "2026-12-21"
+  "retrieved": "2026-12-27"
  },
  "USA-GOA-platforms": {
   "country": "USA",
@@ -4208,22 +4445,22 @@
   "official": true,
   "summary": false,
   "without_geometry": 0,
-  "retrieved": "2026-12-21"
+  "retrieved": "2026-12-27"
  },
  "USA-GOA-wells": {
   "country": "USA",
   "kind": "wells",
   "countries": {
-   "USA": 54605
+   "USA": 54607
   },
   "title": "US federal offshore wells (Gulf)",
-  "n": 54605,
+  "n": 54607,
   "file": "USA-GOA-wells.geojson.gz",
   "status_groups": {
-   "plugged & abandoned": 30785,
-   "completed / other final": 20786,
-   "suspended": 2979,
-   "drilling / planned": 53,
+   "plugged & abandoned": 30796,
+   "completed / other final": 20781,
+   "suspended": 2974,
+   "drilling / planned": 54,
    "other (see source status)": 2
   },
   "bbox": [
@@ -4238,7 +4475,7 @@
   "official": true,
   "summary": false,
   "without_geometry": 0,
-  "retrieved": "2026-12-21"
+  "retrieved": "2026-12-27"
  },
  "USA-POC-leases": {
   "country": "USA",
@@ -4264,7 +4501,7 @@
   "official": true,
   "summary": false,
   "without_geometry": 0,
-  "retrieved": "2026-12-21"
+  "retrieved": "2026-12-27"
  },
  "USA-POC-pipelines": {
   "country": "USA",
@@ -4291,7 +4528,7 @@
   "official": true,
   "summary": false,
   "without_geometry": 0,
-  "retrieved": "2026-12-21"
+  "retrieved": "2026-12-27"
  },
  "USA-POC-platforms": {
   "country": "USA",
@@ -4317,7 +4554,7 @@
   "official": true,
   "summary": false,
   "without_geometry": 0,
-  "retrieved": "2026-12-21"
+  "retrieved": "2026-12-27"
  },
  "USA-POC-wells": {
   "country": "USA",
@@ -4346,6 +4583,6 @@
   "official": true,
   "summary": false,
   "without_geometry": 0,
-  "retrieved": "2026-12-21"
+  "retrieved": "2026-12-27"
  }
 }
