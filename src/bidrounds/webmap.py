@@ -45,6 +45,23 @@ LAYERS_BASE = "https://raw.githubusercontent.com/mvittorio-dev/licensing-rounds-
 SITE_URL = "https://mvittorio-dev.github.io/licensing-rounds-tracker/"   # for link previews; None to leave them out
 
 
+def visit_counter() -> str:
+    """Code of the GoatCounter site that counts visits to the hosted map, or "" for none.
+
+    Set ``goatcounter`` in ``data/site.json`` (the code chosen when signing up at
+    goatcounter.com, e.g. "lrt" for lrt.goatcounter.com). GoatCounter sets no cookies and
+    keeps no personal data; it records page views, referrer, browser, screen size and country.
+    """
+    import re
+    try:
+        code = json.loads(_read("data/site.json")).get("goatcounter") or ""
+    except FileNotFoundError:
+        return ""
+    if code and not re.fullmatch(r"[a-z0-9][a-z0-9-]{1,48}", code):
+        raise ValueError(f"data/site.json: goatcounter code {code!r} is not a valid site code")
+    return code
+
+
 def build_webmap(rounds: pd.DataFrame, blocks=None, title="Oil and gas licensing rounds",
                  block_zoom: int = 5, countries: pd.DataFrame | None = None, split_dir=None,
                  layers_index: dict | None = None, layers_base: str = LAYERS_BASE, site_url: str | None = SITE_URL) -> str:
@@ -135,6 +152,13 @@ def build_webmap(rounds: pd.DataFrame, blocks=None, title="Oil and gas licensing
             '<meta property="og:image:alt" content="Web map of oil and gas licences, wells and pipelines with the rounds dashboard">',
             '<meta name="twitter:card" content="summary_large_image">',
             f'<link rel="canonical" href="{e(site_url)}webmap/">'])
+        code = visit_counter()
+        if code:
+            # Count one view per page load of the hosted map. The path is fixed so shared
+            # links to a view (which carry the view in the address) count as the same page.
+            og += ("\n<script>window.goatcounter = {path: function () { return location.pathname; }};</script>"
+                   f'\n<script data-goatcounter="https://{code}.goatcounter.com/count" async '
+                   'src="https://gc.zgo.at/count.js"></script>')
     for k, v in {"__TITLE__": _html.escape(title), "__OGMETA__": og, "__UPDATED__": updated, "__LEAFLET_CSS__": _read("data/vendor/leaflet.css"),
                  "__LEAFLET_JS__": _read("data/vendor/leaflet.js"),
                  "__COUNTRIES__": _read("data/countries_110m.geojson"),

@@ -596,6 +596,168 @@
   }
  },
  {
+  "layer_id": "AUS-QLD-ATPs",
+  "country": "AUS",
+  "kind": "licences",
+  "title": "Queensland petroleum exploration permits (authorities to prospect)",
+  "url": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/Economy/CurrentQldResourceAuthorities/MapServer/50",
+  "source": "Queensland Government, ArcGIS REST (Economy/CurrentQldResourceAuthorities)",
+  "fields": {
+   "name": [
+    "displayname",
+    "permitnumber"
+   ],
+   "status": "permitstatus",
+   "operator": "authorisedholdername"
+  }
+ },
+ {
+  "layer_id": "AUS-QLD-PLs",
+  "country": "AUS",
+  "kind": "licences",
+  "title": "Queensland petroleum leases",
+  "url": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/Economy/CurrentQldResourceAuthorities/MapServer/170",
+  "source": "Queensland Government, ArcGIS REST (Economy/CurrentQldResourceAuthorities)",
+  "fields": {
+   "name": [
+    "displayname",
+    "permitnumber"
+   ],
+   "status": "permitstatus",
+   "operator": "authorisedholdername"
+  }
+ },
+ {
+  "layer_id": "AUS-QLD-pipelines",
+  "country": "AUS",
+  "kind": "pipelines",
+  "title": "Queensland petroleum pipeline licences",
+  "url": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/Economy/CurrentQldResourceAuthorities/MapServer/180",
+  "source": "Queensland Government, ArcGIS REST (Economy/CurrentQldResourceAuthorities)",
+  "fields": {
+   "name": [
+    "displayname",
+    "permitnumber"
+   ],
+   "status": "permitstatus",
+   "operator": "authorisedholdername"
+  }
+ },
+ {
+  "layer_id": "AUS-SA-PELs",
+  "country": "AUS",
+  "kind": "licences",
+  "title": "South Australia petroleum exploration licences",
+  "url": "https://services.sarig.sa.gov.au/vector/petroleum_tenements/wfs",
+  "type": "wfs",
+  "type_name": "petroleum_tenements:petroleum_exploration_licences_permits",
+  "oid_field": "id",
+  "source": "Government of South Australia, Department for Energy and Mining (SARIG) WFS (petroleum_tenements); CC BY 3.0 AU",
+  "fields": {
+   "name": "tenement_no",
+   "status": "status",
+   "operator": "licensee"
+  }
+ },
+ {
+  "layer_id": "AUS-SA-PPLs",
+  "country": "AUS",
+  "kind": "licences",
+  "title": "South Australia petroleum production licences",
+  "url": "https://services.sarig.sa.gov.au/vector/petroleum_tenements/wfs",
+  "type": "wfs",
+  "type_name": "petroleum_tenements:petroleum_production_licences",
+  "oid_field": "id",
+  "source": "Government of South Australia, Department for Energy and Mining (SARIG) WFS (petroleum_tenements); CC BY 3.0 AU",
+  "fields": {
+   "name": "tenement_no",
+   "status": "status",
+   "operator": "licensee"
+  }
+ },
+ {
+  "layer_id": "AUS-SA-PRLs",
+  "country": "AUS",
+  "kind": "licences",
+  "title": "South Australia petroleum retention licences",
+  "url": "https://services.sarig.sa.gov.au/vector/petroleum_tenements/wfs",
+  "type": "wfs",
+  "type_name": "petroleum_tenements:petroleum_retention_licences_leases",
+  "oid_field": "id",
+  "source": "Government of South Australia, Department for Energy and Mining (SARIG) WFS (petroleum_tenements); CC BY 3.0 AU",
+  "fields": {
+   "name": "tenement_no",
+   "status": "status",
+   "operator": "licensee"
+  }
+ },
+ {
+  "layer_id": "AUS-SA-pipelines-gas",
+  "country": "AUS",
+  "kind": "pipelines",
+  "title": "South Australia gas pipeline licences",
+  "url": "https://services.sarig.sa.gov.au/vector/petroleum_tenements/wfs",
+  "type": "wfs",
+  "type_name": "petroleum_tenements:pipeline_licences___gas_pipeline",
+  "oid_field": "id",
+  "source": "Government of South Australia, Department for Energy and Mining (SARIG) WFS (petroleum_tenements); CC BY 3.0 AU",
+  "fields": {
+   "name": [
+    "name_of_pipeline",
+    "tenement_no"
+   ],
+   "status": "status",
+   "operator": [
+    "operator",
+    "licensee"
+   ]
+  }
+ },
+ {
+  "layer_id": "AUS-SA-pipelines-liquids",
+  "country": "AUS",
+  "kind": "pipelines",
+  "title": "South Australia liquids pipeline licences",
+  "url": "https://services.sarig.sa.gov.au/vector/petroleum_tenements/wfs",
+  "type": "wfs",
+  "type_name": "petroleum_tenements:pipeline_licences___liquids_pipeline",
+  "oid_field": "id",
+  "source": "Government of South Australia, Department for Energy and Mining (SARIG) WFS (petroleum_tenements); CC BY 3.0 AU",
+  "fields": {
+   "name": [
+    "name_of_pipeline",
+    "tenement_no"
+   ],
+   "status": "status",
+   "operator": [
+    "operator",
+    "licensee"
+   ]
+  }
+ },
+ {
+  "layer_id": "AUS-SA-pipelines-gas-liquids",
+  "country": "AUS",
+  "kind": "pipelines",
+  "title": "South Australia gas and liquids pipeline licences",
+  "url": "https://services.sarig.sa.gov.au/vector/petroleum_tenements/wfs",
+  "type": "wfs",
+  "type_name": "petroleum_tenements:pipeline_licences___gas_and_liquids_pipeline",
+  "oid_field": "id",
+  "source": "Government of South Australia, Department for Energy and Mining (SARIG) WFS (petroleum_tenements); CC BY 3.0 AU",
+  "fields": {
+   "name": [
+    "name_of_pipeline",
+    "tenement_no"
+   ],
+   "status": "status",
+   "operator": [
+    "operator",
+    "licensee"
+   ]
+  }
+ },
+ {
   "layer_id": "EUR-licences",
   "country": "EUR",
   "kind": "licences",

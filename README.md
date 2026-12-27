@@ -164,6 +164,7 @@ bidrounds dashboard rounds.html      # single-file offline dashboard with source
 - Zoomed out, every country is shaded by how it awards acreage (click for regulator, status and source), and each round is a point coloured by status (click for the full record and the source link).
 - From zoom level 5, the block polygons appear. Click a block for its own attributes (block id, area, bids received, protraction or quadrant, depth limits where the regulator gives them), the regulator layer it came from, the retrieval date, and the round's authority, deadline, status and source.
 - The side table lists the blocks in view; click a row to zoom to that block. The visible blocks can be downloaded as GeoJSON.
+- Visits to the hosted map can be counted with [GoatCounter](https://www.goatcounter.com/) (no cookies, no personal data): put the site code in `src/bidrounds/data/site.json` (`{"goatcounter": "<code>"}`). It is off while the code is empty, and copies opened from a file never count.
 
 ![web map: world](docs/figures/webmap_world.png)
 
