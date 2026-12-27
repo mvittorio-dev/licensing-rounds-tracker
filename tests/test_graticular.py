@@ -4,9 +4,10 @@ from bidrounds.graticular import area_outline, block_cell, parse_numbers, sheet_
 
 gpd = pytest.importorskip("geopandas")
 
-# Block lists as printed in the WA gazette for Petroleum Acreage Release 1 of 2026.
+# Block lists as printed in the WA gazette for Petroleum Acreage Release 1 of 2026
+# (L26-2 as varied by the notice of 9 Dec 2026: one block, 6607).
 WA = {"L26-1": {"SH50": "6822-6823 6894-6895 6966 7038"},
-      "L26-2": {"SH50": "6607-6608"},
+      "L26-2": {"SH50": "6607"},
       "L26-3": {"SH50": "7392-7395 7465-7467 7537-7539 7610-7611 7682-7683"},
       "L26-6": {"SE51": "6774-6775 6845-6847 6917-6918 6988-6990 7060-7062"}}
 
@@ -37,7 +38,12 @@ def test_wa_numbering_matches_official_outlines():
         geom, n, _ = area_outline(sheets, first_number=5001)
         assert n == int(off.loc[name, "graticular_blocks"])
         o = off.loc[name].geometry
-        assert geom.intersection(o).area / geom.union(o).area > 0.95, name
+        # The SLIP polygons sit about 150 m north-east of the gazette grid (same shift for every
+        # area). For a one-block area that alone drops the overlap to ~0.94, so there the test
+        # checks the same cell instead: centres within 0.003 degrees and areas within 3 %.
+        iou = geom.intersection(o).area / geom.union(o).area
+        same_cell = (geom.centroid.distance(o.centroid) < 0.003 and abs(geom.area / o.area - 1) < 0.03)
+        assert iou > 0.95 or (n == 1 and same_cell), name
 
 
 def test_nt_release_area_is_one_contiguous_area():
