@@ -2,6 +2,25 @@
 
 What each automatic update changed.
 
+### 2026-12-27: licences, wells, pipelines, facilities and fields
+
+- New: Queensland petroleum exploration permits (authorities to prospect) (`AUS-QLD-ATPs`), 106 features
+- New: Queensland petroleum leases (`AUS-QLD-PLs`), 400 features
+- New: Queensland petroleum pipeline licences (`AUS-QLD-pipelines`), 208 features
+- New: South Australia petroleum exploration licences (`AUS-SA-PELs`), 24 features
+- New: South Australia petroleum production licences (`AUS-SA-PPLs`), 231 features
+- New: South Australia petroleum retention licences (`AUS-SA-PRLs`), 203 features
+- New: South Australia gas pipeline licences (`AUS-SA-pipelines-gas`), 58 features
+- New: South Australia gas and liquids pipeline licences (`AUS-SA-pipelines-gas-liquids`), 3 features
+- New: South Australia liquids pipeline licences (`AUS-SA-pipelines-liquids`), 10 features
+- Netherlands licences (NLOG) (`NLD-licences`): 431 to 429 (-2)
+- Norway production licences (active) (`NOR-licences`): 532 to 531 (-1)
+- Norway wellbores (all) (`NOR-wells`): 9,831 to 9,834 (+3)
+- Alaska state oil and gas leases (Alaska DNR) (`USA-AK-DNR-leases`): 1,803 to 1,800 (-3)
+- US federal offshore oil and gas leases (Gulf) (`USA-GOA-leases`): 1,797 to 1,791 (-6)
+- US federal offshore pipelines (Gulf) (`USA-GOA-pipelines`): 17,126 to 17,134 (+8)
+- US federal offshore wells (Gulf) (`USA-GOA-wells`): 54,605 to 54,607 (+2)
+
 ### 2026-12-27: round block outlines
 
 - USA-BLM2025 (`USA-BLM2025`): 47 to 48 (+1)
