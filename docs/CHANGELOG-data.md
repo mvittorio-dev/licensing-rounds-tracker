@@ -2,6 +2,10 @@
 
 What each automatic update changed.
 
+### 2026-12-28: licences, wells, pipelines, facilities and fields
+
+- New: Oil and gas wells, Middle East (OpenStreetMap, community-mapped, not official) (`OSM-wells-MEA`), 11,655 features
+
 ### 2026-12-27: licences, wells, pipelines, facilities and fields
 
 - New: Queensland petroleum exploration permits (authorities to prospect) (`AUS-QLD-ATPs`), 106 features
