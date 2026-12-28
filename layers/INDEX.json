@@ -263,7 +263,7 @@
   "official": true,
   "summary": false,
   "without_geometry": 0,
-  "retrieved": "2026-12-27"
+  "retrieved": "2026-12-28"
  },
  "AUS-WA-wells": {
   "country": "AUS",
@@ -295,7 +295,7 @@
   "official": true,
   "summary": false,
   "without_geometry": 0,
-  "retrieved": "2026-12-27"
+  "retrieved": "2026-12-28"
  },
  "AUS-pipelines": {
   "country": "AUS",
@@ -1105,7 +1105,7 @@
   "official": true,
   "summary": false,
   "without_geometry": 0,
-  "retrieved": "2026-12-14"
+  "retrieved": "2026-12-28"
  },
  "GBR-licences-offshore": {
   "country": "GBR",
@@ -2316,7 +2316,7 @@
   "official": true,
   "summary": false,
   "without_geometry": 1,
-  "retrieved": "2026-12-27"
+  "retrieved": "2026-12-28"
  },
  "NOR-licences": {
   "country": "NOR",
@@ -4017,6 +4017,43 @@
   "summary": false,
   "without_geometry": 0,
   "retrieved": "2026-12-09"
+ },
+ "OSM-wells-MEA": {
+  "country": "MEA",
+  "kind": "wells",
+  "countries": {
+   "IRQ": 3365,
+   "KWT": 1920,
+   "OMN": 1483,
+   "SYR": 1226,
+   "IRN": 1057,
+   "BHR": 1044,
+   "ARE": 719,
+   "SAU": 617,
+   "QAT": 209,
+   "ISR": 7,
+   "JOR": 6,
+   "YEM": 2
+  },
+  "title": "Oil and gas wells, Middle East (OpenStreetMap, community-mapped, not official)",
+  "n": 11655,
+  "file": "OSM-wells-MEA.geojson.gz",
+  "status_groups": {
+   "status not given": 11655
+  },
+  "bbox": [
+   34.6379,
+   14.836,
+   57.0026,
+   37.1687
+  ],
+  "source": "OpenStreetMap contributors (ODbL 1.0), via the Overpass API; community-mapped, not official",
+  "source_layer": "https://www.openstreetmap.org",
+  "licence": "ODbL 1.0",
+  "official": false,
+  "summary": false,
+  "without_geometry": 0,
+  "retrieved": "2026-12-28"
  },
  "TTO-blocks": {
   "country": "TTO",

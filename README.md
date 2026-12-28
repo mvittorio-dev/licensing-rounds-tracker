@@ -40,7 +40,7 @@ Every country is drawn. Colours show how each country awards oil and gas acreage
 <!-- coverage:start -->
 | | |
 |---|---|
-| Data checked up to | **2026-12-27** (rounds); licences, wells and pipelines updated **2026-12-27**; weekly updates are listed in [docs/CHANGELOG-data.md](docs/CHANGELOG-data.md) |
+| Data checked up to | **2026-12-27** (rounds); licences, wells and pipelines updated **2026-12-28**; weekly updates are listed in [docs/CHANGELOG-data.md](docs/CHANGELOG-data.md) |
 | Countries on the map | 177 (all of them are drawn) |
 | Countries verified | 166 (68 from an official source); 7 of them are too small to be drawn as outlines at the map scale |
 | Countries not yet verified | 18 (hatched on the maps) |
@@ -49,7 +49,7 @@ Every country is drawn. Colours show how each country awards oil and gas acreage
 | Rounds from official sources | 81 (others from trade press, marked `secondary`) |
 | Rounds open or announced | 27 open, 16 announced |
 | Licences, wells, pipelines (official open data) | licences 8,848, wells 189,778, pipelines 141,778, facilities 13,407, fields 2,235 in 32 countries: see [docs/LAYERS.md](docs/LAYERS.md) |
-| Compiled or community-mapped, not official (OGIM v3.1, Global Energy Monitor, OpenStreetMap) | licences 608, wells 234,423, pipelines 35,338, facilities 56,949, fields 22,285 covering 169 countries, only where no official layer of that kind exists; plus well-density summaries for the US lower 48, Alberta and Saskatchewan |
+| Compiled or community-mapped, not official (OGIM v3.1, Global Energy Monitor, OpenStreetMap) | licences 608, wells 246,078, pipelines 35,338, facilities 56,949, fields 22,285 covering 169 countries, only where no official layer of that kind exists; plus well-density summaries for the US lower 48, Alberta and Saskatchewan |
 | Rounds with block outlines on the map | 28 (3214 blocks); 0 more awaiting review |
 | Rounds without public outlines | 114, each with the reason and the open sources found: see [docs/BLOCK_OUTLINES.md](docs/BLOCK_OUTLINES.md) |
 <!-- coverage:end -->
